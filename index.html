@@ -108,23 +108,29 @@
       box-shadow: 0 4px 10px rgba(11, 59, 36, 0.25); flex-shrink: 0;
     }
 
-    /* ==================== MASTERY RINGS STRIP (MOBYMAX VISUAL FEEDBACK) ==================== */
+    /* ==================== MASTERY RINGS STRIP (RTL ADAPTIVE FEEDBACK) ==================== */
     .rings-bar {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      flex-wrap: wrap; padding: 4px 8px;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      flex-wrap: wrap; padding: 4px 6px; direction: rtl;
     }
     .mastery-ring-item {
-      position: relative; width: 54px; height: 54px;
+      position: relative; width: 52px; height: 52px;
       display: inline-flex; align-items: center; justify-content: center;
       border-radius: 50%; background: var(--surface-card);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, opacity 0.24s ease;
     }
     .mastery-ring-item.is-active {
-      transform: scale(1.1);
-      box-shadow: 0 0 0 4px rgba(223, 168, 27, 0.34);
+      transform: scale(1.12);
+      box-shadow: 0 0 0 4px rgba(223, 168, 27, 0.36);
     }
     .mastery-ring-item.is-rehearsal {
-      box-shadow: 0 0 0 4px rgba(191, 43, 43, 0.24);
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.28);
+    }
+    .mastery-ring-item.is-locked-tile {
+      opacity: 0.42; background: #f1ece0;
+    }
+    .mastery-ring-item.is-just-unlocked {
+      animation: unlockBurst 0.8s ease;
     }
     .mastery-ring-item.is-complete {
       background: var(--gold-100);
@@ -140,6 +146,11 @@
       border-radius: 50%; background: var(--gold-500); color: #fff; font-size: 11px;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 2px 5px rgba(154, 110, 6, 0.4);
+    }
+    .mastery-ring-lock {
+      position: absolute; bottom: -3px; left: -3px; width: 18px; height: 18px;
+      border-radius: 50%; background: #fffdf8; border: 1.5px solid #d5cab4; font-size: 9px;
+      display: flex; align-items: center; justify-content: center; z-index: 2;
     }
 
     /* ==================== MAP SCREEN ==================== */
@@ -243,45 +254,66 @@
     .glyph-seg { display: inline; padding: 0; margin: 0; }
     .glyph-seg.is-hi { text-shadow: 0 0 18px rgba(223, 168, 27, 0.55); }
 
-    /* ==================== 3-STEP LESSON ARC & VISUAL RULE SCAFFOLDS ==================== */
+    /* ==================== 3-STEP LESSON ARC (READ-ONLY IN CHILD ZONE) ==================== */
     .lesson-stage {
       width: 100%; max-width: 760px; margin: 0 auto;
-      padding: 4px 14px 22px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+      padding: 4px 14px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px;
     }
 
     .lesson-arc-bar {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
       background: var(--surface-card); border: 1.5px solid var(--warm-border); border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(20, 56, 36, 0.05); flex-wrap: wrap; justify-content: center;
+      box-shadow: 0 2px 8px rgba(20, 56, 36, 0.05); pointer-events: none;
     }
     .arc-step {
-      display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px;
-      border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--text-muted);
-      border: none; background: transparent; font-family: var(--font-ui); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px;
+      border-radius: 999px; font-size: 13px; font-weight: 800; color: var(--text-muted);
+      background: transparent; font-family: var(--font-ui);
     }
     .arc-step.is-active { background: var(--emerald-600); color: #fff; box-shadow: 0 2px 0 var(--emerald-900); }
     .arc-step.is-done { background: var(--gold-100); color: var(--gold-700); }
     .arc-arrow { color: #c7bba4; font-size: 11px; font-weight: 900; }
 
-    .phase-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px;
-      border-radius: 999px; font-size: 12px; font-weight: 900; letter-spacing: 0.02em;
+    /* ==================== ANATOMICAL VISUAL CUES & 3-STAGE FADE ==================== */
+    .cue-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: #f8f3e6; border: 1.5px solid #e6dbc4;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    .phase-pill.placement { background: #e8f3fb; color: #164e7a; }
-    .phase-pill.teach { background: var(--emerald-100); color: var(--emerald-700); }
-    .phase-pill.rehearse { background: var(--gold-100); color: var(--gold-700); }
-    .phase-pill.spiral { background: #f4ecf9; color: #5b2c6f; }
-    .phase-pill.contrast { background: #fdecea; color: #a93226; }
+    .cue-pill.is-heavy { background: #edf4fa; border-color: #bdd5ea; }
+    .cue-pill.is-ghost { opacity: 0.28; background: transparent; border-color: transparent; padding: 2px 6px; }
+    .cue-pill.is-compact { padding: 3px 9px; }
+    .cue-pill.is-anim .cue-focal { animation: cueFocalPulse 0.85s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+    .cue-pill.is-anim .cue-mist { animation: mistFloat 1.1s ease-in-out infinite; }
+    .cue-pill.is-anim .cue-dome { animation: domePulse 0.9s ease-in-out infinite; transform-origin: center bottom; transform-box: fill-box; }
+
+    .vowel-badge {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 900;
+      border: 1.5px solid #f0c2b4; background: #fff5f1; color: #b54223;
+    }
+    .vowel-badge.is-kasra { border-color: #a8d8bf; background: #effaf4; color: #146c43; }
+    .vowel-badge.is-damma { border-color: #c9bce8; background: #f6f2fd; color: #5b3a99; }
+    .vowel-badge.is-ghost { opacity: 0.28; }
 
     .noorani-card {
-      width: 100%; min-height: 276px; background: var(--surface-card);
+      width: 100%; min-height: 280px; background: var(--surface-card);
       border: 2.5px solid var(--warm-border); border-radius: 28px; box-shadow: var(--shadow-card);
-      padding: 46px 18px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-      position: relative; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      padding: 40px 18px 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      position: relative; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .noorani-card .arabic-display, .twin-btn .arabic-display, .readrow-tile .arabic-display,
+    .flip-front .arabic-display, .sort-home-btn .arabic-display, .sort-token-card .arabic-display {
+      display: inline-block; line-height: 1.32; margin-top: -0.22em; padding-bottom: 0.40em;
     }
     .noorani-card.is-speaking {
       border-color: var(--gold-500);
-      box-shadow: 0 0 0 5px rgba(223, 168, 27, 0.22), var(--shadow-card);
+      box-shadow: 0 0 0 6px rgba(223, 168, 27, 0.24), var(--shadow-card);
+    }
+    .noorani-card.is-unlock-spotlight {
+      border-color: var(--gold-500);
+      background: linear-gradient(180deg, #fffdf6 0%, #fef7e0 100%);
     }
     .noorani-card::before, .noorani-card::after {
       content: ''; position: absolute; width: 26px; height: 26px;
@@ -289,6 +321,27 @@
     }
     .noorani-card::before { top: 10px; left: 10px; border-width: 3px 0 0 3px; border-radius: 10px 0 0 0; }
     .noorani-card::after { bottom: 10px; right: 10px; border-width: 0 3px 3px 0; border-radius: 0 0 10px 0; }
+
+    /* Stage 1: Find-the-Twin Active Encoding Dock */
+    .twin-dock-wrap {
+      width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+      animation: slideUpFade 0.26s ease;
+    }
+    .twin-pointer { font-size: 22px; line-height: 1; animation: bobDown 1.1s ease-in-out infinite; }
+    .twin-dock {
+      width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; direction: rtl;
+    }
+    .twin-btn {
+      min-height: 112px; padding: 8px 8px 18px; border-radius: 22px;
+      border: 3px solid var(--warm-border); background: var(--surface-card);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      cursor: pointer; box-shadow: var(--shadow-tile);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .twin-btn:active:not(:disabled) { transform: translateY(3px); }
+    .twin-btn.is-ok { border-color: var(--emerald-500); background: var(--emerald-100); transform: scale(1.06); }
+    .twin-btn.is-miss { border-color: var(--gold-600); background: var(--gold-100); animation: gentleShake 0.36s ease; }
+    .twin-btn.is-locked { opacity: 0.45; pointer-events: none; }
 
     .rule-visual-box {
       display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -309,17 +362,7 @@
       background: #fff; border: 1px solid var(--sage-border); border-radius: 999px; padding: 3px 11px;
     }
 
-    .mini-teach-dots { display: flex; flex-direction: row-reverse; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
-    .mini-teach-dot {
-      min-width: 40px; height: 38px; padding: 0 10px; border-radius: 12px;
-      border: 2px solid var(--warm-border); background: var(--surface-card);
-      font-family: var(--font-arabic); font-size: 20px; font-weight: 700; line-height: 1.5;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .mini-teach-dot.is-cur { border-color: var(--emerald-600); background: var(--emerald-100); transform: scale(1.08); }
-    .mini-teach-dot.is-seen { border-color: var(--gold-500); background: var(--gold-100); }
-
-    /* ==================== STAGE 2: RIGHT-TO-LEFT NOORANIYA GREEN-BOOK ROW ==================== */
+    /* ==================== STAGE 2: AUDIO-LOCKED R->L NOORANIYA ROW ==================== */
     .readrow-card {
       width: 100%; background: var(--surface-card); border: 2.5px solid var(--sage-border);
       border-radius: 26px; padding: 18px 14px; box-shadow: var(--shadow-card);
@@ -328,29 +371,34 @@
     .readrow-dir-banner {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
       border-radius: 999px; background: var(--emerald-100); color: var(--emerald-900);
-      font-size: 12.5px; font-weight: 900;
+      font-size: 15px; font-weight: 900;
     }
     .readrow-grid {
       width: 100%; direction: rtl; display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 11px;
     }
     .readrow-grid.is-words { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .readrow-grid.is-verse { grid-template-columns: 1fr; }
     .readrow-tile {
-      position: relative; min-height: 112px; padding: 14px 6px 14px; border-radius: 20px;
+      position: relative; min-height: 150px; padding: 24px 8px 16px; border-radius: 20px;
       border: 2.5px solid var(--warm-border); background: #fff;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-      cursor: pointer; box-shadow: var(--shadow-tile); transition: transform 0.16s ease, border-color 0.16s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer; box-shadow: var(--shadow-tile); transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
     }
     .readrow-tile.is-due {
       border-color: var(--emerald-500); background: linear-gradient(180deg, #fff 0%, #e7f7ee 100%);
-      box-shadow: 0 6px 0 #13683f, 0 0 0 5px rgba(29, 135, 84, 0.2);
-      animation: breathe 1.6s ease-in-out infinite;
+      animation: pulseGreen 1.8s ease-in-out infinite;
+    }
+    .readrow-tile.is-speaking {
+      border-color: var(--gold-500); background: var(--gold-100);
+      box-shadow: 0 0 0 6px rgba(223, 168, 27, 0.28), var(--shadow-tile);
+      transform: scale(1.03); animation: none;
     }
     .readrow-tile.is-read {
       border-color: var(--gold-500); background: var(--gold-100);
     }
-    .readrow-tile.is-wait { opacity: 0.58; }
+    .readrow-tile.is-wait { opacity: 0.55; }
+    .readrow-tile.is-locked-row { opacity: 0.36; background: #f2ede2; border-style: dashed; box-shadow: none; cursor: not-allowed; }
     .readrow-num {
       position: absolute; top: 7px; right: 9px; font-family: var(--font-arabic);
       font-size: 15px; font-weight: 700; color: var(--text-muted);
@@ -386,54 +434,185 @@
       box-shadow: 0 0 0 4px rgba(223, 168, 27, 0.25);
     }
 
+    /* ==================== LISTENING ORB & RHYTHM GATE ==================== */
     .dock { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 4px 0; }
+    .listen-hub {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      padding: 6px;
+    }
+    .listen-wave {
+      position: absolute; inset: -6px; border-radius: 50%;
+      border: 3px solid rgba(20, 108, 67, 0.35); opacity: 0; pointer-events: none;
+    }
+    .listen-hub.is-listening .listen-wave { animation: acousticRipple 1.15s ease-out infinite; }
+    .listen-hub.is-listening .listen-wave.w2 { animation-delay: 0.45s; }
+    .listen-hub.is-ear-alert .listen-wave { border-color: rgba(223, 168, 27, 0.7); animation: acousticRipple 0.7s ease-out 2; }
+    .ear-coach-badge {
+      position: absolute; top: -10px; right: -16px; width: 36px; height: 36px; border-radius: 50%;
+      background: #fff6dc; border: 2.5px solid var(--gold-500); font-size: 19px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(196, 143, 12, 0.28);
+      animation: popIn 0.25s ease; z-index: 4; pointer-events: none;
+    }
+    .pure-ink-pip {
+      position: absolute; bottom: -4px; left: -12px; width: 30px; height: 30px; border-radius: 50%;
+      background: #fffdf8; border: 2px solid #2c3a33; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12); z-index: 4; pointer-events: none;
+    }
+
     .dock-btn {
-      width: 78px; height: 78px; border-radius: 50%; border: none; color: #fff;
+      position: relative; width: 78px; height: 78px; border-radius: 50%; border: none; color: #fff;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-      transition: transform 0.14s ease;
+      transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
     }
-    .dock-btn:active { transform: translateY(4px) scale(0.96); }
+    .dock-btn:active:not(:disabled) { transform: translateY(4px) scale(0.96); }
+    .dock-btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .dock-listen { background: linear-gradient(180deg, #21935d, var(--emerald-600)); box-shadow: var(--shadow-green); }
+    .listen-hub.is-listening .dock-listen {
+      transform: scale(1.08);
+      box-shadow: 0 6px 0 #0c472b, 0 0 0 8px rgba(20, 108, 67, 0.16);
+    }
     .dock-next { background: linear-gradient(180deg, #ebb52c, var(--gold-600)); box-shadow: var(--shadow-gold); }
-    .pulse-cta { animation: breathe 1.7s ease-in-out infinite; }
+    .pulse-cta { animation: pulseGreen 1.9s ease-in-out infinite; }
 
-    /* ==================== SIDE-BY-SIDE CONTRASTIVE REMEDIATION CARD ==================== */
-    .contrast-arena {
-      width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+    /* ==================== STAGE 3: 3D LISTEN-CURTAIN 4-CARD BOARD & IN-PLACE REPAIR ==================== */
+    .quiz-grid {
+      width: 100%; max-width: 560px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+      perspective: 1100px;
     }
-    .contrast-arena.is-verse { grid-template-columns: 1fr; max-width: 600px; }
-    .contrast-card {
-      background: var(--surface-card); border: 3px solid var(--warm-border); border-radius: 26px;
-      padding: 8px 12px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-      box-shadow: var(--shadow-tile); cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .contrast-card .arabic-display { line-height: 1.35; transform: translateY(-10px); margin-bottom: 4px; }
-    .contrast-card.is-lit {
-      border-color: var(--gold-500); background: var(--gold-100); transform: scale(1.04);
-      box-shadow: 0 0 0 6px rgba(223, 168, 27, 0.25), var(--shadow-tile);
-    }
-    .contrast-card.is-target-confirmed {
-      border-color: var(--emerald-500); background: var(--emerald-100); transform: scale(1.06);
-    }
-    .contrast-card.is-muted { opacity: 0.45; }
-    .dot-cue-pill {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 6px 14px; border-radius: 999px; background: #f4efe4; border: 1.5px solid var(--warm-border);
-    }
-
-    /* ==================== QUIZZES & BUILDER ==================== */
-    .quiz-grid { width: 100%; max-width: 560px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .quiz-grid.is-verse { grid-template-columns: 1fr; max-width: 620px; }
-    .quiz-card {
-      min-height: 136px; padding: 14px; border-radius: 24px; border: 3px solid var(--warm-border);
-      background: var(--surface-card); display: flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: var(--shadow-tile); transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .quiz-grid.is-verse .quiz-card { min-height: 82px; padding: 12px 18px; }
-    .quiz-card:active:not(:disabled) { transform: translateY(3px); }
-    .quiz-card.ok { border-color: var(--emerald-500); background: var(--emerald-100); transform: scale(1.05); }
-    .quiz-card.miss { border-color: var(--gold-600); background: var(--gold-100); animation: gentleShake 0.35s ease; }
 
+    .quiz-card {
+      position: relative; min-height: 188px; padding: 0; border: none; background: transparent;
+      cursor: pointer; perspective: 1000px;
+      transition: opacity 0.3s ease, transform 0.28s ease;
+    }
+    .quiz-grid.is-verse .quiz-card { min-height: 98px; }
+
+    .flip-inner {
+      position: relative; width: 100%; height: 100%; min-height: 188px;
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .quiz-grid.is-verse .flip-inner { min-height: 98px; }
+    .quiz-card.is-veiled .flip-inner { transform: rotateY(180deg); }
+    .quiz-card.is-early-bounce { animation: earlyRubber 0.32s ease; }
+
+    .flip-face {
+      position: absolute; inset: 0; border-radius: 24px;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      padding: 18px 10px 14px;
+    }
+    .flip-front {
+      background: var(--surface-card); border: 3px solid var(--warm-border);
+      box-shadow: var(--shadow-tile);
+      transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #f3ede0 0%, #e9e0cc 100%);
+      border: 3px solid #d7cab0;
+      box-shadow: 0 5px 0 #cfc1a3, 0 8px 16px rgba(20, 56, 36, 0.06);
+    }
+    .card-back-medallion {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(255, 253, 248, 0.72); border: 2px solid rgba(20, 108, 67, 0.2);
+      display: flex; align-items: center; justify-content: center; color: rgba(20, 108, 67, 0.45);
+    }
+
+    .quiz-card:active:not(:disabled):not(.is-veiled) .flip-front { transform: translateY(3px); }
+    .quiz-card.is-ok { transform: scale(1.03); z-index: 3; }
+    .quiz-card.is-ok .flip-front {
+      border-color: var(--emerald-500); background: var(--emerald-100);
+      box-shadow: 0 0 0 6px rgba(29, 135, 84, 0.24), var(--shadow-tile);
+    }
+
+    /* In-Place 3-Beat Spatial Repair States (NEVER leaves 4-card grid!) */
+    .quiz-card.is-bystander { opacity: 0.14; transform: scale(0.92); pointer-events: none; }
+    .quiz-card.is-waiting-turn { opacity: 0.62; }
+    .quiz-card.is-repair-wrong { transform: scale(1.02); z-index: 4; }
+    .quiz-card.is-repair-wrong .flip-front {
+      border-color: var(--gold-600); background: #fff7df;
+      box-shadow: 0 0 0 6px rgba(223, 168, 27, 0.28), var(--shadow-tile);
+      animation: gentleShake 0.36s ease;
+    }
+    .quiz-card.is-repair-compared { opacity: 0.48; transform: scale(0.96); }
+    .quiz-card.is-repair-compared .flip-front { border-color: #e4c170; background: #fffbf0; }
+    .quiz-card.is-repair-target { transform: scale(1.04); z-index: 5; }
+    .quiz-card.is-repair-target .flip-front {
+      border-color: var(--emerald-500); background: linear-gradient(180deg, #fff 0%, #e5f6ec 100%);
+      box-shadow: 0 0 0 7px rgba(29, 135, 84, 0.26), 0 8px 22px rgba(20, 108, 67, 0.18);
+    }
+    .quiz-card.is-repair-echo { z-index: 5; }
+    .quiz-card.is-repair-echo .flip-front {
+      border-color: var(--emerald-500); background: linear-gradient(180deg, #fff 0%, #e5f6ec 100%);
+      animation: pulseGreen 1.5s ease-in-out infinite;
+    }
+    .repair-hand-badge {
+      position: absolute; top: 8px; left: 10px; font-size: 22px;
+      animation: bobDown 0.9s ease-in-out infinite; pointer-events: none; z-index: 6;
+    }
+    .repair-sound-badge {
+      position: absolute; top: 8px; right: 10px; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--gold-500); color: #fff; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(154, 110, 6, 0.35); pointer-events: none; z-index: 6;
+    }
+
+    /* ==================== TIER 2: DOT-HOME SORTER MINI-GAME ==================== */
+    .sorter-stage {
+      width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .sorter-homes {
+      width: 100%; direction: rtl; display: grid; gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    }
+    .sort-home-btn {
+      position: relative; min-height: 168px; padding: 18px 8px 14px; border-radius: 24px;
+      border: 3px solid var(--warm-border); background: var(--surface-card);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; box-shadow: var(--shadow-tile);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+    }
+    .sort-home-btn:active:not(:disabled) { transform: translateY(3px); }
+    .sort-home-btn.is-locked { opacity: 0.65; }
+    .sort-home-btn.is-ok {
+      border-color: var(--emerald-500); background: var(--emerald-100); transform: scale(1.04);
+      box-shadow: 0 0 0 6px rgba(29, 135, 84, 0.25), var(--shadow-tile);
+    }
+    .sort-home-btn.is-miss {
+      border-color: var(--gold-600); background: #fff7df; animation: gentleShake 0.36s ease;
+    }
+    .sort-home-btn.is-guide {
+      border-color: var(--emerald-500); background: #ebf8f0;
+      animation: pulseGreen 1.4s ease-in-out infinite;
+    }
+    .sort-home-pips { display: flex; gap: 5px; justify-content: center; min-height: 10px; }
+    .sort-pip { width: 9px; height: 9px; border-radius: 50%; background: var(--gold-500); animation: popIn 0.25s ease; }
+
+    .sort-deck-dots { display: flex; gap: 8px; align-items: center; justify-content: center; }
+    .sort-deck-dot {
+      width: 12px; height: 12px; border-radius: 50%; background: #e3d8c2;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .sort-deck-dot.is-done { background: var(--gold-500); }
+    .sort-deck-dot.is-cur { background: var(--emerald-500); transform: scale(1.28); }
+
+    .sort-token-card {
+      position: relative; width: 204px; min-height: 184px; padding: 28px 14px 20px; border-radius: 26px;
+      border: 3px solid var(--emerald-500); background: var(--surface-card);
+      box-shadow: 0 12px 28px rgba(20, 56, 36, 0.12), 0 4px 0 #d9ccb4;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer; transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .sort-token-card.is-speaking {
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 6px rgba(223, 168, 27, 0.24), var(--shadow-card);
+    }
+
+    /* ==================== SCAFFOLDS & BUILDER ==================== */
     .scaffold-row { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
     .morph-box { display: flex; flex-direction: row-reverse; gap: 10px; padding: 8px 14px; background: var(--emerald-50); border: 2px dashed var(--sage-border); border-radius: 18px; }
     .morph-letter { font-family: var(--font-arabic); font-size: 40px; font-weight: 700; line-height: 1.55; background: #fff; border: 2px solid var(--warm-border); border-radius: 14px; padding: 0 14px 4px; }
@@ -448,7 +627,8 @@
     .ayah-orb { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold-600); background: var(--gold-100); color: var(--gold-700); align-items: center; justify-content: center; font-family: var(--font-arabic); font-size: 20px; font-weight: 700; vertical-align: middle; margin-inline-start: 6px; }
 
     .builder-slots { display: flex; flex-direction: row-reverse; justify-content: center; gap: 10px; min-height: 74px; padding: 10px 16px; border-radius: 20px; background: var(--emerald-50); border: 2px dashed var(--sage-border); }
-    .builder-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .builder-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; transition: opacity 0.24s ease; }
+    .builder-tray.is-veiled { opacity: 0.35; pointer-events: none; }
     .builder-piece {
       min-width: 78px; height: 74px; padding: 0 16px; border-radius: 18px; border: 2.5px solid var(--warm-border);
       background: #fff; font-family: var(--font-arabic); font-size: 44px; font-weight: 700;
@@ -466,6 +646,11 @@
     .badge-pass { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--emerald-100); color: var(--emerald-700); }
     .badge-warn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--gold-100); color: var(--gold-700); }
     .badge-conf { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #fdecea; color: #a93226; }
+    .telemetry-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .telemetry-stat {
+      background: #f9f6ee; border: 1.5px solid var(--warm-border); border-radius: 14px; padding: 9px 12px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
 
     .btn-primary {
       height: 40px; padding: 0 15px; border-radius: 12px; border: none; background: var(--emerald-600);
@@ -506,8 +691,17 @@
     .thumb-pad.on { border-style: solid; background: linear-gradient(145deg, var(--gold-500), var(--emerald-600)); color: #fff; transform: scale(1.07); }
 
     @keyframes pulseGreen { 0%, 100% { box-shadow: 0 6px 0 #13683f, 0 12px 24px rgba(20,108,67,0.16); } 50% { box-shadow: 0 6px 0 #13683f, 0 14px 32px rgba(20,108,67,0.32); } }
-    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
     @keyframes gentleShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    @keyframes earlyRubber { 0%,100% { transform: scale(1); } 40% { transform: scale(0.94); } 75% { transform: scale(1.02); } }
+    @keyframes acousticRipple { 0% { transform: scale(0.92); opacity: 0.72; } 100% { transform: scale(1.48); opacity: 0; } }
+    @keyframes cueFocalPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.36); } }
+    @keyframes mistFloat { 0%,100% { transform: translateY(0); opacity: 0.55; } 50% { transform: translateY(-2.5px); opacity: 1; } }
+    @keyframes domePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    @keyframes bobDown { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    @keyframes popIn { 0% { transform: scale(0.84); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes slideUpFade { 0% { transform: translateY(10px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+    @keyframes unlockBurst { 0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(223,168,27,0.7); } 50% { transform: scale(1.24); box-shadow: 0 0 0 14px rgba(223,168,27,0); } 100% { transform: scale(1); } }
   </style>
 </head>
 <body>
@@ -526,97 +720,219 @@
       TILES_BY_ID[t.id] = t;
     })));
 
-    // Pure geometric dot-position metadata for 6-year-old zero-text visual contrastive remediation!
-    const LETTER_DOT_VISUAL = {
-      'ب': { pos: 'below', count: 1 },
-      'ت': { pos: 'above', count: 2 },
-      'ث': { pos: 'above', count: 3 },
-      'ن': { pos: 'above', count: 1 },
-      'ي': { pos: 'below', count: 2 },
-      'ج': { pos: 'inside', count: 1 },
-      'ح': { pos: 'none', count: 0 },
-      'خ': { pos: 'above', count: 1 },
-      'د': { pos: 'none', count: 0 },
-      'ذ': { pos: 'above', count: 1 },
-      'ر': { pos: 'none', count: 0 },
-      'ز': { pos: 'above', count: 1 },
-      'س': { pos: 'none', count: 0 },
-      'ش': { pos: 'above', count: 3 },
-      'ص': { pos: 'none', count: 0, heavy: true },
-      'ض': { pos: 'above', count: 1, heavy: true },
-      'ط': { pos: 'none', count: 0, heavy: true },
-      'ظ': { pos: 'above', count: 1, heavy: true },
-      'ع': { pos: 'none', count: 0 },
-      'غ': { pos: 'above', count: 1, heavy: true },
-      'ف': { pos: 'above', count: 1 },
-      'ق': { pos: 'above', count: 2, heavy: true }
+    // ==================== ANATOMICAL LETTER-FAMILY MNEMONICS & 3-STAGE FADE ====================
+    // Anatomically accurate geometric/nature cues (no cartoon faces) matching real Arabic rasm shapes!
+    const LETTER_ANATOMY = {
+      // Cave / Pocket Triplet: ج (Belly Pearl), ح (Clean Empty Mist), خ (Heavy Roof Cloud + Star)
+      'ج': { family: 'cave', shape: 'cave', pos: 'inside', count: 1 },
+      'ح': { family: 'cave', shape: 'cave', pos: 'none', count: 0, mist: true },
+      'خ': { family: 'cave', shape: 'cave', pos: 'above', count: 1, heavy: true, cloud: true },
+      // Boat / Cup Dot-Tooth Family
+      'ب': { family: 'boat', shape: 'boat', pos: 'below', count: 1 },
+      'ت': { family: 'boat', shape: 'boat', pos: 'above', count: 2 },
+      'ث': { family: 'boat', shape: 'boat', pos: 'above', count: 3, breeze: true },
+      'ن': { family: 'boat', shape: 'cup', pos: 'inside_top', count: 1 },
+      'ي': { family: 'boat', shape: 'boat', pos: 'below', count: 2 },
+      // Angle & Slide Pairs
+      'د': { family: 'daal', shape: 'angle', pos: 'none', count: 0 },
+      'ذ': { family: 'daal', shape: 'angle', pos: 'above', count: 1, breeze: true },
+      'ر': { family: 'raa', shape: 'slide', pos: 'none', count: 0, heavy: true },
+      'ز': { family: 'raa', shape: 'slide', pos: 'above', count: 1 },
+      // Waves & Heavy Domes
+      'س': { family: 'seen', shape: 'waves', pos: 'none', count: 0 },
+      'ش': { family: 'seen', shape: 'waves', pos: 'above', count: 3 },
+      'ص': { family: 'saad', shape: 'dome', pos: 'none', count: 0, heavy: true },
+      'ض': { family: 'saad', shape: 'dome', pos: 'above', count: 1, heavy: true },
+      'ط': { family: 'taa_h', shape: 'tall_dome', pos: 'none', count: 0, heavy: true },
+      'ظ': { family: 'taa_h', shape: 'tall_dome', pos: 'above', count: 1, heavy: true },
+      // Deep Throat Well & Cup Loops
+      'ع': { family: 'ayn', shape: 'well', pos: 'none', count: 0, mist: true },
+      'غ': { family: 'ayn', shape: 'well', pos: 'above', count: 1, heavy: true },
+      'ف': { family: 'faa', shape: 'loop', pos: 'above', count: 1 },
+      'ق': { family: 'faa', shape: 'cup', pos: 'above', count: 2, heavy: true },
+      // Subtle Contrast Anchors
+      'ك': { family: 'kaaf', shape: 'smile', pos: 'none', count: 0 },
+      'ه': { family: 'haa_s', shape: 'lantern', pos: 'none', count: 0 }
     };
 
-    function renderDotCueSvg(tile) {
-      const d = LETTER_DOT_VISUAL[tile.ar];
+    const STRIP_HARAKAT_RE = /[\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+    function getBaseSingleLetter(ar) {
+      if (!ar) return null;
+      const stripped = ar.replace(STRIP_HARAKAT_RE, '').trim();
+      if (stripped.length === 1) return stripped;
+      return null;
+    }
+
+    function getLetterAnatomy(tile) {
+      if (!tile) return null;
+      const base = getBaseSingleLetter(tile.ar);
+      return base ? (LETTER_ANATOMY[base] || null) : null;
+    }
+
+    function areSameVisualFamily(tileA, tileB) {
+      const a = getLetterAnatomy(tileA), b = getLetterAnatomy(tileB);
+      return Boolean(a && b && a.family === b.family);
+    }
+
+    function renderAnatomicalCue(tile, level, animate, compact) {
+      if (!tile || level === 'none') return '';
+      const d = getLetterAnatomy(tile);
+      const ghostCls = level === 'ghost' ? ' is-ghost' : '';
+      const animCls = animate ? ' is-anim' : '';
+      const compCls = compact ? ' is-compact' : '';
+      const w = compact ? 46 : 58;
+      const h = compact ? 32 : 40;
+
       if (!d) {
         if (tile.c === 'heavy_blue') {
-          return '<div class="dot-cue-pill" style="background:#ebf3f9;border-color:#b8d4ea"><svg width="26" height="20" viewBox="0 0 28 20"><path d="M4 17C7 6 21 6 24 17" stroke="#164e7a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>';
+          return '<div class="cue-pill is-heavy' + ghostCls + compCls + animCls + '">' +
+            '<svg width="' + (compact ? 30 : 38) + '" height="' + (compact ? 22 : 26) + '" viewBox="0 0 38 26" fill="none">' +
+            '<path class="cue-dome" d="M5 22 C9 6 29 6 33 22" stroke="#164e7a" stroke-width="3" fill="rgba(22,78,122,0.12)" stroke-linecap="round"/>' +
+            '</svg></div>';
         }
         return '';
       }
-      const dots = (cy) => {
-        if (d.count === 1) return '<circle cx="24" cy="' + cy + '" r="3.6" fill="#dfa81b"/>';
-        if (d.count === 2) return '<circle cx="19" cy="' + cy + '" r="3.4" fill="#dfa81b"/><circle cx="29" cy="' + cy + '" r="3.4" fill="#dfa81b"/>';
-        if (d.count === 3) return '<circle cx="18" cy="' + (cy + 2) + '" r="3.1" fill="#dfa81b"/><circle cx="30" cy="' + (cy + 2) + '" r="3.1" fill="#dfa81b"/><circle cx="24" cy="' + (cy - 4) + '" r="3.1" fill="#dfa81b"/>';
+
+      const stroke = d.heavy ? '#164e7a' : '#146c43';
+      const fillTint = d.heavy ? 'rgba(22,78,122,0.11)' : 'rgba(20,108,67,0.06)';
+      const drawDots = (cx, cy, count) => {
+        if (count === 1) {
+          return '<circle class="cue-focal" cx="' + cx + '" cy="' + cy + '" r="4.3" fill="#dfa81b" stroke="#fffdf8" stroke-width="1.2"/>';
+        }
+        if (count === 2) {
+          return '<g class="cue-focal">' +
+            '<circle cx="' + (cx - 5.5) + '" cy="' + cy + '" r="3.8" fill="#dfa81b" stroke="#fffdf8" stroke-width="1"/>' +
+            '<circle cx="' + (cx + 5.5) + '" cy="' + cy + '" r="3.8" fill="#dfa81b" stroke="#fffdf8" stroke-width="1"/>' +
+            '</g>';
+        }
+        if (count === 3) {
+          return '<g class="cue-focal">' +
+            '<circle cx="' + (cx - 6.2) + '" cy="' + (cy + 2.5) + '" r="3.4" fill="#dfa81b" stroke="#fffdf8" stroke-width="0.9"/>' +
+            '<circle cx="' + (cx + 6.2) + '" cy="' + (cy + 2.5) + '" r="3.4" fill="#dfa81b" stroke="#fffdf8" stroke-width="0.9"/>' +
+            '<circle cx="' + cx + '" cy="' + (cy - 3.6) + '" r="3.4" fill="#dfa81b" stroke="#fffdf8" stroke-width="0.9"/>' +
+            '</g>';
+        }
         return '';
       };
-      const baseColor = d.heavy ? '#164e7a' : '#146c43';
-      return '<div class="dot-cue-pill">' +
-        '<svg width="48" height="32" viewBox="0 0 48 32" fill="none">' +
-        (d.pos === 'above' ? dots(7) : '') +
-        '<path d="M12 16C14 21 34 21 36 16" stroke="' + baseColor + '" stroke-width="2.8" stroke-linecap="round"/>' +
-        (d.pos === 'inside' ? '<circle cx="24" cy="14" r="3.8" fill="#dfa81b"/>' : '') +
-        (d.pos === 'below' ? dots(26) : '') +
-        (d.pos === 'none' ? '<circle cx="24" cy="12" r="3.2" stroke="#a5b2ac" stroke-width="1.8" stroke-dasharray="2 2"/>' : '') +
-        '</svg></div>';
+
+      let bodySvg = '';
+      let cueSvg = '';
+
+      if (d.shape === 'cave') {
+        // Real Arabic ح-shaped Cave/Pocket contour!
+        bodySvg = '<path d="M19 14 C24 9.5 34 9.5 40 13.5 C27 16 17 21 17 28 C17 34.5 27 36.5 40 33.5" stroke="' + stroke + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+        if (d.pos === 'inside') {
+          // ج: Golden Pearl nestled INSIDE the cave belly
+          cueSvg = '<circle cx="29.5" cy="25.5" r="7.2" fill="rgba(223,168,27,0.22)"/>' +
+            '<circle class="cue-focal" cx="29.5" cy="25.5" r="4.6" fill="#dfa81b" stroke="#fff8dc" stroke-width="1.4"/>';
+        } else if (d.pos === 'above') {
+          // خ: Heavy Lapis Roof Cloud + Golden Star Dot perched ON TOP
+          cueSvg = '<path class="cue-dome" d="M18 11 C19 4 38 4 40 11 Z" fill="rgba(22,78,122,0.16)"/>' +
+            drawDots(29, 6.2, 1);
+        } else {
+          // ح: Clean Empty Cave + Gentle Rising Mirror Mist
+          cueSvg = '<circle cx="29.5" cy="25.5" r="4.4" stroke="#9eb2a7" stroke-width="1.6" stroke-dasharray="2.4 2.4"/>' +
+            '<path class="cue-mist" d="M25 28 C27 25 27 23 25 21 M33 28 C35 25 35 23 33 21" stroke="#68a88b" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>';
+        }
+      } else if (d.shape === 'boat') {
+        bodySvg = '<path d="M10 19 C13 26 43 26 46 19" stroke="' + stroke + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+        if (d.pos === 'below') cueSvg = drawDots(28, 32.5, d.count);
+        if (d.pos === 'above') cueSvg = drawDots(28, 11.5, d.count);
+        if (d.breeze) cueSvg += '<path class="cue-mist" d="M41 9 C45 7.5 48 9 50 7.5" stroke="#5ea88a" stroke-width="1.5" stroke-linecap="round"/>';
+      } else if (d.shape === 'cup') {
+        bodySvg = (d.heavy ? '<path class="cue-dome" d="M15 24 C17 36 39 36 41 24" stroke="' + stroke + '" stroke-width="3.3" fill="' + fillTint + '" stroke-linecap="round"/>'
+          : '<path d="M16 17 C16 32 40 32 40 17" stroke="' + stroke + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>');
+        cueSvg = d.pos === 'inside_top' ? drawDots(28, 20, 1) : drawDots(28, 12, d.count);
+      } else if (d.shape === 'angle') {
+        bodySvg = '<path d="M24 14 C34 15 38 22 36 29 C32 32 22 33 17 31" stroke="' + stroke + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+        cueSvg = d.pos === 'above' ? drawDots(31, 8.5, 1) : '<circle cx="31" cy="8.5" r="3.4" stroke="#9eb2a7" stroke-width="1.5" stroke-dasharray="2 2"/>';
+      } else if (d.shape === 'slide') {
+        bodySvg = '<path d="M35 14 C35 25 27 33 16 34" stroke="' + stroke + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+        cueSvg = d.pos === 'above' ? drawDots(34, 8.2, 1) : '<circle cx="34" cy="8.2" r="3.4" stroke="#9eb2a7" stroke-width="1.5" stroke-dasharray="2 2"/>';
+      } else if (d.shape === 'waves') {
+        bodySvg = '<path d="M10 26 Q15 19 20 26 Q25 19 30 26 Q35 19 46 25" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round" fill="none"/>';
+        cueSvg = d.pos === 'above' ? drawDots(26, 12, 3) : '<circle cx="26" cy="13" r="3.4" stroke="#9eb2a7" stroke-width="1.5" stroke-dasharray="2 2"/>';
+      } else if (d.shape === 'dome' || d.shape === 'tall_dome') {
+        bodySvg = '<path class="cue-dome" d="M12 29 C16 15 36 15 44 29 Z" stroke="' + stroke + '" stroke-width="2.9" fill="' + fillTint + '" stroke-linejoin="round"/>' +
+          (d.shape === 'tall_dome' ? '<line x1="25" y1="7" x2="25" y2="21" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round"/>' : '');
+        cueSvg = d.pos === 'above' ? drawDots(d.shape === 'tall_dome' ? 35 : 28, 10, 1) : '<circle cx="35" cy="10" r="3.3" stroke="#89a9c4" stroke-width="1.5" stroke-dasharray="2 2"/>';
+      } else if (d.shape === 'well') {
+        bodySvg = '<path d="M35 15 C24 13 21 20 31 22 C19 24 17 34 38 34" stroke="' + stroke + '" stroke-width="3.1" stroke-linecap="round" fill="none"/>';
+        cueSvg = d.pos === 'above' ? drawDots(29, 7.5, 1) : '<circle cx="29" cy="7.5" r="3.3" stroke="#9eb2a7" stroke-width="1.5" stroke-dasharray="2 2"/>';
+      } else if (d.shape === 'loop') {
+        bodySvg = '<circle cx="36" cy="21" r="5" stroke="' + stroke + '" stroke-width="2.8" fill="none"/><path d="M41 22 C41 31 15 32 13 24" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round" fill="none"/>';
+        cueSvg = drawDots(36, 9.5, 1);
+      } else if (d.shape === 'smile') {
+        bodySvg = '<path d="M14 23 C19 31 37 31 42 23" stroke="#146c43" stroke-width="3" stroke-linecap="round" fill="none"/>';
+      } else if (d.shape === 'lantern') {
+        bodySvg = '<circle cx="28" cy="21" r="8" stroke="#146c43" stroke-width="2.8" fill="rgba(223,168,27,0.16)"/>' +
+          '<circle class="cue-focal" cx="28" cy="21" r="3.2" fill="#dfa81b"/>';
+      }
+
+      return '<div class="cue-pill' + (d.heavy ? ' is-heavy' : '') + ghostCls + compCls + animCls + '">' +
+        '<svg width="' + w + '" height="' + h + '" viewBox="0 0 56 40" fill="none">' + bodySvg + cueSvg + '</svg></div>';
     }
 
-    function renderVowelCueSvg(ar) {
-      if (ar.includes('ً')) return '<span class="rule-tag" style="background:#f1fbf4;border-color:#9bd7b2;color:#146c43">↑↑ Double Open (-an) 🔔</span>';
-      if (ar.includes('ٍ')) return '<span class="rule-tag" style="background:#f1fbf4;border-color:#9bd7b2;color:#146c43">↓↓ Double Smile (-in) 🔔</span>';
-      if (ar.includes('ٌ')) return '<span class="rule-tag" style="background:#f1fbf4;border-color:#9bd7b2;color:#146c43">○○ Double Round (-un) 🔔</span>';
-      if (ar.includes('َ')) return '<span class="rule-tag">↑ Mouth Open (-a)</span>';
-      if (ar.includes('ِ')) return '<span class="rule-tag">↓ Smile Down (-i)</span>';
-      if (ar.includes('ُ')) return '<span class="rule-tag">○ Lips Round (-u)</span>';
+    function renderDotCueSvg(tile) {
+      return renderAnatomicalCue(tile, 'full', false, false);
+    }
+
+    // Pure iconographic vowel badges (zero English needed in child-zone!) + distinct color from gold letter dots
+    function renderVowelCueSvg(ar, level, showWords) {
+      if (level === 'none') return '';
+      const ghost = level === 'ghost' ? ' is-ghost' : '';
+      if (ar.includes('ً')) return '<span class="vowel-badge' + ghost + '">↑↑' + (showWords ? ' -an 🔔' : ' 🔔') + '</span>';
+      if (ar.includes('ٍ')) return '<span class="vowel-badge is-kasra' + ghost + '">↓↓' + (showWords ? ' -in 🔔' : ' 🔔') + '</span>';
+      if (ar.includes('ٌ')) return '<span class="vowel-badge is-damma' + ghost + '">○○' + (showWords ? ' -un 🔔' : ' 🔔') + '</span>';
+      if (ar.includes('َ')) return '<span class="vowel-badge' + ghost + '">↑' + (showWords ? ' Open (-a)' : '') + '</span>';
+      if (ar.includes('ِ')) return '<span class="vowel-badge is-kasra' + ghost + '">↓' + (showWords ? ' Smile (-i)' : '') + '</span>';
+      if (ar.includes('ُ')) return '<span class="vowel-badge is-damma' + ghost + '">○' + (showWords ? ' Round (-u)' : '') + '</span>';
       return '';
     }
 
-    // Always-visible Nooraniya visual teaching breakdown right on every Lesson Card!
-    function renderLessonRuleScaffold(t, playing, waqfOn) {
+    function renderCardCueBundle(tile, level, animate, compact) {
+      if (!tile || level === 'none') return '';
       const parts = [];
-      const dotSvg = renderDotCueSvg(t);
-      if (dotSvg) parts.push(dotSvg);
+      const ana = renderAnatomicalCue(tile, level, animate, compact);
+      if (ana) parts.push(ana);
+      if (tile.sc === 'beat1') {
+        const vc = renderVowelCueSvg(tile.ar, level, false);
+        if (vc) parts.push(vc);
+      }
+      if (!parts.length) return '';
+      return '<div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap">' + parts.join('') + '</div>';
+    }
+
+    // Visual Nooraniya teaching breakdown on Teach & Green-Book Cards (icon-first for child-zone!)
+    function renderLessonRuleScaffold(t, playing, waqfOn, showAdultLabels) {
+      const parts = [];
+      const ana = renderAnatomicalCue(t, 'full', playing, false);
+      if (ana) parts.push(ana);
 
       if (t.sc === 'beat1') {
-        const vc = renderVowelCueSvg(t.ar);
+        const vc = renderVowelCueSvg(t.ar, 'full', Boolean(showAdultLabels));
         if (vc) parts.push(vc);
         if (t.segs && t.segs.some(s => s.c === 'silent_gray')) {
           parts.push('<div class="rule-visual-box"><div class="rtl-eq">' +
             t.segs.map(s => '<span class="eq-part tajweed-' + (s.c || 'ink') + '">' + s.t + '</span>').join('<span class="eq-op">+</span>') +
-            '</div><span class="rule-tag" style="color:#697870">Gray letter is written, not spoken</span></div>');
+            '</div>' + (showAdultLabels ? '<span class="rule-tag" style="color:#697870">Gray letter is written, not spoken</span>' : '') + '</div>');
         }
       } else if (t.sc === 'morph' && t.segs) {
         parts.push('<div class="rule-visual-box"><div class="rtl-eq">' +
           t.segs.map(s => '<span class="eq-part tajweed-' + (s.c || 'ink') + '">' + (s.i || s.t) + '</span>').join('<span class="eq-op">+</span>') +
           '<span class="eq-op">←</span><span class="eq-part" style="background:#fdf5dc;border-color:#dfa81b">' + t.ar + '</span>' +
-          '</div><span class="rule-tag">✂️ Letters join right-to-left</span></div>');
+          '</div>' + (showAdultLabels ? '<span class="rule-tag">✂️ Letters join right-to-left</span>' : '') + '</div>');
       } else if (t.sc === 'magnet' && t.segs) {
         parts.push('<div class="rule-visual-box"><div class="rtl-eq">' +
           t.segs.map(s => '<span class="eq-part tajweed-' + (s.c || 'ink') + '">' + s.t + '</span>').join('<span class="eq-op">🧲</span>') +
-          '</div><span class="rule-tag">' + (t.cue === 'qalqalah' ? '🧲 Grab Sukoon + ⚡ Gentle Bounce' : '🧲 Grab &amp; hold Sukoon (ـۡ)') + '</span></div>');
+          '</div>' + (showAdultLabels ? '<span class="rule-tag">' + (t.cue === 'qalqalah' ? '🧲 Grab Sukoon + ⚡ Gentle Bounce' : '🧲 Grab &amp; hold Sukoon (ـۡ)') + '</span>' : '<span class="rule-tag">' + (t.cue === 'qalqalah' ? '🧲 ⚡' : '🧲') + '</span>') + '</div>');
       } else if (t.sc === 'shaddah') {
         const items = t.split
           ? t.split.map(p => '<span class="eq-part">' + p + '</span>').join('<span class="eq-op">+</span>')
           : (t.segs ? t.segs.map(s => '<span class="eq-part tajweed-' + (s.c || 'ink') + '">' + s.t + '</span>').join('<span class="eq-op">·</span>') : '');
         if (items) {
           parts.push('<div class="rule-visual-box"><div class="rtl-eq">' + items + '</div>' +
-            '<span class="rule-tag">' + (t.cue === 'ghunnah' ? '✨ Twin Letter + 2-Beat Nasal Hum' : '✨ Shaddah (ـّ) = Stop on 1st twin, read 2nd!') + '</span></div>');
+            (showAdultLabels ? '<span class="rule-tag">' + (t.cue === 'ghunnah' ? '✨ Twin Letter + 2-Beat Nasal Hum' : '✨ Shaddah (ـّ) = Stop on 1st twin, read 2nd!') + '</span>' : '<span class="rule-tag">✨ ×2</span>') + '</div>');
         }
       } else if (t.sc === 'madd') {
         const beats = t.beats || 2;
@@ -626,17 +942,17 @@
         const segRow = t.segs ? '<div class="rtl-eq">' + t.segs.map(s => '<span class="eq-part tajweed-' + (s.c || 'ink') + '">' + s.t + '</span>').join('<span class="eq-op">·</span>') + '</div>' : '';
         parts.push('<div class="rule-visual-box" style="background:#fff7f6;border-color:#efb9b6">' + segRow +
           '<div style="display:flex;align-items:center;gap:8px"><div style="display:flex;gap:6px">' + dots + '</div>' +
-          '<span class="rule-tag" style="border-color:#efb9b6;color:#9e2121">Stretch ' + beats + ' Beats</span></div></div>');
+          (showAdultLabels ? '<span class="rule-tag" style="border-color:#efb9b6;color:#9e2121">Stretch ' + beats + ' Beats</span>' : '') + '</div></div>');
       } else if ((t.sc === 'builder' || t.sc === 'wasl' || t.sc === 'waqf') && t.segs) {
         const hasSilent = t.segs.some(s => s.c === 'silent_gray');
         parts.push('<div class="rule-visual-box"><div class="rtl-eq">' +
           t.segs.map(s => '<span class="eq-part tajweed-' + (s.c || 'ink') + '">' + (waqfOn && s.waqf ? s.waqf : s.t) + '</span>').join('<span class="eq-op">←</span>') +
-          '</div><span class="rule-tag">' + (hasSilent ? '↷ Jump right over gray silent letter!' : 'Read step-by-step Right → Left') + '</span></div>');
+          '</div>' + (showAdultLabels ? '<span class="rule-tag">' + (hasSilent ? '↷ Jump right over gray silent letter!' : 'Read step-by-step Right → Left') + '</span>' : '') + '</div>');
       }
       return parts.join('');
     }
 
-    // ==================== PERSISTENT ADAPTIVE MASTERY STORE ====================
+    // ==================== PERSISTENT ADAPTIVE MASTERY & PSYCHOMETRICS STORE ====================
     const STORE_KEY = 'khalid_mobymax_v3';
     function loadState() {
       try {
@@ -644,6 +960,9 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (!parsed.islandLessonDone) parsed.islandLessonDone = {};
+          if (!parsed.islandUnlock) parsed.islandUnlock = {};
+          if (!parsed.pairEma) parsed.pairEma = {};
+          if (!parsed.telemetry) parsed.telemetry = { impulsiveTaps: 0, totalTaps: 0, repairsCompleted: 0, sortsCompleted: 0 };
           return parsed;
         }
       } catch {}
@@ -658,29 +977,67 @@
         customScripts: {},
         rerecordKey: '',
         islandLessonDone: {},
-        tileMastery: {} // tileId -> { hits, targetHits, mistakes, confusedWith, lastSeenAt, placedDone }
+        islandUnlock: {},
+        pairEma: {},
+        telemetry: { impulsiveTaps: 0, totalTaps: 0, repairsCompleted: 0, sortsCompleted: 0 },
+        tileMastery: {}
       };
     }
     let state = loadState();
     function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
 
-    function getMastery(tileId) {
-      if (!state.tileMastery[tileId]) {
-        state.tileMastery[tileId] = { hits: 0, targetHits: 4, mistakes: 0, confusedWith: {}, lastSeenAt: 0, placedDone: false };
-      } else if ((state.tileMastery[tileId].targetHits || 0) < 4) {
-        state.tileMastery[tileId].targetHits = 4;
+    function syncMasteryHits(m) {
+      if (m.score >= 0.95 && m.cleanFinalHits >= 2) {
+        m.hits = 4;
+      } else {
+        m.hits = Math.min(3, Math.floor((m.score || 0) * 4 + 0.001));
       }
-      return state.tileMastery[tileId];
     }
 
-    function getMasteryPct(tileId) {
-      const m = getMastery(tileId);
-      return Math.min(100, Math.round((m.hits / Math.max(1, m.targetHits)) * 100));
+    function getMastery(tileId) {
+      let m = state.tileMastery[tileId];
+      if (!m) {
+        m = {
+          hits: 0,
+          score: 0,
+          targetHits: 4,
+          stage: 0,
+          cooldown: 0,
+          cleanFinalHits: 0,
+          builtDone: false,
+          mistakes: 0,
+          confusedWith: {},
+          lastSeenAt: 0,
+          placedDone: false
+        };
+        state.tileMastery[tileId] = m;
+      } else {
+        if ((m.targetHits || 0) < 4) m.targetHits = 4;
+        // Seamless migration from v3 integer hits to v5 continuous psychometric state
+        if (typeof m.score !== 'number') {
+          m.score = Math.min(1, (m.hits || 0) / 4);
+          m.cleanFinalHits = (m.hits || 0) >= 4 ? 2 : ((m.hits || 0) === 3 ? 1 : 0);
+          m.stage = (m.hits || 0) >= 4 ? 3 : Math.max(0, (m.hits || 0) - 1);
+          m.cooldown = 0;
+          m.builtDone = (m.hits || 0) >= 2;
+        }
+        if (typeof m.cleanFinalHits !== 'number') m.cleanFinalHits = 0;
+        if (typeof m.stage !== 'number') m.stage = 0;
+        if (typeof m.cooldown !== 'number') m.cooldown = 0;
+        if (!m.confusedWith) m.confusedWith = {};
+      }
+      return m;
     }
 
     function isTileMastered(tileId) {
       const m = getMastery(tileId);
-      return m.hits >= m.targetHits;
+      return m.score >= 0.95 && m.cleanFinalHits >= 2;
+    }
+
+    function getMasteryPct(tileId) {
+      const m = getMastery(tileId);
+      if (isTileMastered(tileId)) return 100;
+      return Math.min(88, Math.round((m.score || 0) * 100));
     }
 
     function getIslandMasteryPct(island) {
@@ -697,6 +1054,38 @@
       const ts = ch.islands.flatMap(i => i.tiles);
       if (!ts.length) return 0;
       return Math.round(ts.reduce((acc, t) => acc + getMasteryPct(t.id), 0) / ts.length);
+    }
+
+    function getUnlockedCount(islId, tiles) {
+      if (!tiles || tiles.length <= 2) return tiles ? tiles.length : 0;
+      if (tiles.every(t => isTileMastered(t.id))) return tiles.length;
+      const stored = state.islandUnlock[islId] || 2;
+      let highestActive = 2;
+      for (let i = 2; i < tiles.length; i++) {
+        const m = getMastery(tiles[i].id);
+        if (m.score >= 0.35 || isTileMastered(tiles[i].id)) highestActive = i + 1;
+      }
+      return Math.min(tiles.length, Math.max(stored, highestActive));
+    }
+
+    function getPairEma(aId, bId) {
+      return (state.pairEma[aId] && state.pairEma[aId][bId]) || 0;
+    }
+
+    function bumpPairEma(targetId, wrongId) {
+      if (!state.pairEma[targetId]) state.pairEma[targetId] = {};
+      const prev = state.pairEma[targetId][wrongId] || 0;
+      state.pairEma[targetId][wrongId] = Number((0.7 * prev + 1.0).toFixed(3));
+    }
+
+    function decayPairEmaForTiles(tileIds, factor) {
+      const idSet = new Set(tileIds);
+      tileIds.forEach(a => {
+        if (!state.pairEma[a]) return;
+        Object.keys(state.pairEma[a]).forEach(b => {
+          if (idSet.has(b)) state.pairEma[a][b] = Number((state.pairEma[a][b] * factor).toFixed(3));
+        });
+      });
     }
 
     // IndexedDB for optional live Dad re-recordings
@@ -757,7 +1146,9 @@
           o.start(now + off); o.stop(now + off + dur + 0.02);
         };
         if (kind === 'tap') tone(587.33, 0, 0.1, 0.12, 'triangle');
+        else if (kind === 'soft') tone(440, 0, 0.08, 0.06, 'sine');
         else if (kind === 'hint') tone(329.63, 0, 0.2, 0.11);
+        else if (kind === 'unlock') { tone(587.33, 0, 0.16, 0.12, 'triangle'); tone(783.99, 0.1, 0.2, 0.14, 'triangle'); tone(1046.5, 0.2, 0.34, 0.16, 'triangle'); }
         else if (kind === 'star') { tone(523.25, 0, 0.2, 0.14); tone(659.25, 0.09, 0.22, 0.14); tone(783.99, 0.18, 0.34, 0.17); }
         else if (kind === 'win') [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => tone(n, i * 0.09, 0.42, 0.15, 'triangle'));
       } catch {}
@@ -882,10 +1273,11 @@
       }
     }
 
-    // ==================== V4: TEACH-FIRST NOORANIYA + MOBYMAX 4-HIT MASTERY ENGINE ====================
+    // ==================== V5: EVIDENCE-BASED NOORANIYA + ADAPTIVE MASTERY ENGINE ====================
     let screen = 'map'; // 'map' | 'session' | 'book' | 'verifier'
     let modal = null;
     let session = null;
+    let sessionTimers = [];
 
     // Interactive Green-Book Chapter Page state
     let bookMode = 'tahajji'; // 'tahajji' | 'darj'
@@ -896,14 +1288,46 @@
     const AR_NUMS = ['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢'];
     function getChapter(id) { return CHAPTERS.find(c => c.id === id) || CHAPTERS[0]; }
 
+    function clearSessionTimers() {
+      stopSpeech();
+      sessionTimers.forEach(id => clearTimeout(id));
+      sessionTimers = [];
+    }
+
+    function scheduleSessionTimer(fn, ms, expectedRoundSeq) {
+      const id = setTimeout(() => {
+        sessionTimers = sessionTimers.filter(t => t !== id);
+        if (!session) return;
+        if (expectedRoundSeq !== undefined && session.roundSeq !== expectedRoundSeq) return;
+        fn();
+      }, ms);
+      sessionTimers.push(id);
+      return id;
+    }
+
+    function getActiveUnlockedTiles() {
+      if (!session) return [];
+      return session.tiles.slice(0, Math.min(session.tiles.length, session.unlockedCount || session.tiles.length));
+    }
+
+    function decrementCooldowns(exceptTileId) {
+      if (!session) return;
+      getActiveUnlockedTiles().forEach(t => {
+        if (t.id === exceptTileId) return;
+        const m = getMastery(t.id);
+        if (m.cooldown > 0) m.cooldown--;
+      });
+    }
+
     /**
-     * Launches an Island Session using true "I Do -> We Do -> You Do" Nooraniya + MobyMax pedagogy:
-     * - Stage 1 (📖 Learn): Teaches EVERY card in the island first (slow Tahajji + smooth Darj + visual rule box)
-     * - Stage 2 (👆 Read R→L): Guided Right-to-Left Nooraniya Green-Book Row (trains RTL eye tracking & awards 1st 25% ring)
-     * - Stage 3 (🎯 Master): Adaptive 4-Hit Mastery (Builder + 4-Choice + Side-by-Side Contrast + 0-1-2-3 Rehearsal + 25% Spiral)
+     * Launches an Island Session using evidence-based early-childhood pedagogy:
+     * - Working-Memory Micro-Unlocking: caps cold-start load at 2 tiles (e.g. ج & ح first, then unlocks خ at >=50%)
+     * - Stage 1 (📖 Learn): Listen + Anatomical Cue + active 3-mini-tile "Find the Twin" encoding
+     * - Stage 2 (👆 Read R→L): Audio-completed Right-to-Left Nooraniya Green-Book Row
+     * - Stage 3 (🎯 Master): Listen-First 3D Curtain-Flip 4-Card Board + In-Place 3-Beat Spatial Repair + Tier-2 Dot-Home Sorter + 3-Stage Fade to Pure Ink
      */
     function startAdaptiveSession(chId, islId, tiles, isBooster, forceMode) {
-      stopSpeech();
+      clearSessionTimers();
       bookRowSeq++;
       const spiralPool = [];
       const curIds = new Set(tiles.map(t => t.id));
@@ -918,117 +1342,176 @@
 
       const lessonAlreadyDone = Boolean(state.islandLessonDone[islId]);
       const alreadyMastered = tiles.every(t => isTileMastered(t.id));
+      let unlockedCount = (forceMode === 'placement' || forceMode === 'sorter' || isBooster || alreadyMastered)
+        ? tiles.length
+        : getUnlockedCount(islId, tiles);
+      if (!isBooster && forceMode !== 'sorter') {
+        state.islandUnlock[islId] = unlockedCount;
+        saveState();
+      }
 
       session = {
-        chId, islId, tiles, isBooster,
+        chId, islId, tiles, isBooster: Boolean(isBooster),
+        standaloneSort: forceMode === 'sorter',
+        unlockedCount,
+        justUnlockedId: null,
         spiralPool,
-        rehearsalQueue: {}, // tileId -> { stage: 0..3, cooldown: number, confusedWithId: string }
-        sessionMistakes: {}, // tileId -> count in this session (triggers remedial re-teach on 2nd miss)
-        needsRemedialTeach: {}, // tileId -> boolean
+        roundSeq: 0,
+        sessionMistakes: {},
+        lastConfusedWith: {},
         interactions: 0,
         lastPauseAt: 0,
+        lastSortAt: -10,
         lastTestedId: null,
+        impulsiveStreak: 0,
         quickPlacementActive: forceMode === 'placement',
-        // Stage 1: Guided Lesson Spotlight ('teach')
+        // Stage 1: Active Teach Card + Find-the-Twin ('teach')
         teachIdx: 0,
-        teachSeen: {},
-        remedialTeach: false,
-        teachSeq: 0,
-        // Stage 2: Guided Right-to-Left Nooraniya Row ('readrow')
-        readIdx: 0,
-        readMode: 'tahajji',
-        readDoneMap: {},
-        // Current active screen inside session:
-        // 'teach' | 'readrow' | 'placement' | 'quiz' | 'contrast' | 'build' | 'pause' | 'mastered'
-        stepType: 'teach',
-        activeTile: null,
-        isSpiralRound: false,
-        promptStartedAt: 0,
-        choices: [],
-        feedbackId: null,
-        feedbackKind: null,
+        teachState: 'listening', // 'listening' | 'twin_check' | 'verse_ready' | 'ok'
+        teachSpotlightUnlock: false,
+        teachAfterAction: 'next_teach', // 'next_teach' | 'readrow' | 'adaptive'
+        teachTwinChoices: [],
+        teachTwinFeedbackId: null,
+        teachTwinFeedbackKind: null,
+        teachTwinBusy: false,
         mode: 'tahajji',
         playing: false,
         heardCard: false,
         waqf: false,
         lineView: false,
-        contrastTarget: null,
-        contrastWrong: null,
-        contrastSwap: false,
-        contrastSeq: 0,
-        contrastLit: null,
-        contrastReadyToTap: false,
-        contrastConfirmed: false,
+        // Stage 2: Audio-Locked Right-to-Left Row ('readrow')
+        readIdx: 0,
+        readMode: 'tahajji',
+        readDoneMap: {},
+        readRowBusy: false,
+        readSpeakingId: null,
+        // Stage 3A: Listen-First Curtain-Flip 4-Card Board & In-Place Repair ('quiz' | 'placement')
+        stepType: 'teach', // 'teach' | 'readrow' | 'placement' | 'quiz' | 'build' | 'sort' | 'pause' | 'mastered'
+        activeTile: null,
+        isSpiralRound: false,
+        choices: [],
+        roundCueLevel: 'full', // 'full' | 'ghost' | 'none'
+        roundPureInk: false,
+        quizPhase: 'veiled', // 'veiled' | 'open' | 'correct' | 'repair_wrong' | 'repair_target' | 'repair_echo' | 'repair_done'
+        audioStartAt: 0,
+        audioDurMs: 950,
+        openedAt: 0,
+        feedbackId: null,
+        repairWrongId: null,
+        earAlert: false,
+        // Stage 3B: Tier-2 Dot-Home Sorter ('sort')
+        sortHomes: [],
+        sortDeck: [],
+        sortIdx: 0,
+        sortPhase: 'listening', // 'listening' | 'open' | 'ok' | 'miss'
+        sortCollected: {},
+        sortFeedbackHomeId: null,
+        sortGuideHomeId: null,
+        // Stage 3C: Audio-Locked Builder ('build')
         buildTargetSegs: [],
         buildScrambled: [],
         buildChosen: [],
-        buildDone: false
+        buildDone: false,
+        buildVeiled: true
       };
 
       screen = 'session';
 
-      if (forceMode === 'placement') {
+      if (forceMode === 'sorter') {
+        launchDotHomeSorter(tiles.slice(0, 3));
+      } else if (forceMode === 'placement') {
         state.islandLessonDone[islId] = true;
         saveState();
         pickNextAdaptiveStep();
       } else if (forceMode === 'lesson' || !lessonAlreadyDone || alreadyMastered) {
-        // Default on any unlearned island (or reviewing a completed ★★★ island): TEACH THE LESSON FIRST!
-        launchLessonStep(0, false);
+        launchLessonStep(0, { afterAction: 'next_teach' });
       } else {
-        // Resuming an island whose lesson was already completed -> continue 4-Hit Mastery!
-        pickNextAdaptiveStep();
+        // Resuming an island whose initial lesson was already done: make sure every unlocked tile has been seen
+        const unseenIdx = getActiveUnlockedTiles().findIndex(t => getMastery(t.id).score <= 0);
+        if (unseenIdx >= 0) {
+          launchLessonStep(unseenIdx, { afterAction: 'readrow' });
+        } else {
+          pickNextAdaptiveStep();
+        }
       }
     }
 
-    function launchLessonStep(idx, isRemedial) {
+    // ==================== STAGE 1: ACTIVE TEACH CARD + FIND-THE-TWIN ====================
+    function makeTwinChoices(tile) {
+      const ch = getChapter(tile.chapterId);
+      const allCh = ch.islands.flatMap(i => i.tiles);
+      const map = new Map([[tile.id, tile]]);
+      // Prefer closest lookalikes (e.g., ح & خ for ج) so Khalid actively inspects the dot zone!
+      (tile.d || []).forEach(id => {
+        if (map.size < 3 && TILES_BY_ID[id]) map.set(id, TILES_BY_ID[id]);
+      });
+      [...session.tiles, ...allCh].forEach(t => {
+        if (map.size < 3) map.set(t.id, t);
+      });
+      return [...map.values()].sort(() => Math.random() - 0.5);
+    }
+
+    function isVerseTile(t) {
+      return Boolean(t && (t.sc === 'verse' || t.ar.length > 18));
+    }
+
+    function launchLessonStep(idx, opts) {
       if (!session) return;
-      stopSpeech();
+      const mySeq = ++session.roundSeq;
+      clearSessionTimers();
+      const options = opts || {};
       const clamped = Math.max(0, Math.min(session.tiles.length - 1, idx));
       const tile = session.tiles[clamped];
+
       session.stepType = 'teach';
       session.teachIdx = clamped;
-      session.remedialTeach = Boolean(isRemedial);
       session.activeTile = tile;
-      session.teachSeen[tile.id] = true;
+      session.teachSpotlightUnlock = Boolean(options.spotlightUnlock);
+      session.teachAfterAction = options.afterAction || 'next_teach';
+      session.teachState = 'listening';
+      session.teachTwinChoices = isVerseTile(tile) ? [] : makeTwinChoices(tile);
+      session.teachTwinFeedbackId = null;
+      session.teachTwinFeedbackKind = null;
+      session.teachTwinBusy = false;
       session.mode = 'tahajji';
       session.playing = false;
       session.heardCard = false;
       session.waqf = false;
       session.lineView = false;
-      const mySeq = ++session.teachSeq;
       render();
-      setTimeout(() => {
-        if (session && session.stepType === 'teach' && session.teachSeq === mySeq) {
-          playTeachCard(true);
-        }
-      }, 220);
+
+      if (session.teachSpotlightUnlock) playChime('unlock');
+      scheduleSessionTimer(() => playTeachCard(true), session.teachSpotlightUnlock ? 340 : 120, mySeq);
     }
 
     function playTeachCard(autoModelBoth) {
       if (!session || session.stepType !== 'teach' || !session.activeTile) return;
       const t = session.activeTile;
-      const mySeq = ++session.teachSeq;
+      const mySeq = session.roundSeq;
       const hasDistinctDarj = Boolean(getClipMeta(t.id + '__darj') && t.darj && t.darj !== t.tts);
 
+      const onAudioFinished = () => {
+        if (!session || session.stepType !== 'teach' || session.roundSeq !== mySeq) return;
+        session.playing = false;
+        session.heardCard = true;
+        if (session.teachState === 'listening') {
+          session.teachState = isVerseTile(t) ? 'verse_ready' : 'twin_check';
+        }
+        render();
+      };
+
       if (autoModelBoth && hasDistinctDarj) {
-        // Model Slow Nooraniya Tahajji FIRST, then Smooth Darj automatically!
         session.mode = 'tahajji';
         session.playing = true;
         render();
         playClip(t.id, () => {
-          if (!session || session.stepType !== 'teach' || session.teachSeq !== mySeq) return;
-          setTimeout(() => {
-            if (!session || session.stepType !== 'teach' || session.teachSeq !== mySeq) return;
+          if (!session || session.stepType !== 'teach' || session.roundSeq !== mySeq) return;
+          scheduleSessionTimer(() => {
             session.mode = 'darj';
             session.playing = true;
             render();
-            playClip(t.id + '__darj', () => {
-              if (!session || session.stepType !== 'teach' || session.teachSeq !== mySeq) return;
-              session.playing = false;
-              session.heardCard = true;
-              render();
-            });
-          }, 340);
+            playClip(t.id + '__darj', onAudioFinished);
+          }, 300, mySeq);
         });
         return;
       }
@@ -1037,164 +1520,244 @@
       const key = useDarj ? (t.id + '__darj') : t.id;
       session.playing = true;
       render();
-      playClip(key, () => {
-        if (!session || session.stepType !== 'teach' || session.teachSeq !== mySeq) return;
-        session.playing = false;
-        session.heardCard = true;
+      playClip(key, onAudioFinished);
+    }
+
+    function tapTeachTwin(choiceId) {
+      if (!session || session.stepType !== 'teach' || session.teachState !== 'twin_check' || session.teachTwinBusy) return;
+      const target = session.activeTile;
+      const mySeq = session.roundSeq;
+
+      if (choiceId === target.id) {
+        session.teachTwinBusy = true;
+        session.teachState = 'ok';
+        session.teachTwinFeedbackId = choiceId;
+        session.teachTwinFeedbackKind = 'ok';
+        session.justUnlockedId = null;
+        playChime('star');
         render();
-      });
+        scheduleSessionTimer(() => advanceAfterTeachCard(), 540, mySeq);
+      } else {
+        // Active corrective mirror during Teach: play what he tapped, then replay the spotlight card!
+        session.teachTwinBusy = true;
+        session.teachTwinFeedbackId = choiceId;
+        session.teachTwinFeedbackKind = 'miss';
+        playChime('hint');
+        render();
+        playClip(quizAudioKey(choiceId), () => {
+          scheduleSessionTimer(() => {
+            session.playing = true;
+            session.teachTwinFeedbackId = null;
+            session.teachTwinFeedbackKind = null;
+            render();
+            playClip(quizAudioKey(target.id), () => {
+              if (!session || session.stepType !== 'teach' || session.roundSeq !== mySeq) return;
+              session.playing = false;
+              session.teachTwinBusy = false;
+              render();
+            });
+          }, 260, mySeq);
+        });
+      }
     }
 
     function finishTeachCard() {
-      if (!session || !session.activeTile) return;
-      stopSpeech();
-      session.teachSeq++;
+      // Only active for long verses (after full audio playback) so Khalid cannot skip single letters!
+      if (!session || session.stepType !== 'teach' || !session.heardCard) return;
       playChime('tap');
+      advanceAfterTeachCard();
+    }
 
-      if (session.remedialTeach) {
-        const t = session.activeTile;
-        session.remedialTeach = false;
-        launchQuizRound(t, 'quiz', false, session.rehearsalQueue[t.id]?.confusedWithId || null);
+    function advanceAfterTeachCard() {
+      if (!session) return;
+      session.justUnlockedId = null;
+      if (session.teachAfterAction === 'readrow') {
+        launchReadRow();
         return;
       }
-
-      if (session.teachIdx + 1 < session.tiles.length) {
-        launchLessonStep(session.teachIdx + 1, false);
+      if (session.teachAfterAction === 'adaptive') {
+        pickNextAdaptiveStep();
+        return;
+      }
+      if (session.teachIdx + 1 < session.unlockedCount) {
+        launchLessonStep(session.teachIdx + 1, { afterAction: 'next_teach' });
       } else {
-        // Completed Stage 1 (📖 Learn) -> launch Stage 2 (👆 Guided Right-to-Left Nooraniya Row)!
         launchReadRow();
       }
     }
 
-    function prevTeachCard() {
-      if (!session || session.teachIdx <= 0) return;
-      playChime('tap');
-      launchLessonStep(session.teachIdx - 1, false);
-    }
-
+    // ==================== STAGE 2: AUDIO-LOCKED R->L NOORANIYA ROW ====================
     function launchReadRow() {
       if (!session) return;
-      stopSpeech();
-      session.teachSeq++;
+      session.roundSeq++;
+      clearSessionTimers();
       session.stepType = 'readrow';
       session.readIdx = 0;
       session.readDoneMap = {};
+      session.readRowBusy = false;
+      session.readSpeakingId = null;
       session.activeTile = session.tiles[0] || null;
       render();
     }
 
     function tapReadRowTile(idx) {
       if (!session || session.stepType !== 'readrow') return;
-      const tile = session.tiles[idx];
-      if (!tile) return;
-
-      // Allow re-hearing an already-read card on the right anytime
-      if (idx < session.readIdx) {
-        playClip(session.readMode === 'darj' ? quizAudioKey(tile.id) : tile.id);
+      if (idx >= session.unlockedCount) return;
+      if (session.readRowBusy) {
+        // Gentle early-tap lock while current letter audio plays
+        playChime('soft');
         return;
       }
-      // Enforce Right-to-Left reading order (must tap current glowing card before jumping left!)
+      const tile = session.tiles[idx];
+      if (!tile) return;
+      const mySeq = session.roundSeq;
+      const clipKey = session.readMode === 'darj' ? quizAudioKey(tile.id) : tile.id;
+
+      // Replay an already-read card on the right
+      if (idx < session.readIdx) {
+        session.readRowBusy = true;
+        session.readSpeakingId = tile.id;
+        render();
+        playClip(clipKey, () => {
+          if (!session || session.stepType !== 'readrow' || session.roundSeq !== mySeq) return;
+          session.readRowBusy = false;
+          session.readSpeakingId = null;
+          render();
+        });
+        return;
+      }
+      // Enforce Right-to-Left Nooraniya order
       if (idx > session.readIdx) {
         playChime('hint');
         return;
       }
 
-      session.readDoneMap[tile.id] = true;
+      // Current glowing tile: lock advancement until audio finishes!
+      session.readRowBusy = true;
+      session.readSpeakingId = tile.id;
       session.activeTile = tile;
-      const isLast = idx === session.tiles.length - 1;
-      if (!isLast) {
-        session.readIdx = idx + 1;
-        session.activeTile = session.tiles[session.readIdx];
-      }
       render();
 
-      const clipKey = session.readMode === 'darj' ? quizAudioKey(tile.id) : tile.id;
       playClip(clipKey, () => {
-        if (!session || session.stepType !== 'readrow') return;
-        if (isLast && Object.keys(session.readDoneMap).length >= session.tiles.length) {
-          // Completed Stage 2 (Right-to-Left Green-Book Row)!
-          // Award 1st Mastery Ring segment (25% / 1-of-4) on newly taught items and enter Stage 3 Mastery!
-          state.islandLessonDone[session.islId] = true;
-          session.tiles.forEach(t => {
-            const m = getMastery(t.id);
-            if (m.hits < 1) m.hits = 1;
-            m.placedDone = true;
-            m.lastSeenAt = Date.now();
-          });
-          saveState();
-          playChime('star');
-          setTimeout(() => {
-            if (!session) return;
-            // If every tile was already 4/4 (reviewing a mastered island), launch a quick practice quiz round
-            if (session.tiles.every(t => isTileMastered(t.id))) {
-              launchQuizRound(session.tiles[0], 'quiz', false, null);
-            } else {
-              pickNextAdaptiveStep();
-            }
-          }, 420);
+        if (!session || session.stepType !== 'readrow' || session.roundSeq !== mySeq) return;
+        session.readRowBusy = false;
+        session.readSpeakingId = null;
+        session.readDoneMap[tile.id] = true;
+        const isLast = idx >= session.unlockedCount - 1;
+
+        if (!isLast) {
+          session.readIdx = idx + 1;
+          session.activeTile = session.tiles[session.readIdx];
+          render();
+          return;
         }
+
+        // Completed R->L row across all currently unlocked tiles!
+        state.islandLessonDone[session.islId] = true;
+        getActiveUnlockedTiles().forEach(t => {
+          const m = getMastery(t.id);
+          if (m.score < 0.25) m.score = 0.25;
+          syncMasteryHits(m);
+          m.placedDone = true;
+          m.lastSeenAt = Date.now();
+        });
+        saveState();
+        playChime('star');
+        render();
+
+        scheduleSessionTimer(() => {
+          if (session.tiles.every(t => isTileMastered(t.id))) {
+            launchQuizRound(session.tiles[0], 'quiz', false, null);
+          } else {
+            pickNextAdaptiveStep();
+          }
+        }, 420, mySeq);
       });
     }
 
-    function startQuickPlacementFromLesson() {
-      if (!session) return;
-      stopSpeech();
-      session.teachSeq++;
-      playChime('tap');
-      state.islandLessonDone[session.islId] = true;
-      session.quickPlacementActive = true;
-      saveState();
-      pickNextAdaptiveStep();
+    // ==================== STAGE 3: ADAPTIVE PSYCHOMETRICS & SCHEDULER ====================
+    function getRoundCueLevel(tile, isSpiral, modeType) {
+      if (modeType === 'placement' || isSpiral) return 'none';
+      const m = getMastery(tile.id);
+      if (m.score < 0.50) return 'full';
+      if (m.score < 0.72) return 'ghost';
+      return 'none';
     }
 
-    function reopenFullLesson() {
-      if (!session) return;
-      playChime('tap');
-      launchLessonStep(0, false);
-    }
-
-    function jumpToMasteryStage() {
-      if (!session) return;
-      stopSpeech();
-      session.teachSeq++;
-      playChime('tap');
-      state.islandLessonDone[session.islId] = true;
-      saveState();
-      if (session.tiles.every(t => isTileMastered(t.id))) {
-        launchQuizRound(session.tiles[0], 'quiz', false, null);
-      } else {
-        pickNextAdaptiveStep();
-      }
+    function getTopConfusedRivals(target, allowedTiles, limit) {
+      const m = getMastery(target.id);
+      return allowedTiles
+        .filter(r => r.id !== target.id)
+        .map(r => {
+          const ema = getPairEma(target.id, r.id) + 0.5 * getPairEma(r.id, target.id);
+          const cnt = m.confusedWith[r.id] || 0;
+          const dBonus = (target.d || []).includes(r.id) ? 0.5 : 0;
+          const famBonus = areSameVisualFamily(target, r) ? 0.4 : 0;
+          return { tile: r, w: ema * 3 + cnt + dBonus + famBonus };
+        })
+        .filter(x => x.w > 0)
+        .sort((a, b) => b.w - a.w)
+        .slice(0, limit)
+        .map(x => x.tile);
     }
 
     function makeShuffledChoices(target, forceIncludeId) {
       const ch = getChapter(target.chapterId);
       const allCh = ch.islands.flatMap(i => i.tiles);
+      const unlocked = getActiveUnlockedTiles();
+      const lockedIds = new Set(session.tiles.slice(session.unlockedCount).map(t => t.id));
+      const allowed = [...unlocked, ...session.spiralPool].filter(t => !lockedIds.has(t.id));
+      const allowedUnique = [...new Map(allowed.map(t => [t.id, t])).values()];
       const map = new Map([[target.id, target]]);
-      if (forceIncludeId && TILES_BY_ID[forceIncludeId] && forceIncludeId !== target.id) {
+
+      // 1. Force-included recent confusion rival (if unlocked)
+      if (forceIncludeId && !lockedIds.has(forceIncludeId) && TILES_BY_ID[forceIncludeId] && forceIncludeId !== target.id) {
         map.set(forceIncludeId, TILES_BY_ID[forceIncludeId]);
       }
-      (target.d || []).forEach(id => { if (map.size < 4 && TILES_BY_ID[id]) map.set(id, TILES_BY_ID[id]); });
-      [...session.tiles, ...allCh].forEach(t => { if (map.size < 4) map.set(t.id, t); });
-      return [...map.values()].sort(() => Math.random() - 0.5);
-    }
 
-    function decrementCooldowns(exceptTileId) {
-      Object.keys(session.rehearsalQueue).forEach(tid => {
-        if (tid !== exceptTileId && session.rehearsalQueue[tid].cooldown > 0) {
-          session.rehearsalQueue[tid].cooldown--;
-        }
+      // 2. Top confusion-matrix rivals among unlocked + mastered spiral pool (max 2)
+      getTopConfusedRivals(target, allowedUnique, 2).forEach(r => {
+        if (map.size < 4) map.set(r.id, r);
       });
+
+      // 3. Remaining unlocked island partners (ensures active pair/triplet compete cleanly!)
+      unlocked.forEach(t => { if (map.size < 4) map.set(t.id, t); });
+
+      // 4. Mastered spiral pool fillers (clean dissimilar review padding!)
+      const shuffledSpiral = [...session.spiralPool].sort(() => Math.random() - 0.5);
+      shuffledSpiral.forEach(t => { if (map.size < 4 && !lockedIds.has(t.id)) map.set(t.id, t); });
+
+      // 5. Cold-start fallback (e.g., very first island c1_1 when spiralPool is empty):
+      //    Prefer visually DISSIMILAR non-locked letters so we NEVER cause cross-association interference!
+      if (map.size < 4) {
+        const dissimilar = allCh.filter(t =>
+          !lockedIds.has(t.id) &&
+          !map.has(t.id) &&
+          !(target.d || []).includes(t.id) &&
+          !areSameVisualFamily(target, t)
+        ).sort(() => Math.random() - 0.5);
+        dissimilar.forEach(t => { if (map.size < 4) map.set(t.id, t); });
+      }
+      if (map.size < 4 && ch.id > 1) {
+        const prevCh = getChapter(ch.id - 1).islands.flatMap(i => i.tiles);
+        prevCh.forEach(t => { if (map.size < 4 && !lockedIds.has(t.id)) map.set(t.id, t); });
+      }
+      if (map.size < 4) {
+        allCh.forEach(t => { if (map.size < 4) map.set(t.id, t); });
+      }
+
+      return [...map.values()].sort(() => Math.random() - 0.5);
     }
 
     function pickNextAdaptiveStep() {
       if (!session) return;
-      stopSpeech();
+      session.roundSeq++;
+      clearSessionTimers();
 
-      // 1. Check 100% Island Mastery Gate!
+      // 1. 100% Island Mastery Gate!
+      const allUnlocked = session.unlockedCount >= session.tiles.length;
       const allMastered = session.tiles.every(t => isTileMastered(t.id));
-      const pendingRehearsals = Object.keys(session.rehearsalQueue);
-      if (allMastered && pendingRehearsals.length === 0) {
+      if (allUnlocked && allMastered) {
         if (session.isBooster) delete state.boosters[session.chId];
         state.islandLessonDone[session.islId] = true;
         saveState();
@@ -1204,7 +1767,23 @@
         return;
       }
 
-      // 2. Calm 18-round anti-fatigue micro-session break (preserves 100% of Mastery Ring progress!)
+      // 2. Working-Memory Micro-Unlock Gate (e.g., unlock خ once ج & ح are anchored at >= 50%!)
+      if (!allUnlocked && !session.quickPlacementActive) {
+        const currentU = getActiveUnlockedTiles();
+        const readyToUnlock = currentU.every(t => getMastery(t.id).score >= 0.50);
+        if (readyToUnlock) {
+          const nextIdx = session.unlockedCount;
+          session.unlockedCount++;
+          state.islandUnlock[session.islId] = session.unlockedCount;
+          saveState();
+          const newTile = session.tiles[nextIdx];
+          session.justUnlockedId = newTile.id;
+          launchLessonStep(nextIdx, { spotlightUnlock: true, afterAction: 'readrow' });
+          return;
+        }
+      }
+
+      // 3. Calm 18-round anti-fatigue micro-break
       if (session.interactions > 0 && session.interactions % 18 === 0 && session.lastPauseAt !== session.interactions) {
         session.lastPauseAt = session.interactions;
         session.stepType = 'pause';
@@ -1213,26 +1792,11 @@
         return;
       }
 
-      // 3. PRIORITY 1: Any missed item in Incremental Rehearsal whose cooldown hit 0!
-      const dueRehearsalId = pendingRehearsals.find(tid => session.rehearsalQueue[tid].cooldown <= 0);
-      if (dueRehearsalId) {
-        const tile = TILES_BY_ID[dueRehearsalId];
-        if (session.needsRemedialTeach[dueRehearsalId]) {
-          delete session.needsRemedialTeach[dueRehearsalId];
-          const idx = session.tiles.findIndex(x => x.id === dueRehearsalId);
-          launchLessonStep(idx >= 0 ? idx : 0, true);
-          return;
-        }
-        const rq = session.rehearsalQueue[dueRehearsalId];
-        launchQuizRound(tile, 'quiz', false, rq.confusedWithId);
-        return;
-      }
-
-      // 4. Optional Fast Placement Pre-Check (ONLY when explicitly opted-in via ⚡ Fast-Check!)
+      // 4. Optional Dad Fast-Check Placement (only launched via Dad's Grown-Up Verifier)
       if (session.quickPlacementActive) {
         const unplaced = session.tiles.find(t => {
           const m = getMastery(t.id);
-          return !m.placedDone && m.hits === 0 && m.mistakes === 0;
+          return !m.placedDone && m.score === 0 && m.mistakes === 0;
         });
         if (unplaced) {
           launchQuizRound(unplaced, 'placement', false, null);
@@ -1241,72 +1805,495 @@
         session.quickPlacementActive = false;
       }
 
-      // 5. PRIORITY 3: Spiral Review (~25% interleaved check from earlier mastered islands!)
+      const activeU = getActiveUnlockedTiles();
+      const unmastered = activeU.filter(t => !isTileMastered(t.id));
+
+      // 5. Spiral Review (~every 4th turn when mastered prior cards exist & no active immediate error)
+      const hasImmediateStruggle = unmastered.some(t => getMastery(t.id).score < 0.35);
       if (
         session.spiralPool.length > 0 &&
         session.interactions > 0 &&
         session.interactions % 4 === 0 &&
-        pendingRehearsals.length === 0
+        !hasImmediateStruggle
       ) {
         const sortedSpiral = [...session.spiralPool].sort((a, b) => {
           const ma = getMastery(a.id), mb = getMastery(b.id);
-          const sa = ma.mistakes * 10 - (Date.now() - ma.lastSeenAt) / 60000;
-          const sb = mb.mistakes * 10 - (Date.now() - mb.lastSeenAt) / 60000;
+          const sa = ma.mistakes * 10 + (Date.now() - ma.lastSeenAt) / 60000;
+          const sb = mb.mistakes * 10 + (Date.now() - mb.lastSeenAt) / 60000;
           return sb - sa;
         });
         launchQuizRound(sortedSpiral[0], 'quiz', true, null);
         return;
       }
 
-      // 6. PRIORITY 4: Unmastered island items NOT currently cooling down in rehearsalQueue!
-      const isCooling = tid => Boolean(session.rehearsalQueue[tid] && session.rehearsalQueue[tid].cooldown > 0);
-      const unmastered = session.tiles.filter(t => !isTileMastered(t.id) && !isCooling(t.id));
-      const nonRepeat = unmastered.filter(t => t.id !== session.lastTestedId);
-      const pool = nonRepeat.length > 0 ? nonRepeat : unmastered;
-
-      // If an unmastered item still has hits === 0 (e.g., Booster Quest), give its Remedial Lesson Spotlight first!
-      const needsTeach = pool.find(t => getMastery(t.id).hits === 0 && !session.rehearsalQueue[t.id]);
-      if (needsTeach) {
-        const idx = session.tiles.findIndex(x => x.id === needsTeach.id);
-        launchLessonStep(idx >= 0 ? idx : 0, true);
-        return;
-      }
-
-      // Multi-segment words/joined pairs run the Right-to-Left Builder at hits === 1!
-      const needsBuild = pool.find(t => getMastery(t.id).hits === 1 && t.segs && t.segs.length >= 2 && t.segs.length <= 4 && t.sc !== 'verse');
+      // 6. Right-to-Left Builder drill for unlocked multi-segment words/joined pairs (runs once per tile!)
+      const readyUnmastered = unmastered.filter(t => getMastery(t.id).cooldown <= 0 && t.id !== session.lastTestedId);
+      const needsBuild = readyUnmastered.find(t => {
+        const m = getMastery(t.id);
+        return !m.builtDone && m.score >= 0.25 && m.score < 0.65 && t.segs && t.segs.length >= 2 && t.segs.length <= 4 && t.sc !== 'verse';
+      });
       if (needsBuild) {
         launchBuilderRound(needsBuild);
         return;
       }
 
-      if (pool.length > 0) {
-        const nextTile = pool.sort((a, b) => getMasteryPct(a.id) - getMasteryPct(b.id))[0];
-        launchQuizRound(nextTile, 'quiz', false, null);
+      // 7. Pick lowest-mastery ready unmastered tile from active working set U
+      if (readyUnmastered.length > 0) {
+        readyUnmastered.sort((a, b) => {
+          const ma = getMastery(a.id), mb = getMastery(b.id);
+          if (Math.abs(ma.score - mb.score) > 0.05) return ma.score - mb.score;
+          return (ma.lastSeenAt || 0) - (mb.lastSeenAt || 0);
+        });
+        const nextTile = readyUnmastered[0];
+        const forcedRival = session.lastConfusedWith[nextTile.id] || null;
+        launchQuizRound(nextTile, 'quiz', false, forcedRival);
         return;
       }
 
-      // Mastered filler card to genuinely space out cooling-down Incremental Rehearsal items (1 -> 2 -> 3)!
-      const fillerPool = [...session.tiles, ...session.spiralPool].filter(t => !isCooling(t.id) && t.id !== session.lastTestedId);
-      const fallbackPool = fillerPool.length > 0 ? fillerPool : session.tiles.filter(t => !isCooling(t.id));
-      const usePool = fallbackPool.length > 0 ? fallbackPool : session.tiles;
+      // 8. Spaced Interleaving Filler (genuinely flushes short-term memory while cooling-down items wait!)
+      const fillerPool = [...activeU, ...session.spiralPool].filter(t =>
+        t.id !== session.lastTestedId && (isTileMastered(t.id) || getMastery(t.id).cooldown <= 0)
+      );
+      const altPool = fillerPool.length > 0
+        ? fillerPool
+        : [...activeU, ...session.spiralPool].filter(t => t.id !== session.lastTestedId);
+      const usePool = altPool.length > 0 ? altPool : activeU;
       const filler = usePool[Math.floor(Math.random() * Math.max(1, usePool.length))];
-      launchQuizRound(filler, 'quiz', !session.tiles.some(t => t.id === filler.id), null);
+      const isFillerSpiral = !session.tiles.some(t => t.id === filler.id);
+      launchQuizRound(filler, 'quiz', isFillerSpiral, session.lastConfusedWith[filler.id] || null);
     }
 
+    // ==================== STAGE 3A: LISTEN-FIRST CURTAIN-FLIP 4-CARD BOARD ====================
+    function launchQuizRound(tile, modeType, isSpiral, forceDistractorId) {
+      if (!session) return;
+      const mySeq = ++session.roundSeq;
+      clearSessionTimers();
+
+      session.stepType = modeType;
+      session.activeTile = tile;
+      session.isSpiralRound = Boolean(isSpiral);
+      session.choices = makeShuffledChoices(tile, forceDistractorId);
+      session.roundCueLevel = getRoundCueLevel(tile, isSpiral, modeType);
+      session.roundPureInk = (session.roundCueLevel === 'none');
+      session.quizPhase = 'veiled';
+      session.feedbackId = null;
+      session.repairWrongId = null;
+      session.earAlert = false;
+
+      const clipKey = quizAudioKey(tile.id);
+      const durMs = getClipMeta(clipKey)?.durMs || 950;
+      session.audioDurMs = durMs;
+      session.audioStartAt = Date.now();
+      render();
+
+      // 0ms Immediate Audio Playback while 4 cards sit face-down!
+      const minFloor = Math.min(durMs, 640);
+      playClip(clipKey, () => {
+        if (!session || session.roundSeq !== mySeq || session.quizPhase !== 'veiled') return;
+        const waitLeft = Math.max(0, minFloor - (Date.now() - session.audioStartAt));
+        scheduleSessionTimer(() => unveilQuizBoardInPlace(mySeq), waitLeft, mySeq);
+      });
+    }
+
+    function unveilQuizBoardInPlace(expectedSeq) {
+      if (!session || session.roundSeq !== expectedSeq || session.quizPhase !== 'veiled') return;
+      session.quizPhase = 'open';
+      session.openedAt = Date.now();
+      session.earAlert = false;
+      // Flip cards face-up smoothly in-place so CSS 3D rotateY transition plays cleanly!
+      const cards = document.querySelectorAll('.quiz-card.is-veiled');
+      if (cards.length) {
+        cards.forEach(c => c.classList.remove('is-veiled', 'is-early-bounce'));
+        const hub = document.querySelector('.listen-hub');
+        if (hub) {
+          hub.classList.remove('is-listening', 'is-ear-alert');
+          const ear = hub.querySelector('.ear-coach-badge');
+          if (ear) ear.remove();
+        }
+      } else {
+        render();
+      }
+    }
+
+    function replayQuizPrompt() {
+      if (!session || !session.activeTile) return;
+      if (session.quizPhase === 'repair_wrong' || session.quizPhase === 'repair_target' || session.quizPhase === 'correct') return;
+      const mySeq = session.roundSeq;
+      const hub = document.querySelector('.listen-hub');
+      if (hub) hub.classList.add('is-listening');
+      playClip(quizAudioKey(session.activeTile.id), () => {
+        if (!session || session.roundSeq !== mySeq) return;
+        const h2 = document.querySelector('.listen-hub');
+        if (h2 && session.quizPhase !== 'veiled') h2.classList.remove('is-listening');
+      });
+    }
+
+    function triggerEarlyBounceInPlace(cardIdx) {
+      playChime('soft');
+      const card = document.querySelector('.quiz-card[data-card-idx="' + cardIdx + '"]');
+      if (card) {
+        card.classList.remove('is-early-bounce');
+        void card.offsetWidth;
+        card.classList.add('is-early-bounce');
+      }
+      const hub = document.querySelector('.listen-hub');
+      if (hub) {
+        hub.classList.add('is-ear-alert');
+        if (!hub.querySelector('.ear-coach-badge')) {
+          const badge = document.createElement('span');
+          badge.className = 'ear-coach-badge';
+          badge.textContent = '👂';
+          hub.appendChild(badge);
+        }
+      }
+    }
+
+    function handleQuizCardTap(choiceId, cardIdx) {
+      if (!session || (session.stepType !== 'quiz' && session.stepType !== 'placement')) return;
+      const target = session.activeTile;
+      const mySeq = session.roundSeq;
+
+      // 1. Veiled early tap: deflect playfully without canceling audio or scoring a miss!
+      if (session.quizPhase === 'veiled') {
+        state.telemetry.impulsiveTaps++;
+        state.telemetry.totalTaps++;
+        session.impulsiveStreak++;
+        saveState();
+        triggerEarlyBounceInPlace(cardIdx);
+        return;
+      }
+
+      // 2. Beat 3 of In-Place Spatial Repair: guided tap on glowing target (0 mastery pts)
+      if (session.quizPhase === 'repair_echo') {
+        if (choiceId === target.id) {
+          session.quizPhase = 'repair_done';
+          state.telemetry.repairsCompleted++;
+          saveState();
+          render();
+          playClip(quizAudioKey(target.id), () => {
+            if (!session || session.roundSeq !== mySeq) return;
+            playChime('star');
+            scheduleSessionTimer(() => finishAfterInPlaceRepair(target, session.repairWrongId), 360, mySeq);
+          });
+        } else if (choiceId === session.repairWrongId) {
+          // Tapped wrong card again during repair -> calmly replay Beat 1 -> Beat 2 (input locked!)
+          runInPlaceRepair(target.id, choiceId);
+        }
+        return;
+      }
+
+      // 3. Ignore taps while repair animation or win celebration is locked
+      if (session.quizPhase !== 'open') return;
+
+      // 4. Post-Flip Reflex-Tap Guard (< 280ms, or < 460ms after repeated impulsive taps)
+      const rtSinceOpen = Date.now() - session.openedAt;
+      const reflexFloor = session.impulsiveStreak >= 2 ? 460 : 280;
+      if (rtSinceOpen < reflexFloor) {
+        state.telemetry.impulsiveTaps++;
+        state.telemetry.totalTaps++;
+        session.impulsiveStreak++;
+        saveState();
+        // Gently re-veil, show listening ear badge, replay target phoneme cleanly!
+        session.quizPhase = 'veiled';
+        session.earAlert = true;
+        session.audioStartAt = Date.now();
+        playChime('soft');
+        render();
+        const clipKey = quizAudioKey(target.id);
+        const durMs = getClipMeta(clipKey)?.durMs || 950;
+        const minFloor = Math.min(durMs, 640);
+        playClip(clipKey, () => {
+          if (!session || session.roundSeq !== mySeq || session.quizPhase !== 'veiled') return;
+          const waitLeft = Math.max(0, minFloor - (Date.now() - session.audioStartAt));
+          scheduleSessionTimer(() => unveilQuizBoardInPlace(mySeq), waitLeft, mySeq);
+        });
+        return;
+      }
+
+      // 5. Genuine deliberate response!
+      state.telemetry.totalTaps++;
+      session.impulsiveStreak = 0;
+      session.interactions++;
+      session.lastTestedId = target.id;
+      const m = getMastery(target.id);
+      m.lastSeenAt = Date.now();
+      m.placedDone = true;
+
+      if (choiceId === target.id) {
+        session.quizPhase = 'correct';
+        session.feedbackId = choiceId;
+        playChime('star');
+
+        if (session.stepType === 'placement') {
+          m.score = rtSinceOpen <= 2800 ? 0.74 : 0.50;
+          m.cleanFinalHits = rtSinceOpen <= 2800 ? 1 : 0;
+        } else if (session.roundCueLevel !== 'none') {
+          // Scaffolded hit (full or ghost anatomical cue visible): advances smoothly up to pure-ink tier
+          m.score = Math.min(0.74, Number((m.score + 0.25).toFixed(3)));
+        } else {
+          // Unscaffolded pure-ink hit!
+          const gain = rtSinceOpen <= 3400 ? 0.28 : 0.22;
+          m.score = Math.min(1.0, Number((m.score + gain).toFixed(3)));
+          m.cleanFinalHits = Math.min(2, m.cleanFinalHits + 1);
+        }
+
+        // Expanding retrieval spacing (1 -> 2 -> 3, capped at 2 when only 1 tile remains in island)
+        const remainingCount = getActiveUnlockedTiles().filter(t => !isTileMastered(t.id)).length;
+        const spacings = [1, 2, 3];
+        const nextCd = spacings[Math.min(2, m.stage)];
+        m.cooldown = remainingCount <= 1 ? Math.min(2, nextCd) : nextCd;
+        m.stage = Math.min(3, m.stage + 1);
+
+        syncMasteryHits(m);
+        decrementCooldowns(target.id);
+        saveState();
+        render();
+
+        scheduleSessionTimer(() => pickNextAdaptiveStep(), 720, mySeq);
+      } else {
+        // TRUE CONFUSION ERROR -> Humane bounded decay + In-Place 3-Beat Repair ON SAME 4-CARD BOARD!
+        m.mistakes++;
+        m.confusedWith[choiceId] = (m.confusedWith[choiceId] || 0) + 1;
+        bumpPairEma(target.id, choiceId);
+        session.sessionMistakes[target.id] = (session.sessionMistakes[target.id] || 0) + 1;
+        session.lastConfusedWith[target.id] = choiceId;
+
+        if (session.isSpiralRound) {
+          m.score = Math.max(0.55, Number((m.score - 0.18).toFixed(3)));
+          m.cleanFinalHits = 0;
+        } else {
+          m.score = Math.max(0.20, Number((m.score - 0.22).toFixed(3)));
+          m.cleanFinalHits = 0;
+          m.stage = Math.max(0, m.stage - 1);
+        }
+        // Mandatory 1-card spacing after repair so echoic STM cannot fake mastery!
+        m.cooldown = 1;
+        syncMasteryHits(m);
+        decrementCooldowns(target.id);
+        saveState();
+
+        runInPlaceRepair(target.id, choiceId);
+      }
+    }
+
+    function runInPlaceRepair(targetId, wrongId) {
+      if (!session) return;
+      const mySeq = ++session.roundSeq;
+      clearSessionTimers();
+
+      session.repairWrongId = wrongId;
+      // Beat 1: Dim 2 bystanders, warm amber frame on tapped card + reveal its full dot cue + play its sound!
+      session.quizPhase = 'repair_wrong';
+      playChime('hint');
+      render();
+
+      scheduleSessionTimer(() => {
+        playClip(quizAudioKey(wrongId), () => {
+          if (!session || session.roundSeq !== mySeq) return;
+          // Beat 2: Recede wrong card slightly, spotlight true target in emerald-gold + animate its dot cue + play target sound!
+          scheduleSessionTimer(() => {
+            session.quizPhase = 'repair_target';
+            render();
+            playClip(quizAudioKey(targetId), () => {
+              if (!session || session.roundSeq !== mySeq) return;
+              // Beat 3: Guided Echo Tap — invite Khalid to tap glowing target once to lock motor+audio link!
+              scheduleSessionTimer(() => {
+                session.quizPhase = 'repair_echo';
+                render();
+              }, 260, mySeq);
+            });
+          }, 300, mySeq);
+        });
+      }, 240, mySeq);
+    }
+
+    function buildSorterBuckets(targetTile, wrongTile) {
+      const unlocked = getActiveUnlockedTiles();
+      const familyTiles = unlocked.filter(t =>
+        areSameVisualFamily(t, targetTile) || (wrongTile && areSameVisualFamily(t, wrongTile))
+      );
+      if (familyTiles.length >= 2) return familyTiles.slice(0, 3);
+      const pair = [targetTile];
+      if (wrongTile && wrongTile.id !== targetTile.id) pair.push(wrongTile);
+      return pair;
+    }
+
+    function finishAfterInPlaceRepair(targetTile, wrongId) {
+      if (!session) return;
+      const wrongTile = TILES_BY_ID[wrongId] || null;
+      const symmetricEma = wrongId ? (getPairEma(targetTile.id, wrongId) + getPairEma(wrongId, targetTile.id)) : 0;
+      const repeatMisses = session.sessionMistakes[targetTile.id] || 0;
+      const canSort = !isVerseTile(targetTile) &&
+        (!wrongTile || !isVerseTile(wrongTile)) &&
+        (session.interactions - session.lastSortAt >= 4) &&
+        (symmetricEma >= 1.75 || repeatMisses >= 2);
+
+      if (canSort) {
+        const buckets = buildSorterBuckets(targetTile, wrongTile);
+        if (buckets.length >= 2) {
+          session.lastSortAt = session.interactions;
+          launchDotHomeSorter(buckets);
+          return;
+        }
+      }
+      pickNextAdaptiveStep();
+    }
+
+    // ==================== TIER 2: INTERACTIVE DOT-HOME SORTER MINI-GAME ====================
+    function launchDotHomeSorter(homeTiles) {
+      if (!session || !homeTiles || homeTiles.length < 2) { pickNextAdaptiveStep(); return; }
+      session.roundSeq++;
+      clearSessionTimers();
+
+      const homes = homeTiles.slice(0, 3);
+      // Build balanced 6-token deck (tokens 0..2 guided with visual cues; tokens 3..5 pure black Quranic ink!)
+      const deck = [];
+      for (let i = 0; i < 6; i++) deck.push(homes[i % homes.length]);
+      // Shuffle first 3 and last 3 separately avoiding consecutive identical when possible
+      const shufflePart = (arr) => {
+        const out = [...arr].sort(() => Math.random() - 0.5);
+        for (let i = 1; i < out.length; i++) {
+          if (out[i].id === out[i - 1].id) {
+            const swapIdx = (i + 1) % out.length;
+            const tmp = out[i]; out[i] = out[swapIdx]; out[swapIdx] = tmp;
+          }
+        }
+        return out;
+      };
+      const finalDeck = [...shufflePart(deck.slice(0, 3)), ...shufflePart(deck.slice(3, 6))];
+
+      session.stepType = 'sort';
+      session.sortHomes = homes;
+      session.sortDeck = finalDeck;
+      session.sortIdx = 0;
+      session.sortCollected = {};
+      homes.forEach(h => { session.sortCollected[h.id] = 0; });
+      dealSortToken(0);
+    }
+
+    function dealSortToken(idx) {
+      if (!session || session.stepType !== 'sort') return;
+      const mySeq = ++session.roundSeq;
+      clearSessionTimers();
+
+      session.sortIdx = idx;
+      session.activeTile = session.sortDeck[idx];
+      session.sortPhase = 'listening';
+      session.sortFeedbackHomeId = null;
+      session.sortGuideHomeId = null;
+      render();
+
+      const clipKey = quizAudioKey(session.activeTile.id);
+      const startTs = Date.now();
+      const durMs = getClipMeta(clipKey)?.durMs || 900;
+      const minFloor = Math.min(durMs, 580);
+      playClip(clipKey, () => {
+        if (!session || session.stepType !== 'sort' || session.roundSeq !== mySeq) return;
+        const waitLeft = Math.max(0, minFloor - (Date.now() - startTs));
+        scheduleSessionTimer(() => {
+          session.sortPhase = 'open';
+          render();
+        }, waitLeft, mySeq);
+      });
+    }
+
+    function replaySortToken() {
+      if (!session || session.stepType !== 'sort' || !session.activeTile) return;
+      if (session.sortPhase === 'ok') return;
+      playClip(quizAudioKey(session.activeTile.id));
+    }
+
+    function tapSortHome(homeId) {
+      if (!session || session.stepType !== 'sort') return;
+      if (session.sortPhase === 'listening') { playChime('soft'); return; }
+      if (session.sortPhase !== 'open') return;
+
+      const token = session.activeTile;
+      const mySeq = session.roundSeq;
+
+      if (homeId === token.id) {
+        session.sortPhase = 'ok';
+        session.sortFeedbackHomeId = homeId;
+        session.sortGuideHomeId = null;
+        session.sortCollected[homeId] = (session.sortCollected[homeId] || 0) + 1;
+        playChime('star');
+        render();
+
+        scheduleSessionTimer(() => {
+          if (session.sortIdx + 1 < session.sortDeck.length) {
+            dealSortToken(session.sortIdx + 1);
+          } else {
+            // Completed 6/6 Dot-Home Sorter!
+            const homeIds = session.sortHomes.map(h => h.id);
+            decayPairEmaForTiles(homeIds, 0.45);
+            homeIds.forEach(id => {
+              const m = getMastery(id);
+              if (m.score < 0.42) m.score = 0.42;
+              m.cooldown = 1;
+              syncMasteryHits(m);
+            });
+            state.telemetry.sortsCompleted++;
+            saveState();
+            if (session.standaloneSort) {
+              session.stepType = 'mastered';
+              playChime('win');
+              render();
+            } else {
+              pickNextAdaptiveStep();
+            }
+          }
+        }, 540, mySeq);
+      } else {
+        // Gentle contrastive mirror right inside Sorter: play tapped bucket, then replay token & glow true home!
+        session.sortPhase = 'miss';
+        session.sortFeedbackHomeId = homeId;
+        session.sortGuideHomeId = null;
+        playChime('hint');
+        render();
+        playClip(quizAudioKey(homeId), () => {
+          scheduleSessionTimer(() => {
+            session.sortFeedbackHomeId = null;
+            session.sortGuideHomeId = token.id;
+            render();
+            playClip(quizAudioKey(token.id), () => {
+              if (!session || session.stepType !== 'sort' || session.roundSeq !== mySeq) return;
+              session.sortPhase = 'open';
+              render();
+            });
+          }, 260, mySeq);
+        });
+      }
+    }
+
+    // ==================== STAGE 3C: AUDIO-LOCKED R->L WORD BUILDER ====================
     function launchBuilderRound(tile) {
+      if (!session) return;
+      const mySeq = ++session.roundSeq;
+      clearSessionTimers();
+
       session.stepType = 'build';
       session.activeTile = tile;
       session.buildTargetSegs = tile.segs.map((s, i) => ({ idx: i, t: s.t, c: s.c || 'ink' }));
       session.buildScrambled = [...session.buildTargetSegs].sort(() => Math.random() - 0.5);
       session.buildChosen = [];
       session.buildDone = false;
+      session.buildVeiled = true;
       render();
-      setTimeout(() => playClip(quizAudioKey(tile.id)), 240);
+
+      playClip(quizAudioKey(tile.id), () => {
+        if (!session || session.stepType !== 'build' || session.roundSeq !== mySeq) return;
+        session.buildVeiled = false;
+        render();
+      });
     }
 
     function pickBuildPiece(origIdx) {
-      if (!session || session.buildDone) return;
+      if (!session || session.stepType !== 'build' || session.buildDone || session.buildVeiled) {
+        if (session?.buildVeiled) playChime('soft');
+        return;
+      }
       const expected = session.buildChosen.length;
+      const mySeq = session.roundSeq;
       if (origIdx === expected) {
         playChime('tap');
         session.buildChosen.push(origIdx);
@@ -1314,7 +2301,10 @@
           session.buildDone = true;
           const t = session.activeTile;
           const m = getMastery(t.id);
-          m.hits = Math.min(m.targetHits, m.hits + 1);
+          m.builtDone = true;
+          m.score = Math.min(0.74, Number((m.score + 0.25).toFixed(3)));
+          m.cooldown = 1;
+          syncMasteryHits(m);
           m.lastSeenAt = Date.now();
           session.interactions++;
           session.lastTestedId = t.id;
@@ -1322,174 +2312,15 @@
           saveState();
           render();
           playClip(quizAudioKey(t.id), () => {
+            if (!session || session.roundSeq !== mySeq) return;
             playChime('star');
-            setTimeout(() => pickNextAdaptiveStep(), 550);
+            scheduleSessionTimer(() => pickNextAdaptiveStep(), 520, mySeq);
           });
           return;
         }
         render();
       } else {
         playChime('hint');
-      }
-    }
-
-    function launchQuizRound(tile, modeType, isSpiral, forceDistractorId) {
-      session.stepType = modeType; // 'placement' | 'quiz'
-      session.activeTile = tile;
-      session.isSpiralRound = isSpiral;
-      session.choices = makeShuffledChoices(tile, forceDistractorId);
-      session.feedbackId = null;
-      session.feedbackKind = null;
-      session.promptStartedAt = Date.now();
-      render();
-      setTimeout(() => playClip(quizAudioKey(tile.id)), 240);
-    }
-
-    function handleAdaptiveQuizTap(choiceId) {
-      if (!session || session.feedbackId) return;
-      const target = session.activeTile;
-      const m = getMastery(target.id);
-      const elapsedMs = Date.now() - session.promptStartedAt;
-
-      session.interactions++;
-      session.lastTestedId = target.id;
-      m.lastSeenAt = Date.now();
-      m.placedDone = true;
-
-      if (choiceId === target.id) {
-        session.feedbackId = choiceId;
-        session.feedbackKind = 'ok';
-        playChime('star');
-
-        if (session.stepType === 'placement') {
-          m.hits = elapsedMs <= 3500 ? 2 : 1;
-        } else {
-          m.hits = Math.min(m.targetHits, m.hits + 1);
-        }
-
-        if (session.rehearsalQueue[target.id]) {
-          const rq = session.rehearsalQueue[target.id];
-          if (m.hits >= m.targetHits) {
-            delete session.rehearsalQueue[target.id];
-          } else {
-            rq.stage = Math.min(3, rq.stage + 1);
-            rq.cooldown = rq.stage;
-          }
-        }
-        decrementCooldowns(target.id);
-        saveState();
-        render();
-
-        setTimeout(() => pickNextAdaptiveStep(), 780);
-      } else {
-        // MISSED! ZERO ELIMINATION LOOPHOLE — HALT FORWARD PROGRESS & TRIGGER CONTRASTIVE MICRO-TEACH!
-        session.feedbackId = choiceId;
-        session.feedbackKind = 'miss';
-        playChime('hint');
-
-        m.mistakes++;
-        m.confusedWith[choiceId] = (m.confusedWith[choiceId] || 0) + 1;
-        session.sessionMistakes[target.id] = (session.sessionMistakes[target.id] || 0) + 1;
-        // If missed 2+ times in this session, also schedule full Spotlight Lesson re-teach right after Contrast!
-        if (session.sessionMistakes[target.id] >= 2) {
-          session.needsRemedialTeach[target.id] = true;
-        }
-
-        if (session.isSpiralRound) {
-          m.targetHits = 4;
-          m.hits = 2;
-        } else {
-          m.hits = 0;
-          m.targetHits = 4;
-        }
-
-        session.rehearsalQueue[target.id] = {
-          stage: 0,
-          cooldown: 0,
-          confusedWithId: choiceId
-        };
-        saveState();
-        render();
-
-        setTimeout(() => launchContrastRemediation(target, TILES_BY_ID[choiceId] || target), 550);
-      }
-    }
-
-    function launchContrastRemediation(targetTile, wrongTile) {
-      session.stepType = 'contrast';
-      session.contrastTarget = targetTile;
-      session.contrastWrong = wrongTile;
-      session.contrastSwap = Math.random() < 0.5;
-      session.contrastSeq = (session.contrastSeq || 0) + 1;
-      const myContrastSeq = session.contrastSeq;
-      session.contrastLit = null;
-      session.contrastReadyToTap = false;
-      session.contrastConfirmed = false;
-      render();
-
-      setTimeout(() => {
-        if (!session || session.stepType !== 'contrast' || session.contrastSeq !== myContrastSeq) return;
-        session.contrastLit = 'target'; render();
-        playClip(quizAudioKey(targetTile.id), () => {
-          setTimeout(() => {
-            if (!session || session.stepType !== 'contrast' || session.contrastSeq !== myContrastSeq) return;
-            session.contrastLit = 'wrong'; render();
-            playClip(quizAudioKey(wrongTile.id), () => {
-              setTimeout(() => {
-                if (!session || session.stepType !== 'contrast' || session.contrastSeq !== myContrastSeq) return;
-                session.contrastLit = 'target'; render();
-                playClip(quizAudioKey(targetTile.id), () => {
-                  if (!session || session.stepType !== 'contrast' || session.contrastSeq !== myContrastSeq) return;
-                  session.contrastLit = null;
-                  session.contrastReadyToTap = true;
-                  render();
-                });
-              }, 300);
-            });
-          }, 300);
-        });
-      }, 240);
-    }
-
-    function replayContrastTarget() {
-      if (!session || session.stepType !== 'contrast') return;
-      session.contrastSeq++;
-      session.contrastReadyToTap = true;
-      session.contrastLit = 'target';
-      render();
-      playClip(quizAudioKey(session.contrastTarget.id), () => {
-        if (!session || session.stepType !== 'contrast') return;
-        session.contrastLit = null;
-        render();
-      });
-    }
-
-    function handleContrastCardTap(which) {
-      if (!session || session.stepType !== 'contrast' || session.contrastConfirmed) return;
-      if (!session.contrastReadyToTap) {
-        session.contrastSeq++;
-        session.contrastReadyToTap = true;
-        session.contrastLit = null;
-      }
-      if (which === 'target') {
-        session.contrastConfirmed = true;
-        playChime('star');
-        render();
-        setTimeout(() => pickNextAdaptiveStep(), 750);
-      } else {
-        playChime('hint');
-        const mySeq = ++session.contrastSeq;
-        session.contrastLit = 'wrong'; render();
-        playClip(quizAudioKey(session.contrastWrong.id), () => {
-          setTimeout(() => {
-            if (!session || session.stepType !== 'contrast' || session.contrastSeq !== mySeq) return;
-            session.contrastLit = 'target'; render();
-            playClip(quizAudioKey(session.contrastTarget.id), () => {
-              if (!session || session.stepType !== 'contrast' || session.contrastSeq !== mySeq) return;
-              session.contrastLit = null; render();
-            });
-          }, 260);
-        });
       }
     }
 
@@ -1574,42 +2405,68 @@
       return { text: baseChars.slice(0, 2), sz: 16 };
     }
 
+    const SVG_CARD_STAR = '<svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="14,2 17.5,10.5 26,14 17.5,17.5 14,26 10.5,17.5 2,14 10.5,10.5" fill="rgba(20,108,67,0.08)"/><circle cx="14" cy="14" r="3" fill="rgba(223,168,27,0.55)" stroke="none"/></svg>';
+
+    function renderListenHub(opts) {
+      const listening = Boolean(opts.listening);
+      const earAlert = Boolean(opts.earAlert);
+      const pureInkPip = Boolean(opts.pureInkPip);
+      const onClick = opts.onClick || '';
+      const pulse = opts.pulse ? ' pulse-cta' : '';
+      return '<div class="listen-hub' + (listening ? ' is-listening' : '') + (earAlert ? ' is-ear-alert' : '') + '">' +
+        '<span class="listen-wave"></span><span class="listen-wave w2"></span>' +
+        '<button class="dock-btn dock-listen' + pulse + '" onclick="' + onClick + '" aria-label="Listen">' + SVG_SPEAKER + '</button>' +
+        (earAlert ? '<span class="ear-coach-badge">👂</span>' : '') +
+        (pureInkPip ? '<span class="pure-ink-pip" title="Pure Mushaf Ink">🖋️</span>' : '') +
+        '</div>';
+    }
+
     function renderMasteryRingsBar() {
       if (!session) return '';
       const R = 22, C = 2 * Math.PI * R;
-      return '<div class="rings-bar">' + session.tiles.map(t => {
-        const pct = getMasteryPct(t.id);
+      const unlockedN = session.unlockedCount || session.tiles.length;
+      return '<div class="rings-bar">' + session.tiles.map((t, idx) => {
+        const isLockedTile = idx >= unlockedN;
+        const pct = isLockedTile ? 0 : getMasteryPct(t.id);
         const offset = C - (pct / 100) * C;
-        const complete = pct >= 100;
-        const isActive = session.activeTile?.id === t.id || session.contrastTarget?.id === t.id;
-        const inReh = Boolean(session.rehearsalQueue[t.id]);
+        const complete = !isLockedTile && isTileMastered(t.id);
+        const isActive = !isLockedTile && session.activeTile?.id === t.id;
+        const m = getMastery(t.id);
+        const inReh = !isLockedTile && !complete && m.mistakes > 0 && m.score < 0.50;
+        const justUnlocked = session.justUnlockedId === t.id;
         const stroke = complete ? '#dfa81b' : inReh ? '#d97706' : '#1d8754';
         const lbl = ringLabelForTile(t);
-        return '<div class="mastery-ring-item ' + (isActive ? 'is-active ' : '') + (inReh ? 'is-rehearsal ' : '') + (complete ? 'is-complete' : '') + '" title="' + t.tr + ': ' + pct + '%">' +
+        return '<div class="mastery-ring-item ' +
+          (isActive ? 'is-active ' : '') +
+          (inReh ? 'is-rehearsal ' : '') +
+          (isLockedTile ? 'is-locked-tile ' : '') +
+          (justUnlocked ? 'is-just-unlocked ' : '') +
+          (complete ? 'is-complete' : '') + '" title="' + t.tr + ': ' + pct + '%">' +
           '<svg class="mastery-ring-svg" width="52" height="52" viewBox="0 0 52 52">' +
           '<circle cx="26" cy="26" r="' + R + '" fill="none" stroke="#e9e0ce" stroke-width="4.5"/>' +
           '<circle cx="26" cy="26" r="' + R + '" fill="none" stroke="' + stroke + '" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '"/>' +
           '</svg>' +
           '<span class="mastery-ring-glyph" style="font-size:' + lbl.sz + 'px">' + lbl.text + '</span>' +
           (complete ? '<span class="mastery-ring-star">★</span>' : '') +
+          (isLockedTile ? '<span class="mastery-ring-lock">🔒</span>' : '') +
           '</div>';
       }).join('') + '</div>';
     }
 
     function renderLessonArcBar() {
-      if (!session || session.stepType === 'mastered' || session.stepType === 'pause') return '';
+      if (!session || session.stepType === 'mastered' || session.stepType === 'pause' || session.standaloneSort) return '';
       const s = session.stepType;
-      const inStage1 = s === 'teach' && !session.remedialTeach;
+      const inStage1 = s === 'teach';
       const inStage2 = s === 'readrow';
       const inStage3 = !inStage1 && !inStage2;
       const lessonDone = Boolean(state.islandLessonDone[session.islId]);
 
-      return '<div class="lesson-arc-bar">' +
-        '<button class="arc-step ' + (inStage1 ? 'is-active' : (inStage2 || inStage3 || lessonDone ? 'is-done' : '')) + '" onclick="reopenFullLesson()">١ 📖 Learn</button>' +
+      return '<div class="lesson-arc-bar" aria-hidden="true">' +
+        '<span class="arc-step ' + (inStage1 ? 'is-active' : (inStage2 || inStage3 || lessonDone ? 'is-done' : '')) + '">١ 📖</span>' +
         '<span class="arc-arrow">→</span>' +
-        '<button class="arc-step ' + (inStage2 ? 'is-active' : (inStage3 || lessonDone ? 'is-done' : '')) + '" onclick="launchReadRow()">٢ 👆 Read R→L</button>' +
+        '<span class="arc-step ' + (inStage2 ? 'is-active' : (inStage3 || lessonDone ? 'is-done' : '')) + '">٢ 👆</span>' +
         '<span class="arc-arrow">→</span>' +
-        '<button class="arc-step ' + (inStage3 ? 'is-active' : '') + '" onclick="jumpToMasteryStage()">٣ 🎯 Master</button>' +
+        '<span class="arc-step ' + (inStage3 ? 'is-active' : '') + '">٣ ★</span>' +
         '</div>';
     }
 
@@ -1748,7 +2605,7 @@
                 <div style="background:#f9f5eb;border:2px solid #e2d5bc;border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer" onclick="tapBookTile('${sel.id}')">
                   <div style="font-size:11.5px;font-weight:800;color:#53645b">🔊 Tap any tile below to hear &amp; inspect (${sel.tr})</div>
                   <div class="arabic-display" style="font-size:${sel.ar.length > 14 ? '32px' : '58px'};font-weight:700;text-align:center">${renderArabic(sel, bookSpeakingId === sel.id, false)}</div>
-                  ${renderLessonRuleScaffold(sel, bookSpeakingId === sel.id, false)}
+                  ${renderLessonRuleScaffold(sel, bookSpeakingId === sel.id, false, true)}
                 </div>` : ''}
 
               ${ch.islands.map((isl, idx) => {
@@ -1781,39 +2638,33 @@
         </div>`;
       }
 
-      // ==================== SCREEN 2: KHALID'S 3-PHASE LESSON + ADAPTIVE MASTERY SESSION ====================
+      // ==================== SCREEN 2: KHALID'S EVIDENCE-BASED LEARNING & MASTERY SESSION ====================
       else if (screen === 'session' && session) {
         html = `
         <div class="app-shell child-zone">
           <header class="top-bar">
             <button class="icon-circle-btn" onclick="exitSession()" aria-label="Home">${SVG_HOME}</button>
-            ${session.stepType !== 'mastered' ? renderMasteryRingsBar() : ''}
-            ${(session.stepType === 'quiz' || session.stepType === 'placement' || session.stepType === 'build') ? `<button class="mode-pill-btn" style="height:38px;padding:0 11px;font-size:12px" onclick="reopenFullLesson()" title="Re-open Lesson">📖 Lesson</button>` : '<div style="width:50px"></div>'}
+            ${(session.stepType !== 'mastered' && !session.standaloneSort) ? renderMasteryRingsBar() : '<div style="flex:1"></div>'}
+            <div style="width:50px;flex-shrink:0"></div>
           </header>
           <main class="lesson-stage">
             ${renderLessonArcBar()}`;
 
-        // --- STAGE 1 (📖 LEARN): GUIDED NOORANIYA TEACHING CARD ---
+        // --- STAGE 1 (📖 LEARN): ACTIVE TEACH CARD + FIND-THE-TWIN ENCODING ---
         if (session.stepType === 'teach') {
           const t = session.activeTile;
-          const isVerse = t.sc === 'verse';
+          const isVerse = isVerseTile(t);
           const hasDarj = Boolean(getClipMeta(t.id + '__darj'));
-          const sz = isVerse ? 'clamp(28px,6vw,46px)' : t.ar.length <= 3 ? 'clamp(82px,20vw,136px)' : 'clamp(50px,12.5vw,94px)';
-          const canFastCheck = session.chId === 1 && !state.islandLessonDone[session.islId] && !session.remedialTeach && session.tiles.every(x => getMastery(x.id).hits === 0 && getMastery(x.id).mistakes === 0);
+          const sz = isVerse ? 'clamp(28px,6vw,46px)' : t.ar.length <= 3 ? 'clamp(86px,21vw,140px)' : 'clamp(50px,12.5vw,94px)';
 
           html += `
-            <div style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
-              <span class="phase-pill teach">${session.remedialTeach ? '📖 Let’s Review Together' : '📖 Lesson Card ' + (session.teachIdx + 1) + ' of ' + session.tiles.length + ' · ' + t.tr}</span>
-              ${canFastCheck ? `<button class="chip-btn" style="height:32px;font-size:11.5px;background:#e8f3fb;border-color:#b8d4ea;color:#164e7a" onclick="startQuickPlacementFromLesson()">⚡ Already Know? Quick Check</button>` : ''}
-            </div>
-
-            <div class="noorani-card ${session.playing ? 'is-speaking' : ''} ${state.pureInk ? 'pure-ink' : ''}" onclick="playTeachCard(false)">
+            <div class="noorani-card ${session.playing ? 'is-speaking' : ''} ${session.teachSpotlightUnlock ? 'is-unlock-spotlight' : ''} ${state.pureInk ? 'pure-ink' : ''}" onclick="playTeachCard(false)">
               <div style="position:absolute;top:11px;right:12px;left:12px;display:flex;justify-content:space-between;align-items:center;gap:6px" onclick="event.stopPropagation()">
-                <span style="font-size:11.5px;font-weight:800;color:#53645b">🔊 Tap card to listen &amp; repeat</span>
+                <span style="font-size:18px;line-height:1">${session.teachSpotlightUnlock ? '✨' : '🔊'}</span>
                 ${hasDarj ? `
                   <div style="display:flex;gap:6px">
-                    <button class="chip-btn ${session.mode === 'tahajji' ? 'active' : ''}" style="height:32px;padding:0 10px;font-size:12px" onclick="setTeachMode('tahajji')">🐢 Spell</button>
-                    <button class="chip-btn ${session.mode === 'darj' ? 'active' : ''}" style="height:32px;padding:0 10px;font-size:12px" onclick="setTeachMode('darj')">🐇 Smooth</button>
+                    <button class="chip-btn ${session.mode === 'tahajji' ? 'active' : ''}" style="height:32px;padding:0 10px;font-size:13px" onclick="setTeachMode('tahajji')">🐢</button>
+                    <button class="chip-btn ${session.mode === 'darj' ? 'active' : ''}" style="height:32px;padding:0 10px;font-size:13px" onclick="setTeachMode('darj')">🐇</button>
                   </div>` : ''}
               </div>
 
@@ -1825,131 +2676,194 @@
                 </div>` : `
                 <div class="arabic-display" style="font-size:${sz};font-weight:700;text-align:center">${renderArabic(t, session.playing, session.waqf)}</div>`}
 
-              ${renderLessonRuleScaffold(t, session.playing, session.waqf)}
+              ${renderLessonRuleScaffold(t, session.playing, session.waqf, false)}
 
               ${(t.sc === 'waqf' || isVerse) ? `
                 <div class="scaffold-row" onclick="event.stopPropagation()">
-                  ${t.sc === 'waqf' ? `<button class="chip-btn ${session.waqf ? 'active' : ''}" onclick="toggleWaqf()">⏸️ Stop at Waqf (۝)</button>` : ''}
-                  ${isVerse ? `<button class="chip-btn ${session.lineView ? 'active' : ''}" onclick="toggleLineView()">📖 Mushaf Line</button><button class="chip-btn ${state.pureInk ? 'active' : ''}" onclick="togglePureInk()">👁️ Pure Ink</button>` : ''}
+                  ${t.sc === 'waqf' ? `<button class="chip-btn ${session.waqf ? 'active' : ''}" onclick="toggleWaqf()">⏸️ ۝</button>` : ''}
+                  ${isVerse ? `<button class="chip-btn ${session.lineView ? 'active' : ''}" onclick="toggleLineView()">📖</button><button class="chip-btn ${state.pureInk ? 'active' : ''}" onclick="togglePureInk()">🖋️</button>` : ''}
                 </div>` : ''}
-            </div>
-
-            ${!session.remedialTeach ? `
-              <div class="mini-teach-dots">
-                ${session.tiles.map((st, i) => {
-                  const lbl = ringLabelForTile(st);
-                  return `<button class="mini-teach-dot ${i === session.teachIdx ? 'is-cur' : session.teachSeen[st.id] ? 'is-seen' : ''}" onclick="jumpTeachCard(${i})">${lbl.text}</button>`;
-                }).join('')}
-              </div>` : ''}
-
-            <div class="dock">
-              ${(!session.remedialTeach && session.teachIdx > 0) ? `<button class="icon-circle-btn" style="width:58px;height:58px;font-size:22px;font-weight:900" onclick="prevTeachCard()" aria-label="Previous">←</button>` : ''}
-              <button class="dock-btn dock-listen ${!session.heardCard ? 'pulse-cta' : ''}" onclick="playTeachCard(false)" aria-label="Listen">${SVG_SPEAKER}</button>
-              <button class="dock-btn dock-next ${session.heardCard ? 'pulse-cta' : ''}" data-action="next-teach" onclick="finishTeachCard()" aria-label="Next">${SVG_NEXT}</button>
             </div>`;
+
+          if (session.teachState === 'listening') {
+            html += `<div class="dock">${renderListenHub({ listening: true, onClick: 'playTeachCard(false)' })}</div>`;
+          } else if (isVerse) {
+            html += `
+              <div class="dock">
+                ${renderListenHub({ listening: session.playing, onClick: 'playTeachCard(false)' })}
+                <button class="dock-btn dock-next pulse-cta" data-action="next-teach" ${!session.heardCard ? 'disabled' : ''} onclick="finishTeachCard()" aria-label="Next">${SVG_NEXT}</button>
+              </div>`;
+          } else {
+            // Active 3-Mini-Tile "Find the Twin" Dock (guarantees focal inspection of dot/shape before advancing!)
+            html += `
+              <div class="twin-dock-wrap">
+                <div class="twin-pointer">👇</div>
+                <div class="twin-dock">
+                  ${session.teachTwinChoices.map(c => {
+                    const isOk = session.teachTwinFeedbackId === c.id && session.teachTwinFeedbackKind === 'ok';
+                    const isMiss = session.teachTwinFeedbackId === c.id && session.teachTwinFeedbackKind === 'miss';
+                    const fsz = c.ar.length > 6 ? 'clamp(24px,5.5vw,34px)' : c.ar.length > 3 ? 'clamp(30px,7vw,42px)' : 'clamp(42px,11vw,58px)';
+                    return `<button class="twin-btn ${isOk ? 'is-ok' : ''} ${isMiss ? 'is-miss' : ''} ${session.teachTwinBusy && !isOk && !isMiss ? 'is-locked' : ''}" data-twin-id="${c.id}" onclick="tapTeachTwin('${c.id}')">
+                      <span class="arabic-display" style="font-size:${fsz};font-weight:700;line-height:1.45">${renderArabic(c, false, false)}</span>
+                    </button>`;
+                  }).join('')}
+                </div>
+              </div>`;
+          }
         }
 
-        // --- STAGE 2 (👆 READ R→L): GUIDED RIGHT-TO-LEFT NOORANIYA GREEN-BOOK ROW ---
+        // --- STAGE 2 (👆 READ R→L): AUDIO-LOCKED NOORANIYA GREEN-BOOK ROW ---
         else if (session.stepType === 'readrow') {
-          const isVerseRow = session.tiles.some(t => t.sc === 'verse' || t.ar.length > 18);
+          const isVerseRow = session.tiles.some(t => isVerseTile(t));
           const isWordsRow = !isVerseRow && session.tiles.some(t => t.ar.length > 6);
           const anyDarj = session.tiles.some(t => Boolean(getClipMeta(t.id + '__darj')));
 
           html += `
             <div class="readrow-card">
               <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                <span class="readrow-dir-banner">👆 Tap &amp; Read from Right to Left ←</span>
+                <span class="readrow-dir-banner">👆 ←</span>
                 ${anyDarj ? `
                   <div style="display:flex;gap:6px">
-                    <button class="chip-btn ${session.readMode === 'tahajji' ? 'active' : ''}" style="height:32px;padding:0 10px;font-size:12px" onclick="setReadRowMode('tahajji')">🐢 Spell</button>
-                    <button class="chip-btn ${session.readMode === 'darj' ? 'active' : ''}" style="height:32px;padding:0 10px;font-size:12px" onclick="setReadRowMode('darj')">🐇 Smooth</button>
+                    <button class="chip-btn ${session.readMode === 'tahajji' ? 'active' : ''}" style="height:32px;padding:0 10px;font-size:13px" onclick="setReadRowMode('tahajji')">🐢</button>
+                    <button class="chip-btn ${session.readMode === 'darj' ? 'active' : ''}" style="height:32px;padding:0 10px;font-size:13px" onclick="setReadRowMode('darj')">🐇</button>
                   </div>` : ''}
               </div>
               <div class="readrow-grid ${isVerseRow ? 'is-verse' : isWordsRow ? 'is-words' : ''}">
                 ${session.tiles.map((t, idx) => {
-                  const isRead = Boolean(session.readDoneMap[t.id]);
-                  const isDue = !isRead && idx === session.readIdx;
-                  const isWait = !isRead && idx > session.readIdx;
-                  const fsz = isVerseRow ? 'clamp(23px,4.8vw,33px)' : t.ar.length > 5 ? 'clamp(30px,7vw,44px)' : 'clamp(42px,10.5vw,60px)';
+                  const isLockedRow = idx >= session.unlockedCount;
+                  const isRead = !isLockedRow && Boolean(session.readDoneMap[t.id]);
+                  const isSpk = !isLockedRow && session.readSpeakingId === t.id;
+                  const isDue = !isLockedRow && !isRead && !isSpk && idx === session.readIdx;
+                  const isWait = !isLockedRow && !isRead && idx > session.readIdx;
+                  const fsz = isVerseRow ? 'clamp(23px,4.8vw,33px)' : t.ar.length > 5 ? 'clamp(30px,7vw,44px)' : 'clamp(44px,10.5vw,62px)';
                   return `
-                    <button class="readrow-tile ${isDue ? 'is-due' : ''} ${isRead ? 'is-read' : ''} ${isWait ? 'is-wait' : ''}" data-readrow-idx="${idx}" onclick="tapReadRowTile(${idx})">
+                    <button class="readrow-tile ${isLockedRow ? 'is-locked-row' : ''} ${isSpk ? 'is-speaking' : ''} ${isDue ? 'is-due' : ''} ${isRead ? 'is-read' : ''} ${isWait ? 'is-wait' : ''}" ${isLockedRow ? 'disabled' : ''} data-readrow-idx="${idx}" onclick="tapReadRowTile(${idx})">
                       <span class="readrow-num">${AR_NUMS[idx] || (idx + 1)}</span>
-                      ${isRead ? '<span class="readrow-check">✓</span>' : isDue ? '<span style="position:absolute;top:6px;left:8px;font-size:16px">👆</span>' : ''}
-                      <span class="arabic-display" style="font-size:${fsz};font-weight:700;text-align:center">${renderArabic(t, false, false)}</span>
+                      ${isLockedRow ? '<span style="position:absolute;top:7px;left:9px;font-size:14px">🔒</span>' : isRead ? '<span class="readrow-check">✓</span>' : isSpk ? '<span class="repair-sound-badge" style="top:6px;left:8px;right:auto">🔊</span>' : isDue ? '<span style="position:absolute;top:6px;left:8px;font-size:18px">👆</span>' : ''}
+                      <span class="arabic-display" style="font-size:${fsz};font-weight:700;text-align:center">${renderArabic(t, isSpk, false)}</span>
+                      ${!isLockedRow && !isVerseRow ? renderAnatomicalCue(t, 'full', isSpk, true) : ''}
                     </button>`;
                 }).join('')}
               </div>
             </div>`;
         }
 
-        // --- STAGE 3A: PLACEMENT PRE-CHECK OR ADAPTIVE 4-HIT MASTERY QUIZ ---
+        // --- STAGE 3A: LISTEN-FIRST 3D CURTAIN-FLIP 4-CARD BOARD + IN-PLACE 3-BEAT REPAIR ---
         else if (session.stepType === 'placement' || session.stepType === 'quiz') {
           const t = session.activeTile;
-          const inReh = Boolean(session.rehearsalQueue[t.id]);
-          const pillCls = session.stepType === 'placement' ? 'placement' : session.isSpiralRound ? 'spiral' : inReh ? 'rehearse' : 'teach';
-          const pillLabel = session.stepType === 'placement'
-            ? '⚡ Quick Placement Check'
-            : session.isSpiralRound
-              ? '🔄 Spiral Memory Check'
-              : inReh
-                ? '🎯 Practice Tricky Card (' + getMastery(t.id).hits + '/4)'
-                : '⭐ Prove Mastery (' + getMastery(t.id).hits + '/4)';
-          const isVerseChoices = session.choices.some(c => c.ar.length > 18 || c.sc === 'verse');
+          const phase = session.quizPhase;
+          const isRepairing = phase === 'repair_wrong' || phase === 'repair_target' || phase === 'repair_echo' || phase === 'repair_done';
+          const isVerseChoices = session.choices.some(c => isVerseTile(c));
+          const isListeningOrb = phase === 'veiled' || phase === 'repair_wrong' || phase === 'repair_target';
 
           html += `
-            <div class="phase-pill ${pillCls}">${pillLabel}</div>
-            <button class="dock-btn dock-listen pulse-cta" onclick="playClip(quizAudioKey('${t.id}'))" aria-label="Listen">${SVG_SPEAKER}</button>
-            <div class="quiz-grid ${isVerseChoices ? 'is-verse' : ''}">
-              ${session.choices.map(c => {
-                const isOk = session.feedbackId === c.id && session.feedbackKind === 'ok';
-                const isMiss = session.feedbackId === c.id && session.feedbackKind === 'miss';
-                const fsz = isVerseChoices ? 'clamp(22px,4.5vw,32px)' : c.ar.length > 10 ? 'clamp(26px,6vw,40px)' : c.ar.length > 4 ? 'clamp(34px,8.5vw,52px)' : 'clamp(56px,13vw,82px)';
-                return `<button class="quiz-card ${isOk ? 'ok' : ''} ${isMiss ? 'miss' : ''}" ${session.feedbackId ? 'disabled' : ''} data-tile-id="${c.id}" onclick="handleAdaptiveQuizTap('${c.id}')">
-                  <span class="arabic-display" style="font-size:${fsz};font-weight:700;text-align:center;overflow-wrap:break-word">${renderArabic(c, false, false)}</span>
+            ${renderListenHub({
+              listening: isListeningOrb,
+              earAlert: session.earAlert,
+              pureInkPip: session.roundPureInk && !isRepairing,
+              onClick: 'replayQuizPrompt()',
+              pulse: phase === 'open'
+            })}
+            <div class="quiz-grid ${isVerseChoices ? 'is-verse' : ''} ${session.roundPureInk && !isRepairing ? 'pure-ink' : ''}">
+              ${session.choices.map((c, idx) => {
+                const isTarget = c.id === t.id;
+                const isWrong = c.id === session.repairWrongId;
+                const isVeiled = phase === 'veiled';
+                const isOk = (phase === 'correct' && session.feedbackId === c.id) || (phase === 'repair_done' && isTarget);
+
+                let cardCls = 'quiz-card';
+                if (isVeiled) cardCls += ' is-veiled';
+                if (isOk) cardCls += ' is-ok';
+                if (isRepairing) {
+                  if (!isTarget && !isWrong) cardCls += ' is-bystander';
+                  else if (phase === 'repair_wrong') cardCls += isWrong ? ' is-repair-wrong' : ' is-waiting-turn';
+                  else if (phase === 'repair_target') cardCls += isTarget ? ' is-repair-target' : ' is-repair-compared';
+                  else if (phase === 'repair_echo') cardCls += isTarget ? ' is-repair-echo' : ' is-repair-compared';
+                  else if (phase === 'repair_done') cardCls += isTarget ? ' is-ok' : ' is-repair-compared';
+                }
+
+                // Determine cue fade level for this card: during In-Place Repair ALWAYS reveal full anatomical cues on both compared cards!
+                const cueLevel = isRepairing
+                  ? ((isTarget || isWrong) ? 'full' : 'none')
+                  : session.roundCueLevel;
+                const animCue = (phase === 'repair_wrong' && isWrong) ||
+                  ((phase === 'repair_target' || phase === 'repair_echo') && isTarget);
+                const fsz = isVerseChoices
+                  ? 'clamp(21px,4.4vw,30px)'
+                  : c.ar.length > 10 ? 'clamp(25px,5.8vw,38px)' : c.ar.length > 4 ? 'clamp(34px,8vw,50px)' : 'clamp(56px,13vw,82px)';
+
+                const showSoundPip = (phase === 'repair_wrong' && isWrong) || (phase === 'repair_target' && isTarget);
+                const showHandPip = phase === 'repair_echo' && isTarget;
+
+                return `<button class="${cardCls}" data-card-idx="${idx}" data-tile-id="${c.id}" onclick="handleQuizCardTap('${c.id}', ${idx})">
+                  <div class="flip-inner">
+                    <div class="flip-face flip-front">
+                      ${showSoundPip ? '<span class="repair-sound-badge">🔊</span>' : ''}
+                      ${showHandPip ? '<span class="repair-hand-badge">👆</span>' : ''}
+                      <span class="arabic-display" style="font-size:${fsz};font-weight:700;text-align:center;line-height:1.35;overflow-wrap:break-word">${renderArabic(c, animCue, false)}</span>
+                      ${!isVerseChoices ? renderCardCueBundle(c, cueLevel, animCue, true) : ''}
+                    </div>
+                    <div class="flip-face flip-back">
+                      <div class="card-back-medallion">${SVG_CARD_STAR}</div>
+                    </div>
+                  </div>
                 </button>`;
               }).join('')}
             </div>`;
         }
 
-        // --- STAGE 3B: SIDE-BY-SIDE CONTRASTIVE REMEDIATION MICRO-TEACH ---
-        else if (session.stepType === 'contrast') {
-          const tgt = session.contrastTarget;
-          const wrg = session.contrastWrong;
-          const isVerseContrast = tgt.ar.length > 18 || wrg.ar.length > 18 || tgt.sc === 'verse';
-          const fsz = isVerseContrast ? 'clamp(22px,4.6vw,32px)' : tgt.ar.length > 6 ? 'clamp(32px,7vw,48px)' : 'clamp(64px,16vw,96px)';
-          const pair = session.contrastSwap
-            ? [{ role: 'wrong', tile: wrg }, { role: 'target', tile: tgt }]
-            : [{ role: 'target', tile: tgt }, { role: 'wrong', tile: wrg }];
+        // --- STAGE 3B: TIER-2 INTERACTIVE DOT-HOME SORTER MINI-GAME ---
+        else if (session.stepType === 'sort') {
+          const token = session.activeTile;
+          const isPureToken = session.sortIdx >= 3;
+          const tokenFsz = token.ar.length > 6 ? 'clamp(32px,7vw,44px)' : 'clamp(62px,14vw,86px)';
+          const homeFsz = session.sortHomes.some(h => h.ar.length > 5) ? 'clamp(28px,6vw,38px)' : 'clamp(46px,11vw,64px)';
 
           html += `
-            <div class="phase-pill contrast">👀 Look Closely &amp; Tap (${tgt.tr})</div>
-            <button class="dock-btn dock-listen ${!session.contrastReadyToTap ? '' : 'pulse-cta'}" style="width:68px;height:68px" onclick="replayContrastTarget()" aria-label="Hear target">${SVG_SPEAKER}</button>
-            <div class="contrast-arena ${isVerseContrast ? 'is-verse' : ''}">
-              ${pair.map(p => {
-                const isLit = session.contrastLit === p.role;
-                const isTargetOk = p.role === 'target' && session.contrastConfirmed;
-                const isWrongMuted = p.role === 'wrong' && session.contrastConfirmed;
-                return `<button class="contrast-card ${isLit ? 'is-lit' : ''} ${isTargetOk ? 'is-target-confirmed' : ''} ${isWrongMuted ? 'is-muted' : ''}" data-contrast-role="${p.role}" onclick="handleContrastCardTap('${p.role}')">
-                  <span class="arabic-display" style="font-size:${fsz};font-weight:700;text-align:center;overflow-wrap:break-word">${renderArabic(p.tile, false, false)}</span>
-                  ${renderDotCueSvg(p.tile) || renderVowelCueSvg(p.tile.ar)}
-                </button>`;
-              }).join('')}
+            <div class="sorter-stage">
+              <div class="sort-deck-dots" aria-label="Progress">
+                ${session.sortDeck.map((_, i) => `<span class="sort-deck-dot ${i < session.sortIdx ? 'is-done' : i === session.sortIdx ? 'is-cur' : ''}"></span>`).join('')}
+              </div>
+
+              <div class="sorter-homes">
+                ${session.sortHomes.map(h => {
+                  const isOk = session.sortFeedbackHomeId === h.id && session.sortPhase === 'ok';
+                  const isMiss = session.sortFeedbackHomeId === h.id && session.sortPhase === 'miss';
+                  const isGuide = session.sortGuideHomeId === h.id;
+                  const count = session.sortCollected[h.id] || 0;
+                  return `<button class="sort-home-btn ${session.sortPhase === 'listening' ? 'is-locked' : ''} ${isOk ? 'is-ok' : ''} ${isMiss ? 'is-miss' : ''} ${isGuide ? 'is-guide' : ''}" data-sort-home="${h.id}" onclick="tapSortHome('${h.id}')">
+                    <span class="arabic-display" style="font-size:${homeFsz};font-weight:700;line-height:1.3">${renderArabic(h, isOk || isGuide, false)}</span>
+                    ${renderCardCueBundle(h, 'full', isOk || isGuide, true)}
+                    <div class="sort-home-pips">${Array.from({ length: count }).map(() => '<span class="sort-pip"></span>').join('')}</div>
+                  </button>`;
+                }).join('')}
+              </div>
+
+              <div style="font-size:20px;line-height:1;opacity:0.55">☝️</div>
+
+              <button class="sort-token-card ${session.sortPhase === 'listening' ? 'is-speaking' : ''} ${isPureToken ? 'pure-ink' : ''}" onclick="replaySortToken()">
+                <div style="position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center">
+                  <span style="font-size:16px">🔊</span>
+                  ${isPureToken ? '<span style="font-size:14px" title="Pure Mushaf Ink">🖋️</span>' : '<span></span>'}
+                </div>
+                <span class="arabic-display" style="font-size:${tokenFsz};font-weight:700">${renderArabic(token, session.sortPhase === 'listening', false)}</span>
+                ${!isPureToken ? renderCardCueBundle(token, 'full', session.sortPhase === 'listening', true) : ''}
+              </button>
             </div>`;
         }
 
-        // --- STAGE 3C: RIGHT-TO-LEFT WORD/LETTER BUILDER DRILL ---
+        // --- STAGE 3C: AUDIO-LOCKED RIGHT-TO-LEFT WORD/LETTER BUILDER DRILL ---
         else if (session.stepType === 'build') {
           const t = session.activeTile;
           html += `
-            <div class="phase-pill teach">🧩 Build Right → Left (${getMastery(t.id).hits}/4)</div>
-            <button class="dock-btn dock-listen" onclick="playClip(quizAudioKey('${t.id}'))" aria-label="Listen">${SVG_SPEAKER}</button>
+            ${renderListenHub({ listening: session.buildVeiled, onClick: "playClip(quizAudioKey('" + t.id + "'))", pulse: !session.buildVeiled })}
             <div class="builder-slots">
               ${session.buildTargetSegs.map((seg, i) => {
                 const filled = i < session.buildChosen.length;
                 return `<span class="morph-letter tajweed-${seg.c}" style="min-width:66px;text-align:center;opacity:${filled ? 1 : 0.2}">${filled ? seg.t : '•'}</span>`;
               }).join('')}
             </div>
-            <div class="builder-tray">
+            <div class="builder-tray ${session.buildVeiled ? 'is-veiled' : ''}">
               ${session.buildScrambled.map(seg => {
                 const used = session.buildChosen.includes(seg.idx);
                 return `<button class="builder-piece tajweed-${seg.c} ${used ? 'used' : ''}" onclick="pickBuildPiece(${seg.idx})">${seg.t}</button>`;
@@ -1973,7 +2887,6 @@
           html += `
             <img src="${ART.lantern}" alt="Lantern" class="art-blend" style="width:185px;height:185px" />
             <div style="font-size:44px;color:#dfa81b;letter-spacing:8px">★★★</div>
-            <div style="font-size:18px;font-weight:900;color:#0b3b24">100% Island Mastered!</div>
             <button class="dock-btn dock-listen pulse-cta" style="width:88px;height:88px;font-size:38px" onclick="exitSession()">✓</button>`;
         }
 
@@ -1994,6 +2907,8 @@
           });
         });
         trickyPairs.sort((a, b) => b.count - a.count);
+        const tel = state.telemetry || { impulsiveTaps: 0, totalTaps: 0, repairsCompleted: 0, sortsCompleted: 0 };
+        const impulsePct = tel.totalTaps > 0 ? Math.round((tel.impulsiveTaps / tel.totalTaps) * 100) : 0;
 
         html = `
         <div class="app-shell">
@@ -2008,7 +2923,7 @@
             <div class="verifier-card">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
                 <div>
-                  <div style="font-size:11px;font-weight:900;color:#115a38;text-transform:uppercase">Gemini 3.8 Lesson Verifier &amp; Khalid’s Adaptive Mastery</div>
+                  <div style="font-size:11px;font-weight:900;color:#115a38;text-transform:uppercase">Baba’s Adaptive Mastery Console &amp; Audio Verifier</div>
                   <h2 style="margin:2px 0 0;font-size:19px;font-weight:900">Chapter ${ch.id}: ${ch.enTitle}</h2>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -2017,16 +2932,54 @@
                 </div>
               </div>
 
+              <div class="telemetry-strip">
+                <div class="telemetry-stat">
+                  <span style="font-size:11px;font-weight:800;color:#53645b">👂 Fast-Taps Gently Paced</span>
+                  <strong style="font-size:17px;color:#0b3b24">${tel.impulsiveTaps} <span style="font-size:11.5px;color:#7c8c83">(${impulsePct}% of taps)</span></strong>
+                </div>
+                <div class="telemetry-stat">
+                  <span style="font-size:11px;font-weight:800;color:#53645b">👀 In-Place Repairs Done</span>
+                  <strong style="font-size:17px;color:#0b3b24">${tel.repairsCompleted}</strong>
+                </div>
+                <div class="telemetry-stat">
+                  <span style="font-size:11px;font-weight:800;color:#53645b">🎯 Dot-Home Sorts Done</span>
+                  <strong style="font-size:17px;color:#0b3b24">${tel.sortsCompleted}</strong>
+                </div>
+                <div class="telemetry-stat">
+                  <span style="font-size:11px;font-weight:800;color:#53645b">🖋️ Ch ${ch.id} Pure-Ink Mastery</span>
+                  <strong style="font-size:17px;color:#146c43">${masteredCount} / ${tiles.length}</strong>
+                </div>
+              </div>
+
               ${trickyPairs.length ? `
-                <div style="background:#fdf3f2;border:1.5px solid #f2c6c2;border-radius:14px;padding:10px 13px;display:flex;flex-direction:column;gap:6px">
-                  <div style="font-size:12px;font-weight:900;color:#a93226">⚠️ Khalid’s Tricky Pairs in Chapter ${ch.id} (auto-rehearsed until 4× clean)</div>
-                  <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <div style="background:#fdf3f2;border:1.5px solid #f2c6c2;border-radius:14px;padding:10px 13px;display:flex;flex-direction:column;gap:8px">
+                  <div style="font-size:12px;font-weight:900;color:#a93226">⚠️ Khalid’s Tricky Pairs in Chapter ${ch.id} (auto-injected into 4-card pure-ink quizzes)</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:7px">
                     ${trickyPairs.slice(0, 6).map(p => `
-                      <button class="badge-conf" style="border:1px solid #ebb2ac;cursor:pointer;padding:4px 10px" onclick="playClip('${p.tile.id}')">
-                        ▶ <span class="arabic-display" style="font-size:16px">${p.tile.ar}</span> ↔ <span class="arabic-display" style="font-size:16px">${p.wrong?.ar || '?'}</span> (${p.count}×)
-                      </button>`).join('')}
+                      <div style="display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #ebb2ac;border-radius:999px;padding:3px 6px 3px 10px">
+                        <button style="border:none;background:transparent;cursor:pointer;font-weight:800;color:#a93226;display:inline-flex;align-items:center;gap:4px" onclick="playClip('${p.tile.id}')">
+                          ▶ <span class="arabic-display" style="font-size:16px">${p.tile.ar}</span> ↔ <span class="arabic-display" style="font-size:16px">${p.wrong?.ar || '?'}</span> (${p.count}×)
+                        </button>
+                        ${p.wrong ? `<button class="btn-primary" style="height:26px;padding:0 9px;font-size:11px;border-radius:999px;box-shadow:none" onclick="launchDirectSorter(${ch.id}, ['${p.tile.id}','${p.wrong.id}'])">🎯 Sort</button>` : ''}
+                      </div>`).join('')}
                   </div>
                 </div>` : ''}
+
+              <div style="background:#f5f9f6;border:1.5px solid var(--sage-border);border-radius:14px;padding:10px 13px;display:flex;flex-direction:column;gap:8px">
+                <div style="font-size:12px;font-weight:900;color:#0b3b24">🎯 Baba’s Quick Launch (Targeted Sorter or Fast-Check per Island)</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  ${ch.islands.map(isl => {
+                    const unl = getUnlockedCount(isl.id, isl.tiles);
+                    const canSortIsl = !isl.tiles.some(t => isVerseTile(t)) && isl.tiles.length >= 2;
+                    return `<div style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--warm-border);border-radius:12px;padding:5px 8px">
+                      <span class="arabic-display" style="font-size:18px;font-weight:700">${isl.badge}</span>
+                      <span style="font-size:11px;color:#53645b;font-weight:800">(${unl}/${isl.tiles.length})</span>
+                      ${canSortIsl ? `<button class="btn-sec" style="height:28px;padding:0 8px;font-size:11px" onclick="launchIsland(${ch.id},'${isl.id}','sorter')">🎯 Sort</button>` : ''}
+                      <button class="btn-sec" style="height:28px;padding:0 8px;font-size:11px" onclick="launchIsland(${ch.id},'${isl.id}','placement')">⚡ Fast-Check</button>
+                    </div>`;
+                  }).join('')}
+                </div>
+              </div>
 
               <div style="display:flex;flex-wrap:wrap;gap:5px">
                 ${CHAPTERS.map(c => {
@@ -2036,7 +2989,7 @@
               </div>
 
               <div class="whisper" style="display:flex;flex-direction:column;gap:8px">
-                <div><strong>All 299 clips are pre-recorded with Google Gemini 3.8 TTS</strong> and loaded cleanly offline. Each row below shows both the AI audio verification and <strong>Khalid’s live MobyMax mastery % &amp; exact confusion pairs</strong>.</div>
+                <div><strong>All 299 clips are pre-recorded with Google Gemini 3.8 TTS</strong> and loaded offline. Final mastery requires <strong>2 consecutive pure black ink hits</strong> against Khalid’s actual confused rivals.</div>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                   <input id="rerecord-key-inp" type="password" class="field" style="flex:1;min-width:210px;height:36px" placeholder="Optional: Gemini API key (only needed for live Re-record)" value="${state.rerecordKey || ''}" onchange="updateRerecordKey(this.value)" />
                   <button class="btn-primary" style="height:36px;font-size:12px" onclick="playNextUnverified(${ch.id})">▶ Play Next Unverified</button>
@@ -2061,7 +3014,7 @@
                     <div class="v-row ${isVer ? 'is-verified' : ''}">
                       <div style="text-align:center">
                         <div class="arabic-display" style="font-size:${t.ar.length > 10 ? 21 : 33}px;font-weight:700;line-height:1.4">${t.ar}</div>
-                        <div style="font-size:10.5px;font-weight:800;color:${pct >= 100 ? '#115a38' : '#7c8c83'}">${pct}% Mastered</div>
+                        <div style="font-size:10.5px;font-weight:800;color:${pct >= 100 ? '#115a38' : '#7c8c83'}">${pct}% · ${m.cleanFinalHits}/2 Pure</div>
                       </div>
 
                       <div style="display:flex;flex-direction:column;gap:5px">
@@ -2164,7 +3117,7 @@
             <div style="text-align:center;padding:14px;display:flex;flex-direction:column;align-items:center;gap:12px">
               <div style="font-size:44px">✨</div>
               <h2 style="margin:0;font-size:21px;font-weight:900;color:#0b3b24">Adaptive Star Power-Up Unlocked!</h2>
-              <p style="margin:0;color:#53645b;font-size:14px;max-width:420px">Those <strong>${modal.boosterN} tricky cards</strong> were reset to 0% Mastery and placed in a glowing <strong>Star Power-Up</strong> island until Khalid proves them 4× cleanly!</p>
+              <p style="margin:0;color:#53645b;font-size:14px;max-width:420px">Those <strong>${modal.boosterN} tricky cards</strong> were placed in a glowing <strong>Star Power-Up</strong> island until Khalid proves them cleanly in pure ink!</p>
               <button class="btn-primary" style="background:#c48f0c;box-shadow:0 4px 0 #8f6504" onclick="closeModal()">Hand Back to Khalid</button>
             </div>`;
         }
@@ -2181,13 +3134,24 @@
       const isl = getChapter(chId).islands.find(i => i.id === islId);
       if (isl) startAdaptiveSession(chId, islId, isl.tiles, false, forceMode);
     };
+    window.launchDirectSorter = (chId, tileIds) => {
+      playChime('tap');
+      const baseTiles = (tileIds || []).map(id => TILES_BY_ID[id]).filter(Boolean);
+      if (baseTiles.length < 2) return;
+      // If both share a confusable Arabic family (e.g., ج & خ), include the full 3-letter family (ج ح خ) in canonical order!
+      const ch = getChapter(chId);
+      const allCh = ch.islands.flatMap(i => i.tiles);
+      const fam = allCh.filter(t => baseTiles.some(b => areSameVisualFamily(t, b)));
+      const useTiles = fam.length >= 2 && fam.length <= 3 ? fam : baseTiles.slice(0, 3);
+      startAdaptiveSession(chId, chId + '_sort', useTiles, false, 'sorter');
+    };
     window.launchBooster = chId => {
       playChime('star');
       const ids = state.boosters[chId] || [];
       const tiles = ids.map(id => TILES_BY_ID[id]).filter(Boolean);
       if (tiles.length) startAdaptiveSession(chId, chId + '_booster', tiles, true, 'lesson');
     };
-    window.exitSession = () => { stopSpeech(); bookRowSeq++; if (session) session.teachSeq++; playChime('tap'); session = null; screen = 'map'; render(); };
+    window.exitSession = () => { clearSessionTimers(); bookRowSeq++; playChime('tap'); session = null; screen = 'map'; render(); };
     window.resumeAfterPause = () => { playChime('tap'); pickNextAdaptiveStep(); };
     window.setTeachMode = m => { playChime('tap'); session.mode = m; render(); playTeachCard(false); };
     window.setReadRowMode = m => { playChime('tap'); session.readMode = m; render(); };
@@ -2196,20 +3160,17 @@
     window.toggleLineView = () => { playChime('tap'); session.lineView = !session.lineView; render(); };
     window.togglePureInk = () => { playChime('tap'); state.pureInk = !state.pureInk; saveState(); render(); };
     window.playTeachCard = playTeachCard;
+    window.tapTeachTwin = tapTeachTwin;
     window.finishTeachCard = finishTeachCard;
-    window.prevTeachCard = prevTeachCard;
-    window.jumpTeachCard = idx => { playChime('tap'); launchLessonStep(idx, false); };
     window.launchReadRow = launchReadRow;
     window.tapReadRowTile = tapReadRowTile;
-    window.startQuickPlacementFromLesson = startQuickPlacementFromLesson;
-    window.reopenFullLesson = reopenFullLesson;
-    window.jumpToMasteryStage = jumpToMasteryStage;
     window.openChapterBook = openChapterBook;
     window.tapBookTile = tapBookTile;
     window.playBookIslandRow = playBookIslandRow;
-    window.handleAdaptiveQuizTap = handleAdaptiveQuizTap;
-    window.handleContrastCardTap = handleContrastCardTap;
-    window.replayContrastTarget = replayContrastTarget;
+    window.handleQuizCardTap = handleQuizCardTap;
+    window.replayQuizPrompt = replayQuizPrompt;
+    window.tapSortHome = tapSortHome;
+    window.replaySortToken = replaySortToken;
     window.pickBuildPiece = pickBuildPiece;
     window.playClip = playClip;
     window.quizAudioKey = quizAudioKey;
@@ -2243,7 +3204,7 @@
       modal = { type: 'checkpoint', chId, tiles: picked, marks, stage: 'eval', baba: false, son: false, unlocked: false, nextId: null, boosterN: 0 };
       render();
     };
-    window.backToKhalid = () => { stopSpeech(); bookRowSeq++; screen = 'map'; render(); };
+    window.backToKhalid = () => { clearSessionTimers(); bookRowSeq++; screen = 'map'; render(); };
     window.setVerifierChapter = id => { stopSpeech(); state.verifierChapterId = id; saveState(); render(); };
     window.unlockAndOpenChapter = id => { state.unlocked[id] = true; state.activeChapterId = id; saveState(); screen = 'map'; render(); };
     window.updateRerecordKey = val => { state.rerecordKey = val.trim(); saveState(); };
@@ -2277,7 +3238,8 @@
       } else {
         flagged.forEach(id => {
           const m = getMastery(id);
-          m.hits = 0; m.targetHits = 4; m.mistakes++; m.placedDone = true;
+          m.score = 0; m.cleanFinalHits = 0; m.stage = 0; m.cooldown = 0; m.mistakes++; m.placedDone = true;
+          syncMasteryHits(m);
         });
         state.boosters[modal.chId] = flagged;
         saveState();
