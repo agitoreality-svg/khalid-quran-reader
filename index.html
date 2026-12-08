@@ -540,9 +540,9 @@
       justify-content: center; align-items: center; gap: 10px; width: 100%; padding: 8px 4px;
     }
     .decode-slot {
-      min-width: 78px; min-height: 86px; padding: 8px 18px 14px; border-radius: 20px;
+      min-width: 82px; min-height: 96px; padding: 2px 18px 26px; border-radius: 20px;
       border: 2.5px solid #d7cbb0; background: #fffdf8; color: #18221e;
-      font-family: var(--font-arabic); font-size: clamp(38px, 8.5vw, 54px); line-height: 1.3;
+      font-family: var(--font-arabic); font-size: clamp(36px, 8vw, 50px); line-height: 1.25;
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease, border-color 0.2s ease;
     }
@@ -563,9 +563,9 @@
       font-family: var(--font-ui); font-size: 22px; font-weight: 900; padding: 8px 16px; cursor: default; opacity: 0.65;
     }
     .decode-blend-preview {
-      padding: 8px 26px 16px; border-radius: 22px; background: #ffffff;
+      padding: 2px 28px 28px; border-radius: 22px; background: #ffffff;
       border: 2.5px solid #26352e; box-shadow: 0 5px 16px rgba(15, 42, 29, 0.08);
-      font-family: var(--font-arabic); font-size: clamp(46px, 11vw, 72px); line-height: 1.35; color: #18221e;
+      font-family: var(--font-arabic); font-size: clamp(44px, 10vw, 66px); line-height: 1.3; color: #18221e;
     }
     .moon-sun-pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
@@ -596,9 +596,9 @@
       padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
     }
     .waqf-sign-badge {
-      min-width: 52px; height: 42px; padding: 0 12px; border-radius: 12px;
+      min-width: 62px; height: 50px; padding: 0 14px 12px; border-radius: 14px;
       display: inline-flex; align-items: center; justify-content: center;
-      font-family: var(--font-arabic); font-size: 24px; font-weight: 400; color: #fff;
+      font-family: var(--font-arabic); font-size: 23px; line-height: 1; font-weight: 400; color: #fff;
     }
     .ijazah-banner {
       border: 2.5px solid #d5ad43; border-radius: 24px; padding: 16px 18px;
@@ -1260,7 +1260,7 @@
     }
 
     const MUSHAF_GRADUATION_PASSAGES = [
-      { id: 'grad_baqarah', ref: 'Surah Al-Baqarah (2:2–3)', ar: 'ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَ ۛ فِيهِ ۛ هُدًى لِّلۡمُتَّقِينَ ۝ ٱلَّذِينَ يُؤۡمِنُونَ بِٱلۡغَيۡبِ', tip: 'Watch: Moon ٱلۡكِتَٰبُ, Hug-Stop ۛ فِيهِ ۛ (stop on ONE, not both), Idgham without Ghunnah هُدًى لِّلۡ, and Waw-seat Hamzah يُؤۡمِنُونَ!' },
+      { id: 'grad_baqarah', ref: 'Surah Al-Baqarah (2:2–3)', ar: 'ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَ ۛ فِيهِ ۛ هُدًى لِّلۡمُتَّقِينَ ۝ ٱلَّذِينَ يُؤۡمِنُونَ بِٱلۡغَيۡبِ', tip: 'Watch: Moon (ٱلۡكِتَٰبُ), Hug-Stop (stop on ONE of the 3-dot pairs, not both), Idgham (هُدًى لِّلۡ), and Waw-seat Hamzah (يُؤۡمِنُونَ).' },
       { id: 'grad_kahf',    ref: 'Surah Al-Kahf (18:1)',     ar: 'ٱلۡحَمۡدُ لِلَّهِ ٱلَّذِىٓ أَنزَلَ عَلَىٰ عَبۡدِهِ ٱلۡكِتَٰبَ وَلَمۡ يَجۡعَل لَّهُۥ عِوَجَا ۜ', tip: 'Watch: 4-beat Madd ٱلَّذِىٓ, Ikhfa أَنزَلَ, Qalqalah يَجۡعَل, Silah لَّهُۥ, and tiny Saktah ۜ breath pause.' },
       { id: 'grad_yaseen',  ref: 'Surah Ya-Seen (36:1–4)',   ar: 'يسٓ ۝ وَٱلۡقُرۡءَانِ ٱلۡحَكِيمِ ۝ إِنَّكَ لَمِنَ ٱلۡمُرۡسَلِينَ ۝ عَلَىٰ صِرَٰطٍ مُّسۡتَقِيمٍ', tip: 'Watch: 6-beat يسٓ, Moon ٱلۡقُرۡءَانِ & ٱلۡحَكِيمِ, 2-beat Ghunnah إِنَّكَ, and Idgham صِرَٰطٍ مُّسۡتَقِيمٍ.' },
       { id: 'grad_rahman',  ref: 'Surah Ar-Rahman (55:1–4)', ar: 'ٱلرَّحۡمَٰنُ ۝ عَلَّمَ ٱلۡقُرۡءَانَ ۝ خَلَقَ ٱلۡإِنسَٰنَ ۝ عَلَّمَهُ ٱلۡبَيَانَ', tip: 'Watch: Sun ٱلرَّحۡمَٰنُ vs Moon ٱلۡقُرۡءَانَ, Ikhfa ٱلۡإِنسَٰنَ, and clean Waqf stops.' },
@@ -3970,7 +3970,7 @@
         const isLockedTile = idx >= unlockedN, pct = isLockedTile ? 0 : getMasteryPct(t.id), offset = C - (pct / 100) * C;
         const complete = !isLockedTile && isTileMastered(t.id), isActive = !isLockedTile && session.activeTile?.id === t.id;
         const m = getMastery(t.id), inReh = !isLockedTile && !complete && m.mistakes > 0 && m.score < 0.50;
-        const stroke = complete ? '#dfa81b' : inReh ? '#d97706' : '#1d8754', lbl = ringLabelForTile(t);
+        const stroke = complete ? '#dfa81b' : inReh ? '#d97706' : '#1d8754', lbl = (isActive && session.stepType === 'decode') ? { text: '👁️', sz: 18 } : ringLabelForTile(t);
         return '<div class="mastery-ring-item ' + (isActive ? 'is-active ' : '') + (inReh ? 'is-rehearsal ' : '') + (isLockedTile ? 'is-locked-tile ' : '') + (session.justUnlockedId === t.id ? 'is-just-unlocked ' : '') + (complete ? 'is-complete' : '') + '">' +
           '<svg class="mastery-ring-svg" width="50" height="50" viewBox="0 0 50 50">' +
           '<circle cx="25" cy="25" r="' + R + '" fill="none" stroke="#e9e0ce" stroke-width="4.2"/>' +
@@ -4918,7 +4918,7 @@
               <div class="guide-item-card"><span class="waqf-sign-badge" style="background:#b4690e">قلى</span><strong>Better to Stop</strong><span style="font-size:11px;color:#52635b">Pausing is preferred; continuing is okay.</span></div>
               <div class="guide-item-card"><span class="waqf-sign-badge" style="background:#0e7490">صلى</span><strong>Better to Continue</strong><span style="font-size:11px;color:#52635b">Flowing on is preferred; pausing is okay.</span></div>
               <div class="guide-item-card"><span class="waqf-sign-badge" style="background:#164e7a">ج</span><strong>Your Choice (Ja'iz)</strong><span style="font-size:11px;color:#52635b">Stopping and continuing are equally good.</span></div>
-              <div class="guide-item-card"><span class="waqf-sign-badge" style="background:#9a6e06">ۛ ۛ</span><strong>Hug-Stop Pair</strong><span style="font-size:11px;color:#52635b">Stop at ONE of the two dots (e.g. لَا رَيۡبَ ۛ فِيهِ ۛ), never both!</span></div>
+              <div class="guide-item-card"><span class="waqf-sign-badge" style="background:#9a6e06;font-family:var(--font-ui);font-size:21px;padding-bottom:0;letter-spacing:3px">∴ ∴</span><strong>Hug-Stop Pair (ۛ ۛ)</strong><span style="font-size:11px;color:#52635b">Stop at ONE of the two dots (e.g. لَا رَيۡبَ ۛ فِيهِ ۛ), never both!</span></div>
             </div>` : `
             <div class="guide-cards-grid">
               <div class="guide-item-card" style="border-color:#146c43"><div class="moon-sun-pill">🌙 Moon ٱلۡ</div><div class="arabic-display" style="font-size:36px">ٱلۡحَمۡدُ</div><span style="font-size:11.5px;color:#36473f">Sukoon on Laam = <strong>Pronounce "Al-"</strong>!</span><button class="btn-sec" style="min-height:30px;font-size:11px" onclick="playClip('c14_hamd')">🔊 Hear</button></div>
