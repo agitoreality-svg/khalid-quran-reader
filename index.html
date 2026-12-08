@@ -378,11 +378,20 @@
     .tajweed-ink { color: var(--tajweed-ink); }
     .tajweed-heavy_blue { color: var(--tajweed-heavy_blue); }
     .tajweed-qalqalah_teal { color: var(--tajweed-qalqalah_teal); }
+    .tajweed-leen_gold { color: #b4690e; }
+    .mushaf-basmalah {
+      width: 100%; text-align: center; padding: 10px 14px 14px; border-radius: 16px;
+      background: linear-gradient(180deg, #fffdf6 0%, #fbf3dc 100%);
+      border: 1.5px dashed #dfc785; cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .mushaf-basmalah:hover { box-shadow: 0 4px 12px rgba(154, 110, 6, 0.14); }
+    .mushaf-basmalah:active { transform: scale(0.99); }
     .tajweed-madd_red { color: var(--tajweed-madd_red); }
     .tajweed-ghunnah_green { color: var(--tajweed-ghunnah_green); }
     .tajweed-silent_gray { color: var(--tajweed-silent_gray); }
     .pure-ink .tajweed-heavy_blue, .pure-ink .tajweed-qalqalah_teal, .pure-ink .tajweed-madd_red,
-    .pure-ink .tajweed-ghunnah_green, .pure-ink .tajweed-silent_gray { color: var(--tajweed-ink) !important; }
+    .pure-ink .tajweed-ghunnah_green, .pure-ink .tajweed-silent_gray, .pure-ink .tajweed-leen_gold { color: var(--tajweed-ink) !important; }
 
     .glyph-seg { display: inline; padding: 0; margin: 0; transition: text-shadow 0.16s ease, color 0.16s ease; }
     .glyph-seg.is-hi { text-shadow: 0 0 18px rgba(223, 168, 27, 0.65); }
@@ -802,50 +811,250 @@
       c4_su:   { src: 'c6_suhufan', startMs: 165,  endMs: 390 },
       c4_li:   { src: 'c6_khuliqa', startMs: 1200, endMs: 1560 },
       c4_ku:   { src: 'c6_kufuwan', startMs: 0,    endMs: 310 },
-      c4_fu:   { src: 'c6_kufuwan', startMs: 1120, endMs: 1500 }
+      c4_fu:   { src: 'c6_kufuwan', startMs: 1120, endMs: 1500 },
+      c4_ya:   { src: 'c9_yatiman', startMs: 20,   endMs: 300 },
+      c4_qu:   { src: 'c6_qutila',  startMs: 0,    endMs: 1640 },
+      c4_qu__darj: { src: 'c6_qutila', startMs: 1360, endMs: 1660 }
     };
 
     (function expandCurriculumAndRefineTajweed() {
-      // 1. Add 2 studio-voiced islands to Ch 4 so children master throat/tongue/heavy vowels BEFORE Ch 6 & Al-Fatihah!
+      // 1. Add 2 studio-voiced islands to Ch 4 (with verified silence-bounded يَ & قُ)
       const ch4 = CHAPTERS.find(c => c.id === 4);
       if (ch4 && !ch4.islands.some(i => i.id === 'c4_6')) {
         ch4.islands.push(
           {
-            id: 'c4_6', badge: 'ذَ ظَ عَ فَ', title: 'Throat & Tongue-Tip Vowels',
+            id: 'c4_6', badge: 'ذَ ظَ عَ فَ يَ', title: 'Throat, Tongue & Yaa Vowels',
             tiles: [
               { id: 'c4_dha',  ar: 'ذَ', tr: 'Dha (tongue-tip)', c: 'ink',        d: ['c4_da', 'c4_tha', 'c4_dhah'], cue: 'tongue', sc: 'beat1', beats: 1, tts: 'ذَ', darj: 'ذَ' },
               { id: 'c4_dhah', ar: 'ظَ', tr: 'Dha (heavy)',      c: 'heavy_blue', d: ['c4_dha', 'c4_tah', 'c4_sa'],  cue: 'heavy',  sc: 'beat1', beats: 1, tts: 'ظَ', darj: 'ظَ' },
               { id: 'c4_aa',   ar: 'عَ', tr: 'Aa (deep throat)', c: 'ink',        d: ['c4_a', 'c4_ha', 'c4_kha'],    cue: 'throat', sc: 'beat1', beats: 1, tts: 'عَ', darj: 'عَ' },
-              { id: 'c4_fa',   ar: 'فَ', tr: 'Fa (light)',       c: 'ink',        d: ['c4_qa', 'c4_ba', 'c4_wa'],    cue: 'lips',   sc: 'beat1', beats: 1, tts: 'فَ', darj: 'فَ' }
+              { id: 'c4_fa',   ar: 'فَ', tr: 'Fa (light)',       c: 'ink',        d: ['c4_qa', 'c4_ba', 'c4_wa'],    cue: 'lips',   sc: 'beat1', beats: 1, tts: 'فَ', darj: 'فَ' },
+              { id: 'c4_ya',   ar: 'يَ', tr: 'Ya (front glide)', c: 'ink',        d: ['c4_ba', 'c4_ta', 'c4_na'],    cue: '',       sc: 'beat1', beats: 1, tts: 'يَ', darj: 'يَ' }
             ]
           },
           {
-            id: 'c4_7', badge: 'حُ خُ صُ لِ كُ فُ', title: 'Damma & Kasra Mastery Bridge',
+            id: 'c4_7', badge: 'حُ خُ صُ لِ كُ فُ قُ', title: 'Damma & Kasra Mastery Bridge',
             tiles: [
               { id: 'c4_hu',  ar: 'حُ', tr: 'Hu (clean throat)', c: 'ink',        d: ['c4_khu', 'c4_ha', 'c4_hi'],  cue: 'throat', sc: 'beat1', beats: 1, tts: 'حُ', darj: 'حُ' },
               { id: 'c4_khu', ar: 'خُ', tr: 'Khu (heavy)',       c: 'heavy_blue', d: ['c4_hu', 'c4_kha', 'c4_khi'], cue: 'heavy',  sc: 'beat1', beats: 1, tts: 'خُ', darj: 'خُ' },
               { id: 'c4_su',  ar: 'صُ', tr: 'Su (heavy)',        c: 'heavy_blue', d: ['c4_sa', 'c4_khu', 'c4_ku'],  cue: 'heavy',  sc: 'beat1', beats: 1, tts: 'صُ', darj: 'صُ' },
               { id: 'c4_li',  ar: 'لِ', tr: 'Li (smile)',        c: 'ink',        d: ['c4_la', 'c4_ni', 'c4_mi'],   cue: '',       sc: 'beat1', beats: 1, tts: 'لِ', darj: 'لِ' },
-              { id: 'c4_ku',  ar: 'كُ', tr: 'Ku (light)',        c: 'ink',        d: ['c4_ka', 'c4_qa', 'c4_fu'],   cue: '',       sc: 'beat1', beats: 1, tts: 'كُ', darj: 'كُ' },
-              { id: 'c4_fu',  ar: 'فُ', tr: 'Fu (lips round)',   c: 'ink',        d: ['c4_fa', 'c4_ku', 'c4_bu'],   cue: 'lips',   sc: 'beat1', beats: 1, tts: 'فُ', darj: 'فُ' }
+              { id: 'c4_ku',  ar: 'كُ', tr: 'Ku (light)',        c: 'ink',        d: ['c4_ka', 'c4_qu', 'c4_fu'],   cue: '',       sc: 'beat1', beats: 1, tts: 'كُ', darj: 'كُ' },
+              { id: 'c4_fu',  ar: 'فُ', tr: 'Fu (lips round)',   c: 'ink',        d: ['c4_fa', 'c4_ku', 'c4_bu'],   cue: 'lips',   sc: 'beat1', beats: 1, tts: 'فُ', darj: 'فُ' },
+              { id: 'c4_qu',  ar: 'قُ', tr: 'Qu (heavy deep)',   c: 'heavy_blue', d: ['c4_ku', 'c4_qa', 'c4_fu'],   cue: 'heavy',  sc: 'beat1', beats: 1, tts: 'قَافْ ضَمَّة قُ', darj: 'قُ' }
             ]
           }
         );
       }
 
-      // 2. Tajweed Accuracy Refinements across Ch 2, Ch 10, Ch 12, Ch 19–20
+      // 2. Split Ch 20 c20_2 (Al-Kawthar + Al-Asr) into 5 clean 1-Surah islands (zero tileId changes -> 100% progress preserved!)
+      const ch20 = CHAPTERS.find(c => c.id === 20);
+      if (ch20 && ch20.islands.length === 4) {
+        const iIkh = ch20.islands[0];
+        const iMix = ch20.islands[1];
+        const iFal = ch20.islands[2];
+        const iNas = ch20.islands[3];
+        const kawTiles = iMix.tiles.filter(t => t.id.startsWith('c20_kw'));
+        const asrTiles = iMix.tiles.filter(t => t.id.startsWith('c20_as'));
+        ch20.islands = [
+          iIkh,
+          { id: 'c20_2', badge: 'سُورَةُ الْكَوْثَرِ', title: 'Surah Al-Kawthar (Full)', tiles: kawTiles },
+          { id: 'c20_3', badge: 'سُورَةُ الْعَصْرِ',   title: 'Surah Al-Asr (Full)',     tiles: asrTiles },
+          { id: 'c20_4', badge: iFal.badge,            title: iFal.title,                tiles: iFal.tiles },
+          { id: 'c20_5', badge: iNas.badge,            title: iNas.title,                tiles: iNas.tiles }
+        ];
+      }
+
+      // 3. Tajweed & Orthography Refinements across Ch 1, 2, 5, 8, 10, 12, 17, 19–20
       const ch2 = CHAPTERS.find(c => c.id === 2);
       if (ch2) ch2.islands.forEach(isl => isl.tiles.forEach(t => (t.segs || []).forEach(s => { if (s.c === 'madd_red') s.c = 'ink'; })));
       const byId = {};
       CHAPTERS.forEach(ch => ch.islands.forEach(isl => isl.tiles.forEach(t => { byId[t.id] = t; })));
-      ['c10_ab', 'c10_aj', 'c10_ad'].forEach(id => { if (byId[id]?.segs?.[1]) byId[id].segs[1].c = 'qalqalah_teal'; });
+
+      if (byId['c1_raa']) byId['c1_raa'].c = 'ink';
+      if (byId['c5_tmr']) {
+        byId['c5_tmr'].ar = 'ـةً';
+        byId['c5_tmr'].segs = [{ t: 'ـةً', c: 'ghunnah_green' }];
+      }
+      ['c8_khawfin', 'c8_baytin', 'c8_quraysh', 'c8_yawmi'].forEach(id => {
+        const t = byId[id];
+        if (!t) return;
+        t.sc = 'leen'; t.beats = 1;
+        (t.segs || []).forEach(s => { if (s.c === 'madd_red') s.c = 'leen_gold'; });
+      });
+      ['c10_ab', 'c10_aj', 'c10_ad', 'c10_ath', 'c10_aq'].forEach(id => {
+        if (byId[id]?.segs?.[1]) byId[id].segs[1].c = 'qalqalah_teal';
+      });
+      const ch10 = CHAPTERS.find(c => c.id === 10);
+      if (ch10?.rubric?.[1]) ch10.rubric[1] = 'Gives teal Qalqalah letters (ق ط ب ج د) a crisp natural echo bounce.';
       if (byId['c10_an']?.segs?.[1]) byId['c10_an'].segs[1].c = 'ink';
       if (byId['c12_abba']?.segs?.[1]) byId['c12_abba'].segs[1].c = 'ink';
+      if (byId['c17_ikh']?.segs?.[3]) byId['c17_ikh'].segs[3].c = 'ink';
+
+      // Dar Al-Ma'rifah Letter-Exact Sub-Word Tajweed Segments (Ch 19–20)
+      const subWordSegs = {
+        c19_f1: {
+          'ٱللَّهِ':      [['ٱ','silent_gray'],['للَّهِ','ink']],
+          'ٱلرَّحۡمَٰنِ': [['ٱل','silent_gray'],['رَّ','heavy_blue'],['حۡ','ink'],['مَٰ','madd_red'],['نِ','ink']],
+          'ٱلرَّحِيمِ':   [['ٱل','silent_gray'],['رَّ','heavy_blue'],['حِي','madd_red'],['مِ','ink']]
+        },
+        c19_f2: {
+          'رَبِّ':         [['رَ','heavy_blue'],['بِّ','ink']],
+          'ٱلۡعَٰلَمِينَ': [['ٱ','silent_gray'],['لۡ','ink'],['عَٰ','madd_red'],['لَ','ink'],['مِي','madd_red'],['نَ','ink']]
+        },
+        c19_f3: {
+          'ٱلرَّحۡمَٰنِ': [['ٱل','silent_gray'],['رَّ','heavy_blue'],['حۡ','ink'],['مَٰ','madd_red'],['نِ','ink']],
+          'ٱلرَّحِيمِ':   [['ٱل','silent_gray'],['رَّ','heavy_blue'],['حِي','madd_red'],['مِ','ink']]
+        },
+        c19_f4: {
+          'مَٰلِكِ':   [['مَٰ','madd_red'],['لِكِ','ink']],
+          'ٱلدِّينِ':  [['ٱل','silent_gray'],['دِّي','madd_red'],['نِ','ink']]
+        },
+        c19_f5: {
+          'إِيَّاكَ':    [['إِيَّا','madd_red'],['كَ','ink']],
+          'وَإِيَّاكَ':  [['وَإِيَّا','madd_red'],['كَ','ink']],
+          'نَسۡتَعِينُ': [['نَسۡتَ','ink'],['عِي','madd_red'],['نُ','ink']]
+        },
+        c19_f6: {
+          'ٱهۡدِنَا':      [['ٱهۡدِ','ink'],['نَا','madd_red']],
+          'ٱلصِّرَٰطَ':    [['ٱل','silent_gray'],['صِّ','heavy_blue'],['رَٰ','madd_red'],['طَ','heavy_blue']],
+          'ٱلۡمُسۡتَقِيمَ':[['ٱ','silent_gray'],['لۡمُسۡتَ','ink'],['قِ','heavy_blue'],['ي','madd_red'],['مَ','ink']]
+        },
+        c19_f7: {
+          'صِرَٰطَ':      [['صِ','heavy_blue'],['رَٰ','madd_red'],['طَ','heavy_blue']],
+          'ٱلَّذِينَ':    [['ٱ','silent_gray'],['لَّذِي','madd_red'],['نَ','ink']],
+          'غَيۡرِ':       [['غَ','heavy_blue'],['يۡرِ','ink']],
+          'ٱلۡمَغۡضُوبِ': [['ٱ','silent_gray'],['لۡمَ','ink'],['غۡضُ','heavy_blue'],['و','madd_red'],['بِ','ink']],
+          'وَلَا':        [['وَلَ','ink'],['ا','madd_red']],
+          'ٱلضَّآلِّينَ': [['ٱل','silent_gray'],['ضَّآ','madd_red'],['لِّي','madd_red'],['نَ','ink']]
+        },
+        c20_ik1: {
+          'قُلۡ':    [['قُ','heavy_blue'],['لۡ','ink']],
+          'ٱللَّهُ': [['ٱ','silent_gray'],['للَّ','heavy_blue'],['هُ','ink']],
+          'أَحَدٌ':  [['أَحَ','ink'],['دٌ','qalqalah_teal']]
+        },
+        c20_ik2: {
+          'ٱللَّهُ':   [['ٱ','ink'],['للَّ','heavy_blue'],['هُ','ink']],
+          'ٱلصَّمَدُ': [['ٱل','silent_gray'],['صَّ','heavy_blue'],['مَ','ink'],['دُ','qalqalah_teal']]
+        },
+        c20_ik3: {
+          'يَلِدۡ':  [['يَلِ','ink'],['دۡ','qalqalah_teal']],
+          'يُولَدۡ': [['يُو','madd_red'],['لَ','ink'],['دۡ','qalqalah_teal']]
+        },
+        c20_ik4: {
+          'يَكُن':  [['يَكُ','ink'],['ن','silent_gray']],
+          'لَّهُۥ': [['لَّهُ','ink'],['ۥ','madd_red']],
+          'أَحَدٌ': [['أَحَ','ink'],['دٌ','qalqalah_teal']]
+        },
+        c20_kw1: {
+          'إِنَّآ':       [['إِ','ink'],['نَّ','ghunnah_green'],['آ','madd_red']],
+          'أَعۡطَيۡنَٰكَ':[['أَعۡ','ink'],['طَ','heavy_blue'],['يۡ','ink'],['نَٰ','madd_red'],['كَ','ink']],
+          'ٱلۡكَوۡثَرَ':  [['ٱ','silent_gray'],['لۡكَوۡثَ','ink'],['رَ','heavy_blue']]
+        },
+        c20_kw2: {
+          'فَصَلِّ':  [['فَ','ink'],['صَ','heavy_blue'],['لِّ','ink']],
+          'لِرَبِّكَ':[['لِ','ink'],['رَ','heavy_blue'],['بِّكَ','ink']],
+          'وَٱنۡحَرۡ':[['وَ','ink'],['ٱ','silent_gray'],['نۡحَ','ink'],['رۡ','heavy_blue']]
+        },
+        c20_kw3: {
+          'إِنَّ':      [['إِ','ink'],['نَّ','ghunnah_green']],
+          'شَانِئَكَ':  [['شَا','madd_red'],['نِئَكَ','ink']],
+          'ٱلۡأَبۡتَرُ':[['ٱ','silent_gray'],['لۡأَ','ink'],['بۡ','qalqalah_teal'],['تَ','ink'],['رُ','heavy_blue']]
+        },
+        c20_as1: {
+          'وَٱلۡعَصۡرِ':[['وَ','ink'],['ٱ','silent_gray'],['لۡعَ','ink'],['صۡ','heavy_blue'],['رِ','heavy_blue']]
+        },
+        c20_as2: {
+          'إِنَّ':        [['إِ','ink'],['نَّ','ghunnah_green']],
+          'ٱلۡإِنسَٰنَ':  [['ٱ','silent_gray'],['لۡإِ','ink'],['ن','ghunnah_green'],['سَٰ','madd_red'],['نَ','ink']],
+          'لَفِى':        [['لَ','ink'],['فِى','madd_red']],
+          'خُسۡرٍ':       [['خُ','heavy_blue'],['سۡ','ink'],['رٍ','heavy_blue']]
+        },
+        c20_as3: {
+          'إِلَّا':       [['إِلَّ','ink'],['ا','madd_red']],
+          'ٱلَّذِينَ':    [['ٱ','silent_gray'],['لَّذِي','madd_red'],['نَ','ink']],
+          'ءَامَنُوا۟':   [['ءَا','madd_red'],['مَنُو','madd_red'],['ا۟','silent_gray']],
+          'وَعَمِلُوا۟':  [['وَعَمِلُو','ink'],['ا۟','silent_gray']],
+          'ٱلصَّٰلِحَٰتِ':[['ٱل','silent_gray'],['صَّٰ','heavy_blue'],['لِ','ink'],['حَٰ','madd_red'],['تِ','ink']],
+          'وَتَوَاصَوۡا۟':[['وَتَوَا','ink'],['صَ','heavy_blue'],['وۡ','ink'],['ا۟','silent_gray']],
+          'بِٱلۡحَقِّ':   [['بِ','ink'],['ٱ','silent_gray'],['لۡحَ','ink'],['قِّ','qalqalah_teal']],
+          'بِٱلصَّبۡرِ':  [['بِ','ink'],['ٱل','silent_gray'],['صَّ','heavy_blue'],['بۡ','qalqalah_teal'],['رِ','heavy_blue']]
+        },
+        c20_fl1: {
+          'قُلۡ':       [['قُ','heavy_blue'],['لۡ','ink']],
+          'أَعُوذُ':    [['أَ','ink'],['عُو','madd_red'],['ذُ','ink']],
+          'بِرَبِّ':    [['بِ','ink'],['رَ','heavy_blue'],['بِّ','ink']],
+          'ٱلۡفَلَقِ':  [['ٱ','silent_gray'],['لۡفَلَ','ink'],['قِ','qalqalah_teal']]
+        },
+        c20_fl2: {
+          'مِن':   [['مِ','ink'],['ن','ghunnah_green']],
+          'شَرِّ': [['شَرِّ','ink']],
+          'خَلَقَ':[['خَ','heavy_blue'],['لَ','ink'],['قَ','qalqalah_teal']]
+        },
+        c20_fl3: {
+          'وَمِن':   [['وَمِ','ink'],['ن','ghunnah_green']],
+          'شَرِّ':   [['شَرِّ','ink']],
+          'غَاسِقٍ': [['غَا','heavy_blue'],['سِ','ink'],['قٍ','heavy_blue']],
+          'إِذَا':   [['إِ','ink'],['ذَا','madd_red']],
+          'وَقَبَ':  [['وَ','ink'],['قَ','heavy_blue'],['بَ','qalqalah_teal']]
+        },
+        c20_fl4: {
+          'وَمِن':           [['وَمِ','ink'],['ن','ghunnah_green']],
+          'شَرِّ':           [['شَرِّ','ink']],
+          'ٱلنَّفَّٰثَٰتِ':  [['ٱل','silent_gray'],['نَّ','ghunnah_green'],['فَّٰ','madd_red'],['ثَٰ','madd_red'],['تِ','ink']],
+          'ٱلۡعُقَدِ':       [['ٱ','silent_gray'],['لۡعُ','ink'],['قَ','heavy_blue'],['دِ','qalqalah_teal']]
+        },
+        c20_fl5: {
+          'وَمِن':   [['وَمِ','ink'],['ن','ghunnah_green']],
+          'شَرِّ':   [['شَرِّ','ink']],
+          'حَاسِدٍ': [['حَا','madd_red'],['سِدٍ','ink']],
+          'إِذَا':   [['إِ','ink'],['ذَا','madd_red']],
+          'حَسَدَ':  [['حَسَ','ink'],['دَ','qalqalah_teal']]
+        },
+        c20_ns1: {
+          'قُلۡ':    [['قُ','heavy_blue'],['لۡ','ink']],
+          'أَعُوذُ': [['أَ','ink'],['عُو','madd_red'],['ذُ','ink']],
+          'بِرَبِّ': [['بِ','ink'],['رَ','heavy_blue'],['بِّ','ink']],
+          'ٱلنَّاسِ':[['ٱل','silent_gray'],['نَّ','ghunnah_green'],['ا','madd_red'],['سِ','ink']]
+        },
+        c20_ns2: {
+          'ٱلنَّاسِ':[['ٱل','silent_gray'],['نَّ','ghunnah_green'],['ا','madd_red'],['سِ','ink']]
+        },
+        c20_ns3: {
+          'إِلَٰهِ':  [['إِ','ink'],['لَٰ','madd_red'],['هِ','ink']],
+          'ٱلنَّاسِ': [['ٱل','silent_gray'],['نَّ','ghunnah_green'],['ا','madd_red'],['سِ','ink']]
+        },
+        c20_ns4: {
+          'مِن':           [['مِ','ink'],['ن','ghunnah_green']],
+          'شَرِّ':         [['شَرِّ','ink']],
+          'ٱلۡوَسۡوَاسِ':  [['ٱ','silent_gray'],['لۡوَسۡ','ink'],['وَا','madd_red'],['سِ','ink']],
+          'ٱلۡخَنَّاسِ':   [['ٱ','silent_gray'],['لۡ','ink'],['خَ','heavy_blue'],['نَّ','ghunnah_green'],['ا','madd_red'],['سِ','ink']]
+        },
+        c20_ns5: {
+          'ٱلَّذِى':  [['ٱلَّ','ink'],['ذِى','madd_red']],
+          'صُدُورِ':  [['صُ','heavy_blue'],['دُو','madd_red'],['رِ','heavy_blue']],
+          'ٱلنَّاسِ': [['ٱل','silent_gray'],['نَّ','ghunnah_green'],['ا','madd_red'],['سِ','ink']]
+        },
+        c20_ns6: {
+          'ٱلۡجِنَّةِ': [['ٱ','silent_gray'],['لۡجِ','ink'],['نَّ','ghunnah_green'],['ةِ','ink']],
+          'وَٱلنَّاسِ': [['وَ','ink'],['ٱل','silent_gray'],['نَّ','ghunnah_green'],['ا','madd_red'],['سِ','ink']]
+        }
+      };
+
+      Object.entries(subWordSegs).forEach(([tid, map]) => {
+        const t = byId[tid];
+        if (!t?.words) return;
+        t.words.forEach(w => {
+          if (map[w.t]) w.segs = map[w.t].map(([txt, col]) => ({ t: txt, c: col }));
+        });
+      });
 
       const wordColorFixes = {
         c20_ik1: { 'أَحَدٌ': 'qalqalah_teal' },
-        c20_ik3: { 'يَلِدۡ': 'qalqalah_teal' },
+        c20_ik3: { 'يَلِدۡ': 'qalqalah_teal', 'يُولَدۡ': 'qalqalah_teal' },
         c20_ik4: { 'يَكُن': 'ink', 'أَحَدٌ': 'qalqalah_teal' },
+        c20_kw3: { 'ٱلۡأَبۡتَرُ': 'qalqalah_teal' },
+        c20_as3: { 'بِٱلصَّبۡرِ': 'qalqalah_teal' },
         c20_fl2: { 'شَرِّ': 'ink' },
         c20_fl3: { 'شَرِّ': 'ink', 'وَقَبَ': 'qalqalah_teal' },
         c20_fl4: { 'شَرِّ': 'ink', 'ٱلۡعُقَدِ': 'qalqalah_teal' },
@@ -897,29 +1106,37 @@
     function getSheikhEarTip(tile) {
       if (!tile) return 'Listen for a crisp, confident reading.';
       const ar = tile.ar || '';
-      if (ar.includes('ج')) return 'Crisp belly-dot "J" (like Jam) — not soft "zh".';
-      if (ar.includes('ح')) return 'Clean warm throat whisper — zero scratchy "Kh".';
-      if (ar.includes('خ')) return 'Deep heavy roof-dot "Kh" — distinct from soft ح.';
-      if (ar.includes('ث') || ar.includes('ذ') || ar.includes('ظ')) return 'Tip of tongue gently touches upper front teeth.';
-      if (ar.includes('ع')) return 'Clean squeeze from middle throat — not plain "A".';
-      if (ar.includes('غ')) return 'Smooth deep gargle — lighter than scratchy خ.';
-      if (ar.includes('ص') || ar.includes('ض') || ar.includes('ط') || ar.includes('ق')) return 'Full heavy mouth ("o" resonance), not thin light.';
+      if (tile.sc === 'verse') {
+        if (ar.includes('ٱلضَّآلِّينَ') || ar.includes('إِنَّآ')) return 'Smooth Ayah flow — hold crimson Madd & green Ghunnah clearly.';
+        if (ar.includes('قُلۡ') || ar.includes('يَلِدۡ') || ar.includes('وَقَبَ') || ar.includes('حَسَدَ') || ar.includes('ٱلۡعُقَدِ')) return 'Smooth Ayah flow — give teal Qalqalah stops a crisp echo bounce.';
+        if (ar.includes('ٱلنَّاسِ') || ar.includes('ٱلۡجِنَّةِ') || ar.includes('إِنَّ')) return 'Smooth Ayah flow — hold emerald nasal Ghunnah for 2 full beats.';
+        return 'Smooth word-to-word Ayah flow — stop cleanly at the medallion.';
+      }
       if (tile.cue === 'qalqalah') return 'Crisp echo bounce on the stopped letter — no extra vowel.';
       if (tile.cue === 'ghunnah') return 'Hold the gentle 2-beat nasal hum through the nose.';
+      if (tile.sc === 'leen') return 'Soft, effortless 1-beat glide ("aw / ay") — do not stretch into Madd.';
       if (tile.sc === 'madd') return 'Hold the vowel steadily for all ' + (tile.beats || 2) + ' beats.';
-      if (tile.sc === 'beat1') return 'Strictly 1 crisp short beat — never stretch into Madd.';
       if (tile.sc === 'shaddah') return 'Stop firmly on the 1st twin, then release the 2nd.';
       if (tile.sc === 'waqf') return 'End cleanly on a crisp breath stop (Sukoon).';
-      if (tile.sc === 'verse') return 'Smooth word-to-word flow; hold crimson Madd stretches.';
       if (tile.chapterId === 1) {
-        if (ar === 'ا' || ar === 'ء') return 'Tall upright line (Alif) — no dots or curves.';
+        if (ar === 'ا') return 'Tall upright line (Alif) — no dots or curves.';
+        if (ar === 'ء') return 'Crisp glottal stop (Hamza) from deep throat — never soft Alif.';
         if (ar === 'ب') return 'Boat with 1 dot BELOW — crisp lips "Baa".';
         if (ar === 'ت') return 'Boat with 2 dots ABOVE — light tip-of-tongue "Taa".';
+        if (ar === 'ث') return 'Boat with 3 dots ABOVE — tongue tip gently touches upper teeth.';
+        if (ar === 'ج') return 'Crisp belly-dot "J" (like Jam) — not soft "zh".';
+        if (ar === 'ح') return 'Clean warm throat whisper — zero scratchy "Kh".';
+        if (ar === 'خ') return 'Deep heavy roof-dot "Kh" — distinct from soft ح.';
         if (ar === 'د') return 'Open angle with NO dot — light "Daal" (not thick ض).';
-        if (ar === 'ر') return 'Smooth crescent curve, NO dot — single tongue-tap "Raa".';
+        if (ar === 'ذ') return 'Angle with 1 roof dot — tongue tip touches upper teeth.';
+        if (ar === 'ر') return 'Single smooth tongue tap — heavy with Fatha/Damma, light with Kasra.';
         if (ar === 'ز') return 'Crescent with 1 roof dot — crisp buzzing "Zaa".';
         if (ar === 'س') return '3 teeth, NO dots — light whistle "Seen" (not heavy ص).';
         if (ar === 'ش') return '3 teeth + 3 roof dots — soft "Sh" breath.';
+        if (ar === 'ص' || ar === 'ض' || ar === 'ط' || ar === 'ق') return 'Full heavy mouth ("o" resonance), not thin light.';
+        if (ar === 'ظ') return 'Heavy tongue-tip between upper teeth — full "o" resonance.';
+        if (ar === 'ع') return 'Clean squeeze from middle throat — not plain "A".';
+        if (ar === 'غ') return 'Smooth deep gargle — lighter than scratchy خ.';
         if (ar === 'ف') return '1 roof dot — upper teeth lightly touch lower lip.';
         if (ar === 'ك') return 'Tiny hamza inside — light front "Kaaf" (not deep ق).';
         if (ar === 'ل') return 'Tall hook, NO dot — clean front-tip "Laam".';
@@ -929,6 +1146,14 @@
         if (ar === 'و') return 'Rounded loop — full rounded lips "Waaw".';
         if (ar === 'ي') return 'Duck curve + 2 dots BELOW — clear "Yaa".';
       }
+      if (tile.sc === 'beat1') return 'Strictly 1 crisp short beat — never stretch into Madd.';
+      if (ar.includes('ج')) return 'Crisp belly-dot "J" (like Jam) — not soft "zh".';
+      if (ar.includes('ح')) return 'Clean warm throat whisper — zero scratchy "Kh".';
+      if (ar.includes('خ')) return 'Deep heavy roof-dot "Kh" — distinct from soft ح.';
+      if (ar.includes('ث') || ar.includes('ذ') || ar.includes('ظ')) return 'Tip of tongue gently touches upper front teeth.';
+      if (ar.includes('ع')) return 'Clean squeeze from middle throat — not plain "A".';
+      if (ar.includes('غ')) return 'Smooth deep gargle — lighter than scratchy خ.';
+      if (ar.includes('ص') || ar.includes('ض') || ar.includes('ط') || ar.includes('ق')) return 'Full heavy mouth ("o" resonance), not thin light.';
       return 'Read Right-to-Left smoothly without guessing.';
     }
 
@@ -944,7 +1169,7 @@
       'ي': { family: 'baa', shape: 'boat', pos: 'below', count: 2 },
       'د': { family: 'daal', shape: 'angle', pos: 'none', count: 0 },
       'ذ': { family: 'daal', shape: 'angle', pos: 'above', count: 1, breeze: true },
-      'ر': { family: 'raa', shape: 'slide', pos: 'none', count: 0, heavy: true },
+      'ر': { family: 'raa', shape: 'slide', pos: 'none', count: 0 },
       'ز': { family: 'raa', shape: 'slide', pos: 'above', count: 1 },
       'س': { family: 'seen', shape: 'waves', pos: 'none', count: 0 },
       'ش': { family: 'seen', shape: 'waves', pos: 'above', count: 3 },
@@ -957,7 +1182,12 @@
       'ف': { family: 'faa', shape: 'loop', pos: 'above', count: 1 },
       'ق': { family: 'faa', shape: 'cup', pos: 'above', count: 2, heavy: true },
       'ك': { family: 'kaaf', shape: 'smile', pos: 'none', count: 0 },
-      'ه': { family: 'haa_s', shape: 'lantern', pos: 'none', count: 0 }
+      'ه': { family: 'haa_s', shape: 'lantern', pos: 'none', count: 0 },
+      'ا': { family: 'alif', shape: 'pillar', pos: 'none', count: 0 },
+      'ل': { family: 'laam', shape: 'hook', pos: 'none', count: 0 },
+      'م': { family: 'meem', shape: 'loop_tail', pos: 'none', count: 0 },
+      'و': { family: 'waaw', shape: 'curl', pos: 'none', count: 0 },
+      'ء': { family: 'hamza', shape: 'spark', pos: 'none', count: 0 }
     };
 
     const STRIP_HARAKAT_RE = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
@@ -1045,6 +1275,16 @@
         bodySvg = '<path d="M14 23 C19 31 37 31 42 23" stroke="#146c43" stroke-width="3" stroke-linecap="round" fill="none"/>';
       } else if (d.shape === 'lantern') {
         bodySvg = '<circle cx="28" cy="21" r="8" stroke="#146c43" stroke-width="2.8" fill="rgba(223,168,27,0.16)"/><circle class="cue-focal" cx="28" cy="21" r="3.2" fill="#dfa81b"/>';
+      } else if (d.shape === 'pillar') {
+        bodySvg = '<path d="M28 8 L28 32" stroke="#146c43" stroke-width="3.4" stroke-linecap="round"/><circle class="cue-focal" cx="28" cy="8" r="2.6" fill="#dfa81b"/>';
+      } else if (d.shape === 'hook') {
+        bodySvg = '<path d="M35 8 L35 25 C35 32 21 32 21 25" stroke="#146c43" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+      } else if (d.shape === 'loop_tail') {
+        bodySvg = '<circle cx="33" cy="17" r="6" stroke="#146c43" stroke-width="2.8" fill="none"/><path d="M27 18 L21 18 L21 32" stroke="#146c43" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+      } else if (d.shape === 'curl') {
+        bodySvg = '<circle cx="32" cy="15" r="5.5" stroke="#146c43" stroke-width="2.8" fill="none"/><path d="M37 16 C37 26 28 31 18 32" stroke="#146c43" stroke-width="2.8" stroke-linecap="round" fill="none"/>';
+      } else if (d.shape === 'spark') {
+        bodySvg = '<path d="M34 14 C25 11 22 19 29 21 L35 22 L21 29" stroke="#146c43" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle class="cue-focal" cx="28" cy="16" r="2.2" fill="#dfa81b"/>';
       }
 
       return '<div class="cue-pill' + (d.heavy ? ' is-heavy' : '') + ghostCls + compCls + animCls + '">' +
@@ -1111,6 +1351,8 @@
           ? t.split.map((p, idx) => '<span class="eq-part ' + (twinLit === idx ? 'is-twin-lit' : '') + '">' + p + '</span>').join('<span class="eq-op">+</span>')
           : (t.segs ? t.segs.map((s, idx) => '<span class="eq-part tajweed-' + (s.c || 'ink') + ' ' + (twinLit === idx ? 'is-twin-lit' : '') + '">' + s.t + '</span>').join('<span class="eq-op">·</span>') : '');
         if (items) parts.push('<div class="rule-visual-box"><div class="rtl-eq">' + items + '</div><span class="rule-tag">' + (t.cue === 'ghunnah' ? '✨ ×2 🔔🔔' : '✨ ×2') + '</span></div>');
+      } else if (t.sc === 'leen') {
+        parts.push('<div class="rule-visual-box" title="Soft 1-Beat Leen Glide"><svg width="96" height="26" viewBox="0 0 96 26" fill="none"><path d="M84 19 Q48 4 12 19" stroke="#b4690e" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="48" cy="11" r="4" fill="#dfa81b"/></svg></div>');
       } else if (t.sc === 'madd') {
         const beats = t.beats || 2, activeBeat = typeof o.maddBeat === 'number' ? o.maddBeat : -1, step = typeof o.shaddahStep === 'number' ? o.shaddahStep : -1;
         const orbs = Array.from({ length: beats }).map((_, i) => '<span class="madd-orb' + (activeBeat === i ? ' is-lit' : (activeBeat > i ? ' is-done' : '')) + '"></span>').join('');
@@ -1406,33 +1648,124 @@
       return { buffer: out, durMs: Math.round(out.duration * 1000) };
     }
 
+    function compactInternalDeadAir(ctx, buf, minGapMs, keepGapMs) {
+      const sr = buf.sampleRate, ch0 = buf.getChannelData(0), total = ch0.length;
+      const win = Math.max(128, Math.floor(sr * 0.02));
+      const minGapW = Math.ceil((minGapMs || 650) / 20);
+      const keepGapS = Math.floor(sr * ((keepGapMs || 320) / 1000));
+      const ranges = [];
+      let segStart = 0, silStart = -1, silW = 0, changed = false;
+      for (let i = 0; i + win <= total; i += win) {
+        let sum = 0; for (let j = 0; j < win; j++) sum += ch0[i + j] * ch0[i + j];
+        const rms = Math.sqrt(sum / win);
+        if (rms < 0.010) {
+          if (silStart < 0) { silStart = i; silW = 1; } else silW++;
+        } else {
+          if (silStart >= 0 && silW >= minGapW && silStart > sr * 0.15) {
+            ranges.push([segStart, Math.min(total, silStart + Math.floor(keepGapS * 0.5))]);
+            segStart = Math.max(silStart, i - Math.floor(keepGapS * 0.5));
+            changed = true;
+          }
+          silStart = -1; silW = 0;
+        }
+      }
+      if (!changed) return null;
+      ranges.push([segStart, total]);
+      const outLen = ranges.reduce((a, [st, en]) => a + Math.max(0, en - st), 0);
+      if (outLen < Math.floor(sr * 0.25)) return null;
+      const out = ctx.createBuffer(buf.numberOfChannels, outLen, sr);
+      for (let c = 0; c < buf.numberOfChannels; c++) {
+        const src = buf.getChannelData(c), dst = out.getChannelData(c);
+        let off = 0;
+        ranges.forEach(([st, en]) => {
+          const len = Math.max(0, en - st);
+          for (let k = 0; k < len; k++) dst[off + k] = src[st + k];
+          off += len;
+        });
+      }
+      return { buffer: out, durMs: Math.round((outLen / sr) * 1000) };
+    }
+
     function trimDecodedAudioBuffer(ctx, buf, clipKey) {
       try {
-        const sr = buf.sampleRate, ch0 = buf.getChannelData(0), total = ch0.length, win = Math.max(128, Math.floor(sr * 0.02));
+        const sr = buf.sampleRate;
+        if (clipKey === 'c18_bis' && buf.duration > 3.0) {
+          return sliceBufferWithFade(ctx, buf, 0, 1880);
+        }
+
+        let workBuf = buf;
+        let ch0 = workBuf.getChannelData(0), total = ch0.length;
+        const win10 = Math.max(64, Math.floor(sr * 0.01));
+        const win20 = Math.max(128, Math.floor(sr * 0.02));
         let cutEnd = total;
-        if (clipKey && clipKey.endsWith('__darj') && buf.duration > 3.2) {
+
+        // Post-silence TTS babble cutoff on short __darj clips (e.g. c6_akhadha__darj 6920ms -> 1020ms)
+        if (clipKey && clipKey.endsWith('__darj') && workBuf.duration > 3.2) {
           const base = TILES_BY_ID[clipKey.replace('__darj', '')];
           if (base && !isVerseTile(base) && base.sc !== 'madd') {
             let heard = false, silentWin = 0;
             const gapNeeded = Math.ceil(0.65 / 0.02);
-            for (let i = 0; i + win <= total; i += win) {
-              let sum = 0; for (let j = 0; j < win; j++) sum += ch0[i + j] * ch0[i + j];
-              if (Math.sqrt(sum / win) > 0.014) { heard = true; silentWin = 0; }
-              else if (heard) { silentWin++; if (silentWin >= gapNeeded) { cutEnd = Math.min(total, (i - silentWin * win) + Math.floor(sr * 0.16)); break; } }
+            for (let i = 0; i + win20 <= total; i += win20) {
+              let sum = 0; for (let j = 0; j < win20; j++) sum += ch0[i + j] * ch0[i + j];
+              if (Math.sqrt(sum / win20) > 0.014) { heard = true; silentWin = 0; }
+              else if (heard) { silentWin++; if (silentWin >= gapNeeded) { cutEnd = Math.min(total, (i - silentWin * win20) + Math.floor(sr * 0.16)); break; } }
             }
           }
         }
+
+        // Universal LAME MP3 Tail-Pop Eliminator (cures all 65 clips with end-of-file burst after silence!)
+        if (cutEnd === total && total >= win10 * 24) {
+          const scanCount = Math.min(34, Math.floor(total / win10));
+          const rmsArr = [];
+          for (let k = scanCount; k >= 1; k--) {
+            const st = total - k * win10;
+            let sum = 0; for (let j = st; j < st + win10; j++) sum += ch0[j] * ch0[j];
+            rmsArr.push(Math.sqrt(sum / win10));
+          }
+          const last20Max = Math.max(rmsArr[rmsArr.length - 1] || 0, rmsArr[rmsArr.length - 2] || 0);
+          if (last20Max > 0.22) {
+            let seenBurst = false, quietRun = 0, quietStartIdx = -1;
+            for (let i = rmsArr.length - 1; i >= 0; i--) {
+              if (rmsArr[i] > 0.12) {
+                if (quietRun >= 3) break;
+                seenBurst = true; quietRun = 0;
+              } else if (seenBurst && rmsArr[i] < 0.012) {
+                quietRun++; quietStartIdx = i;
+              } else if (seenBurst && quietRun >= 3) {
+                break;
+              }
+            }
+            if (seenBurst && quietRun >= 3 && quietStartIdx >= 0) {
+              const burstCutSample = total - (rmsArr.length - quietStartIdx) * win10 + Math.floor(sr * 0.025);
+              if (burstCutSample >= Math.floor(sr * 0.22) && burstCutSample < total) {
+                cutEnd = burstCutSample;
+              }
+            }
+          }
+        }
+
+        // Trailing silence trimmer (trim >= 320ms trailing dead air)
         if (cutEnd === total) {
           let lastLoud = total;
-          for (let i = total - win; i >= 0; i -= win) {
-            let sum = 0; for (let j = 0; j < win; j++) sum += ch0[i + j] * ch0[i + j];
-            if (Math.sqrt(sum / win) > 0.008) { lastLoud = i + win; break; }
+          for (let i = total - win20; i >= 0; i -= win20) {
+            let sum = 0; for (let j = 0; j < win20; j++) sum += ch0[i + j] * ch0[i + j];
+            if (Math.sqrt(sum / win20) > 0.008) { lastLoud = i + win20; break; }
           }
-          const cand = Math.min(total, lastLoud + Math.floor(sr * 0.16));
-          if (((total - cand) / sr) * 1000 >= 360) cutEnd = cand;
+          const cand = Math.min(total, lastLoud + Math.floor(sr * 0.14));
+          if (((total - cand) / sr) * 1000 >= 320) cutEnd = cand;
         }
-        if (cutEnd >= total || cutEnd < Math.floor(sr * 0.25)) return { buffer: buf, durMs: Math.round(buf.duration * 1000) };
-        return sliceBufferWithFade(ctx, buf, 0, (cutEnd / sr) * 1000);
+
+        let res = (cutEnd < total && cutEnd >= Math.floor(sr * 0.22))
+          ? sliceBufferWithFade(ctx, workBuf, 0, (cutEnd / sr) * 1000)
+          : { buffer: workBuf, durMs: Math.round(workBuf.duration * 1000) };
+
+        // Compact internal multi-second dead-air gaps on Ch 2 letter-pair clips (e.g. c2_an 5.48s -> ~2.9s)
+        if (clipKey && clipKey.startsWith('c2_') && res.durMs > 3000) {
+          const compacted = compactInternalDeadAir(ctx, res.buffer, 650, 320);
+          if (compacted) res = compacted;
+        }
+
+        return res;
       } catch {
         return { buffer: buf, durMs: Math.round((buf?.duration || 1.0) * 1000) };
       }
@@ -2807,18 +3140,20 @@
       }).filter(x => x.w > 0).sort((a, b) => b.w - a.w).slice(0, limit).map(x => x.tile);
     }
 
+    const HOMOPHONE_FORBID = { c5_tan: new Set(['c5_tmr']), c5_tmr: new Set(['c5_tan']) };
     function makeShuffledChoices(target, forceIncludeId) {
       const ch = getChapter(target.chapterId), allCh = ch.islands.flatMap(i => i.tiles);
+      const forbid = HOMOPHONE_FORBID[target.id] || new Set();
       const unlocked = getActiveUnlockedTiles(), lockedIds = new Set(session.tiles.slice(session.unlockedCount).map(t => t.id));
-      const allowedUnique = [...new Map([...unlocked, ...session.spiralPool].filter(t => !lockedIds.has(t.id)).map(t => [t.id, t])).values()];
+      const canAdd = (id) => id && id !== target.id && !lockedIds.has(id) && !forbid.has(id) && Boolean(TILES_BY_ID[id]);
+      const allowedUnique = [...new Map([...unlocked, ...session.spiralPool].filter(t => !lockedIds.has(t.id) && !forbid.has(t.id)).map(t => [t.id, t])).values()];
       const map = new Map([[target.id, target]]);
-      if (forceIncludeId && !lockedIds.has(forceIncludeId) && TILES_BY_ID[forceIncludeId] && forceIncludeId !== target.id) map.set(forceIncludeId, TILES_BY_ID[forceIncludeId]);
-      getTopConfusedRivals(target, allowedUnique, 2).forEach(r => { if (map.size < 4) map.set(r.id, r); });
-      unlocked.forEach(t => { if (map.size < 4) map.set(t.id, t); });
-      [...session.spiralPool].sort(() => Math.random() - 0.5).forEach(t => { if (map.size < 4 && !lockedIds.has(t.id)) map.set(t.id, t); });
-      if (map.size < 4) allCh.filter(t => !lockedIds.has(t.id) && !map.has(t.id) && !(target.d || []).includes(t.id) && !areSameVisualFamily(target, t)).sort(() => Math.random() - 0.5).forEach(t => { if (map.size < 4) map.set(t.id, t); });
-      if (map.size < 4 && ch.id > 1) getChapter(ch.id - 1).islands.flatMap(i => i.tiles).forEach(t => { if (map.size < 4 && !lockedIds.has(t.id)) map.set(t.id, t); });
-      if (map.size < 4) allCh.forEach(t => { if (map.size < 4) map.set(t.id, t); });
+      if (canAdd(forceIncludeId)) map.set(forceIncludeId, TILES_BY_ID[forceIncludeId]);
+      getTopConfusedRivals(target, allowedUnique, 2).forEach(r => { if (map.size < 4 && canAdd(r.id)) map.set(r.id, r); });
+      unlocked.forEach(t => { if (map.size < 4 && canAdd(t.id)) map.set(t.id, t); });
+      [...session.spiralPool].sort(() => Math.random() - 0.5).forEach(t => { if (map.size < 4 && canAdd(t.id)) map.set(t.id, t); });
+      (target.d || []).forEach(did => { if (map.size < 4 && canAdd(did)) map.set(did, TILES_BY_ID[did]); });
+      allCh.forEach(t => { if (map.size < 4 && canAdd(t.id)) map.set(t.id, t); });
       return [...map.values()].sort(() => Math.random() - 0.5);
     }
 
@@ -3299,11 +3634,18 @@
         '<defs><linearGradient id="mushafGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1d8754"/><stop offset="100%" stop-color="#dfa81b"/></linearGradient></defs></svg>';
     }
 
+    function renderWordInner(w) {
+      if (w.segs && w.segs.length) {
+        return w.segs.map(s => '<span class="tajweed-' + (s.c || 'ink') + '">' + s.t + '</span>').join('');
+      }
+      return w.t;
+    }
+
     function renderArabic(t, playing, waqfOn, karaokeIdx) {
       if (t.segs) return t.segs.map(s => '<span class="glyph-seg tajweed-' + (s.c || 'ink') + (playing ? ' is-hi' : '') + '">' + (waqfOn && s.waqf ? s.waqf : s.t) + '</span>').join('');
       if (t.words) {
         const kIdx = typeof karaokeIdx === 'number' ? karaokeIdx : -1;
-        return t.words.map((w, wi) => '<span class="glyph-seg mushaf-word tajweed-' + (w.c || 'ink') + (playing ? ' is-hi' : '') + (kIdx === wi ? ' is-karaoke' : '') + '" data-karaoke-word="' + wi + '">' + w.t + ' </span>').join('') +
+        return t.words.map((w, wi) => '<span class="glyph-seg mushaf-word ' + (w.segs ? 'tajweed-ink' : ('tajweed-' + (w.c || 'ink'))) + (playing ? ' is-hi' : '') + (kIdx === wi ? ' is-karaoke' : '') + '" data-karaoke-word="' + wi + '">' + renderWordInner(w) + ' </span>').join('') +
           (t.ayah ? '<span class="ayah-orb">' + t.ayah + '</span>' : '');
       }
       return '<span class="glyph-seg tajweed-' + (t.c || 'ink') + (playing ? ' is-hi' : '') + '">' + t.ar + '</span>';
@@ -3637,11 +3979,15 @@
                 <div class="arabic-display" style="font-size:28px;color:#0b3b24">${grp.surah}</div>
                 <span style="font-size:22px">📜</span>
               </div>
+              ${ch.id === 20 ? `
+                <button class="mushaf-basmalah" onclick="playClip('c19_f1')" aria-label="Basmalah">
+                  <span class="arabic-display" style="font-size:clamp(24px,4.8vw,34px);color:#0b3b24;line-height:1.6">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</span>
+                </button>` : ''}
               <div class="mushaf-ayah-list">
                 ${grp.tiles.map(t => {
                   const isAct = mushafSpeakingId === t.id;
                   const wordsHtml = (t.words || []).map((w, wi) =>
-                    `<button class="mushaf-word-btn tajweed-${w.c || 'ink'} ${isAct && mushafKaraokeWordIdx === wi ? 'is-karaoke' : ''}" data-mushaf-word="${t.id}" onclick="event.stopPropagation();tapMushafWord('${t.id}', ${wi})">${w.t}</button> `
+                    `<button class="mushaf-word-btn ${w.segs ? 'tajweed-ink' : ('tajweed-' + (w.c || 'ink'))} ${isAct && mushafKaraokeWordIdx === wi ? 'is-karaoke' : ''}" data-mushaf-word="${t.id}" onclick="event.stopPropagation();tapMushafWord('${t.id}', ${wi})">${renderWordInner(w)}</button> `
                   ).join('');
                   return `
                     <div class="mushaf-ayah-line ${isAct ? 'is-active' : ''}" onclick="playMushafAyah('${t.id}')">
@@ -3696,7 +4042,7 @@
               ${t.surah ? `<div class="arabic-display" style="font-size:22px;color:#115a38;margin-top:0;padding-bottom:0">${t.surah}</div>` : ''}
               ${isVerse && !session.lineView ? `
                 <div class="verse-pods">
-                  ${t.words.map((w, wi) => `<button class="verse-pod tajweed-${w.c || 'ink'} ${session.karaokeWordIdx === wi ? 'is-karaoke' : (session.karaokeWordIdx > wi ? 'is-spoken-done' : '')}" data-karaoke-word="${wi}" onclick="event.stopPropagation();tapTeachWordPod(${wi})">${w.t}</button>`).join('')}
+                  ${t.words.map((w, wi) => `<button class="verse-pod ${w.segs ? 'tajweed-ink' : ('tajweed-' + (w.c || 'ink'))} ${session.karaokeWordIdx === wi ? 'is-karaoke' : (session.karaokeWordIdx > wi ? 'is-spoken-done' : '')}" data-karaoke-word="${wi}" onclick="event.stopPropagation();tapTeachWordPod(${wi})">${renderWordInner(w)}</button>`).join('')}
                   <span class="ayah-orb">${t.ayah}</span>
                 </div>` : `
                 <div class="arabic-display" style="font-size:${sz};text-align:center">${renderArabic(t, session.playing, session.waqf, session.karaokeWordIdx)}</div>`}
