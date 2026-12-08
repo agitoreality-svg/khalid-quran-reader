@@ -527,6 +527,89 @@
       50% { transform: scale(1.04); }
     }
 
+    /* ==================== V8: SILENT R->L FINGER-SLIDER DECODER, MUSHAF GUIDE & IJAZAH ==================== */
+    .decode-card {
+      width: 100%; max-width: 600px; background: var(--surface-card);
+      border: 3px solid #26352e; border-radius: 28px; box-shadow: var(--shadow-card);
+      padding: 18px 18px 22px; display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .decode-card.is-ready { border-color: var(--emerald-600); background: linear-gradient(180deg, #fffdf9 0%, #f4fbf7 100%); }
+    .decode-card.is-verified { border-color: var(--gold-500); background: linear-gradient(180deg, #fffdf8 0%, #fef7e0 100%); }
+    .decode-strip {
+      display: flex; flex-direction: row; direction: rtl; flex-wrap: wrap;
+      justify-content: center; align-items: center; gap: 10px; width: 100%; padding: 8px 4px;
+    }
+    .decode-slot {
+      min-width: 78px; min-height: 86px; padding: 8px 18px 14px; border-radius: 20px;
+      border: 2.5px solid #d7cbb0; background: #fffdf8; color: #18221e;
+      font-family: var(--font-arabic); font-size: clamp(38px, 8.5vw, 54px); line-height: 1.3;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .decode-slot.is-revealed {
+      border-color: #1d8754; background: #f2faf5; box-shadow: 0 4px 0 #b7dfc9;
+    }
+    .decode-slot.is-active-step {
+      border-color: #146c43; background: #e8f7ee; box-shadow: 0 0 0 4px rgba(20, 108, 67, 0.16), 0 4px 0 #9bd1b3;
+    }
+    .decode-slot.is-next-cover {
+      border: 2.5px dashed #c9940f; background: linear-gradient(180deg, #fff9e5 0%, #fcebb8 100%);
+      color: #9a6e06; font-family: var(--font-ui); font-size: 28px; font-weight: 900; padding: 8px 16px;
+      box-shadow: 0 5px 0 #d4ab3e; animation: dotHaloPulse 1.5s ease-in-out infinite;
+    }
+    .decode-slot.is-next-cover:active { transform: translateY(3px); }
+    .decode-slot.is-veiled {
+      border: 2px dashed #d8ceb8; background: #f5efe1; color: #b5a990;
+      font-family: var(--font-ui); font-size: 22px; font-weight: 900; padding: 8px 16px; cursor: default; opacity: 0.65;
+    }
+    .decode-blend-preview {
+      padding: 8px 26px 16px; border-radius: 22px; background: #ffffff;
+      border: 2.5px solid #26352e; box-shadow: 0 5px 16px rgba(15, 42, 29, 0.08);
+      font-family: var(--font-arabic); font-size: clamp(46px, 11vw, 72px); line-height: 1.35; color: #18221e;
+    }
+    .moon-sun-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      font-size: 15px; font-weight: 900; border: 2px solid #d5e6dc; background: #f1f9f4; color: #0e5232;
+    }
+    .moon-sun-pill.is-sun { border-color: #ebd082; background: #fff9e6; color: #9a6e06; }
+    .unseen-transfer-box {
+      border: 2.5px solid #d5ad43; border-radius: 20px; padding: 14px;
+      background: linear-gradient(180deg, #fffdf6 0%, #fef6dd 100%);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .mushaf-guide-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .mushaf-guide-tab {
+      flex: 1; min-width: 110px; min-height: 40px; padding: 6px 12px; border-radius: 12px;
+      border: 2px solid var(--warm-border); background: #fffdf8; color: #36473f;
+      font-size: 12.5px; font-weight: 900; cursor: pointer;
+    }
+    .mushaf-guide-tab.active {
+      border-color: var(--emerald-600); background: #eef8f2; color: #0e5232;
+    }
+    .guide-cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+    }
+    .guide-item-card {
+      background: #fff; border: 2px solid var(--warm-border); border-radius: 16px;
+      padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+    }
+    .waqf-sign-badge {
+      min-width: 52px; height: 42px; padding: 0 12px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-arabic); font-size: 24px; font-weight: 400; color: #fff;
+    }
+    .ijazah-banner {
+      border: 2.5px solid #d5ad43; border-radius: 24px; padding: 16px 18px;
+      background: linear-gradient(135deg, #fffdf4 0%, #fef3cc 55%, #eef7f1 100%);
+      display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      box-shadow: 0 6px 20px rgba(154, 110, 6, 0.14);
+    }
+    .ijazah-banner.is-earned {
+      border-color: #146c43; background: linear-gradient(135deg, #0b3b24 0%, #146c43 55%, #1d7a4c 100%); color: #fff;
+    }
+
     /* ==================== V7: EYES-FIRST, EAR-SECOND SIGHT-READ CARD ==================== */
     .sight-card {
       width: 100%; max-width: 580px; min-height: 290px; background: var(--surface-card);
@@ -814,7 +897,14 @@
       c4_fu:   { src: 'c6_kufuwan', startMs: 1120, endMs: 1500 },
       c4_ya:   { src: 'c9_yatiman', startMs: 20,   endMs: 300 },
       c4_qu:   { src: 'c6_qutila',  startMs: 0,    endMs: 1640 },
-      c4_qu__darj: { src: 'c6_qutila', startMs: 1360, endMs: 1660 }
+      c4_qu__darj: { src: 'c6_qutila', startMs: 1360, endMs: 1660 },
+      c14_hamd:     { src: 'c11_hamd', startMs: 0,    endMs: 1360 },
+      c14_falaq:    { src: 'c20_fl1',  startMs: 2000, endMs: 3120 },
+      c14_kawthar:  { src: 'c20_kw1',  startMs: 4380, endMs: 5900 },
+      c14_mustaqim: { src: 'c19_f6',   startMs: 3600, endMs: 5450 },
+      c18_ihdina:   { src: 'c19_f6',   startMs: 0,    endMs: 1150 },
+      c18_sirat:    { src: 'c19_f6',   startMs: 1500, endMs: 3200 },
+      c18_abtar:    { src: 'c20_kw3',  startMs: 3220, endMs: 4050 }
     };
 
     (function expandCurriculumAndRefineTajweed() {
@@ -845,6 +935,39 @@
             ]
           }
         );
+      }
+
+      // 1B. V8: Add Ch 14 Island 2 (Moon-Letter Keeps 🌙 ٱلۡ vs Sun-Letter Jumps ☀️ ٱل!)
+      const ch14 = CHAPTERS.find(c => c.id === 14);
+      if (ch14 && !ch14.islands.some(i => i.id === 'c14_2')) {
+        ch14.enTitle = 'Moon (ٱلۡ) vs. Sun (ٱل) Letters';
+        ch14.rubric = [
+          'Pronounces the Sukoon Laam clearly on Moon words (🌙 ٱلۡحَمۡدُ، ٱلۡفَلَقِ) and skips silent Laam on Sun words (☀️ ٱلشَّمۡسِ).',
+          'Never drops a Moon Laam or pronounces a Sun Laam when reading cold.'
+        ];
+        ch14.islands[0].tiles.forEach(t => { t.sc = 'sun_laam'; });
+        ch14.islands.push({
+          id: 'c14_2', badge: '🌙 ٱلۡحَمۡدُ · ٱلۡفَلَقِ', title: 'Moon-Letter Keeps (Lam Qamariyyah)',
+          tiles: [
+            { id: 'c14_hamd',     ar: 'ٱلۡحَمۡدُ',       tr: 'Al-ham-du (Moon ٱلۡ)',     d: ['c14_shams', 'c14_falaq', 'c14_samad'],     sc: 'moon_laam', beats: 1, tts: 'الْحَمْدُ',       darj: 'الْحَمْدُ',       segs: [{ t: 'ٱلۡ', c: 'ink' }, { t: 'حَمۡـ', c: 'ink' }, { t: 'ـدُ', c: 'ink' }] },
+            { id: 'c14_falaq',    ar: 'ٱلۡفَلَقِ',       tr: 'Al-fa-la-qi (Moon ٱلۡ)',   d: ['c14_samad', 'c14_hamd', 'c14_kawthar'],    sc: 'moon_laam', beats: 1, tts: 'الْفَلَقْ',       darj: 'الْفَلَقْ',       segs: [{ t: 'ٱلۡ', c: 'ink' }, { t: 'فَـ', c: 'ink' }, { t: 'ـلَـ', c: 'ink' }, { t: 'ـقِ', c: 'qalqalah_teal' }] },
+            { id: 'c14_kawthar',  ar: 'ٱلۡكَوۡثَرَ',     tr: 'Al-kaw-tha-ra (Moon ٱلۡ)', d: ['c14_rahman', 'c14_falaq', 'c14_mustaqim'], sc: 'moon_laam', beats: 1, tts: 'الْكَوْثَرْ',     darj: 'الْكَوْثَرْ',     segs: [{ t: 'ٱلۡ', c: 'ink' }, { t: 'كَوۡ', c: 'leen_gold' }, { t: 'ثَـ', c: 'ink' }, { t: 'ـرَ', c: 'heavy_blue' }] },
+            { id: 'c14_mustaqim', ar: 'ٱلۡمُسۡتَقِيمَ',  tr: 'Al-mus-ta-qeem (Moon ٱلۡ)',d: ['c14_duha', 'c14_kawthar', 'c14_hamd'],     sc: 'moon_laam', beats: 2, tts: 'الْمُسْتَقِيمْ', darj: 'الْمُسْتَقِيمْ', segs: [{ t: 'ٱلۡ', c: 'ink' }, { t: 'مُسۡـ', c: 'ink' }, { t: 'ـتَـ', c: 'ink' }, { t: 'ـقِيـ', c: 'madd_red' }, { t: 'ـمَ', c: 'ink' }] }
+          ]
+        });
+      }
+
+      // 1C. V8: Add Ch 18 Island 2 (Starting on Hamzatul-Wasl ٱ — Ibtida' Vowel Rule!)
+      const ch18 = CHAPTERS.find(c => c.id === 18);
+      if (ch18 && !ch18.islands.some(i => i.id === 'c18_2')) {
+        ch18.islands.push({
+          id: 'c18_2', badge: 'ٱهۡدِنَا · ٱلصِّرَٰطَ', title: 'Starting on Hamzatul-Wasl (Ibtida)',
+          tiles: [
+            { id: 'c18_ihdina', ar: 'ٱهۡدِنَا',    tr: 'Ih-di-naa (3rd letter Kasra -> I)', d: ['c18_sirat', 'c18_abtar', 'c18_bis'], sc: 'wasl', beats: 2, tts: 'اهْدِنَا', darj: 'اهْدِنَا', segs: [{ t: 'ٱهۡـ', c: 'ink' }, { t: 'ـدِ', c: 'ink' }, { t: 'نَا', c: 'madd_red' }] },
+            { id: 'c18_sirat',  ar: 'ٱلصِّرَٰطَ',  tr: 'As-si-raa-ta (ٱل always -> A)',     d: ['c18_ihdina', 'c18_abtar', 'c18_rab'], sc: 'sun_laam', beats: 2, tts: 'الصِّرَاطَ', darj: 'الصِّرَاطَ', segs: [{ t: 'ٱ', c: 'ink' }, { t: 'ل', c: 'silent_gray' }, { t: 'صِّـ', c: 'heavy_blue' }, { t: 'ـرَٰ', c: 'madd_red' }, { t: 'طَ', c: 'heavy_blue' }] },
+            { id: 'c18_abtar',  ar: 'ٱلۡأَبۡتَرُ', tr: 'Al-ab-ta-ru (Moon ٱلۡ -> Al-)',    d: ['c18_ihdina', 'c18_sirat', 'c18_mal'], sc: 'moon_laam', beats: 1, tts: 'الْأَبْتَرُ', darj: 'الْأَبْتَرُ', segs: [{ t: 'ٱلۡ', c: 'ink' }, { t: 'أَبۡـ', c: 'qalqalah_teal' }, { t: 'ـتَـ', c: 'ink' }, { t: 'ـرُ', c: 'heavy_blue' }] }
+          ]
+        });
       }
 
       // 2. Split Ch 20 c20_2 (Al-Kawthar + Al-Asr) into 5 clean 1-Surah islands (zero tileId changes -> 100% progress preserved!)
@@ -1102,6 +1225,48 @@
       return null;
     }
 
+    // ==================== V8: COLD UNSEEN QURAN TRANSFER BANK (24 QARI-VOICED WORDS) ====================
+    const UNSEEN_TRANSFER_BANK = [
+      { id: 'ut_maliki',    minCh: 6,  maxCh: 6,  ar: 'مَلِكِ',         srcTile: 'c20_ns2', wordIdx: 0, tip: '3 crisp 1-beat vowels: Ma-li-ki (never stretch Ma into Maa!).' },
+      { id: 'ut_khalaqa',   minCh: 6,  maxCh: 6,  ar: 'خَلَقَ',         srcTile: 'c20_fl2', wordIdx: 3, tip: 'Heavy خَ + light لَ + heavy قَ (stop with Qalqalah bounce if pausing).' },
+      { id: 'ut_hasada',    minCh: 6,  maxCh: 6,  ar: 'حَسَدَ',         srcTile: 'c20_fl5', wordIdx: 4, tip: 'Clean throat حَ + light سَ + crisp دَ — zero stretching.' },
+      { id: 'ut_waqaba',    minCh: 6,  maxCh: 6,  ar: 'وَقَبَ',         srcTile: 'c20_fl3', wordIdx: 4, tip: 'Light وَ + heavy قَ + crisp بَ — 3 even short beats.' },
+      { id: 'ut_hasidin',   minCh: 7,  maxCh: 9,  ar: 'حَاسِدٍ',        srcTile: 'c20_fl5', wordIdx: 2, tip: 'Hold حَا for 2 beats, then crisp 1-beat سِ + Tanween دٍ.' },
+      { id: 'ut_ghasiqin',  minCh: 7,  maxCh: 9,  ar: 'غَاسِقٍ',        srcTile: 'c20_fl3', wordIdx: 2, tip: 'Heavy smooth غَا (2 beats) + light سِ + heavy Tanween قٍ.' },
+      { id: 'ut_ilahi',     minCh: 7,  maxCh: 9,  ar: 'إِلَٰهِ',        srcTile: 'c20_ns3', wordIdx: 0, tip: 'Crisp إِ + 2-beat standing Dagger Alif لَٰ + breathy هِ.' },
+      { id: 'ut_suduri',    minCh: 7,  maxCh: 9,  ar: 'صُدُورِ',        srcTile: 'c20_ns5', wordIdx: 3, tip: 'Heavy صُ + 2-beat Madd Waaw دُو + clean رِ.' },
+      { id: 'ut_yalid',     minCh: 10, maxCh: 11, ar: 'يَلِدۡ',         srcTile: 'c20_ik3', wordIdx: 1, tip: 'Short يَـلِ + crisp bouncing Qalqalah on stopped دۡ.' },
+      { id: 'ut_yulad',     minCh: 10, maxCh: 11, ar: 'يُولَدۡ',        srcTile: 'c20_ik3', wordIdx: 3, tip: '2-beat Madd يُو + short لَ + crisp Qalqalah bounce on دۡ.' },
+      { id: 'ut_nastaeen',  minCh: 10, maxCh: 11, ar: 'نَسۡتَعِينُ',    srcTile: 'c19_f5',  wordIdx: 3, tip: 'Closed Sukoon نَسۡـ + light تَ + throat عِي (2 beats) + نُ.' },
+      { id: 'ut_yuwaswisu', minCh: 10, maxCh: 11, ar: 'يُوَسۡوِسُ',     srcTile: 'c20_ns5', wordIdx: 1, tip: 'Clean Sukoon سۡ inside 4-syllable word — zero extra vowel after سۡ.' },
+      { id: 'ut_fasalli',   minCh: 12, maxCh: 13, ar: 'فَصَلِّ',        srcTile: 'c20_kw2', wordIdx: 0, tip: 'Light فَ + heavy صَ + firm Shaddah on light لِّ.' },
+      { id: 'ut_lirabbika', minCh: 12, maxCh: 13, ar: 'لِرَبِّكَ',      srcTile: 'c20_kw2', wordIdx: 1, tip: 'Light لِ + heavy رَ + firm Shaddah بِّ + light كَ.' },
+      { id: 'ut_jinnati',   minCh: 12, maxCh: 13, ar: 'ٱلۡجِنَّةِ',     srcTile: 'c20_ns6', wordIdx: 1, tip: 'Moon ٱلۡ + crisp جِ + 2-beat nasal Ghunnah on نَّ + تِ.' },
+      { id: 'ut_birabbi',   minCh: 12, maxCh: 13, ar: 'بِرَبِّ',        srcTile: 'c20_fl1', wordIdx: 2, tip: 'Light بِ + heavy رَ + firm doubled Shaddah بِّ.' },
+      { id: 'ut_naffathat', minCh: 14, maxCh: 16, ar: 'ٱلنَّفَّٰثَٰتِ', srcTile: 'c20_fl4', wordIdx: 2, tip: 'Sun jump ٱل→نَّ (2-beat Ghunnah) + doubled فَّٰ + standing ثَٰ.' },
+      { id: 'ut_salihat',   minCh: 14, maxCh: 16, ar: 'ٱلصَّٰلِحَٰتِ',  srcTile: 'c20_as3', wordIdx: 4, tip: 'Sun jump into heavy صَّٰ (2 beats) + light لِ + standing حَٰ.' },
+      { id: 'ut_maghdub',   minCh: 14, maxCh: 16, ar: 'ٱلۡمَغۡضُوبِ',   srcTile: 'c19_f7',  wordIdx: 5, tip: 'Moon ٱلۡ pronounced! Heavy غۡ + ضُو (2 beats) + light بِ.' },
+      { id: 'ut_waswas',    minCh: 14, maxCh: 16, ar: 'ٱلۡوَسۡوَاسِ',   srcTile: 'c20_ns4', wordIdx: 2, tip: 'Moon ٱلۡ kept + clean Sukoon سۡ + 2-beat Madd وَا.' },
+      { id: 'ut_ataynaka',  minCh: 17, maxCh: 18, ar: 'أَعۡطَيۡنَٰكَ',  srcTile: 'c20_kw1', wordIdx: 1, tip: 'Throat عۡ + heavy طَ + soft Leen glide يۡ + 2-beat نَٰ + كَ.' },
+      { id: 'ut_bissabr',   minCh: 17, maxCh: 18, ar: 'بِٱلصَّبۡرِ',    srcTile: 'c20_as3', wordIdx: 8, tip: 'Wasl skips ٱل straight to heavy صَّ + teal Qalqalah بۡ + heavy ر.' },
+      { id: 'ut_shaniaka',  minCh: 17, maxCh: 18, ar: 'شَانِئَكَ',      srcTile: 'c20_kw3', wordIdx: 1, tip: '2-beat Madd شَا + Yaa-seat Hamzah ئَ (ignore chair, read "a"!) + كَ.' },
+      { id: 'ut_tawasaw',   minCh: 17, maxCh: 18, ar: 'وَتَوَاصَوۡا۟',  srcTile: 'c20_as3', wordIdx: 5, tip: 'Light تَوَا + heavy صَ + soft Leen وۡ + silent zero circle ا۟.' }
+    ];
+
+    function getUnseenTransferWordsForChapter(chId) {
+      if (chId < 6 || chId > 18) return [];
+      const exact = UNSEEN_TRANSFER_BANK.filter(u => chId >= u.minCh && chId <= u.maxCh);
+      return exact.slice(0, 3);
+    }
+
+    const MUSHAF_GRADUATION_PASSAGES = [
+      { id: 'grad_baqarah', ref: 'Surah Al-Baqarah (2:2–3)', ar: 'ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَ ۛ فِيهِ ۛ هُدًى لِّلۡمُتَّقِينَ ۝ ٱلَّذِينَ يُؤۡمِنُونَ بِٱلۡغَيۡبِ', tip: 'Watch: Moon ٱلۡكِتَٰبُ, Hug-Stop ۛ فِيهِ ۛ (stop on ONE, not both), Idgham without Ghunnah هُدًى لِّلۡ, and Waw-seat Hamzah يُؤۡمِنُونَ!' },
+      { id: 'grad_kahf',    ref: 'Surah Al-Kahf (18:1)',     ar: 'ٱلۡحَمۡدُ لِلَّهِ ٱلَّذِىٓ أَنزَلَ عَلَىٰ عَبۡدِهِ ٱلۡكِتَٰبَ وَلَمۡ يَجۡعَل لَّهُۥ عِوَجَا ۜ', tip: 'Watch: 4-beat Madd ٱلَّذِىٓ, Ikhfa أَنزَلَ, Qalqalah يَجۡعَل, Silah لَّهُۥ, and tiny Saktah ۜ breath pause.' },
+      { id: 'grad_yaseen',  ref: 'Surah Ya-Seen (36:1–4)',   ar: 'يسٓ ۝ وَٱلۡقُرۡءَانِ ٱلۡحَكِيمِ ۝ إِنَّكَ لَمِنَ ٱلۡمُرۡسَلِينَ ۝ عَلَىٰ صِرَٰطٍ مُّسۡتَقِيمٍ', tip: 'Watch: 6-beat يسٓ, Moon ٱلۡقُرۡءَانِ & ٱلۡحَكِيمِ, 2-beat Ghunnah إِنَّكَ, and Idgham صِرَٰطٍ مُّسۡتَقِيمٍ.' },
+      { id: 'grad_rahman',  ref: 'Surah Ar-Rahman (55:1–4)', ar: 'ٱلرَّحۡمَٰنُ ۝ عَلَّمَ ٱلۡقُرۡءَانَ ۝ خَلَقَ ٱلۡإِنسَٰنَ ۝ عَلَّمَهُ ٱلۡبَيَانَ', tip: 'Watch: Sun ٱلرَّحۡمَٰنُ vs Moon ٱلۡقُرۡءَانَ, Ikhfa ٱلۡإِنسَٰنَ, and clean Waqf stops.' },
+      { id: 'grad_mulk',    ref: 'Surah Al-Mulk (67:1)',     ar: 'تَبَٰرَكَ ٱلَّذِى بِيَدِهِ ٱلۡمُلۡكُ وَهُوَ عَلَىٰ كُلِّ شَىۡءٍ قَدِيرٌ', tip: 'Watch: Standing Fatha تَبَٰرَكَ, Moon ٱلۡمُلۡكُ, Shaddah كُلِّ, heavy Ikhfa شَىۡءٍ قَدِيرٌ.' }
+    ];
+
     // ==================== V7: SHEIKH-ASSISTED PARENT EAR TIPS ====================
     function getSheikhEarTip(tile) {
       if (!tile) return 'Listen for a crisp, confident reading.';
@@ -1114,6 +1279,8 @@
       }
       if (tile.cue === 'qalqalah') return 'Crisp echo bounce on the stopped letter — no extra vowel.';
       if (tile.cue === 'ghunnah') return 'Hold the gentle 2-beat nasal hum through the nose.';
+      if (tile.sc === 'moon_laam') return '🌙 Moon Letter: pronounce the Sukoon Laam clearly ("Al-...") — do NOT skip it!';
+      if (tile.sc === 'sun_laam') return '☀️ Sun Letter: skip silent gray Laam completely & land firmly on the Shaddah!';
       if (tile.sc === 'leen') return 'Soft, effortless 1-beat glide ("aw / ay") — do not stretch into Madd.';
       if (tile.sc === 'madd') return 'Hold the vowel steadily for all ' + (tile.beats || 2) + ' beats.';
       if (tile.sc === 'shaddah') return 'Stop firmly on the 1st twin, then release the 2nd.';
@@ -1351,6 +1518,10 @@
           ? t.split.map((p, idx) => '<span class="eq-part ' + (twinLit === idx ? 'is-twin-lit' : '') + '">' + p + '</span>').join('<span class="eq-op">+</span>')
           : (t.segs ? t.segs.map((s, idx) => '<span class="eq-part tajweed-' + (s.c || 'ink') + ' ' + (twinLit === idx ? 'is-twin-lit' : '') + '">' + s.t + '</span>').join('<span class="eq-op">·</span>') : '');
         if (items) parts.push('<div class="rule-visual-box"><div class="rtl-eq">' + items + '</div><span class="rule-tag">' + (t.cue === 'ghunnah' ? '✨ ×2 🔔🔔' : '✨ ×2') + '</span></div>');
+      } else if (t.sc === 'moon_laam') {
+        parts.push('<div class="moon-sun-pill"><span>🌙</span><span class="arabic-display" style="font-size:24px;line-height:1.1">ٱلۡ</span><span>✓</span></div>');
+      } else if (t.sc === 'sun_laam') {
+        parts.push('<div class="moon-sun-pill is-sun"><span>☀️</span><span class="arabic-display" style="font-size:24px;line-height:1.1">ٱل ➔ ّ</span></div>');
       } else if (t.sc === 'leen') {
         parts.push('<div class="rule-visual-box" title="Soft 1-Beat Leen Glide"><svg width="96" height="26" viewBox="0 0 96 26" fill="none"><path d="M84 19 Q48 4 12 19" stroke="#b4690e" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="48" cy="11" r="4" fill="#dfa81b"/></svg></div>');
       } else if (t.sc === 'madd') {
@@ -1394,7 +1565,9 @@
         earnedBadges: {},
         habitDays: [], // ISO YYYY-MM-DD strings (last 7 lit crescents)
         dailyQuestsDone: 0,
-        telemetry: { impulsiveTaps: 0, totalTaps: 0, repairsCompleted: 0, sortsCompleted: 0, ayahBuildsCompleted: 0, tracesCompleted: 0, sightChecksDone: 0 },
+        graduatedMushaf: false,
+        graduationMarks: {},
+        telemetry: { impulsiveTaps: 0, totalTaps: 0, repairsCompleted: 0, sortsCompleted: 0, ayahBuildsCompleted: 0, tracesCompleted: 0, sightChecksDone: 0, silentDecodesCompleted: 0 },
         tileMastery: {}
       };
     }
@@ -1523,7 +1696,7 @@
     function getMastery(tileId) {
       let m = state.tileMastery[tileId];
       if (!m) {
-        m = { hits: 0, score: 0, targetHits: 4, stage: 0, cooldown: 0, cleanFinalHits: 0, builtDone: false, tracedDone: false, mistakes: 0, confusedWith: {}, spokenConfusions: {}, spokenPasses: 0, lastSeenAt: 0, placedDone: false };
+        m = { hits: 0, score: 0, targetHits: 4, stage: 0, cooldown: 0, cleanFinalHits: 0, builtDone: false, tracedDone: false, decodedDone: false, mistakes: 0, confusedWith: {}, spokenConfusions: {}, spokenPasses: 0, lastSeenAt: 0, placedDone: false };
         state.tileMastery[tileId] = m;
       } else {
         if ((m.targetHits || 0) < 4) m.targetHits = 4;
@@ -3089,6 +3262,90 @@
       }
     }
 
+    // ==================== V8 STAGE 3E: MANDATORY SILENT R->L FINGER-SLIDER DECODING ====================
+    function launchSilentDecoder(tile) {
+      if (!session || !tile || !tile.segs?.length) { pickNextAdaptiveStep(); return; }
+      session.roundSeq++; clearSessionTimers(); stopSpeech();
+      session.stepType = 'decode';
+      session.activeTile = tile;
+      session.decodeSegs = tile.segs;
+      session.decodeRevealCount = 1;
+      session.decodeAudioPlayed = false;
+      render();
+    }
+
+    function tapDecodeStep(idx) {
+      if (!session || session.stepType !== 'decode') return;
+      if (idx === session.decodeRevealCount && session.decodeRevealCount < session.decodeSegs.length) {
+        session.decodeRevealCount++;
+        playChime('tap');
+        if (session.decodeRevealCount >= session.decodeSegs.length) playChime('unlock');
+        render();
+      }
+    }
+
+    function revealDecodeAudio() {
+      if (!session || session.stepType !== 'decode' || !session.activeTile) return;
+      if (session.decodeRevealCount < session.decodeSegs.length) return;
+      session.decodeAudioPlayed = true;
+      render();
+      playClip(quizAudioKey(session.activeTile.id));
+    }
+
+    function markDecodeResult(gotIt) {
+      if (!session || session.stepType !== 'decode' || !session.decodeAudioPlayed || !session.activeTile) return;
+      const t = session.activeTile, m = getMastery(t.id), mySeq = session.roundSeq;
+      if (gotIt) {
+        m.decodedDone = true;
+        m.score = Math.min(1.0, (m.score || 0) + 0.22);
+        m.stage = Math.min(3, Math.max(m.stage || 0, 2));
+        m.lastSeenAt = Date.now();
+        syncMasteryHits(m);
+        state.telemetry.silentDecodesCompleted = (state.telemetry.silentDecodesCompleted || 0) + 1;
+        bumpSessionBead(2);
+        saveState();
+        playChime('star');
+        scheduleSessionTimer(() => pickNextAdaptiveStep(), 360, mySeq);
+      } else {
+        playChime('hint');
+        session.decodeRevealCount = 1;
+        session.decodeAudioPlayed = false;
+        render();
+        playClip(quizAudioKey(t.id), null, 0.78);
+      }
+    }
+
+    // ==================== V8: INTERACTIVE MADINAH MUSHAF FIELD GUIDE & GRADUATION EXAM ====================
+    function openMushafFieldGuide(tab) {
+      playChime('tap');
+      modal = { type: 'mushaf_guide', tab: tab || 'hamzah' };
+      render();
+    }
+    function setMushafGuideTab(tab) {
+      if (modal?.type !== 'mushaf_guide') return;
+      playChime('tap'); modal.tab = tab; render();
+    }
+    function openGraduationExam() {
+      playChime('star');
+      if (!state.graduationMarks) state.graduationMarks = {};
+      modal = { type: 'graduation' };
+      render();
+    }
+    function toggleGraduationMark(pid) {
+      if (!state.graduationMarks) state.graduationMarks = {};
+      state.graduationMarks[pid] = !state.graduationMarks[pid];
+      const allDone = MUSHAF_GRADUATION_PASSAGES.every(p => state.graduationMarks[p.id]);
+      if (allDone && !state.graduatedMushaf) {
+        state.graduatedMushaf = true;
+        recordHabitDay();
+        playChime('win');
+      } else {
+        playChime('tap');
+      }
+      saveState();
+      render();
+    }
+
     // ==================== STAGE 2: AUDIO-LOCKED R->L NOORANIYA ROW ====================
     function launchReadRow() {
       if (!session) return;
@@ -3141,6 +3398,19 @@
     }
 
     const HOMOPHONE_FORBID = { c5_tan: new Set(['c5_tmr']), c5_tmr: new Set(['c5_tan']) };
+    function scoreMinimalPairSimilarity(a, b) {
+      if (!a || !b || a.id === b.id) return -1;
+      const sa = (a.ar || '').replace(STRIP_HARAKAT_RE, '').replace(/\s+/g, '');
+      const sb = (b.ar || '').replace(STRIP_HARAKAT_RE, '').replace(/\s+/g, '');
+      if (!sa || !sb) return 0;
+      let pts = 0;
+      if (sa === sb) pts += 80;
+      if (sa[0] === sb[0]) pts += 40;
+      if (Math.abs(sa.length - sb.length) <= 1) pts += 15;
+      if (sa[sa.length - 1] === sb[sb.length - 1]) pts += 15;
+      return pts;
+    }
+
     function makeShuffledChoices(target, forceIncludeId) {
       const ch = getChapter(target.chapterId), allCh = ch.islands.flatMap(i => i.tiles);
       const forbid = HOMOPHONE_FORBID[target.id] || new Set();
@@ -3149,6 +3419,14 @@
       const allowedUnique = [...new Map([...unlocked, ...session.spiralPool].filter(t => !lockedIds.has(t.id) && !forbid.has(t.id)).map(t => [t.id, t])).values()];
       const map = new Map([[target.id, target]]);
       if (canAdd(forceIncludeId)) map.set(forceIncludeId, TILES_BY_ID[forceIncludeId]);
+      if (target.chapterId >= 4 && target.chapterId <= 18 && (getMastery(target.id).score || 0) >= 0.45) {
+        const pairPool = [...new Map([...allCh, ...allowedUnique].map(t => [t.id, t])).values()]
+          .filter(t => canAdd(t.id))
+          .map(t => ({ t, sim: scoreMinimalPairSimilarity(target, t) }))
+          .filter(x => x.sim >= 40)
+          .sort((a, b) => b.sim - a.sim);
+        pairPool.slice(0, 2).forEach(x => { if (map.size < 4) map.set(x.t.id, x.t); });
+      }
       getTopConfusedRivals(target, allowedUnique, 2).forEach(r => { if (map.size < 4 && canAdd(r.id)) map.set(r.id, r); });
       unlocked.forEach(t => { if (map.size < 4 && canAdd(t.id)) map.set(t.id, t); });
       [...session.spiralPool].sort(() => Math.random() - 0.5).forEach(t => { if (map.size < 4 && canAdd(t.id)) map.set(t.id, t); });
@@ -3237,6 +3515,14 @@
         return (t.segs && t.segs.length >= 2 && t.segs.length <= 4 && !isVerseTile(t)) || (isVerseTile(t) && t.words && t.words.length >= 2);
       });
       if (needsBuild) { launchBuilderRound(needsBuild); return; }
+
+      // 6B. V8 Mandatory Silent R->L Finger-Slider Decoding (Ch 6–18 multi-syllable words before 100% mastery!)
+      const needsDecode = readyUnmastered.find(t => {
+        const m = getMastery(t.id);
+        return t.chapterId >= 6 && t.chapterId <= 18 && !isVerseTile(t) && t.segs && t.segs.length >= 2
+          && !m.decodedDone && m.score >= 0.45 && m.score < 0.90;
+      });
+      if (needsDecode) { launchSilentDecoder(needsDecode); return; }
 
       // 7. Lowest-mastery ready tile
       if (readyUnmastered.length > 0) {
@@ -3772,7 +4058,9 @@
                 <div style="display:flex;gap:8px;direction:rtl;flex-wrap:wrap">
                   <button class="btn-sec" onclick="openChapterBook(${ch.id})">📖 <span class="arabic-display" style="font-size:17px">الدَّرْسُ</span></button>
                   <button class="btn-sec" onclick="openTreasury()">❖ <span class="arabic-display" style="font-size:17px">الْأَوْسِمَةُ</span></button>
+                  ${ch.id >= 14 ? `<button class="btn-sec" style="min-height:38px" onclick="openMushafFieldGuide('${ch.id === 14 ? 'wasl' : (ch.id === 17 ? 'waqf' : 'hamzah')}')" aria-label="Mushaf Symbols Guide">🧭</button>` : ''}
                   ${ch.id >= 19 ? `<button class="btn-gold" style="min-height:38px" onclick="openGoldenMushaf(${ch.id}, 0)">📜 <span class="arabic-display" style="font-size:17px">الْمُصْحَفُ</span></button>` : ''}
+                  ${ch.id === 20 ? `<button class="btn-sec" style="min-height:38px;border-color:#d5ad43;background:#fffaf0" onclick="openGraduationExam()" aria-label="Mushaf Graduation Exam">🎓</button>` : ''}
                 </div>
                 <span style="font-size:13.5px;font-weight:900;color:#115a38">${chPct}% ★</span>
               </div>
@@ -3866,6 +4154,20 @@
               <div style="display:flex;gap:5px;font-size:22px">
                 ${Array.from({ length: 7 }).map((_, i) => `<span class="crescent-pip ${i < litCrescents ? '' : 'is-ember'}">🌙</span>`).join('')}
               </div>
+            </section>
+
+            <!-- V8 CROWNING PAPER MUSHAF IJAZAH BANNER -->
+            <section class="ijazah-banner ${state.graduatedMushaf ? 'is-earned' : ''}">
+              <div style="display:flex;flex-direction:row-reverse;align-items:center;gap:12px">
+                <div class="wax-medallion ${state.graduatedMushaf ? 'tone-gold' : 'tone-deboss'}" style="width:58px;height:58px;font-size:26px">${state.graduatedMushaf ? '🎓' : '📖'}</div>
+                <div style="text-align:right">
+                  <div class="arabic-display" style="font-size:22px;color:${state.graduatedMushaf ? '#ffe694' : '#0b3b24'};line-height:1.3">إِجَازَةُ الْقَارِئِ الصَّغِيرِ</div>
+                  <div style="font-size:12px;font-weight:800;color:${state.graduatedMushaf ? 'rgba(255,255,255,0.86)' : '#6c7b73'};direction:ltr;unicode-bidi:isolate">
+                    ${state.graduatedMushaf ? (childName + ' Graduated to the Paper Madinah Mushaf ★') : ('Real Paper Mushaf Graduation · ' + MUSHAF_GRADUATION_PASSAGES.filter(p => state.graduationMarks?.[p.id]).length + ' / ' + MUSHAF_GRADUATION_PASSAGES.length)}
+                  </div>
+                </div>
+              </div>
+              <button class="${state.graduatedMushaf ? 'btn-gold' : 'btn-primary'}" style="min-height:40px;font-size:13px" onclick="openGraduationExam()">🎓 ${state.graduatedMushaf ? 'View Diploma' : 'Mushaf Exam'}</button>
             </section>
 
             <!-- 12 COLLECTIBLE WAX-SEAL SKILL BADGES -->
@@ -3965,6 +4267,7 @@
           <header class="top-bar is-rtl">
             <button class="icon-circle-btn" onclick="backToKhalid()" aria-label="Home">${SVG_HOME}</button>
             <div style="display:flex;gap:8px;align-items:center">
+              <button class="chip-btn" onclick="openMushafFieldGuide('waqf')" aria-label="Mushaf Stop Signs & Keys">🧭</button>
               <button class="chip-btn ${state.pureInk ? 'active' : ''}" onclick="togglePureInk()">🖋️</button>
               <button class="btn-gold" onclick="playWholeMushafSurah(${mushafSurahIdx})">🔊 ▶</button>
             </div>
@@ -4120,6 +4423,43 @@
                   ${!isDotStep ? `<button class="trace-tool-btn" style="opacity:0.65;font-size:16px" onclick="completeTraceStroke()" aria-label="Skip Stroke">←</button>` : ''}
                 </div>` : ''}
             </div>`;
+        }
+
+        // --- V8 STAGE 3E: MANDATORY SILENT R->L FINGER-SLIDER DECODING ---
+        else if (session.stepType === 'decode') {
+          const t = session.activeTile;
+          const segs = session.decodeSegs || t.segs || [];
+          const revN = session.decodeRevealCount || 1;
+          const allRevealed = revN >= segs.length;
+          html += `
+            <div class="decode-card pure-ink ${allRevealed ? 'is-ready' : ''} ${session.decodeAudioPlayed ? 'is-verified' : ''}">
+              <div style="width:100%;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center">
+                <span style="font-size:20px">👁️ ➔ 👆</span>
+                <span style="font-size:12px;font-weight:900;color:#115a38;background:#eef8f2;border:1.5px solid #bfe0cc;border-radius:999px;padding:3px 11px">${revN} / ${segs.length}</span>
+                <span style="font-size:19px">🖋️</span>
+              </div>
+              <div class="decode-strip" aria-label="Tap Right to Left to Uncover Each Syllable">
+                ${segs.map((sg, idx) => {
+                  const isRev = idx < revN;
+                  const isNext = idx === revN;
+                  const isActive = idx === revN - 1 && !allRevealed;
+                  const cls = isRev ? ('is-revealed' + (isActive ? ' is-active-step' : '')) : (isNext ? 'is-next-cover' : 'is-veiled');
+                  return `<button class="decode-slot ${cls}" data-decode-idx="${idx}" ${isNext ? `onclick="tapDecodeStep(${idx})"` : ''} aria-label="Syllable ${idx + 1}">${isRev ? sg.t : '؟'}</button>`;
+                }).join('')}
+              </div>
+              ${allRevealed ? `<div class="decode-blend-preview" dir="rtl">${t.ar}</div>` : ''}
+            </div>
+            ${!allRevealed ? `
+              <div class="dock">
+                <button class="dock-btn dock-next pulse-cta" onclick="tapDecodeStep(${revN})" aria-label="Uncover Next Syllable">${SVG_NEXT_RTL}</button>
+              </div>` : (!session.decodeAudioPlayed ? `
+              <div class="dock">
+                ${renderListenHub({ pulse: true, pureInkPip: true, onClick: 'revealDecodeAudio()' })}
+              </div>` : `
+              <div class="dock">
+                <button class="dock-btn dock-listen" data-action="decode-pass" onclick="markDecodeResult(true)" aria-label="I Read It" style="font-size:34px">✓</button>
+                <button class="dock-btn dock-next" data-action="decode-retry" onclick="markDecodeResult(false)" aria-label="Try Again" style="font-size:30px">↻</button>
+              </div>`)}`;
         }
 
         // --- V7 STAGE 3D: EYES-FIRST, EAR-SECOND SIGHT-READ FLIP CARD ---
@@ -4495,6 +4835,30 @@
                 </div>`;
               }).join('')}
             </div>
+            ${(modal.unseenTiles && modal.unseenTiles.length) ? `
+              <div class="unseen-transfer-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                  <div style="font-size:12px;font-weight:900;color:#9a6e06;text-transform:uppercase">⚡ Cold Unseen Quran Word Proof (Never Drilled in Ch ${ch.id}!)</div>
+                  <span style="font-size:11px;font-weight:800;color:#115a38">Pure Black Mushaf Ink · True Reading Check</span>
+                </div>
+                <div class="cp-grid pure-ink">
+                  ${modal.unseenTiles.map(u => {
+                    const um = modal.unseenMarks?.[u.id] || 'pending';
+                    return `<div class="cp-tile ${um === 'pass' ? 'pass' : um === 'flag' ? 'flag' : ''}" data-unseen-id="${u.id}">
+                      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#9a6e06">
+                        <span>Unseen Quran Word</span>
+                        <button class="btn-sec" style="min-height:28px;padding:0 8px;font-size:11px" onclick="playAyahWord('${u.srcTile}', ${u.wordIdx})" title="Hear Qari">🔊</button>
+                      </div>
+                      <div class="arabic-display" style="width:100%;font-size:40px;text-align:center;color:#18221e">${u.ar}</div>
+                      <div class="sheikh-tip">🎧 ${escHtml(u.tip)}</div>
+                      <div style="display:flex;gap:6px;width:100%">
+                        <button style="flex:1;min-height:36px;border-radius:10px;border:1.5px solid #146c43;background:${um === 'pass' ? '#146c43' : '#f2faf5'};color:${um === 'pass' ? '#fff' : '#146c43'};font-weight:900;cursor:pointer" onclick="markUnseenCp('${u.id}','pass')">✓</button>
+                        <button style="flex:1;min-height:36px;border-radius:10px;border:1.5px solid #c48f0c;background:${um === 'flag' ? '#dfa81b' : '#fffaf0'};color:${um === 'flag' ? '#fff' : '#9a6e06'};font-weight:900;cursor:pointer" onclick="markUnseenCp('${u.id}','flag')">↻</button>
+                      </div>
+                    </div>`;
+                  }).join('')}
+                </div>
+              </div>` : ''}
             <div style="display:flex;justify-content:space-between;align-items:center">
               <span style="font-size:13px;font-weight:700;color:#53645b">Checked ${evalN} / ${modal.tiles.length}</span>
               <button class="btn-primary" ${evalN < modal.tiles.length ? 'disabled' : ''} onclick="submitCheckpoint()">🔑 Complete Gate</button>
@@ -4524,6 +4888,75 @@
             </div>`;
         }
         html += '</div></div>';
+      }
+
+      if (modal?.type === 'mushaf_guide') {
+        const tab = modal.tab || 'hamzah';
+        html += `<div class="modal-bg"><div class="sheet">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:11px;font-weight:900;color:#115a38;text-transform:uppercase">Madinah Mushaf Field Guide · Zero Unseen Symbols</div><h2 style="margin:0;font-size:20px;font-weight:900">🧭 Mushaf Decoding Keys</h2></div>
+            <button class="btn-sec" onclick="closeModal()">✕</button>
+          </div>
+          <div class="mushaf-guide-tabs">
+            <button class="mushaf-guide-tab ${tab === 'hamzah' ? 'active' : ''}" onclick="setMushafGuideTab('hamzah')">ء 5 Hamzah Chairs</button>
+            <button class="mushaf-guide-tab ${tab === 'waqf' ? 'active' : ''}" onclick="setMushafGuideTab('waqf')">🛑 6 Waqf Stop Signs</button>
+            <button class="mushaf-guide-tab ${tab === 'wasl' ? 'active' : ''}" onclick="setMushafGuideTab('wasl')">🌙 Moon/Sun & ٱ Wasl</button>
+          </div>
+          ${tab === 'hamzah' ? `
+            <div class="whisper"><strong>Golden Rule:</strong> The seat under Hamzah (<code>ا</code>, <code>و</code>, or <code>ى</code>) is a <strong>silent chair</strong>. Read ONLY the Hamzah + its vowel!</div>
+            <div class="guide-cards-grid">
+              <div class="guide-item-card"><div class="arabic-display" style="font-size:38px;color:#18221e">أَحَدٌ</div><div style="font-size:12px;font-weight:900;color:#115a38">Chair: Alif Top (أ)</div><button class="btn-sec" style="min-height:30px;font-size:11px" onclick="playClip('c6_ahad__darj')">🔊 Hear</button></div>
+              <div class="guide-item-card"><div class="arabic-display" style="font-size:38px;color:#18221e">إِنَّ</div><div style="font-size:12px;font-weight:900;color:#115a38">Chair: Alif Bottom (إ)</div><button class="btn-sec" style="min-height:30px;font-size:11px" onclick="playClip('c12_inna')">🔊 Hear</button></div>
+              <div class="guide-item-card" style="border-color:#d5ad43;background:#fffdf5"><div class="arabic-display" style="font-size:38px;color:#18221e">يُؤۡمِنُونَ</div><div style="font-size:12px;font-weight:900;color:#9a6e06">Chair: Waaw Seat (ؤ)</div><div style="font-size:11px;color:#52635b">"Yu'-mi-noo-na" — silent و chair!</div></div>
+              <div class="guide-item-card"><div class="arabic-display" style="font-size:38px;color:#18221e">أُو۟لَٰٓئِكَ</div><div style="font-size:12px;font-weight:900;color:#115a38">Chair: Yaa Seat (ئ)</div><button class="btn-sec" style="min-height:30px;font-size:11px" onclick="playClip('c11_ulaika')">🔊 Hear</button></div>
+              <div class="guide-item-card"><div class="arabic-display" style="font-size:38px;color:#18221e">جَآءَ</div><div style="font-size:12px;font-weight:900;color:#115a38">No Chair: On Line (ء)</div><button class="btn-sec" style="min-height:30px;font-size:11px" onclick="playClip('c9_jaaa')">🔊 Hear</button></div>
+            </div>` : (tab === 'waqf' ? `
+            <div class="whisper"><strong>Madinah Mushaf Traffic Lights:</strong> Tiny symbols floating above an Ayah tell your breath whether to stop or keep going.</div>
+            <div class="guide-cards-grid">
+              <div class="guide-item-card"><span class="waqf-sign-badge" style="background:#b91c1c">مـ</span><strong>Must Stop (Lazim)</strong><span style="font-size:11px;color:#52635b">Always stop here to protect meaning.</span></div>
+              <div class="guide-item-card"><span class="waqf-sign-badge" style="background:#146c43">لا</span><strong>Do NOT Stop</strong><span style="font-size:11px;color:#52635b">Keep flowing straight to the next word.</span></div>
+              <div class="guide-item-card"><span class="waqf-sign-badge" style="background:#b4690e">قلى</span><strong>Better to Stop</strong><span style="font-size:11px;color:#52635b">Pausing is preferred; continuing is okay.</span></div>
+              <div class="guide-item-card"><span class="waqf-sign-badge" style="background:#0e7490">صلى</span><strong>Better to Continue</strong><span style="font-size:11px;color:#52635b">Flowing on is preferred; pausing is okay.</span></div>
+              <div class="guide-item-card"><span class="waqf-sign-badge" style="background:#164e7a">ج</span><strong>Your Choice (Ja'iz)</strong><span style="font-size:11px;color:#52635b">Stopping and continuing are equally good.</span></div>
+              <div class="guide-item-card"><span class="waqf-sign-badge" style="background:#9a6e06">ۛ ۛ</span><strong>Hug-Stop Pair</strong><span style="font-size:11px;color:#52635b">Stop at ONE of the two dots (e.g. لَا رَيۡبَ ۛ فِيهِ ۛ), never both!</span></div>
+            </div>` : `
+            <div class="guide-cards-grid">
+              <div class="guide-item-card" style="border-color:#146c43"><div class="moon-sun-pill">🌙 Moon ٱلۡ</div><div class="arabic-display" style="font-size:36px">ٱلۡحَمۡدُ</div><span style="font-size:11.5px;color:#36473f">Sukoon on Laam = <strong>Pronounce "Al-"</strong>!</span><button class="btn-sec" style="min-height:30px;font-size:11px" onclick="playClip('c14_hamd')">🔊 Hear</button></div>
+              <div class="guide-item-card" style="border-color:#d5ad43"><div class="moon-sun-pill is-sun">☀️ Sun ٱل</div><div class="arabic-display" style="font-size:36px">ٱلشَّمۡسِ</div><span style="font-size:11.5px;color:#36473f">Empty Laam + Shaddah = <strong>Skip Laam!</strong></span><button class="btn-sec" style="min-height:30px;font-size:11px" onclick="playClip('c14_shams')">🔊 Hear</button></div>
+              <div class="guide-item-card"><strong style="color:#115a38">Starting on ٱ (Ibtida')</strong><div class="arabic-display" style="font-size:34px">ٱهۡدِنَا</div><span style="font-size:11px;color:#36473f">With <code>ٱل</code>: always <strong>"A-"</strong>. On verbs: look at the 3rd letter (Damma → <strong>"U-"</strong>, Kasra/Fatha → <strong>"I-"</strong> as in "Ih-dina").</span><button class="btn-sec" style="min-height:30px;font-size:11px" onclick="playClip('c18_ihdina')">🔊 Hear</button></div>
+              <div class="guide-item-card"><strong style="color:#115a38">Nun Al-Wiqayah (نِ)</strong><div class="arabic-display" style="font-size:30px">أَحَدٌ ٱللَّهُ ➔ أَحَدُنِ ٱللَّهُ</div><span style="font-size:11px;color:#36473f">When Tanween connects directly into <code>ٱ</code> without stopping, link softly with tiny <strong>"ni"</strong>!</span></div>
+            </div>`)}
+        </div></div>`;
+      }
+
+      if (modal?.type === 'graduation') {
+        const doneN = MUSHAF_GRADUATION_PASSAGES.filter(p => state.graduationMarks?.[p.id]).length;
+        html += `<div class="modal-bg"><div class="sheet">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:11px;font-weight:900;color:#9a6e06;text-transform:uppercase">World 6 Capstone · Real Paper Mushaf Checkout</div><h2 style="margin:0;font-size:20px;font-weight:900">🎓 إِجَازَةُ الْقَارِئِ الصَّغِيرِ · Young Qari Exam</h2></div>
+            <button class="btn-sec" onclick="closeModal()">✕</button>
+          </div>
+          <div class="whisper">
+            <strong>Final Proof for ${parentLabel}:</strong> Have ${childName} read each unseen <strong>Pure Black Madinah Mushaf</strong> passage below (or open your real paper Quran to the exact Surah & Ayah!). Zero color crutches, zero pre-audio. Check off all 5 to award the <strong>Golden Young Qari Diploma</strong>!
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            ${MUSHAF_GRADUATION_PASSAGES.map(p => {
+              const ok = Boolean(state.graduationMarks?.[p.id]);
+              return `<div class="cp-tile ${ok ? 'pass' : ''}" style="align-items:stretch;text-align:right" data-grad-id="${p.id}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <span style="font-size:12px;font-weight:900;color:#115a38">${escHtml(p.ref)}</span>
+                  <button class="${ok ? 'btn-primary' : 'btn-sec'}" style="min-height:34px;font-size:12px;padding:0 12px" onclick="toggleGraduationMark('${p.id}')">${ok ? '✓ Passed Cold' : 'Mark Passed'}</button>
+                </div>
+                <div class="arabic-display" dir="rtl" style="font-size:clamp(24px,5vw,34px);color:#18221e;line-height:1.95;padding:6px 4px">${p.ar}</div>
+                <div class="sheikh-tip" style="text-align:left">🎧 ${escHtml(p.tip)}</div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:13px;font-weight:900;color:#115a38">${doneN} / ${MUSHAF_GRADUATION_PASSAGES.length} Paper Mushaf Passages Passed ${state.graduatedMushaf ? '· 🏆 GRADUATED!' : ''}</span>
+            <button class="btn-gold" onclick="closeModal()">Done</button>
+          </div>
+        </div></div>`;
       }
 
       root.innerHTML = html;
@@ -4562,6 +4995,15 @@
     window.tapPlaceDotZone = tapPlaceDotZone;
     window.revealSightAudio = revealSightAudio;
     window.markSightSelfCheck = markSightSelfCheck;
+    window.launchSilentDecoder = launchSilentDecoder;
+    window.tapDecodeStep = tapDecodeStep;
+    window.revealDecodeAudio = revealDecodeAudio;
+    window.markDecodeResult = markDecodeResult;
+    window.playAyahWord = playAyahWord;
+    window.openMushafFieldGuide = openMushafFieldGuide;
+    window.setMushafGuideTab = setMushafGuideTab;
+    window.openGraduationExam = openGraduationExam;
+    window.toggleGraduationMark = toggleGraduationMark;
     window.launchReadRow = launchReadRow;
     window.tapReadRowTile = tapReadRowTile;
     window.openChapterBook = openChapterBook;
@@ -4600,7 +5042,7 @@
     window.__evaluateKhalidAudio = evaluateExternalWavForTile;
 
     const getDebugState = () => ({
-      version: 7,
+      version: 8,
       voiceInputEnabled: FEATURE_FLAGS.VOICE_INPUT_ENABLED,
       isVoiceActive: isVoiceActive(),
       screen,
@@ -4622,6 +5064,7 @@
       } : null,
       tileMastery: state.tileMastery
     });
+    window.__getV8DebugState = getDebugState;
     window.__getV7DebugState = getDebugState;
     window.__getV6DebugState = getDebugState;
     window.__getV5DebugState = getDebugState;
@@ -4658,9 +5101,12 @@
         picked = [...pickedMap.values()].sort(() => Math.random() - 0.5);
       }
       const marks = {}; picked.forEach(t => marks[t.id] = 'pending');
-      modal = { type: 'checkpoint', chId, tiles: picked, marks, pureInk: true, stage: 'eval', baba: false, son: false, unlocked: false, nextId: null, boosterN: 0 };
+      const unseenTiles = getUnseenTransferWordsForChapter(chId);
+      const unseenMarks = {}; unseenTiles.forEach(u => unseenMarks[u.id] = 'pending');
+      modal = { type: 'checkpoint', chId, tiles: picked, marks, unseenTiles, unseenMarks, pureInk: true, stage: 'eval', baba: false, son: false, unlocked: false, nextId: null, boosterN: 0 };
       render();
     };
+    window.markUnseenCp = (uid, m) => { if (modal?.type !== 'checkpoint') return; playChime(m === 'pass' ? 'tap' : 'hint'); modal.unseenMarks[uid] = m; render(); };
     window.toggleCheckpointInk = () => { if (modal?.type === 'checkpoint') { playChime('tap'); modal.pureInk = !modal.pureInk; render(); } };
     window.backToKhalid = () => { clearSessionTimers(); stopSpeech(); resetVoiceRec(false); bookRowSeq++; mushafPlaySeq++; screen = 'map'; render(); };
     window.setVerifierChapter = id => { stopSpeech(); state.verifierChapterId = id; saveState(); render(); };
