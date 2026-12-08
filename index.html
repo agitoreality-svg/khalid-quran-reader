@@ -406,7 +406,7 @@
       width: 100%; max-width: 490px; display: flex; flex-direction: column; align-items: center; gap: 10px;
       animation: slideUpFade 0.26s ease;
     }
-    .twin-pointer { font-size: 22px; line-height: 1; animation: bobDown 1.1s ease-in-out infinite; }
+    .twin-pointer { font-size: 24px; line-height: 1; opacity: 0.85; }
     .twin-dock {
       width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; direction: rtl;
     }
@@ -3471,7 +3471,7 @@
           } else {
             html += `
               <div class="twin-dock-wrap">
-                <div class="twin-pointer">👇</div>
+                <div class="twin-pointer" aria-hidden="true">👀</div>
                 <div class="twin-dock">
                   ${session.teachTwinChoices.map(c => {
                     const isOk = session.teachTwinFeedbackId === c.id && session.teachTwinFeedbackKind === 'ok';
@@ -3605,7 +3605,7 @@
                   </button>`;
                 }).join('')}
               </div>
-              <div style="font-size:20px;line-height:1;opacity:0.55">☝️</div>
+              <div style="font-size:22px;line-height:1;opacity:0.75" aria-hidden="true">👀</div>
               <button class="sort-token-card ${session.sortPhase === 'listening' ? 'is-speaking' : ''} ${isPureToken ? 'pure-ink' : ''}" onclick="replaySortToken()">
                 <div style="position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center">
                   <span style="font-size:17px">🔊</span>
