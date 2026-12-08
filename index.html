@@ -414,34 +414,109 @@
     .arc-step.is-done { background: var(--gold-100); color: var(--gold-700); }
     .arc-arrow { color: #c7bba4; font-size: 12px; font-weight: 900; }
 
-    /* ==================== V7: FINGER-TRACING + PLACE-THE-DOT CANVAS ==================== */
+    /* ==================== V7.1: GUIDED MAGNETIC QALAM TRACING + RASM-TO-DOT ==================== */
     .trace-card {
-      width: 100%; max-width: 520px; background: var(--surface-card);
-      border: 3px solid var(--sage-border); border-radius: 28px; padding: 16px;
+      width: 100%; max-width: 500px; background: var(--surface-card);
+      border: 3px solid var(--sage-border); border-radius: 28px; padding: 14px 16px 16px;
       box-shadow: var(--shadow-card); display: flex; flex-direction: column; align-items: center; gap: 12px;
     }
+    .trace-header {
+      width: 100%; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .trace-ref-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-width: 72px; height: 52px; padding: 0 18px; border-radius: 999px;
+      background: linear-gradient(180deg, #fffdf6 0%, #f8efd7 100%);
+      border: 2px solid #e4cb85; box-shadow: 0 3px 0 #e2cf9e;
+    }
+    .trace-ref-glyph {
+      font-family: var(--font-arabic); font-size: 29px; line-height: 1; color: #115a38;
+      display: inline-block; transform: translateY(-9px);
+    }
+    .trace-dot-prompt {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 48px; padding: 0 18px; border-radius: 999px;
+      background: linear-gradient(180deg, #fff9e5 0%, #fce8ab 100%);
+      border: 2px solid #dfa81b; box-shadow: 0 3px 0 #c9940f;
+      animation: softBeaconPulse 1.6s ease-in-out infinite;
+    }
+    .trace-diamond-pip {
+      width: 12px; height: 12px; background: #dfa81b; border: 2px solid #9a6e06;
+      transform: rotate(45deg); border-radius: 2px; display: inline-block;
+    }
+    .trace-stroke-pips {
+      display: inline-flex; align-items: center; gap: 6px; direction: rtl;
+    }
+    .trace-stroke-pip {
+      width: 10px; height: 10px; border-radius: 50%; background: #e3d8be; border: 1.5px solid #cbbd9c;
+      transition: all 0.2s ease;
+    }
+    .trace-stroke-pip.is-active { background: #dfa81b; border-color: #9a6e06; transform: scale(1.25); }
+    .trace-stroke-pip.is-done { background: #146c43; border-color: #0e5232; }
     .trace-canvas-wrap {
-      position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1;
-      border-radius: 24px; background: #fffbf1; border: 2.5px dashed #d8c7a0;
-      overflow: hidden; touch-action: none;
+      position: relative; width: 100%; max-width: 344px; aspect-ratio: 1 / 1;
+      border-radius: 26px; background: linear-gradient(180deg, #fffdf7 0%, #fbf4e2 100%);
+      border: 2.5px solid #dfd0ad; box-shadow: inset 0 3px 12px rgba(154, 110, 6, 0.08);
+      overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
     }
-    .trace-guide-glyph {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-arabic); font-size: 164px; line-height: 0.95; color: rgba(20, 108, 67, 0.15);
-      pointer-events: none; transform: translateY(-48px);
+    .trace-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      cursor: pointer; touch-action: none; display: block;
     }
-    .trace-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
-    .dot-zone-grid {
-      position: absolute; inset: 0; display: grid; grid-template-rows: 1fr 1fr 1fr; pointer-events: auto;
+    .dot-target-layer {
+      position: absolute; inset: 0; pointer-events: none;
     }
-    .dot-zone-btn {
-      border: 2px dashed rgba(223, 168, 27, 0.45); background: rgba(253, 245, 220, 0.22);
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      font-size: 22px; transition: background 0.16s ease, border-color 0.16s ease;
+    .dot-target-ring {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 3px dashed #d49b12; background: rgba(255, 248, 224, 0.86);
+      box-shadow: 0 4px 12px rgba(154, 110, 6, 0.18);
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      cursor: pointer; pointer-events: auto;
+      transition: transform 0.16s ease, opacity 0.2s ease, background 0.16s ease, border-color 0.16s ease;
+      animation: dotHaloPulse 1.5s ease-in-out infinite;
     }
-    .dot-zone-btn:hover { background: rgba(223, 168, 27, 0.22); }
-    .dot-zone-btn.is-ok { background: rgba(29, 135, 84, 0.22); border-color: var(--emerald-500); border-style: solid; }
-    .dot-zone-btn.is-miss { background: rgba(223, 168, 27, 0.28); animation: gentleShake 0.32s ease; }
+    .dot-target-ring:hover { transform: translate(-50%, -50%) scale(1.08); background: rgba(254, 240, 190, 0.96); }
+    .dot-target-ring:active { transform: translate(-50%, -50%) scale(0.95); }
+    .dot-target-ring .ring-core {
+      width: 11px; height: 11px; background: rgba(223, 168, 27, 0.72);
+      transform: rotate(45deg); border-radius: 2px;
+    }
+    .dot-target-ring.is-ok {
+      border-style: solid; border-color: #146c43; background: rgba(29, 135, 84, 0.16);
+      animation: none; opacity: 0; pointer-events: none;
+    }
+    .dot-target-ring.is-miss {
+      border-color: #c9940f; background: rgba(223, 168, 27, 0.28);
+      animation: dotRingShake 0.34s ease;
+    }
+    .dot-target-ring.is-tried {
+      opacity: 0.22; border-color: #c9beaa; background: rgba(242, 236, 224, 0.45); animation: none;
+    }
+    .trace-toolbar {
+      display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    }
+    .trace-tool-btn {
+      min-width: 52px; height: 44px; padding: 0 14px; border-radius: 999px;
+      border: 2px solid var(--warm-border); background: #fffdf8; color: var(--ink-800);
+      font-size: 19px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      cursor: pointer; box-shadow: 0 3px 0 #e2d7c2; transition: transform 0.12s ease;
+    }
+    .trace-tool-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #e2d7c2; }
+    .trace-tool-btn.is-ghost { background: #fff9e5; border-color: #e4bf5a; box-shadow: 0 3px 0 #d4ad43; }
+    @keyframes dotHaloPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(223, 168, 27, 0.38), 0 4px 12px rgba(154, 110, 6, 0.16); }
+      50% { box-shadow: 0 0 0 9px rgba(223, 168, 27, 0), 0 4px 14px rgba(154, 110, 6, 0.22); }
+    }
+    @keyframes dotRingShake {
+      0%, 100% { transform: translate(-50%, -50%) translateX(0); }
+      25% { transform: translate(-50%, -50%) translateX(-7px); }
+      75% { transform: translate(-50%, -50%) translateX(7px); }
+    }
+    @keyframes softBeaconPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
 
     /* ==================== V7: EYES-FIRST, EAR-SECOND SIGHT-READ CARD ==================== */
     .sight-card {
@@ -1638,6 +1713,9 @@
     let bookMode = 'tahajji', bookSpeakingId = null, bookSelectedTileId = null, bookRowSeq = 0;
     let mushafSurahIdx = 0, mushafSpeakingId = null, mushafKaraokeWordIdx = -1, mushafPlaySeq = 0;
     let traceDrawCtx = null;
+    let traceAnimRafId = null;
+    let traceCanvasBoundEl = null;
+    let traceSparkles = [];
 
     const AR_NUMS = ['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢'];
     function getChapter(id) { return CHAPTERS.find(c => c.id === id) || CHAPTERS[0]; }
@@ -1950,97 +2028,619 @@
       }
     }
 
-    // ==================== V7 STAGE 1B: FINGER-TRACING + "PLACE THE DOT" CANVAS ====================
-    function getTraceGuidePoints(shape) {
-      // Normalized [0..1] checkpoints along authentic Arabic letter stroke path
-      if (shape === 'cave') return [[0.34,0.34],[0.52,0.30],[0.64,0.36],[0.42,0.48],[0.34,0.62],[0.50,0.72],[0.68,0.68]];
-      if (shape === 'boat' || shape === 'cup') return [[0.76,0.46],[0.64,0.62],[0.48,0.65],[0.32,0.62],[0.22,0.46]];
-      return [[0.62,0.32],[0.54,0.48],[0.46,0.64],[0.36,0.68]];
+    // ==================== V7.1 STAGE 1B: GUIDED MAGNETIC QALAM TRACING + RASM-TO-DOT ====================
+    const TRACE_LETTER_SPECS = {
+      'ا': {
+        strokes: [[[50,16],[50,40],[50,64],[50,84]]],
+        dots: null
+      },
+      'ب': {
+        strokes: [[[82,45],[80,58],[68,64],[50,65],[32,64],[20,58],[18,45]]],
+        dots: { zone: 'bottom', pts: [[50,79]] },
+        dotAnchors: { top: [50,30], middle: [50,51], bottom: [50,81] }
+      },
+      'ت': {
+        strokes: [[[82,47],[80,60],[68,66],[50,67],[32,66],[20,60],[18,47]]],
+        dots: { zone: 'top', pts: [[43,35],[57,35]] },
+        dotAnchors: { top: [50,31], middle: [50,53], bottom: [50,83] }
+      },
+      'ث': {
+        strokes: [[[82,48],[80,61],[68,67],[50,68],[32,67],[20,61],[18,48]]],
+        dots: { zone: 'top', pts: [[42,37],[58,37],[50,25]] },
+        dotAnchors: { top: [50,31], middle: [50,54], bottom: [50,84] }
+      },
+      'ج': {
+        strokes: [[[30,30],[44,25],[60,27],[73,30],[54,40],[37,51],[30,65],[37,77],[55,82],[74,76]]],
+        dots: { zone: 'middle', pts: [[53,61]] },
+        dotAnchors: { top: [52,14], middle: [53,61], bottom: [53,91] }
+      },
+      'ح': {
+        strokes: [[[30,30],[44,25],[60,27],[73,30],[54,40],[37,51],[30,65],[37,77],[55,82],[74,76]]],
+        dots: null
+      },
+      'خ': {
+        strokes: [[[30,34],[44,29],[60,31],[73,34],[54,44],[37,55],[30,68],[37,80],[55,85],[74,79]]],
+        dots: { zone: 'top', pts: [[52,17]] },
+        dotAnchors: { top: [52,17], middle: [53,64], bottom: [53,92] }
+      },
+      'د': {
+        strokes: [[[43,32],[59,41],[68,55],[60,67],[41,70],[27,67]]],
+        dots: null
+      },
+      'ذ': {
+        strokes: [[[43,37],[59,46],[68,59],[60,71],[41,73],[27,70]]],
+        dots: { zone: 'top', pts: [[53,22]] },
+        dotAnchors: { top: [53,22], middle: [46,56], bottom: [48,86] }
+      },
+      'ر': {
+        strokes: [[[65,30],[68,45],[62,61],[48,74],[29,80]]],
+        dots: null
+      },
+      'ز': {
+        strokes: [[[65,35],[68,49],[62,64],[48,76],[29,82]]],
+        dots: { zone: 'top', pts: [[60,19]] },
+        dotAnchors: { top: [60,19], middle: [48,54], bottom: [56,86] }
+      },
+      'س': {
+        strokes: [[[85,43],[82,54],[76,54],[73,44],[70,54],[64,54],[61,44],[57,55],[50,55],[46,47],[44,64],[38,76],[26,78],[16,69],[17,54]]],
+        dots: null
+      },
+      'ش': {
+        strokes: [[[85,48],[82,58],[76,58],[73,49],[70,58],[64,58],[61,49],[57,59],[50,59],[46,51],[44,67],[38,79],[26,80],[16,71],[17,57]]],
+        dots: { zone: 'top', pts: [[62,34],[76,34],[69,22]] },
+        dotAnchors: { top: [69,28], middle: [32,63], bottom: [56,86] }
+      },
+      'ص': {
+        strokes: [[[49,54],[61,41],[76,39],[85,47],[80,57],[64,59],[48,57],[44,67],[37,77],[25,79],[16,69],[17,54]]],
+        dots: null
+      },
+      'ض': {
+        strokes: [[[49,57],[61,44],[76,42],[85,50],[80,60],[64,62],[48,60],[44,70],[37,79],[25,81],[16,71],[17,57]]],
+        dots: { zone: 'top', pts: [[67,25]] },
+        dotAnchors: { top: [67,25], middle: [31,66], bottom: [62,86] }
+      },
+      'ط': {
+        strokes: [
+          [[31,63],[47,48],[67,45],[80,53],[74,63],[54,65],[22,65]],
+          [[46,18],[46,37],[46,56]]
+        ],
+        dots: null
+      },
+      'ظ': {
+        strokes: [
+          [[31,64],[47,49],[67,46],[80,54],[74,64],[54,66],[22,66]],
+          [[46,19],[46,38],[46,57]]
+        ],
+        dots: { zone: 'top', pts: [[67,29]] },
+        dotAnchors: { top: [67,29], middle: [58,56], bottom: [54,83] }
+      },
+      'ع': {
+        strokes: [[[62,25],[48,21],[39,30],[44,41],[63,42],[46,49],[33,60],[31,74],[46,84],[68,80]]],
+        dots: null
+      },
+      'غ': {
+        strokes: [[[62,31],[48,27],[39,36],[44,46],[63,47],[46,54],[33,64],[31,77],[46,86],[68,82]]],
+        dots: { zone: 'top', pts: [[51,14]] },
+        dotAnchors: { top: [51,14], middle: [51,67], bottom: [51,92] }
+      },
+      'ف': {
+        strokes: [[[74,47],[66,38],[74,30],[82,38],[81,52],[72,62],[54,65],[34,64],[20,57],[19,46]]],
+        dots: { zone: 'top', pts: [[74,17]] },
+        dotAnchors: { top: [74,17], middle: [48,48], bottom: [50,82] }
+      },
+      'ق': {
+        strokes: [[[69,46],[61,36],[69,28],[77,37],[76,54],[69,71],[53,80],[34,77],[25,64],[27,49]]],
+        dots: { zone: 'top', pts: [[62,16],[76,16]] },
+        dotAnchors: { top: [69,16], middle: [50,59], bottom: [50,91] }
+      },
+      'ك': {
+        strokes: [
+          [[73,19],[73,42],[73,63],[64,70],[43,71],[26,68],[23,58]],
+          [[55,38],[45,42],[53,47],[43,52]]
+        ],
+        dots: null
+      },
+      'ل': {
+        strokes: [[[66,17],[66,42],[65,65],[55,78],[40,80],[28,71],[29,57]]],
+        dots: null
+      },
+      'م': {
+        strokes: [[[52,33],[65,29],[73,38],[65,47],[50,46],[36,48],[32,61],[32,83]]],
+        dots: null
+      },
+      'ن': {
+        strokes: [[[76,38],[76,58],[66,73],[50,78],[34,73],[24,58],[26,38]]],
+        dots: { zone: 'middle', pts: [[50,48]] },
+        dotAnchors: { top: [50,18], middle: [50,48], bottom: [50,89] }
+      },
+      'ه': {
+        strokes: [[[50,27],[65,38],[69,56],[56,71],[38,69],[32,53],[41,36],[50,27]]],
+        dots: null
+      },
+      'و': {
+        strokes: [[[55,44],[47,33],[57,25],[67,34],[65,51],[55,68],[39,78],[25,80]]],
+        dots: null
+      },
+      'ي': {
+        strokes: [[[67,30],[54,28],[48,37],[61,43],[70,53],[62,67],[44,73],[26,67],[22,52]]],
+        dots: { zone: 'bottom', pts: [[41,85],[55,85]] },
+        dotAnchors: { top: [54,16], middle: [45,54], bottom: [48,86] }
+      },
+      'ء': {
+        strokes: [[[63,31],[48,27],[38,37],[44,49],[65,51],[46,62],[29,69]]],
+        dots: null
+      }
+    };
+
+    function resampleTraceSpline(rawPts, samplesPerStroke) {
+      if (!rawPts || rawPts.length < 2) return [[0.5, 0.5]];
+      const dense = [];
+      const n = rawPts.length;
+      const stepsPerSeg = 14;
+      for (let i = 0; i < n - 1; i++) {
+        const p0 = rawPts[Math.max(0, i - 1)];
+        const p1 = rawPts[i];
+        const p2 = rawPts[i + 1];
+        const p3 = rawPts[Math.min(n - 1, i + 2)];
+        for (let s = 0; s < stepsPerSeg; s++) {
+          const t = s / stepsPerSeg, t2 = t * t, t3 = t2 * t;
+          const x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+          const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+          dense.push([x / 100, y / 100]);
+        }
+      }
+      dense.push([rawPts[n - 1][0] / 100, rawPts[n - 1][1] / 100]);
+      // Arc-length uniform resampling
+      const cum = [0];
+      for (let i = 1; i < dense.length; i++) {
+        cum.push(cum[i - 1] + Math.hypot(dense[i][0] - dense[i - 1][0], dense[i][1] - dense[i - 1][1]));
+      }
+      const totalLen = cum[cum.length - 1] || 1;
+      const out = [];
+      const count = samplesPerStroke || 48;
+      for (let k = 0; k < count; k++) {
+        const target = (k / (count - 1)) * totalLen;
+        let lo = 0;
+        while (lo < cum.length - 2 && cum[lo + 1] < target) lo++;
+        const segLen = (cum[lo + 1] - cum[lo]) || 1;
+        const f = Math.max(0, Math.min(1, (target - cum[lo]) / segLen));
+        out.push([
+          dense[lo][0] + (dense[lo + 1][0] - dense[lo][0]) * f,
+          dense[lo][1] + (dense[lo + 1][1] - dense[lo][1]) * f
+        ]);
+      }
+      return out;
+    }
+
+    function getTraceSpecForTile(tile) {
+      const base = getBaseSingleLetter(tile?.ar || '') || (tile?.ar || 'ب')[0];
+      const spec = TRACE_LETTER_SPECS[base] || TRACE_LETTER_SPECS['ب'];
+      const resampled = spec.strokes.map(st => resampleTraceSpline(st, 48));
+      return { base, raw: spec, strokes: resampled, dots: spec.dots, dotAnchors: spec.dotAnchors || { top: [50,18], middle: [50,52], bottom: [50,84] } };
+    }
+
+    function getTraceGuidePoints(tileOrShape) {
+      if (tileOrShape && typeof tileOrShape === 'object') {
+        const spec = getTraceSpecForTile(tileOrShape);
+        return spec.strokes[0];
+      }
+      if (tileOrShape === 'cave') return resampleTraceSpline(TRACE_LETTER_SPECS['ج'].strokes[0], 24);
+      if (tileOrShape === 'boat' || tileOrShape === 'cup') return resampleTraceSpline(TRACE_LETTER_SPECS['ب'].strokes[0], 24);
+      return resampleTraceSpline(TRACE_LETTER_SPECS['د'].strokes[0], 24);
+    }
+
+    function stopTraceAnimation() {
+      if (traceAnimRafId) { cancelAnimationFrame(traceAnimRafId); traceAnimRafId = null; }
     }
 
     function launchTraceCanvas(tile, returnTo) {
       if (!session) return;
       const mySeq = ++session.roundSeq;
-      clearSessionTimers();
-      const ana = getLetterAnatomy(tile);
+      clearSessionTimers(); stopTraceAnimation();
+      const spec = getTraceSpecForTile(tile);
       session.stepType = 'trace';
       session.activeTile = tile;
       session.tracePhase = 'trace';
-      session.traceCheckpoints = getTraceGuidePoints(ana?.shape || 'boat');
-      session.traceHitSet = new Set();
+      session.traceSpec = spec;
+      session.traceStrokeIdx = 0;
+      session.traceProgressIdx = 0;
+      session.traceCheckpoints = spec.strokes[0];
+      session.traceHitSet = new Set([0]);
+      session.traceDemoStartAt = performance.now();
+      session.traceDemoDuration = 1350;
+      session.traceCoachPulseUntil = 0;
+      session.traceChimeMilestone = 0;
       session.traceDotMissZone = null;
       session.traceDotOkZone = null;
+      session.traceTriedMisses = [];
+      session.traceDotPlaced = false;
       session.traceReturnTo = returnTo || 'next_teach';
+      traceSparkles = [];
       render();
-      setupTraceCanvasHandlers();
-      scheduleSessionTimer(() => playClip(tile.id), 120, mySeq);
+      scheduleSessionTimer(() => playClip(tile.id), 140, mySeq);
+    }
+
+    function replayTraceGhostDemo() {
+      if (!session || session.stepType !== 'trace' || session.tracePhase !== 'trace') return;
+      playChime('tap');
+      session.traceDemoStartAt = performance.now();
+      session.traceDemoDuration = 1350;
+    }
+
+    function resetTraceStroke() {
+      if (!session || session.stepType !== 'trace') return;
+      playChime('tap');
+      session.tracePhase = 'trace';
+      session.traceStrokeIdx = 0;
+      session.traceProgressIdx = 0;
+      session.traceHitSet = new Set([0]);
+      session.traceChimeMilestone = 0;
+      session.traceDotMissZone = null;
+      session.traceDotOkZone = null;
+      session.traceTriedMisses = [];
+      session.traceDotPlaced = false;
+      session.traceDemoStartAt = performance.now();
+      session.traceDemoDuration = 1350;
+      traceSparkles = [];
+      render();
+    }
+
+    function spawnTraceSparkles(nx, ny, count) {
+      for (let i = 0; i < (count || 4); i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 0.002 + Math.random() * 0.006;
+        traceSparkles.push({
+          x: nx, y: ny,
+          vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.002,
+          life: 1.0, sz: 3 + Math.random() * 4
+        });
+      }
+      if (traceSparkles.length > 48) traceSparkles.splice(0, traceSparkles.length - 48);
+    }
+
+    function drawDiamondNuqta(c2d, cx, cy, r, fillStyle, strokeStyle) {
+      c2d.save();
+      c2d.translate(cx, cy);
+      c2d.rotate(Math.PI / 4);
+      c2d.beginPath();
+      const s = r * 1.32;
+      if (c2d.roundRect) c2d.roundRect(-s / 2, -s / 2, s, s, r * 0.25);
+      else c2d.rect(-s / 2, -s / 2, s, s);
+      c2d.fillStyle = fillStyle;
+      c2d.fill();
+      if (strokeStyle) { c2d.lineWidth = Math.max(1.5, r * 0.22); c2d.strokeStyle = strokeStyle; c2d.stroke(); }
+      c2d.restore();
+    }
+
+    function drawSmoothPath(c2d, pts, size, maxIdx) {
+      const end = Math.min(pts.length - 1, maxIdx === undefined ? pts.length - 1 : maxIdx);
+      if (end < 1) return;
+      c2d.beginPath();
+      c2d.moveTo(pts[0][0] * size, pts[0][1] * size);
+      for (let i = 1; i <= end; i++) {
+        c2d.lineTo(pts[i][0] * size, pts[i][1] * size);
+      }
+      c2d.stroke();
+    }
+
+    function renderTraceCanvasFrame(cv, now) {
+      if (!cv || !session || session.stepType !== 'trace' || !session.traceSpec) return;
+      const rect = cv.getBoundingClientRect();
+      const cssSize = Math.max(220, Math.round(rect.width || 320));
+      const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+      const targetPx = Math.round(cssSize * dpr);
+      if (cv.width !== targetPx || cv.height !== targetPx) {
+        cv.width = targetPx; cv.height = targetPx;
+      }
+      const c2d = cv.getContext('2d');
+      traceDrawCtx = c2d;
+      c2d.save();
+      c2d.scale(dpr, dpr);
+      c2d.clearRect(0, 0, cssSize, cssSize);
+
+      const spec = session.traceSpec;
+      const grooveW = Math.max(26, cssSize * 0.115);
+      const inkW = Math.max(20, cssSize * 0.088);
+
+      // 1. Subtle Arabic handwriting baseline guide (y = 66%)
+      c2d.save();
+      c2d.setLineDash([6, 6]);
+      c2d.strokeStyle = 'rgba(180, 158, 114, 0.34)';
+      c2d.lineWidth = 1.5;
+      c2d.beginPath();
+      c2d.moveTo(cssSize * 0.08, cssSize * 0.66);
+      c2d.lineTo(cssSize * 0.92, cssSize * 0.66);
+      c2d.stroke();
+      c2d.restore();
+
+      // 2. Recessed carved parchment grooves for ALL strokes
+      c2d.lineCap = 'round'; c2d.lineJoin = 'round';
+      spec.strokes.forEach((pts) => {
+        c2d.strokeStyle = '#e5d8b8';
+        c2d.lineWidth = grooveW + 4;
+        drawSmoothPath(c2d, pts, cssSize);
+        c2d.strokeStyle = '#f3ead3';
+        c2d.lineWidth = grooveW;
+        drawSmoothPath(c2d, pts, cssSize);
+      });
+
+      // 3. Dashed golden guide rail + directional chevrons on active stroke during trace phase
+      const isTracing = session.tracePhase === 'trace';
+      const activeIdx = session.traceStrokeIdx || 0;
+      if (isTracing && spec.strokes[activeIdx]) {
+        const aPts = spec.strokes[activeIdx];
+        c2d.save();
+        c2d.setLineDash([5, 8]);
+        c2d.strokeStyle = 'rgba(201, 148, 15, 0.58)';
+        c2d.lineWidth = 2.6;
+        drawSmoothPath(c2d, aPts, cssSize);
+        c2d.restore();
+
+        // Directional chevron ticks along remaining path
+        const prog = session.traceProgressIdx || 0;
+        const chevIndices = [0.22, 0.52, 0.80].map(f => Math.min(aPts.length - 2, Math.max(1, Math.floor(f * (aPts.length - 1)))));
+        chevIndices.forEach(ci => {
+          if (ci <= prog + 2) return;
+          const pA = aPts[ci], pB = aPts[Math.min(aPts.length - 1, ci + 2)];
+          const ang = Math.atan2(pB[1] - pA[1], pB[0] - pA[0]);
+          c2d.save();
+          c2d.translate(pA[0] * cssSize, pA[1] * cssSize);
+          c2d.rotate(ang);
+          c2d.beginPath();
+          c2d.moveTo(-4, -5); c2d.lineTo(4, 0); c2d.lineTo(-4, 5);
+          c2d.strokeStyle = 'rgba(181, 131, 10, 0.72)';
+          c2d.lineWidth = 2.4; c2d.lineCap = 'round'; c2d.lineJoin = 'round';
+          c2d.stroke();
+          c2d.restore();
+        });
+      }
+
+      // 4. Completed emerald calligraphic strokes + active stroke traced progress
+      const grad = c2d.createLinearGradient(0, 0, cssSize, cssSize);
+      grad.addColorStop(0, '#1d8754');
+      grad.addColorStop(1, '#0e5232');
+      spec.strokes.forEach((pts, sIdx) => {
+        const isDoneStroke = !isTracing || sIdx < activeIdx;
+        const drawUpTo = isDoneStroke ? pts.length - 1 : (sIdx === activeIdx ? (session.traceProgressIdx || 0) : -1);
+        if (drawUpTo >= 1) {
+          c2d.strokeStyle = 'rgba(20, 108, 67, 0.16)';
+          c2d.lineWidth = inkW + 6;
+          drawSmoothPath(c2d, pts, cssSize, drawUpTo);
+          c2d.strokeStyle = grad;
+          c2d.lineWidth = inkW;
+          drawSmoothPath(c2d, pts, cssSize, drawUpTo);
+          c2d.strokeStyle = 'rgba(255, 236, 170, 0.28)';
+          c2d.lineWidth = Math.max(3, inkW * 0.18);
+          drawSmoothPath(c2d, pts, cssSize, drawUpTo);
+        }
+      });
+
+      // 5. Ghost Comet Demo + Pulsing Frontier Beacon (during active trace)
+      if (isTracing && spec.strokes[activeIdx]) {
+        const aPts = spec.strokes[activeIdx];
+        const prog = Math.min(aPts.length - 1, session.traceProgressIdx || 0);
+
+        // Animated golden ghost comet gliding along active stroke
+        const demoElapsed = now - (session.traceDemoStartAt || 0);
+        const demoDur = session.traceDemoDuration || 1350;
+        if (demoElapsed >= 0 && demoElapsed < demoDur) {
+          const frac = demoElapsed / demoDur;
+          const startI = prog;
+          const headFloat = startI + frac * (aPts.length - 1 - startI);
+          const headIdx = Math.min(aPts.length - 1, Math.floor(headFloat));
+          const tailStart = Math.max(startI, headIdx - 10);
+          if (headIdx > tailStart) {
+            c2d.save();
+            c2d.strokeStyle = 'rgba(223, 168, 27, 0.52)';
+            c2d.lineWidth = inkW * 0.56;
+            c2d.beginPath();
+            c2d.moveTo(aPts[tailStart][0] * cssSize, aPts[tailStart][1] * cssSize);
+            for (let k = tailStart + 1; k <= headIdx; k++) c2d.lineTo(aPts[k][0] * cssSize, aPts[k][1] * cssSize);
+            c2d.stroke();
+            c2d.restore();
+          }
+          const hp = aPts[headIdx];
+          c2d.save();
+          c2d.beginPath();
+          c2d.arc(hp[0] * cssSize, hp[1] * cssSize, 10, 0, Math.PI * 2);
+          c2d.fillStyle = '#ffe694'; c2d.fill();
+          c2d.lineWidth = 3; c2d.strokeStyle = '#c9940f'; c2d.stroke();
+          c2d.restore();
+        }
+
+        // Pulsing Start / Frontier Orb with directional arrow inside
+        const fp = aPts[prog];
+        const nextP = aPts[Math.min(aPts.length - 1, prog + 3)];
+        const ang = Math.atan2(nextP[1] - fp[1], nextP[0] - fp[0]);
+        const fx = fp[0] * cssSize, fy = fp[1] * cssSize;
+        const pulse = 0.5 + 0.5 * Math.sin(now / 260);
+        const coachBoost = now < (session.traceCoachPulseUntil || 0) ? 1 : 0;
+
+        // Expanding golden halo ring
+        c2d.save();
+        c2d.beginPath();
+        c2d.arc(fx, fy, 17 + pulse * 10 + coachBoost * 6, 0, Math.PI * 2);
+        c2d.strokeStyle = coachBoost ? 'rgba(223, 168, 27, 0.85)' : ('rgba(223, 168, 27, ' + (0.55 - pulse * 0.35).toFixed(2) + ')');
+        c2d.lineWidth = coachBoost ? 4 : 3;
+        c2d.stroke();
+
+        // Core emerald-gold beacon orb
+        c2d.beginPath();
+        c2d.arc(fx, fy, 14 + coachBoost * 2, 0, Math.PI * 2);
+        c2d.fillStyle = coachBoost ? '#dfa81b' : '#146c43';
+        c2d.fill();
+        c2d.lineWidth = 3;
+        c2d.strokeStyle = '#fffdf6';
+        c2d.stroke();
+
+        // Crisp white directional arrow inside beacon
+        c2d.translate(fx, fy);
+        c2d.rotate(ang);
+        c2d.beginPath();
+        c2d.moveTo(-4, -4.5); c2d.lineTo(4.5, 0); c2d.lineTo(-4, 4.5);
+        c2d.strokeStyle = '#ffffff';
+        c2d.lineWidth = 2.6; c2d.lineCap = 'round'; c2d.lineJoin = 'round';
+        c2d.stroke();
+        c2d.restore();
+      }
+
+      // 6. Stamped Calligraphic Diamond Nuqta Dots (when dot is placed OR letter finished!)
+      if (spec.dots && (session.traceDotPlaced || session.tracePhase === 'done')) {
+        const dotR = Math.max(9.5, cssSize * 0.036);
+        spec.dots.pts.forEach(([dx, dy]) => {
+          drawDiamondNuqta(c2d, (dx / 100) * cssSize, (dy / 100) * cssSize, dotR, '#dfa81b', '#0e5232');
+        });
+      }
+
+      // 7. Golden Sparkle Particles
+      for (let i = traceSparkles.length - 1; i >= 0; i--) {
+        const sp = traceSparkles[i];
+        sp.x += sp.vx; sp.y += sp.vy; sp.life -= 0.045;
+        if (sp.life <= 0) { traceSparkles.splice(i, 1); continue; }
+        c2d.save();
+        c2d.globalAlpha = Math.max(0, sp.life);
+        drawDiamondNuqta(c2d, sp.x * cssSize, sp.y * cssSize, sp.sz, '#ffe07d', '#c9940f');
+        c2d.restore();
+      }
+
+      c2d.restore();
     }
 
     function setupTraceCanvasHandlers() {
       const cv = document.getElementById('khalid-trace-canvas');
-      if (!cv || !session || session.stepType !== 'trace' || session.tracePhase !== 'trace') return;
-      const rect = cv.getBoundingClientRect();
-      const size = Math.max(240, Math.round(rect.width || 300));
-      cv.width = size; cv.height = size;
-      const c2d = cv.getContext('2d');
-      traceDrawCtx = c2d;
+      if (!cv || !session || session.stepType !== 'trace' || !session.traceSpec) {
+        stopTraceAnimation();
+        return;
+      }
 
-      // Draw gentle golden numbered trace dots along path
-      const drawGuide = () => {
-        c2d.save();
-        session.traceCheckpoints.forEach((pt, idx) => {
-          const x = pt[0] * size, y = pt[1] * size;
-          const hit = session.traceHitSet.has(idx);
-          c2d.beginPath();
-          c2d.arc(x, y, hit ? 9 : 7, 0, Math.PI * 2);
-          c2d.fillStyle = hit ? 'rgba(20, 108, 67, 0.85)' : 'rgba(223, 168, 27, 0.55)';
-          c2d.fill();
-        });
-        c2d.restore();
+      // Start smooth HiDPI animation loop (auto-cancels cleanly if screen changes)
+      stopTraceAnimation();
+      const tick = (now) => {
+        if (screen !== 'session' || !session || session.stepType !== 'trace') {
+          traceAnimRafId = null; return;
+        }
+        const curCv = document.getElementById('khalid-trace-canvas');
+        if (!curCv) { traceAnimRafId = null; return; }
+        renderTraceCanvasFrame(curCv, now);
+        traceAnimRafId = requestAnimationFrame(tick);
       };
-      drawGuide();
+      renderTraceCanvasFrame(cv, performance.now());
+      traceAnimRafId = requestAnimationFrame(tick);
 
-      let drawing = false;
-      const markPoint = (clientX, clientY) => {
-        if (!session || session.stepType !== 'trace' || session.tracePhase !== 'trace') return;
+      if (traceCanvasBoundEl === cv) return;
+      traceCanvasBoundEl = cv;
+
+      let latched = false;
+
+      const handleFingerAt = (clientX, clientY, isStart) => {
+        if (!session || session.stepType !== 'trace' || session.tracePhase !== 'trace' || !session.traceSpec) return;
+        const spec = session.traceSpec;
+        const sIdx = session.traceStrokeIdx || 0;
+        const pts = spec.strokes[sIdx];
+        if (!pts) return;
         const r = cv.getBoundingClientRect();
-        const nx = (clientX - r.left) / r.width, ny = (clientY - r.top) / r.height;
-        const x = nx * size, y = ny * size;
-        c2d.lineCap = 'round'; c2d.lineJoin = 'round';
-        c2d.strokeStyle = '#146c43'; c2d.lineWidth = Math.max(12, size * 0.045);
-        c2d.lineTo(x, y); c2d.stroke();
-        c2d.beginPath(); c2d.moveTo(x, y);
+        if (!r.width || !r.height) return;
+        const nx = (clientX - r.left) / r.width;
+        const ny = (clientY - r.top) / r.height;
+        const prog = session.traceProgressIdx || 0;
 
-        session.traceCheckpoints.forEach((pt, idx) => {
-          if (Math.hypot(pt[0] - nx, pt[1] - ny) < 0.14) session.traceHitSet.add(idx);
-        });
-        drawGuide();
+        if (isStart) {
+          // Allow latching generously near current frontier OR anywhere within a small lookahead
+          let bestDist = Infinity, bestI = prog;
+          const searchMax = Math.min(pts.length - 1, prog + 8);
+          for (let i = Math.max(0, prog - 4); i <= searchMax; i++) {
+            const d = Math.hypot(pts[i][0] - nx, pts[i][1] - ny);
+            if (d < bestDist) { bestDist = d; bestI = i; }
+          }
+          if (bestDist <= 0.19) {
+            latched = true;
+            if (bestI > prog) {
+              session.traceProgressIdx = bestI;
+              for (let k = prog; k <= bestI; k++) session.traceHitSet.add(k);
+              spawnTraceSparkles(pts[bestI][0], pts[bestI][1], 3);
+            }
+          } else {
+            // Gentle visual coach: bounce beacon + replay mini ghost comet!
+            latched = false;
+            playChime('soft');
+            session.traceCoachPulseUntil = performance.now() + 900;
+            session.traceDemoStartAt = performance.now();
+            session.traceDemoDuration = 950;
+          }
+          return;
+        }
 
-        if (session.traceHitSet.size >= Math.ceil(session.traceCheckpoints.length * 0.6)) {
-          drawing = false;
-          completeTraceStroke();
+        if (!latched) return;
+
+        // Magnetic forward tracking along the ordered spline (prevents skipping loops!)
+        let bestDist = Infinity, bestI = prog;
+        const lookaheadMax = Math.min(pts.length - 1, prog + 12);
+        for (let i = prog; i <= lookaheadMax; i++) {
+          const d = Math.hypot(pts[i][0] - nx, pts[i][1] - ny);
+          if (d < bestDist) { bestDist = d; bestI = i; }
+        }
+
+        if (bestDist <= 0.19 && bestI > prog) {
+          session.traceProgressIdx = bestI;
+          for (let k = prog; k <= bestI; k++) session.traceHitSet.add(k);
+          if (bestI % 3 === 0) spawnTraceSparkles(pts[bestI][0], pts[bestI][1], 2);
+
+          const frac = bestI / (pts.length - 1);
+          if (frac >= 0.35 && session.traceChimeMilestone < 1) { session.traceChimeMilestone = 1; playChime('tap'); }
+          else if (frac >= 0.72 && session.traceChimeMilestone < 2) { session.traceChimeMilestone = 2; playChime('tap'); }
+
+          if (bestI >= pts.length - 3) {
+            session.traceProgressIdx = pts.length - 1;
+            latched = false;
+            spawnTraceSparkles(pts[pts.length - 1][0], pts[pts.length - 1][1], 10);
+            advanceAfterSingleTraceStroke();
+          }
         }
       };
 
       cv.onpointerdown = (e) => {
+        if (session?.tracePhase !== 'trace') return;
         e.preventDefault();
-        drawing = true;
-        const r = cv.getBoundingClientRect();
-        c2d.beginPath();
-        c2d.moveTo(((e.clientX - r.left) / r.width) * size, ((e.clientY - r.top) / r.height) * size);
-        markPoint(e.clientX, e.clientY);
+        try { cv.setPointerCapture(e.pointerId); } catch {}
+        handleFingerAt(e.clientX, e.clientY, true);
       };
-      cv.onpointermove = (e) => { if (drawing) { e.preventDefault(); markPoint(e.clientX, e.clientY); } };
-      cv.onpointerup = () => { drawing = false; };
-      cv.onpointercancel = () => { drawing = false; };
+      cv.onpointermove = (e) => {
+        if (!latched || session?.tracePhase !== 'trace') return;
+        e.preventDefault();
+        handleFingerAt(e.clientX, e.clientY, false);
+      };
+      cv.onpointerup = () => { latched = false; };
+      cv.onpointercancel = () => { latched = false; };
+    }
+
+    function advanceAfterSingleTraceStroke() {
+      if (!session || session.stepType !== 'trace' || !session.traceSpec) return;
+      const spec = session.traceSpec;
+      if ((session.traceStrokeIdx || 0) + 1 < spec.strokes.length) {
+        playChime('star');
+        session.traceStrokeIdx++;
+        session.traceProgressIdx = 0;
+        session.traceChimeMilestone = 0;
+        session.traceCheckpoints = spec.strokes[session.traceStrokeIdx];
+        session.traceDemoStartAt = performance.now();
+        session.traceDemoDuration = 1200;
+        render();
+      } else {
+        completeTraceStroke();
+      }
     }
 
     function completeTraceStroke() {
       if (!session || session.stepType !== 'trace') return;
-      const t = session.activeTile, ana = getLetterAnatomy(t), mySeq = session.roundSeq;
+      const t = session.activeTile, spec = session.traceSpec || getTraceSpecForTile(t), mySeq = session.roundSeq;
+      session.traceStrokeIdx = spec.strokes.length;
+      session.traceProgressIdx = (spec.strokes[spec.strokes.length - 1]?.length || 1) - 1;
       playChime('star');
-      if (ana && ana.count > 0) {
+      if (spec.dots) {
         session.tracePhase = 'dot';
+        session.traceTriedMisses = [];
+        session.traceDotMissZone = null;
+        session.traceDotOkZone = null;
         render();
         playClip(t.id);
       } else {
@@ -2050,15 +2650,22 @@
 
     function tapPlaceDotZone(zone) {
       if (!session || session.stepType !== 'trace' || session.tracePhase !== 'dot') return;
-      const t = session.activeTile, ana = getLetterAnatomy(t), mySeq = session.roundSeq;
-      const expectedZone = ana?.pos === 'above' ? 'top' : (ana?.pos === 'below' ? 'bottom' : 'middle');
+      const t = session.activeTile, spec = session.traceSpec || getTraceSpecForTile(t), mySeq = session.roundSeq;
+      const expectedZone = spec.dots?.zone || 'top';
       if (zone === expectedZone) {
-        session.traceDotOkZone = zone; session.traceDotMissZone = null;
+        session.traceDotOkZone = zone;
+        session.traceDotMissZone = null;
+        session.traceDotPlaced = true;
+        if (spec.dots?.pts) {
+          spec.dots.pts.forEach(([dx, dy]) => spawnTraceSparkles(dx / 100, dy / 100, 8));
+        }
         playChime('star');
         finishTraceActivity(mySeq);
       } else {
         session.traceDotMissZone = zone;
+        if (!session.traceTriedMisses.includes(zone)) session.traceTriedMisses.push(zone);
         playChime('hint');
+        playClip(t.id);
         render();
         scheduleSessionTimer(() => { session.traceDotMissZone = null; render(); }, 380, mySeq);
       }
@@ -2076,13 +2683,14 @@
       render();
       playClip(session.activeTile.id, () => {
         scheduleSessionTimer(() => {
-          if (!session) return;
+          if (!session || session.roundSeq !== mySeq) return;
+          stopTraceAnimation();
           if (session.traceReturnTo === 'stay_teach') {
             session.stepType = 'teach'; session.teachState = 'twin_check'; render();
           } else {
             advanceAfterTeachCard();
           }
-        }, 420, mySeq);
+        }, 650, mySeq);
       });
     }
 
@@ -3122,27 +3730,49 @@
           }
         }
 
-        // --- V7 STAGE 1B: FINGER-TRACING + "PLACE THE DOT" CANVAS ---
+        // --- V7.1 STAGE 1B: GUIDED MAGNETIC QALAM TRACING + RASM-TO-DOT ---
         else if (session.stepType === 'trace') {
           const t = session.activeTile;
+          const spec = session.traceSpec || getTraceSpecForTile(t);
           const isDotStep = session.tracePhase === 'dot';
+          const isDoneStep = session.tracePhase === 'done';
+          const dotCount = spec.dots ? spec.dots.pts.length : 0;
+          const anchors = spec.dotAnchors || { top: [50,18], middle: [50,52], bottom: [50,84] };
+          const tried = session.traceTriedMisses || [];
           html += `
             <div class="trace-card">
-              <div style="width:100%;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center">
-                <span style="font-size:24px">${isDotStep ? '🟡' : '✍️'}</span>
-                ${renderAnatomicalCue(t, 'full', true, true)}
-                <button class="chip-btn" style="min-height:38px;padding:0 12px" onclick="playClip('${t.id}')">🔊</button>
+              <div class="trace-header">
+                <span style="font-size:24px">${isDoneStep ? '✨' : (isDotStep ? '🟡' : '✍️')}</span>
+                ${isDotStep ? `
+                  <div class="trace-dot-prompt" aria-label="Place Dot">
+                    ${Array.from({ length: dotCount }).map(() => '<span class="trace-diamond-pip"></span>').join('')}
+                  </div>` : `
+                  <div class="trace-ref-pill">
+                    <span class="trace-ref-glyph">${t.ar}</span>
+                    ${spec.strokes.length > 1 && !isDoneStep ? `
+                      <span class="trace-stroke-pips">
+                        ${spec.strokes.map((_, si) => `<span class="trace-stroke-pip ${si < (session.traceStrokeIdx || 0) ? 'is-done' : (si === (session.traceStrokeIdx || 0) ? 'is-active' : '')}"></span>`).join('')}
+                      </span>` : ''}
+                  </div>`}
+                <button class="chip-btn" style="min-height:42px;padding:0 13px" onclick="playClip('${t.id}')" aria-label="Listen">🔊</button>
               </div>
               <div class="trace-canvas-wrap">
-                <div class="trace-guide-glyph">${t.ar}</div>
-                ${!isDotStep ? `<canvas id="khalid-trace-canvas" class="trace-canvas"></canvas>` : `
-                  <div class="dot-zone-grid">
-                    <button class="dot-zone-btn ${session.traceDotOkZone === 'top' ? 'is-ok' : ''} ${session.traceDotMissZone === 'top' ? 'is-miss' : ''}" data-dot-zone="top" onclick="tapPlaceDotZone('top')">${session.traceDotOkZone === 'top' ? '🟡' : '⬆️'}</button>
-                    <button class="dot-zone-btn ${session.traceDotOkZone === 'middle' ? 'is-ok' : ''} ${session.traceDotMissZone === 'middle' ? 'is-miss' : ''}" data-dot-zone="middle" onclick="tapPlaceDotZone('middle')">${session.traceDotOkZone === 'middle' ? '🟡' : '◉'}</button>
-                    <button class="dot-zone-btn ${session.traceDotOkZone === 'bottom' ? 'is-ok' : ''} ${session.traceDotMissZone === 'bottom' ? 'is-miss' : ''}" data-dot-zone="bottom" onclick="tapPlaceDotZone('bottom')">${session.traceDotOkZone === 'bottom' ? '🟡' : '⬇️'}</button>
-                  </div>`}
+                <canvas id="khalid-trace-canvas" class="trace-canvas"></canvas>
+                ${isDotStep ? `
+                  <div class="dot-target-layer">
+                    ${(['top', 'middle', 'bottom']).map(z => {
+                      const [ax, ay] = anchors[z];
+                      const cls = session.traceDotOkZone === z ? 'is-ok' : (session.traceDotMissZone === z ? 'is-miss' : (tried.includes(z) ? 'is-tried' : ''));
+                      return `<button class="dot-target-ring ${cls}" style="left:${ax}%;top:${ay}%" data-dot-zone="${z}" onclick="tapPlaceDotZone('${z}')" aria-label="Dot ${z}"><span class="ring-core"></span></button>`;
+                    }).join('')}
+                  </div>` : ''}
               </div>
-              ${session.tracePhase === 'trace' ? `<button class="btn-sec" onclick="completeTraceStroke()">✓</button>` : ''}
+              ${!isDoneStep ? `
+                <div class="trace-toolbar">
+                  ${!isDotStep ? `<button class="trace-tool-btn is-ghost" onclick="replayTraceGhostDemo()" aria-label="Show Stroke Demo">✨</button>` : ''}
+                  <button class="trace-tool-btn" onclick="resetTraceStroke()" aria-label="Redraw">↻</button>
+                  ${!isDotStep ? `<button class="trace-tool-btn" style="opacity:0.65;font-size:16px" onclick="completeTraceStroke()" aria-label="Skip Stroke">←</button>` : ''}
+                </div>` : ''}
             </div>`;
         }
 
@@ -3551,8 +4181,11 @@
       }
 
       root.innerHTML = html;
-      if (screen === 'session' && session?.stepType === 'trace' && session.tracePhase === 'trace') {
+      if (screen === 'session' && session?.stepType === 'trace') {
         setupTraceCanvasHandlers();
+      } else {
+        stopTraceAnimation();
+        traceCanvasBoundEl = null;
       }
     }
 
@@ -3577,6 +4210,8 @@
     window.tapTeachTwin = tapTeachTwin;
     window.finishTeachCard = finishTeachCard;
     window.launchTraceCanvas = launchTraceCanvas;
+    window.replayTraceGhostDemo = replayTraceGhostDemo;
+    window.resetTraceStroke = resetTraceStroke;
     window.completeTraceStroke = completeTraceStroke;
     window.tapPlaceDotZone = tapPlaceDotZone;
     window.revealSightAudio = revealSightAudio;
