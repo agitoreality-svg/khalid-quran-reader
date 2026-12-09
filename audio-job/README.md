@@ -5,7 +5,7 @@ with the same style prompts the app already uses.
 
 | Kind | Count | What |
 | --- | --- | --- |
-| `new` | 404 | Clips for the 252 new lesson items (some need a slow and a normal-speed clip) and 9 spoken guidance lines |
+| `new` | 377 | Clips for 225 new lesson items (some need a slow and a normal-speed clip) and 9 spoken guidance lines |
 | `redo` | 8 | Three letter names, two verses with corrected scripts, three six-beat letters |
 | `reexport` | 291 | Every older clip, to replace phone-call quality (8–13 kbps, 16 kHz) with 48 kbps at 24 kHz |
 

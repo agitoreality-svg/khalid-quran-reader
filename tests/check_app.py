@@ -118,6 +118,34 @@ async def main():
         except ImportError:
             print('SKIP  font coverage (pip install fonttools brotli)')
 
+        # chapter 2: every letter in its joined shapes, voiced by chaining the letter-name clips
+        c2 = [x for x in d['items'] if x['c'] == 2]
+        _strip = re.compile('[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]')
+        joined_letters = set(_strip.sub('', ''.join(x['ar'] for x in c2)))
+        never = [l for l in 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي' if l not in joined_letters]
+        ok('chapter 2: every letter appears in a joined shape', not never and len(c2) >= 51, (never, len(c2)))
+        ch = await pg.evaluate("""(async()=>{ const ctx=getCtx(); const m=getClipMeta('c2n_b3'); const e=await decodeKeyToEntry(ctx,'c2n_b3'); const one=await decodeKeyToEntry(ctx,'c1_baa');
+          const d=e.buffer.getChannelData(0); let pk=0; for (let i=0;i<d.length;i++){const a=Math.abs(d[i]); if(a>pk)pk=a;}
+          const two=await decodeKeyToEntry(ctx,'c2n_bd'); const dl=await decodeKeyToEntry(ctx,'c1_daal');
+          return {parts: m&&m.chainOf, dur: e.durMs, one: one.durMs, peak: pk, pair: two.durMs, pairWant: one.durMs+dl.durMs+240} })()""")
+        ok('chapter 2: a start-middle-end card says the letter name three times', ch['parts'] == ['c1_baa'] * 3 and abs(ch['dur'] - (3 * ch['one'] + 480)) <= 30, ch)
+        qk = await pg.evaluate("(async()=>{ const k=quizAudioKey('c2n_b3'); const e=await decodeKeyToEntry(getCtx(), k); const one=await decodeKeyToEntry(getCtx(),'c1_baa'); return [k, e.durMs, one.durMs] })()")
+        ok('chapter 2: quiz rounds for a start-middle-end card say the name once', qk[0] == 'c2n_b3__darj' and abs(qk[1] - qk[2]) <= 30, qk)
+        ok('chapter 2: a two-letter card chains both letter names without clipping', abs(ch['pair'] - ch['pairWant']) <= 30 and ch['peak'] <= 0.9, ch)
+
+        # letter shapes chart
+        await pg.locator('button[aria-label="Letter shapes chart"]').first.tap(); await pg.wait_for_timeout(300)
+        sc = await pg.evaluate("""(()=>{ const rows=[...document.querySelectorAll('.shape-row')]; const txt=r=>[...r.children].map(c=>c.textContent.trim());
+          const by=Object.fromEntries(rows.map(r=>[r.dataset.shapeId, txt(r)]));
+          return {screen, n: rows.length, baa: by.c1_baa, daal: by.c1_daal, hamza: by.c1_hamza, gold: rows.filter(r=>r.classList.contains('is-nojoin')).length,
+                  lang: [...document.querySelectorAll('.shape-row .arabic-display')].every(e=>e.lang==='ar'), overflow: document.documentElement.scrollWidth - innerWidth} })()""")
+        ok('shapes chart: opens from the home screen with all 29 letters', sc['screen'] == 'shapes' and sc['n'] == 29, sc)
+        ok('shapes chart: shows alone, start, middle and end shapes', sc['baa'] == ['ب', 'بـ', 'ـبـ', 'ـب'] and sc['daal'] == ['د', 'د', 'ـد', 'ـد'], sc)
+        ok('shapes chart: marks the six letters that never join forward', sc['gold'] == 6 and sc['overflow'] <= 0 and sc['lang'], sc)
+        await pg.locator('.shape-row[data-shape-id="c1_jeem"]').tap(); await pg.wait_for_timeout(150)
+        ok('shapes chart: tapping a row plays that letter', await pg.evaluate("shapesSpeakingId") == 'c1_jeem')
+        await pg.evaluate("backToKhalid()"); await pg.wait_for_timeout(150)
+
         # ------------------------------------------------------------------ 2. safety
         vp = await pg.evaluate("document.querySelector('meta[name=viewport]').content")
         ok('access: pinch-zoom is allowed', 'user-scalable' not in vp and 'maximum-scale' not in vp)
