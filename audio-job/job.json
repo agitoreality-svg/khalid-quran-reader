@@ -1,0 +1,5466 @@
+{
+ "about": "Voice job for Alif to Ayah. Every clip is Google (Gemini) TTS, voice Charon, as before. See audio-job/README.md.",
+ "voice": "Charon",
+ "models": [
+  "gemini-2.5-flash-preview-tts",
+  "gemini-2.5-pro-preview-tts"
+ ],
+ "output": {
+  "format": "mp3",
+  "sample_rate_hz": 24000,
+  "channels": 1,
+  "bitrate_kbps": 48,
+  "loudness_lufs": -18,
+  "loudness_note": "average level in dB, measured after trimming",
+  "peak_ceiling_db": -1.5
+ },
+ "styles": {
+  "letter": "Classical Arabic (Fusha) Al-Qaida An-Nooraniya teacher speaking slowly and warmly to a 6-year-old boy. Articulate the exact classical Arabic letter name with crisp authentic makharij: clean deep throat for Haa and Ayn, full-mouth tafkheem heaviness for Saad, Daad, Taa, Dhaa, Qaaf, Khaa, and Ghayn, and gentle interdental tongue-tip for Thaa, Dhaal, and Dhaa. Studio clarity, zero echo.",
+  "joined": "Classical Arabic (Fusha) Al-Qaida An-Nooraniya teacher naming each joined Arabic letter clearly in sequence from right to left with a brief pause between letters for a 6-year-old boy.",
+  "muqattaat": "Classical Arabic Quranic Tajweed teacher reciting Disjoined Quranic Initials (Al-Muqattaat). Hold 6-beat Madd Lazim letters smoothly and steadily, and 2-beat natural Madd cleanly, with calm melodious clarity.",
+  "harakaat": "Classical Arabic Al-Qaida An-Nooraniya phonics teacher. Speak slowly: name the letter, name the short vowel (fatha, kasra, or damma), then pronounce the resulting short syllable crisply for strictly ONE short beat. NEVER stretch a short vowel into a long madd, and NEVER drop the final short vowel into sukoon.",
+  "tanween": "Classical Arabic Al-Qaida An-Nooraniya phonics teacher. Pronounce Tanween (fathatain, kasratain, dammatain) crisply and evenly for a 6-year-old without stretching the vowel.",
+  "word": "Classical Arabic Al-Qaida An-Nooraniya word-blending teacher. Pronounce the Quranic word slowly and clearly with crisp strictly one-beat short vowels and accurate Tajweed for a 6-year-old boy.",
+  "madd": "Classical Arabic Quranic Tajweed teacher. Clearly contrast crisp one-beat short vowels against smooth two-beat Madd elongation and gentle Leen diphthongs without rushing.",
+  "sukoon": "Classical Arabic Al-Qaida An-Nooraniya Tajweed teacher. Close sukoon syllables cleanly without inserting an imaginary trailing vowel. Apply crisp natural Qalqalah bounce on Qaf, Taa, Baa, Jeem, and Daal with sukoon.",
+  "shaddah": "Classical Arabic Al-Qaida An-Nooraniya Tajweed teacher. Articulate doubled Shaddah consonants with clear hold and release, and hold a warm two-beat nasal Ghunnah on Noon Mushaddadah and Meem Mushaddadah.",
+  "quran": "Reverent, slow, crystal-clear Murattal Quran recitation (Hafs an Asim) paced gently for a 6-year-old child learning to read the Madinah Mushaf. Perfect Tajweed rules, smooth Wasl linking across words, and clean Waqf stopping at the end of the Ayah.",
+  "guide": "Warm, friendly teacher speaking clear, simple English to a six-year-old boy. Calm and encouraging, unhurried, studio clarity, zero echo."
+ },
+ "prompt_format": "<style>\\nPronounce strictly: <script>",
+ "counts": {
+  "new": 404,
+  "redo": 8,
+  "reexport": 291
+ },
+ "clips": [
+  {
+   "key": "c4n_j_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "جِيمْ ضَمَّة جُ",
+   "shows": "جُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_j_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "جُ",
+   "shows": "جُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_d_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "دَالْ كَسْرَة دِ",
+   "shows": "دِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_d_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "دِ",
+   "shows": "دِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_d_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "دَالْ ضَمَّة دُ",
+   "shows": "دُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_d_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "دُ",
+   "shows": "دُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_dh_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ذَالْ كَسْرَة ذِ",
+   "shows": "ذِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_dh_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ذِ",
+   "shows": "ذِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_dh_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ذَالْ ضَمَّة ذُ",
+   "shows": "ذُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_dh_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ذُ",
+   "shows": "ذُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_r_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "رَاءْ كَسْرَة رِ",
+   "shows": "رِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_r_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "رِ",
+   "shows": "رِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_r_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "رَاءْ ضَمَّة رُ",
+   "shows": "رُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_r_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "رُ",
+   "shows": "رُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_z_a",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "زَايْ فَتْحَة زَ",
+   "shows": "زَ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_z_a__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "زَ",
+   "shows": "زَ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_z_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "زَايْ كَسْرَة زِ",
+   "shows": "زِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_z_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "زِ",
+   "shows": "زِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_z_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "زَايْ ضَمَّة زُ",
+   "shows": "زُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_z_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "زُ",
+   "shows": "زُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_s_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "سِينْ كَسْرَة سِ",
+   "shows": "سِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_s_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "سِ",
+   "shows": "سِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_s_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "سِينْ ضَمَّة سُ",
+   "shows": "سُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_s_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "سُ",
+   "shows": "سُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_sh_a",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "شِينْ فَتْحَة شَ",
+   "shows": "شَ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_sh_a__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "شَ",
+   "shows": "شَ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_sh_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "شِينْ كَسْرَة شِ",
+   "shows": "شِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_sh_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "شِ",
+   "shows": "شِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_sh_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "شِينْ ضَمَّة شُ",
+   "shows": "شُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_sh_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "شُ",
+   "shows": "شُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_ss_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "صَادْ كَسْرَة صِ",
+   "shows": "صِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_ss_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "صِ",
+   "shows": "صِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_dd_a",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ضَادْ فَتْحَة ضَ",
+   "shows": "ضَ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_dd_a__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ضَ",
+   "shows": "ضَ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_dd_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ضَادْ كَسْرَة ضِ",
+   "shows": "ضِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_dd_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ضِ",
+   "shows": "ضِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_dd_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ضَادْ ضَمَّة ضُ",
+   "shows": "ضُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_dd_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ضُ",
+   "shows": "ضُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_tt_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "طَاءْ كَسْرَة طِ",
+   "shows": "طِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_tt_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "طِ",
+   "shows": "طِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_tt_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "طَاءْ ضَمَّة طُ",
+   "shows": "طُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_tt_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "طُ",
+   "shows": "طُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_zz_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ظَاءْ كَسْرَة ظِ",
+   "shows": "ظِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_zz_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ظِ",
+   "shows": "ظِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_zz_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ظَاءْ ضَمَّة ظُ",
+   "shows": "ظُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_zz_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "ظُ",
+   "shows": "ظُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_ay_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "عَيْنْ كَسْرَة عِ",
+   "shows": "عِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_ay_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "عِ",
+   "shows": "عِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_ay_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "عَيْنْ ضَمَّة عُ",
+   "shows": "عُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_ay_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "عُ",
+   "shows": "عُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_gh_a",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "غَيْنْ فَتْحَة غَ",
+   "shows": "غَ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_gh_a__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "غَ",
+   "shows": "غَ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_gh_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "غَيْنْ كَسْرَة غِ",
+   "shows": "غِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_gh_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "غِ",
+   "shows": "غِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_gh_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "غَيْنْ ضَمَّة غُ",
+   "shows": "غُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_gh_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "غُ",
+   "shows": "غُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_f_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "فَاءْ كَسْرَة فِ",
+   "shows": "فِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_f_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "فِ",
+   "shows": "فِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_q_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "قَافْ كَسْرَة قِ",
+   "shows": "قِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_q_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "قِ",
+   "shows": "قِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_k_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "كَافْ كَسْرَة كِ",
+   "shows": "كِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_k_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "كِ",
+   "shows": "كِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_l_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "لَامْ ضَمَّة لُ",
+   "shows": "لُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_l_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "لُ",
+   "shows": "لُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_m_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "مِيمْ ضَمَّة مُ",
+   "shows": "مُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_m_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "مُ",
+   "shows": "مُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_n_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "نُونْ ضَمَّة نُ",
+   "shows": "نُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_n_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "نُ",
+   "shows": "نُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_h_a",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "هَاءْ فَتْحَة هَ",
+   "shows": "هَ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_h_a__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "هَ",
+   "shows": "هَ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_h_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "هَاءْ كَسْرَة هِ",
+   "shows": "هِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_h_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "هِ",
+   "shows": "هِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_h_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "هَاءْ ضَمَّة هُ",
+   "shows": "هُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_h_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "هُ",
+   "shows": "هُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_w_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "وَاوْ كَسْرَة وِ",
+   "shows": "وِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_w_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "وِ",
+   "shows": "وِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_w_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "وَاوْ ضَمَّة وُ",
+   "shows": "وُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_w_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "وُ",
+   "shows": "وُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_y_i",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "يَاءْ كَسْرَة يِ",
+   "shows": "يِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_y_i__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "يِ",
+   "shows": "يِ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_y_u",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "يَاءْ ضَمَّة يُ",
+   "shows": "يُ",
+   "beats": 1
+  },
+  {
+   "key": "c4n_y_u__darj",
+   "task": "new",
+   "chapter": 4,
+   "style": "harakaat",
+   "script": "يُ",
+   "shows": "يُ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hz_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "هَمْزَةْ فَتْحَتَيْنِ أَنْ",
+   "shows": "ءً",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hz_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "أَنْ",
+   "shows": "ءً",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hz_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "هَمْزَةْ كَسْرَتَيْنِ إِنْ",
+   "shows": "ءٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hz_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "إِنْ",
+   "shows": "ءٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hz_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "هَمْزَةْ ضَمَّتَيْنِ أُنْ",
+   "shows": "ءٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hz_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "أُنْ",
+   "shows": "ءٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_th_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ثَاءْ فَتْحَتَيْنِ ثَنْ",
+   "shows": "ثًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_th_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ثَنْ",
+   "shows": "ثًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_th_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ثَاءْ كَسْرَتَيْنِ ثِنْ",
+   "shows": "ثٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_th_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ثِنْ",
+   "shows": "ثٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_th_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ثَاءْ ضَمَّتَيْنِ ثُنْ",
+   "shows": "ثٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_th_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ثُنْ",
+   "shows": "ثٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_j_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "جِيمْ فَتْحَتَيْنِ جَنْ",
+   "shows": "جًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_j_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "جَنْ",
+   "shows": "جًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_j_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "جِيمْ كَسْرَتَيْنِ جِنْ",
+   "shows": "جٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_j_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "جِنْ",
+   "shows": "جٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_j_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "جِيمْ ضَمَّتَيْنِ جُنْ",
+   "shows": "جٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_j_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "جُنْ",
+   "shows": "جٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hh_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "حَاءْ فَتْحَتَيْنِ حَنْ",
+   "shows": "حًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hh_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "حَنْ",
+   "shows": "حًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hh_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "حَاءْ كَسْرَتَيْنِ حِنْ",
+   "shows": "حٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hh_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "حِنْ",
+   "shows": "حٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hh_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "حَاءْ ضَمَّتَيْنِ حُنْ",
+   "shows": "حٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_hh_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "حُنْ",
+   "shows": "حٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_kh_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "خَاءْ فَتْحَتَيْنِ خَنْ",
+   "shows": "خًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_kh_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "خَنْ",
+   "shows": "خًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_kh_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "خَاءْ كَسْرَتَيْنِ خِنْ",
+   "shows": "خٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_kh_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "خِنْ",
+   "shows": "خٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_kh_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "خَاءْ ضَمَّتَيْنِ خُنْ",
+   "shows": "خٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_kh_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "خُنْ",
+   "shows": "خٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_d_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "دَالْ كَسْرَتَيْنِ دِنْ",
+   "shows": "دٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_d_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "دِنْ",
+   "shows": "دٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dh_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ذَالْ فَتْحَتَيْنِ ذَنْ",
+   "shows": "ذًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dh_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ذَنْ",
+   "shows": "ذًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dh_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ذَالْ كَسْرَتَيْنِ ذِنْ",
+   "shows": "ذٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dh_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ذِنْ",
+   "shows": "ذٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dh_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ذَالْ ضَمَّتَيْنِ ذُنْ",
+   "shows": "ذٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dh_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ذُنْ",
+   "shows": "ذٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_r_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "رَاءْ كَسْرَتَيْنِ رِنْ",
+   "shows": "رٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_r_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "رِنْ",
+   "shows": "رٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_r_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "رَاءْ ضَمَّتَيْنِ رُنْ",
+   "shows": "رٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_r_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "رُنْ",
+   "shows": "رٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_z_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "زَايْ فَتْحَتَيْنِ زَنْ",
+   "shows": "زًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_z_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "زَنْ",
+   "shows": "زًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_z_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "زَايْ كَسْرَتَيْنِ زِنْ",
+   "shows": "زٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_z_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "زِنْ",
+   "shows": "زٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_z_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "زَايْ ضَمَّتَيْنِ زُنْ",
+   "shows": "زٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_z_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "زُنْ",
+   "shows": "زٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_s_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "سِينْ فَتْحَتَيْنِ سَنْ",
+   "shows": "سًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_s_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "سَنْ",
+   "shows": "سًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_s_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "سِينْ كَسْرَتَيْنِ سِنْ",
+   "shows": "سٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_s_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "سِنْ",
+   "shows": "سٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_s_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "سِينْ ضَمَّتَيْنِ سُنْ",
+   "shows": "سٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_s_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "سُنْ",
+   "shows": "سٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_sh_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "شِينْ فَتْحَتَيْنِ شَنْ",
+   "shows": "شًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_sh_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "شَنْ",
+   "shows": "شًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_sh_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "شِينْ كَسْرَتَيْنِ شِنْ",
+   "shows": "شٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_sh_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "شِنْ",
+   "shows": "شٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_sh_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "شِينْ ضَمَّتَيْنِ شُنْ",
+   "shows": "شٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_sh_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "شُنْ",
+   "shows": "شٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ss_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "صَادْ فَتْحَتَيْنِ صَنْ",
+   "shows": "صًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ss_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "صَنْ",
+   "shows": "صًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ss_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "صَادْ كَسْرَتَيْنِ صِنْ",
+   "shows": "صٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ss_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "صِنْ",
+   "shows": "صٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ss_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "صَادْ ضَمَّتَيْنِ صُنْ",
+   "shows": "صٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ss_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "صُنْ",
+   "shows": "صٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dd_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ضَادْ فَتْحَتَيْنِ ضَنْ",
+   "shows": "ضًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dd_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ضَنْ",
+   "shows": "ضًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dd_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ضَادْ كَسْرَتَيْنِ ضِنْ",
+   "shows": "ضٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dd_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ضِنْ",
+   "shows": "ضٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dd_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ضَادْ ضَمَّتَيْنِ ضُنْ",
+   "shows": "ضٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_dd_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ضُنْ",
+   "shows": "ضٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_tt_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "طَاءْ فَتْحَتَيْنِ طَنْ",
+   "shows": "طًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_tt_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "طَنْ",
+   "shows": "طًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_tt_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "طَاءْ كَسْرَتَيْنِ طِنْ",
+   "shows": "طٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_tt_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "طِنْ",
+   "shows": "طٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_tt_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "طَاءْ ضَمَّتَيْنِ طُنْ",
+   "shows": "طٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_tt_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "طُنْ",
+   "shows": "طٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_zz_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ظَاءْ فَتْحَتَيْنِ ظَنْ",
+   "shows": "ظًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_zz_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ظَنْ",
+   "shows": "ظًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_zz_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ظَاءْ كَسْرَتَيْنِ ظِنْ",
+   "shows": "ظٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_zz_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ظِنْ",
+   "shows": "ظٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_zz_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ظَاءْ ضَمَّتَيْنِ ظُنْ",
+   "shows": "ظٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_zz_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "ظُنْ",
+   "shows": "ظٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ay_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "عَيْنْ فَتْحَتَيْنِ عَنْ",
+   "shows": "عًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ay_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "عَنْ",
+   "shows": "عًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ay_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "عَيْنْ كَسْرَتَيْنِ عِنْ",
+   "shows": "عٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ay_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "عِنْ",
+   "shows": "عٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ay_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "عَيْنْ ضَمَّتَيْنِ عُنْ",
+   "shows": "عٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_ay_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "عُنْ",
+   "shows": "عٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_gh_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "غَيْنْ فَتْحَتَيْنِ غَنْ",
+   "shows": "غًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_gh_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "غَنْ",
+   "shows": "غًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_gh_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "غَيْنْ كَسْرَتَيْنِ غِنْ",
+   "shows": "غٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_gh_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "غِنْ",
+   "shows": "غٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_gh_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "غَيْنْ ضَمَّتَيْنِ غُنْ",
+   "shows": "غٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_gh_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "غُنْ",
+   "shows": "غٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_f_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "فَاءْ فَتْحَتَيْنِ فَنْ",
+   "shows": "فًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_f_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "فَنْ",
+   "shows": "فًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_f_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "فَاءْ كَسْرَتَيْنِ فِنْ",
+   "shows": "فٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_f_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "فِنْ",
+   "shows": "فٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_f_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "فَاءْ ضَمَّتَيْنِ فُنْ",
+   "shows": "فٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_f_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "فُنْ",
+   "shows": "فٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_q_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "قَافْ فَتْحَتَيْنِ قَنْ",
+   "shows": "قًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_q_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "قَنْ",
+   "shows": "قًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_q_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "قَافْ كَسْرَتَيْنِ قِنْ",
+   "shows": "قٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_q_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "قِنْ",
+   "shows": "قٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_q_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "قَافْ ضَمَّتَيْنِ قُنْ",
+   "shows": "قٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_q_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "قُنْ",
+   "shows": "قٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_k_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "كَافْ فَتْحَتَيْنِ كَنْ",
+   "shows": "كًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_k_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "كَنْ",
+   "shows": "كًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_k_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "كَافْ كَسْرَتَيْنِ كِنْ",
+   "shows": "كٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_k_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "كِنْ",
+   "shows": "كٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_k_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "كَافْ ضَمَّتَيْنِ كُنْ",
+   "shows": "كٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_k_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "كُنْ",
+   "shows": "كٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_l_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "لَامْ فَتْحَتَيْنِ لَنْ",
+   "shows": "لًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_l_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "لَنْ",
+   "shows": "لًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_l_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "لَامْ كَسْرَتَيْنِ لِنْ",
+   "shows": "لٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_l_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "لِنْ",
+   "shows": "لٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_l_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "لَامْ ضَمَّتَيْنِ لُنْ",
+   "shows": "لٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_l_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "لُنْ",
+   "shows": "لٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_m_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "مِيمْ كَسْرَتَيْنِ مِنْ",
+   "shows": "مٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_m_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "مِنْ",
+   "shows": "مٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_n_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "نُونْ فَتْحَتَيْنِ نَنْ",
+   "shows": "نًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_n_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "نَنْ",
+   "shows": "نًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_n_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "نُونْ كَسْرَتَيْنِ نِنْ",
+   "shows": "نٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_n_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "نِنْ",
+   "shows": "نٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_n_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "نُونْ ضَمَّتَيْنِ نُنْ",
+   "shows": "نٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_n_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "نُنْ",
+   "shows": "نٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_h_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "هَاءْ فَتْحَتَيْنِ هَنْ",
+   "shows": "هًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_h_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "هَنْ",
+   "shows": "هًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_h_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "هَاءْ كَسْرَتَيْنِ هِنْ",
+   "shows": "هٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_h_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "هِنْ",
+   "shows": "هٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_h_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "هَاءْ ضَمَّتَيْنِ هُنْ",
+   "shows": "هٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_h_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "هُنْ",
+   "shows": "هٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_w_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "وَاوْ فَتْحَتَيْنِ وَنْ",
+   "shows": "وًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_w_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "وَنْ",
+   "shows": "وًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_w_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "وَاوْ كَسْرَتَيْنِ وِنْ",
+   "shows": "وٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_w_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "وِنْ",
+   "shows": "وٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_w_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "وَاوْ ضَمَّتَيْنِ وُنْ",
+   "shows": "وٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_w_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "وُنْ",
+   "shows": "وٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_y_an",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "يَاءْ فَتْحَتَيْنِ يَنْ",
+   "shows": "يًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_y_an__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "يَنْ",
+   "shows": "يًا",
+   "beats": 1
+  },
+  {
+   "key": "c5n_y_in",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "يَاءْ كَسْرَتَيْنِ يِنْ",
+   "shows": "يٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_y_in__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "يِنْ",
+   "shows": "يٍ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_y_un",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "يَاءْ ضَمَّتَيْنِ يُنْ",
+   "shows": "يٌ",
+   "beats": 1
+  },
+  {
+   "key": "c5n_y_un__darj",
+   "task": "new",
+   "chapter": 5,
+   "style": "tanween",
+   "script": "يُنْ",
+   "shows": "يٌ",
+   "beats": 1
+  },
+  {
+   "key": "c2n_b3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "بَاءْ <short pause> بَاءْ <short pause> بَاءْ",
+   "shows": "ببب",
+   "beats": null
+  },
+  {
+   "key": "c2n_t3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "تَاءْ <short pause> تَاءْ <short pause> تَاءْ",
+   "shows": "تتت",
+   "beats": null
+  },
+  {
+   "key": "c2n_th3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "ثَاءْ <short pause> ثَاءْ <short pause> ثَاءْ",
+   "shows": "ثثث",
+   "beats": null
+  },
+  {
+   "key": "c2n_n3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "نُونْ <short pause> نُونْ <short pause> نُونْ",
+   "shows": "ننن",
+   "beats": null
+  },
+  {
+   "key": "c2n_y3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "يَاءْ <short pause> يَاءْ <short pause> يَاءْ",
+   "shows": "ييي",
+   "beats": null
+  },
+  {
+   "key": "c2n_j3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "جِيمْ <short pause> جِيمْ <short pause> جِيمْ",
+   "shows": "ججج",
+   "beats": null
+  },
+  {
+   "key": "c2n_hh3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "حَاءْ <short pause> حَاءْ <short pause> حَاءْ",
+   "shows": "ححح",
+   "beats": null
+  },
+  {
+   "key": "c2n_kh3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "خَاءْ <short pause> خَاءْ <short pause> خَاءْ",
+   "shows": "خخخ",
+   "beats": null
+  },
+  {
+   "key": "c2n_s3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "سِينْ <short pause> سِينْ <short pause> سِينْ",
+   "shows": "سسس",
+   "beats": null
+  },
+  {
+   "key": "c2n_sh3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "شِينْ <short pause> شِينْ <short pause> شِينْ",
+   "shows": "ششش",
+   "beats": null
+  },
+  {
+   "key": "c2n_ss3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "صَادْ <short pause> صَادْ <short pause> صَادْ",
+   "shows": "صصص",
+   "beats": null
+  },
+  {
+   "key": "c2n_dd3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "ضَادْ <short pause> ضَادْ <short pause> ضَادْ",
+   "shows": "ضضض",
+   "beats": null
+  },
+  {
+   "key": "c2n_tt3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "طَاءْ <short pause> طَاءْ <short pause> طَاءْ",
+   "shows": "ططط",
+   "beats": null
+  },
+  {
+   "key": "c2n_zz3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "ظَاءْ <short pause> ظَاءْ <short pause> ظَاءْ",
+   "shows": "ظظظ",
+   "beats": null
+  },
+  {
+   "key": "c2n_ay3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "عَيْنْ <short pause> عَيْنْ <short pause> عَيْنْ",
+   "shows": "ععع",
+   "beats": null
+  },
+  {
+   "key": "c2n_gh3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "غَيْنْ <short pause> غَيْنْ <short pause> غَيْنْ",
+   "shows": "غغغ",
+   "beats": null
+  },
+  {
+   "key": "c2n_f3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "فَاءْ <short pause> فَاءْ <short pause> فَاءْ",
+   "shows": "ففف",
+   "beats": null
+  },
+  {
+   "key": "c2n_q3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "قَافْ <short pause> قَافْ <short pause> قَافْ",
+   "shows": "ققق",
+   "beats": null
+  },
+  {
+   "key": "c2n_k3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "كَافْ <short pause> كَافْ <short pause> كَافْ",
+   "shows": "ككك",
+   "beats": null
+  },
+  {
+   "key": "c2n_l3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "لَامْ <short pause> لَامْ <short pause> لَامْ",
+   "shows": "للل",
+   "beats": null
+  },
+  {
+   "key": "c2n_m3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "مِيمْ <short pause> مِيمْ <short pause> مِيمْ",
+   "shows": "ممم",
+   "beats": null
+  },
+  {
+   "key": "c2n_h3",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "هَاءْ <short pause> هَاءْ <short pause> هَاءْ",
+   "shows": "ههه",
+   "beats": null
+  },
+  {
+   "key": "c2n_bd",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "بَاءْ <short pause> دَالْ",
+   "shows": "بد",
+   "beats": null
+  },
+  {
+   "key": "c2n_bdh",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "بَاءْ <short pause> ذَالْ",
+   "shows": "بذ",
+   "beats": null
+  },
+  {
+   "key": "c2n_br",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "بَاءْ <short pause> رَاءْ",
+   "shows": "بر",
+   "beats": null
+  },
+  {
+   "key": "c2n_bz",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "بَاءْ <short pause> زَايْ",
+   "shows": "بز",
+   "beats": null
+  },
+  {
+   "key": "c2n_bw",
+   "task": "new",
+   "chapter": 2,
+   "style": "joined",
+   "script": "بَاءْ <short pause> وَاوْ",
+   "shows": "بو",
+   "beats": null
+  },
+  {
+   "key": "c10n_ath",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة ثَاءْ سُكُونْ أَثْ",
+   "shows": "أَثۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ath__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَثْ",
+   "shows": "أَثۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ahh",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة حَاءْ سُكُونْ أَحْ",
+   "shows": "أَحۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ahh__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَحْ",
+   "shows": "أَحۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_akh",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة خَاءْ سُكُونْ أَخْ",
+   "shows": "أَخۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_akh__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَخْ",
+   "shows": "أَخۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_adh",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة ذَالْ سُكُونْ أَذْ",
+   "shows": "أَذۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_adh__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَذْ",
+   "shows": "أَذۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ar",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة رَاءْ سُكُونْ أَرْ",
+   "shows": "أَرۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ar__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَرْ",
+   "shows": "أَرۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_az",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة زَايْ سُكُونْ أَزْ",
+   "shows": "أَزۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_az__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَزْ",
+   "shows": "أَزۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_as",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة سِينْ سُكُونْ أَسْ",
+   "shows": "أَسۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_as__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَسْ",
+   "shows": "أَسۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ash",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة شِينْ سُكُونْ أَشْ",
+   "shows": "أَشۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ash__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَشْ",
+   "shows": "أَشۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ass",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة صَادْ سُكُونْ أَصْ",
+   "shows": "أَصۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ass__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَصْ",
+   "shows": "أَصۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_add",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة ضَادْ سُكُونْ أَضْ",
+   "shows": "أَضۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_add__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَضْ",
+   "shows": "أَضۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_azz",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة ظَاءْ سُكُونْ أَظْ",
+   "shows": "أَظۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_azz__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَظْ",
+   "shows": "أَظۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_aay",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة عَيْنْ سُكُونْ أَعْ",
+   "shows": "أَعۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_aay__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَعْ",
+   "shows": "أَعۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_agh",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة غَيْنْ سُكُونْ أَغْ",
+   "shows": "أَغۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_agh__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَغْ",
+   "shows": "أَغۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_af",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة فَاءْ سُكُونْ أَفْ",
+   "shows": "أَفۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_af__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَفْ",
+   "shows": "أَفۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ak",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة كَافْ سُكُونْ أَكْ",
+   "shows": "أَكۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ak__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَكْ",
+   "shows": "أَكۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_al",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة لَامْ سُكُونْ أَلْ",
+   "shows": "أَلۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_al__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَلْ",
+   "shows": "أَلۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ah",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة هَاءْ سُكُونْ أَهْ",
+   "shows": "أَهۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ah__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَهْ",
+   "shows": "أَهۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_aw",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة وَاوْ سُكُونْ أَوْ",
+   "shows": "أَوۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_aw__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَوْ",
+   "shows": "أَوۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ay",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "هَمْزَةْ فَتْحَة يَاءْ سُكُونْ أَيْ",
+   "shows": "أَيۡ",
+   "beats": 1
+  },
+  {
+   "key": "c10n_ay__darj",
+   "task": "new",
+   "chapter": 10,
+   "style": "sukoon",
+   "script": "أَيْ",
+   "shows": "أَيۡ",
+   "beats": 1
+  },
+  {
+   "key": "c7n_taa",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "تَاءْ أَلِفْ صَغِيرَة تَا",
+   "shows": "تٰ",
+   "beats": 2
+  },
+  {
+   "key": "c7n_taa__darj",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "تَا",
+   "shows": "تٰ",
+   "beats": 2
+  },
+  {
+   "key": "c7n_tii",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "تَاءْ يَاءْ صَغِيرَة تِي",
+   "shows": "تٖ",
+   "beats": 2
+  },
+  {
+   "key": "c7n_tii__darj",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "تِي",
+   "shows": "تٖ",
+   "beats": 2
+  },
+  {
+   "key": "c7n_tuu",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "تَاءْ وَاوْ صَغِيرَة تُو",
+   "shows": "تٗ",
+   "beats": 2
+  },
+  {
+   "key": "c7n_tuu__darj",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "تُو",
+   "shows": "تٗ",
+   "beats": 2
+  },
+  {
+   "key": "c7n_dhalika",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "ذَالِكَ",
+   "shows": "ذَٰلِكَ",
+   "beats": 2
+  },
+  {
+   "key": "c7n_kitabun",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "كِتَابٌ",
+   "shows": "كِتَٰبٌ",
+   "beats": 2
+  },
+  {
+   "key": "c7n_lahu",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "لَهُو",
+   "shows": "لَهُۥ",
+   "beats": 2
+  },
+  {
+   "key": "c7n_sirata",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "صِرَاطَ",
+   "shows": "صِرَٰطَ",
+   "beats": 2
+  },
+  {
+   "key": "c7n_alimu",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "عَالِمُ",
+   "shows": "عَٰلِمُ",
+   "beats": 2
+  },
+  {
+   "key": "c7n_thalatha",
+   "task": "new",
+   "chapter": 7,
+   "style": "madd",
+   "script": "ثَلَاثَ",
+   "shows": "ثَلَٰثَ",
+   "beats": 2
+  },
+  {
+   "key": "c8n_kana",
+   "task": "new",
+   "chapter": 8,
+   "style": "madd",
+   "script": "كَانَ",
+   "shows": "كَانَ",
+   "beats": 2
+  },
+  {
+   "key": "c8n_fihi",
+   "task": "new",
+   "chapter": 8,
+   "style": "madd",
+   "script": "فِيهِ",
+   "shows": "فِيهِ",
+   "beats": 2
+  },
+  {
+   "key": "c8n_nurun",
+   "task": "new",
+   "chapter": 8,
+   "style": "madd",
+   "script": "نُورٌ",
+   "shows": "نُورٌ",
+   "beats": 2
+  },
+  {
+   "key": "c8n_yakunu",
+   "task": "new",
+   "chapter": 8,
+   "style": "madd",
+   "script": "يَكُونُ",
+   "shows": "يَكُونُ",
+   "beats": 2
+  },
+  {
+   "key": "c8n_hakimun",
+   "task": "new",
+   "chapter": 8,
+   "style": "madd",
+   "script": "حَكِيمٌ",
+   "shows": "حَكِيمٌ",
+   "beats": 2
+  },
+  {
+   "key": "c8n_rasulun",
+   "task": "new",
+   "chapter": 8,
+   "style": "madd",
+   "script": "رَسُولٌ",
+   "shows": "رَسُولٌ",
+   "beats": 2
+  },
+  {
+   "key": "c8n_aynin",
+   "task": "new",
+   "chapter": 8,
+   "style": "madd",
+   "script": "عَيْنٍ",
+   "shows": "عَيۡنٍ",
+   "beats": 2
+  },
+  {
+   "key": "c8n_laylati",
+   "task": "new",
+   "chapter": 8,
+   "style": "madd",
+   "script": "لَيْلَةِ",
+   "shows": "لَيۡلَةِ",
+   "beats": 2
+  },
+  {
+   "key": "c8n_khayrun",
+   "task": "new",
+   "chapter": 8,
+   "style": "madd",
+   "script": "خَيْرٌ",
+   "shows": "خَيۡرٌ",
+   "beats": 2
+  },
+  {
+   "key": "c8n_qawmin",
+   "task": "new",
+   "chapter": 8,
+   "style": "madd",
+   "script": "قَوْمٍ",
+   "shows": "قَوۡمٍ",
+   "beats": 2
+  },
+  {
+   "key": "c9n_yuqinun",
+   "task": "new",
+   "chapter": 9,
+   "style": "madd",
+   "script": "يُوقِنُونَ",
+   "shows": "يُوقِنُونَ",
+   "beats": 2
+  },
+  {
+   "key": "c9n_sadiqin",
+   "task": "new",
+   "chapter": 9,
+   "style": "madd",
+   "script": "صَادِقِينَ",
+   "shows": "صَٰدِقِينَ",
+   "beats": 2
+  },
+  {
+   "key": "c9n_abidun",
+   "task": "new",
+   "chapter": 9,
+   "style": "madd",
+   "script": "عَابِدُونَ",
+   "shows": "عَٰبِدُونَ",
+   "beats": 2
+  },
+  {
+   "key": "c9n_kafirun",
+   "task": "new",
+   "chapter": 9,
+   "style": "madd",
+   "script": "كَافِرُونَ",
+   "shows": "كَٰفِرُونَ",
+   "beats": 2
+  },
+  {
+   "key": "c9n_taami",
+   "task": "new",
+   "chapter": 9,
+   "style": "madd",
+   "script": "طَعَامِ",
+   "shows": "طَعَامِ",
+   "beats": 2
+  },
+  {
+   "key": "c9n_adhabun",
+   "task": "new",
+   "chapter": 9,
+   "style": "madd",
+   "script": "عَذَابٌ",
+   "shows": "عَذَابٌ",
+   "beats": 2
+  },
+  {
+   "key": "c9n_salamun",
+   "task": "new",
+   "chapter": 9,
+   "style": "madd",
+   "script": "سَلَامٌ",
+   "shows": "سَلَٰمٌ",
+   "beats": 2
+  },
+  {
+   "key": "c9n_kiramin",
+   "task": "new",
+   "chapter": 9,
+   "style": "madd",
+   "script": "كِرَامٍ",
+   "shows": "كِرَامٍ",
+   "beats": 2
+  },
+  {
+   "key": "c9n_shaaa",
+   "task": "new",
+   "chapter": 9,
+   "style": "madd",
+   "script": "شَآآءَ",
+   "shows": "شَآءَ",
+   "beats": 4
+  },
+  {
+   "key": "c9n_maaan",
+   "task": "new",
+   "chapter": 9,
+   "style": "madd",
+   "script": "مَآآءً",
+   "shows": "مَآءً",
+   "beats": 4
+  },
+  {
+   "key": "c11n_yajal",
+   "task": "new",
+   "chapter": 11,
+   "style": "sukoon",
+   "script": "يَجْعَلْ",
+   "shows": "يَجۡعَلۡ",
+   "beats": 1
+  },
+  {
+   "key": "c11n_yadkhulun",
+   "task": "new",
+   "chapter": 11,
+   "style": "sukoon",
+   "script": "يَدْخُلُونَ",
+   "shows": "يَدۡخُلُونَ",
+   "beats": 2
+  },
+  {
+   "key": "c11n_talamun",
+   "task": "new",
+   "chapter": 11,
+   "style": "sukoon",
+   "script": "تَعْلَمُونَ",
+   "shows": "تَعۡلَمُونَ",
+   "beats": 2
+  },
+  {
+   "key": "c11n_yamalun",
+   "task": "new",
+   "chapter": 11,
+   "style": "sukoon",
+   "script": "يَعْمَلُونَ",
+   "shows": "يَعۡمَلُونَ",
+   "beats": 2
+  },
+  {
+   "key": "c11n_rizqan",
+   "task": "new",
+   "chapter": 11,
+   "style": "sukoon",
+   "script": "رِزْقًا",
+   "shows": "رِزۡقًا",
+   "beats": 1
+  },
+  {
+   "key": "c11n_arsala",
+   "task": "new",
+   "chapter": 11,
+   "style": "sukoon",
+   "script": "أَرْسَلَ",
+   "shows": "أَرۡسَلَ",
+   "beats": 1
+  },
+  {
+   "key": "c11n_alqadri",
+   "task": "new",
+   "chapter": 11,
+   "style": "sukoon",
+   "script": "الْقَدْرِ",
+   "shows": "ٱلۡقَدۡرِ",
+   "beats": 1
+  },
+  {
+   "key": "c11n_matlai",
+   "task": "new",
+   "chapter": 11,
+   "style": "sukoon",
+   "script": "مَطْلَعِ",
+   "shows": "مَطۡلَعِ",
+   "beats": 1
+  },
+  {
+   "key": "c11n_alfajri",
+   "task": "new",
+   "chapter": 11,
+   "style": "sukoon",
+   "script": "الْفَجْرِ",
+   "shows": "ٱلۡفَجۡرِ",
+   "beats": 1
+  },
+  {
+   "key": "c11n_qalu",
+   "task": "new",
+   "chapter": 11,
+   "style": "sukoon",
+   "script": "قَالُوا",
+   "shows": "قَالُوا۟",
+   "beats": 2
+  },
+  {
+   "key": "c12n_ad",
+   "task": "new",
+   "chapter": 12,
+   "style": "shaddah",
+   "script": "أَدَّ",
+   "shows": "أَدَّ",
+   "beats": 1
+  },
+  {
+   "key": "c12n_al",
+   "task": "new",
+   "chapter": 12,
+   "style": "shaddah",
+   "script": "أَلَّ",
+   "shows": "أَلَّ",
+   "beats": 1
+  },
+  {
+   "key": "c12n_as",
+   "task": "new",
+   "chapter": 12,
+   "style": "shaddah",
+   "script": "أَسَّ",
+   "shows": "أَسَّ",
+   "beats": 1
+  },
+  {
+   "key": "c12n_ak",
+   "task": "new",
+   "chapter": 12,
+   "style": "shaddah",
+   "script": "أَكَّ",
+   "shows": "أَكَّ",
+   "beats": 1
+  },
+  {
+   "key": "c12n_aj",
+   "task": "new",
+   "chapter": 12,
+   "style": "shaddah",
+   "script": "أَجَّ",
+   "shows": "أَجَّ",
+   "beats": 1
+  },
+  {
+   "key": "c12n_ass",
+   "task": "new",
+   "chapter": 12,
+   "style": "shaddah",
+   "script": "أَصَّ",
+   "shows": "أَصَّ",
+   "beats": 1
+  },
+  {
+   "key": "c12n_att",
+   "task": "new",
+   "chapter": 12,
+   "style": "shaddah",
+   "script": "أَطَّ",
+   "shows": "أَطَّ",
+   "beats": 1
+  },
+  {
+   "key": "c12n_aq",
+   "task": "new",
+   "chapter": 12,
+   "style": "shaddah",
+   "script": "أَقَّ",
+   "shows": "أَقَّ",
+   "beats": 1
+  },
+  {
+   "key": "c12n_kulla",
+   "task": "new",
+   "chapter": 12,
+   "style": "shaddah",
+   "script": "كُلَّ",
+   "shows": "كُلَّ",
+   "beats": 1
+  },
+  {
+   "key": "c12n_innahu",
+   "task": "new",
+   "chapter": 12,
+   "style": "shaddah",
+   "script": "إِنَّهُو",
+   "shows": "إِنَّهُۥ",
+   "beats": 2
+  },
+  {
+   "key": "c13n_hatta",
+   "task": "new",
+   "chapter": 13,
+   "style": "shaddah",
+   "script": "حَتَّى",
+   "shows": "حَتَّىٰ",
+   "beats": 2
+  },
+  {
+   "key": "c13n_sabbihi",
+   "task": "new",
+   "chapter": 13,
+   "style": "shaddah",
+   "script": "سَبِّحِ",
+   "shows": "سَبِّحِ",
+   "beats": 1
+  },
+  {
+   "key": "c13n_kadhdhaba",
+   "task": "new",
+   "chapter": 13,
+   "style": "shaddah",
+   "script": "كَذَّبَ",
+   "shows": "كَذَّبَ",
+   "beats": 1
+  },
+  {
+   "key": "c13n_saddaqa",
+   "task": "new",
+   "chapter": 13,
+   "style": "shaddah",
+   "script": "صَدَّقَ",
+   "shows": "صَدَّقَ",
+   "beats": 1
+  },
+  {
+   "key": "c13n_allama",
+   "task": "new",
+   "chapter": 13,
+   "style": "shaddah",
+   "script": "عَلَّمَ",
+   "shows": "عَلَّمَ",
+   "beats": 1
+  },
+  {
+   "key": "c13n_nazzala",
+   "task": "new",
+   "chapter": 13,
+   "style": "shaddah",
+   "script": "نَزَّلَ",
+   "shows": "نَزَّلَ",
+   "beats": 1
+  },
+  {
+   "key": "c13n_muhammadun",
+   "task": "new",
+   "chapter": 13,
+   "style": "shaddah",
+   "script": "مُحَمَّدٌ",
+   "shows": "مُحَمَّدٌ",
+   "beats": 2
+  },
+  {
+   "key": "c13n_yuhibbu",
+   "task": "new",
+   "chapter": 13,
+   "style": "shaddah",
+   "script": "يُحِبُّ",
+   "shows": "يُحِبُّ",
+   "beats": 1
+  },
+  {
+   "key": "c13n_quwwatin",
+   "task": "new",
+   "chapter": 13,
+   "style": "shaddah",
+   "script": "قُوَّةٍ",
+   "shows": "قُوَّةٍ",
+   "beats": 1
+  },
+  {
+   "key": "c13n_sijjilin",
+   "task": "new",
+   "chapter": 13,
+   "style": "shaddah",
+   "script": "سِجِّيلٍ",
+   "shows": "سِجِّيلٍ",
+   "beats": 2
+  },
+  {
+   "key": "c15n_yadhdhakkaru",
+   "task": "new",
+   "chapter": 15,
+   "style": "shaddah",
+   "script": "يَذَّكَّرُ",
+   "shows": "يَذَّكَّرُ",
+   "beats": 1
+  },
+  {
+   "key": "c15n_yazzakka",
+   "task": "new",
+   "chapter": 15,
+   "style": "shaddah",
+   "script": "يَزَّكَّى",
+   "shows": "يَزَّكَّىٰ",
+   "beats": 2
+  },
+  {
+   "key": "c15n_sayadhdhakkaru",
+   "task": "new",
+   "chapter": 15,
+   "style": "shaddah",
+   "script": "سَيَذَّكَّرُ",
+   "shows": "سَيَذَّكَّرُ",
+   "beats": 1
+  },
+  {
+   "key": "c15n_dhurriyyatan",
+   "task": "new",
+   "chapter": 15,
+   "style": "shaddah",
+   "script": "ذُرِّيَّةً",
+   "shows": "ذُرِّيَّةً",
+   "beats": 1
+  },
+  {
+   "key": "c15n_attawwabu",
+   "task": "new",
+   "chapter": 15,
+   "style": "shaddah",
+   "script": "التَّوَّابُ",
+   "shows": "ٱلتَّوَّابُ",
+   "beats": 2
+  },
+  {
+   "key": "c15n_adhdhillatu",
+   "task": "new",
+   "chapter": 15,
+   "style": "shaddah",
+   "script": "الذِّلَّةُ",
+   "shows": "ٱلذِّلَّةُ",
+   "beats": 1
+  },
+  {
+   "key": "c15n_ashsharru",
+   "task": "new",
+   "chapter": 15,
+   "style": "shaddah",
+   "script": "الشَّرُّ",
+   "shows": "ٱلشَّرُّ",
+   "beats": 1
+  },
+  {
+   "key": "c15n_addurru",
+   "task": "new",
+   "chapter": 15,
+   "style": "shaddah",
+   "script": "الضُّرُّ",
+   "shows": "ٱلضُّرُّ",
+   "beats": 1
+  },
+  {
+   "key": "c15n_assiddiqun",
+   "task": "new",
+   "chapter": 15,
+   "style": "shaddah",
+   "script": "الصِّدِّيقُونَ",
+   "shows": "ٱلصِّدِّيقُونَ",
+   "beats": 2
+  },
+  {
+   "key": "c15n_yassaddaun",
+   "task": "new",
+   "chapter": 15,
+   "style": "shaddah",
+   "script": "يَصَّدَّعُونَ",
+   "shows": "يَصَّدَّعُونَ",
+   "beats": 2
+  },
+  {
+   "key": "c15n_almuttahhirin",
+   "task": "new",
+   "chapter": 15,
+   "style": "shaddah",
+   "script": "الْمُطَّهِّرِينَ",
+   "shows": "ٱلۡمُطَّهِّرِينَ",
+   "beats": 2
+  },
+  {
+   "key": "c16n_sakhkha",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "الصَّآآآخَّةُ",
+   "shows": "ٱلصَّآخَّةُ",
+   "beats": 6
+  },
+  {
+   "key": "c16n_hajjaka",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "حَآآآجَّكَ",
+   "shows": "حَآجَّكَ",
+   "beats": 6
+  },
+  {
+   "key": "c16n_sawaffa",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "صَوَآآآفَّ",
+   "shows": "صَوَآفَّ",
+   "beats": 6
+  },
+  {
+   "key": "c16n_kaffatan",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "كَآآآفَّةً",
+   "shows": "كَآفَّةً",
+   "beats": 6
+  },
+  {
+   "key": "c16n_dawabbi",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "الدَّوَآآآبِّ",
+   "shows": "ٱلدَّوَآبِّ",
+   "beats": 6
+  },
+  {
+   "key": "c16n_yuhaddun",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "يُحَآآآدُّونَ",
+   "shows": "يُحَآدُّونَ",
+   "beats": 6
+  },
+  {
+   "key": "c16n_dallan",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "ضَآآآلًّا",
+   "shows": "ضَآلًّا",
+   "beats": 6
+  },
+  {
+   "key": "c16n_jannun",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "جَآآآنٌّ",
+   "shows": "جَآنٌّ",
+   "beats": 6
+  },
+  {
+   "key": "c16n_hadda",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "حَآآآدَّ",
+   "shows": "حَآدَّ",
+   "beats": 6
+  },
+  {
+   "key": "c16n_aaddin",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "الْعَآآآدِّينَ",
+   "shows": "ٱلۡعَآدِّينَ",
+   "beats": 6
+  },
+  {
+   "key": "c16n_shaqqu",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "شَآآآقُّوا",
+   "shows": "شَآقُّوا۟",
+   "beats": 6
+  },
+  {
+   "key": "c16n_tahaddun",
+   "task": "new",
+   "chapter": 16,
+   "style": "madd",
+   "script": "تَحَآآآضُّونَ",
+   "shows": "تَحَٰٓضُّونَ",
+   "beats": 6
+  },
+  {
+   "key": "c17n_minbayni",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "مِمْ بَيْنِ",
+   "shows": "مِنۢ بَيۡنِ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_minbayni__darj",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "مِمْ بَيْنْ",
+   "shows": "مِنۢ بَيۡنِ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_samiun",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "سَمِيعُمْ بَصِيرٌ",
+   "shows": "سَمِيعُۢ بَصِيرٌ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_samiun__darj",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "سَمِيعُمْ بَصِيرْ",
+   "shows": "سَمِيعُۢ بَصِيرٌ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_minqabli",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "مِنْ قَبْلِ",
+   "shows": "مِن قَبۡلِ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_minqabli__darj",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "مِنْ قَبْلْ",
+   "shows": "مِن قَبۡلِ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_antum",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "أَنْتُمْ",
+   "shows": "أَنتُمۡ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_inda",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "عِنْدَ",
+   "shows": "عِندَ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_inda__darj",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "عِنْدْ",
+   "shows": "عِندَ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_minkhawfin",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "مِنْ خَوْفٍ",
+   "shows": "مِنۡ خَوۡفٍ",
+   "beats": 1
+  },
+  {
+   "key": "c17n_minkhawfin__darj",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "مِنْ خَوْفْ",
+   "shows": "مِنۡ خَوۡفٍ",
+   "beats": 1
+  },
+  {
+   "key": "c17n_manyamal",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "مَنْ يَعْمَلْ",
+   "shows": "مَن يَعۡمَلۡ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_minnarin",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "مِنْ نَارٍ",
+   "shows": "مِن نَّارٍ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_minnarin__darj",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "مِنْ نَارْ",
+   "shows": "مِن نَّارٍ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_minrabbihim",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "مِرْ رَبِّهِمْ",
+   "shows": "مِن رَّبِّهِمۡ",
+   "beats": 1
+  },
+  {
+   "key": "c17n_alqariatu",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "الْقَارِعَةُ <short pause> الْقَارِعَهْ",
+   "shows": "ٱلۡقَارِعَةُ",
+   "beats": 2
+  },
+  {
+   "key": "c17n_alqariatu__darj",
+   "task": "new",
+   "chapter": 17,
+   "style": "quran",
+   "script": "الْقَارِعَهْ",
+   "shows": "ٱلۡقَارِعَةُ",
+   "beats": 2
+  },
+  {
+   "key": "c1_faa",
+   "task": "redo",
+   "style": "letter",
+   "script": "فَاءْ",
+   "why": "Fix 7: this clip came out without the final hamza; the other letter names ending in -aa have it. Make all eleven match.",
+   "beats": null
+  },
+  {
+   "key": "c1_dhaa_h",
+   "task": "redo",
+   "style": "letter",
+   "script": "ظَاءْ",
+   "why": "Fix 7: same as above.",
+   "beats": null
+  },
+  {
+   "key": "c1_haa_s",
+   "task": "redo",
+   "style": "letter",
+   "script": "هَاءْ",
+   "why": "Fix 7: same as above.",
+   "beats": null
+  },
+  {
+   "key": "c20_ns3",
+   "task": "redo",
+   "style": "quran",
+   "script": "إِلَاهِ النَّاسْ",
+   "why": "Fix 10: the old script had no long vowel in the first word (An-Nas 3).",
+   "beats": null
+  },
+  {
+   "key": "c20_ik4",
+   "task": "redo",
+   "style": "quran",
+   "script": "وَلَمْ يَكُلْ لَهُو كُفُوًا أَحَدْ",
+   "why": "Fix 10: the old script had no merge into the Laam and no long ending on lahuu (Al-Ikhlas 4).",
+   "beats": null
+  },
+  {
+   "key": "c3_saad",
+   "task": "redo",
+   "style": "muqattaat",
+   "script": "صَآآآدْ",
+   "why": "Fix 11: the three single six-beat letters ran 2.6, 3.1 and 3.9 seconds. Make them the same length.",
+   "beats": 6
+  },
+  {
+   "key": "c3_qaaf",
+   "task": "redo",
+   "style": "muqattaat",
+   "script": "قَآآآفْ",
+   "why": "Fix 11: same as above.",
+   "beats": 6
+  },
+  {
+   "key": "c3_noon",
+   "task": "redo",
+   "style": "muqattaat",
+   "script": "نُووونْ",
+   "why": "Fix 11: same as above.",
+   "beats": 6
+  },
+  {
+   "key": "guide_home",
+   "task": "new",
+   "style": "guide",
+   "script": "Assalamu alaykum! Tap the big green button to start today's lesson.",
+   "why": "Fix 20: spoken guidance, played once the first time each activity appears."
+  },
+  {
+   "key": "guide_teach",
+   "task": "new",
+   "style": "guide",
+   "script": "Listen to the sound. Then tap the card that matches.",
+   "why": "Fix 20: spoken guidance, played once the first time each activity appears."
+  },
+  {
+   "key": "guide_trace",
+   "task": "new",
+   "style": "guide",
+   "script": "Now trace the letter with your finger. Follow the arrows.",
+   "why": "Fix 20: spoken guidance, played once the first time each activity appears."
+  },
+  {
+   "key": "guide_readrow",
+   "task": "new",
+   "style": "guide",
+   "script": "Tap each card from right to left, and say it out loud.",
+   "why": "Fix 20: spoken guidance, played once the first time each activity appears."
+  },
+  {
+   "key": "guide_quiz",
+   "task": "new",
+   "style": "guide",
+   "script": "Listen first. Then tap the card you heard.",
+   "why": "Fix 20: spoken guidance, played once the first time each activity appears."
+  },
+  {
+   "key": "guide_sort",
+   "task": "new",
+   "style": "guide",
+   "script": "Listen, then put the card in the right home.",
+   "why": "Fix 20: spoken guidance, played once the first time each activity appears."
+  },
+  {
+   "key": "guide_sight",
+   "task": "new",
+   "style": "guide",
+   "script": "Read the card out loud first. Then tap the speaker to check.",
+   "why": "Fix 20: spoken guidance, played once the first time each activity appears."
+  },
+  {
+   "key": "guide_decode",
+   "task": "new",
+   "style": "guide",
+   "script": "Slide from right to left, and read each part with your own voice.",
+   "why": "Fix 20: spoken guidance, played once the first time each activity appears."
+  },
+  {
+   "key": "guide_build",
+   "task": "new",
+   "style": "guide",
+   "script": "Build the word. Tap the pieces from right to left.",
+   "why": "Fix 20: spoken guidance, played once the first time each activity appears."
+  },
+  {
+   "key": "c1_thaa",
+   "task": "reexport",
+   "script": "ثَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_alif",
+   "task": "reexport",
+   "script": "أَلِفْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_daal",
+   "task": "reexport",
+   "script": "دَالْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_baa",
+   "task": "reexport",
+   "script": "بَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_taa",
+   "task": "reexport",
+   "script": "تَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_haa",
+   "task": "reexport",
+   "script": "حَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_khaa",
+   "task": "reexport",
+   "script": "خَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_jeem",
+   "task": "reexport",
+   "script": "جِيمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_taa_h",
+   "task": "reexport",
+   "script": "طَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_sheen",
+   "task": "reexport",
+   "script": "شِينْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_dhaal",
+   "task": "reexport",
+   "script": "ذَالْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_zaay",
+   "task": "reexport",
+   "script": "زَايْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_raa",
+   "task": "reexport",
+   "script": "رَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_saad",
+   "task": "reexport",
+   "script": "صَادْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_seen",
+   "task": "reexport",
+   "script": "سِينْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_daad",
+   "task": "reexport",
+   "script": "ضَادْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_ayn",
+   "task": "reexport",
+   "script": "عَيْنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_ghayn",
+   "task": "reexport",
+   "script": "غَيْنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_meem",
+   "task": "reexport",
+   "script": "مِيمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_laam",
+   "task": "reexport",
+   "script": "لَامْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_qaaf",
+   "task": "reexport",
+   "script": "قَافْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_kaaf",
+   "task": "reexport",
+   "script": "كَافْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_waaw",
+   "task": "reexport",
+   "script": "وَاوْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_hamza",
+   "task": "reexport",
+   "script": "هَمْزَةْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_yaa",
+   "task": "reexport",
+   "script": "يَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c1_noon",
+   "task": "reexport",
+   "script": "نُونْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_bt",
+   "task": "reexport",
+   "script": "بَاءْ <short pause> تَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_na",
+   "task": "reexport",
+   "script": "نُونْ <short pause> أَلِفْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_ba",
+   "task": "reexport",
+   "script": "بَاءْ <short pause> أَلِفْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_ta",
+   "task": "reexport",
+   "script": "تَاءْ <short pause> أَلِفْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_la",
+   "task": "reexport",
+   "script": "لَامْ <short pause> أَلِفْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_nb",
+   "task": "reexport",
+   "script": "نُونْ <short pause> بَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_ya",
+   "task": "reexport",
+   "script": "يَاءْ <short pause> أَلِفْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_tha",
+   "task": "reexport",
+   "script": "ثَاءْ <short pause> أَلِفْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_kl",
+   "task": "reexport",
+   "script": "كَافْ <short pause> لَامْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_ka",
+   "task": "reexport",
+   "script": "كَافْ <short pause> أَلِفْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_jh",
+   "task": "reexport",
+   "script": "جِيمْ <short pause> حَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_km",
+   "task": "reexport",
+   "script": "خَاءْ <short pause> مِيمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_bth",
+   "task": "reexport",
+   "script": "بَاءْ <short pause> ثَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_hm",
+   "task": "reexport",
+   "script": "هَاءْ <short pause> مِيمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_yb",
+   "task": "reexport",
+   "script": "يَاءْ <short pause> بَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_lh",
+   "task": "reexport",
+   "script": "لَامْ <short pause> هَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_sd",
+   "task": "reexport",
+   "script": "صَادْ <short pause> دَالْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_sm",
+   "task": "reexport",
+   "script": "سِينْ <short pause> مِيمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_fq",
+   "task": "reexport",
+   "script": "فَاءْ <short pause> قَافْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_ktb",
+   "task": "reexport",
+   "script": "كَافْ <short pause> تَاءْ <short pause> بَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_byt",
+   "task": "reexport",
+   "script": "بَاءْ <short pause> يَاءْ <short pause> تَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_an",
+   "task": "reexport",
+   "script": "عَيْنْ <short pause> نُونْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_nsr",
+   "task": "reexport",
+   "script": "نُونْ <short pause> صَادْ <short pause> رَاءْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c2_fhm",
+   "task": "reexport",
+   "script": "فَاءْ <short pause> هَاءْ <short pause> مِيمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c3_alr__darj",
+   "task": "reexport",
+   "script": "أَلِفْ لَآآآمْ رَا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c3_alm__darj",
+   "task": "reexport",
+   "script": "أَلِفْ لَآآآمْ مِيييمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c3_taha",
+   "task": "reexport",
+   "script": "طَا هَا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c3_ys",
+   "task": "reexport",
+   "script": "يَا سِييينْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c3_alr",
+   "task": "reexport",
+   "script": "أَلِفْ <short pause> لَآآآمْ رَا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c3_alm",
+   "task": "reexport",
+   "script": "أَلِفْ <short pause> لَآآآمْ مِيييمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c3_alms",
+   "task": "reexport",
+   "script": "أَلِفْ لَآآآمْ مِيييمْ صَآآآدْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c3_hm",
+   "task": "reexport",
+   "script": "حَا مِيييمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c3_asq",
+   "task": "reexport",
+   "script": "عَييينْ سِييينْ قَآآآفْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c3_khy",
+   "task": "reexport",
+   "script": "كَآآآفْ هَا يَا عَييينْ صَآآآدْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_a__darj",
+   "task": "reexport",
+   "script": "أَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_i__darj",
+   "task": "reexport",
+   "script": "إِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_u__darj",
+   "task": "reexport",
+   "script": "أُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ba__darj",
+   "task": "reexport",
+   "script": "بَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ba",
+   "task": "reexport",
+   "script": "بَاءْ فَتْحَة بَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_u",
+   "task": "reexport",
+   "script": "هَمْزَةْ ضَمَّة أُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_a",
+   "task": "reexport",
+   "script": "هَمْزَةْ فَتْحَة أَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_i",
+   "task": "reexport",
+   "script": "هَمْزَةْ كَسْرَة إِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_bi__darj",
+   "task": "reexport",
+   "script": "بِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_bu__darj",
+   "task": "reexport",
+   "script": "بُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ta__darj",
+   "task": "reexport",
+   "script": "تَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ti__darj",
+   "task": "reexport",
+   "script": "تِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ti",
+   "task": "reexport",
+   "script": "تَاءْ كَسْرَة تِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ta",
+   "task": "reexport",
+   "script": "تَاءْ فَتْحَة تَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_bu",
+   "task": "reexport",
+   "script": "بَاءْ ضَمَّة بُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_bi",
+   "task": "reexport",
+   "script": "بَاءْ كَسْرَة بِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_tha__darj",
+   "task": "reexport",
+   "script": "ثَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_thi__darj",
+   "task": "reexport",
+   "script": "ثِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_tu__darj",
+   "task": "reexport",
+   "script": "تُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_thu__darj",
+   "task": "reexport",
+   "script": "ثُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_tu",
+   "task": "reexport",
+   "script": "تَاءْ ضَمَّة تُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_thu",
+   "task": "reexport",
+   "script": "ثَاءْ ضَمَّة ثُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_thi",
+   "task": "reexport",
+   "script": "ثَاءْ كَسْرَة ثِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_tha",
+   "task": "reexport",
+   "script": "ثَاءْ فَتْحَة ثَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ja__darj",
+   "task": "reexport",
+   "script": "جَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ji__darj",
+   "task": "reexport",
+   "script": "جِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ha__darj",
+   "task": "reexport",
+   "script": "حَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_hi__darj",
+   "task": "reexport",
+   "script": "حِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ji",
+   "task": "reexport",
+   "script": "جِيمْ كَسْرَة جِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ja",
+   "task": "reexport",
+   "script": "جِيمْ فَتْحَة جَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ha",
+   "task": "reexport",
+   "script": "حَاءْ فَتْحَة حَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_hi",
+   "task": "reexport",
+   "script": "حَا كَسْرَة حِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_sa__darj",
+   "task": "reexport",
+   "script": "سَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_kha__darj",
+   "task": "reexport",
+   "script": "خَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_saa__darj",
+   "task": "reexport",
+   "script": "صَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_khi__darj",
+   "task": "reexport",
+   "script": "خِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_saa",
+   "task": "reexport",
+   "script": "صَادْ فَتْحَة صَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_kha",
+   "task": "reexport",
+   "script": "خَاءْ فَتْحَة خَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_khi",
+   "task": "reexport",
+   "script": "خَاءْ كَسْرَة خِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_sa",
+   "task": "reexport",
+   "script": "سِينْ فَتْحَة سَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_qa__darj",
+   "task": "reexport",
+   "script": "قَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ka__darj",
+   "task": "reexport",
+   "script": "كَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_tah__darj",
+   "task": "reexport",
+   "script": "طَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_la__darj",
+   "task": "reexport",
+   "script": "لَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_la",
+   "task": "reexport",
+   "script": "لَامْ فَتْحَة لَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_qa",
+   "task": "reexport",
+   "script": "قَافْ فَتْحَة قَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ka",
+   "task": "reexport",
+   "script": "كَافْ فَتْحَة كَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_tah",
+   "task": "reexport",
+   "script": "طَاءْ فَتْحَة طَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_mi__darj",
+   "task": "reexport",
+   "script": "مِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_na__darj",
+   "task": "reexport",
+   "script": "نَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ma__darj",
+   "task": "reexport",
+   "script": "مَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ni__darj",
+   "task": "reexport",
+   "script": "نِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_mi",
+   "task": "reexport",
+   "script": "مِيمْ كَسْرَة مِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_na",
+   "task": "reexport",
+   "script": "نُونْ فَتْحَة نَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ma",
+   "task": "reexport",
+   "script": "مِيمْ فَتْحَة مَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ni",
+   "task": "reexport",
+   "script": "نُونْ كَسْرَة نِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_da__darj",
+   "task": "reexport",
+   "script": "دَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ra__darj",
+   "task": "reexport",
+   "script": "رَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_wa__darj",
+   "task": "reexport",
+   "script": "وَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_da",
+   "task": "reexport",
+   "script": "دَالْ فَتْحَة دَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_wa",
+   "task": "reexport",
+   "script": "وَاوْ فَتْحَة وَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c4_ra",
+   "task": "reexport",
+   "script": "رَاءْ فَتْحَة رَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_bun__darj",
+   "task": "reexport",
+   "script": "بُنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_tan__darj",
+   "task": "reexport",
+   "script": "تَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_ban",
+   "task": "reexport",
+   "script": "بَاءْ فَتْحَتَيْنِ بَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_bin__darj",
+   "task": "reexport",
+   "script": "بِنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_ban__darj",
+   "task": "reexport",
+   "script": "بَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_bin",
+   "task": "reexport",
+   "script": "بَاءْ كَسْرَتَيْنِ بِنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_bun",
+   "task": "reexport",
+   "script": "بَاءْ ضَمَّتَيْنِ بُنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_tan",
+   "task": "reexport",
+   "script": "تَاءْ فَتْحَتَيْنِ تَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_tin__darj",
+   "task": "reexport",
+   "script": "تِنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_tun__darj",
+   "task": "reexport",
+   "script": "تُنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_dun__darj",
+   "task": "reexport",
+   "script": "دُنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_dan",
+   "task": "reexport",
+   "script": "دَالْ فَتْحَتَيْنِ دَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_dan__darj",
+   "task": "reexport",
+   "script": "دَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_tun",
+   "task": "reexport",
+   "script": "تَاءْ ضَمَّتَيْنِ تُنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_tin",
+   "task": "reexport",
+   "script": "تَاءْ كَسْرَتَيْنِ تِنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_dun",
+   "task": "reexport",
+   "script": "دَالْ ضَمَّتَيْنِ دُنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_man__darj",
+   "task": "reexport",
+   "script": "مَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_mun__darj",
+   "task": "reexport",
+   "script": "مُنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_tmr__darj",
+   "task": "reexport",
+   "script": "تَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_ran__darj",
+   "task": "reexport",
+   "script": "رَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_mun",
+   "task": "reexport",
+   "script": "مِيمْ ضَمَّتَيْنِ مُنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_ran",
+   "task": "reexport",
+   "script": "رَاءْ فَتْحَتَيْنِ رَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_tmr",
+   "task": "reexport",
+   "script": "تَاءْ فَتْحَتَيْنِ تَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c5_man",
+   "task": "reexport",
+   "script": "مِيمْ فَتْحَتَيْنِ مَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_abadan__darj",
+   "task": "reexport",
+   "script": "أَبَدًا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_ahad__darj",
+   "task": "reexport",
+   "script": "أَحَدٌ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_amara__darj",
+   "task": "reexport",
+   "script": "أَمَرَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_akhadha__darj",
+   "task": "reexport",
+   "script": "أَخَذَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_amara",
+   "task": "reexport",
+   "script": "أَ <short pause> مَ <short pause> رَ <short pause> أَمَرَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_ahad",
+   "task": "reexport",
+   "script": "أَ <short pause> حَ <short pause> دُنْ <short pause> أَحَدٌ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_abadan",
+   "task": "reexport",
+   "script": "أَ <short pause> بَ <short pause> دَنْ <short pause> أَبَدًا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_akhadha",
+   "task": "reexport",
+   "script": "أَ <short pause> خَ <short pause> ذَ <short pause> أَخَذَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_khuliqa__darj",
+   "task": "reexport",
+   "script": "خُلِقَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_khalaqa__darj",
+   "task": "reexport",
+   "script": "خَلَقَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_qutila__darj",
+   "task": "reexport",
+   "script": "قُتِلَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_kataba__darj",
+   "task": "reexport",
+   "script": "كَتَبَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_khalaqa",
+   "task": "reexport",
+   "script": "خَ <short pause> لَ <short pause> قَ <short pause> خَلَقَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_khuliqa",
+   "task": "reexport",
+   "script": "خُ <short pause> لِ <short pause> قَ <short pause> خُلِقَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_kataba",
+   "task": "reexport",
+   "script": "كَ <short pause> تَ <short pause> بَ <short pause> كَتَبَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_qutila",
+   "task": "reexport",
+   "script": "قَافْ ضَمَّة قُ <short pause> تَاءْ كَسْرَة تِ <short pause> لَامْ فَتْحَة لَ <short pause> قُتِلَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_kufuwan__darj",
+   "task": "reexport",
+   "script": "كُفُوًا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_wajada__darj",
+   "task": "reexport",
+   "script": "وَجَدَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_masadin__darj",
+   "task": "reexport",
+   "script": "مَسَدٍ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_abasa__darj",
+   "task": "reexport",
+   "script": "عَبَسَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_wajada",
+   "task": "reexport",
+   "script": "وَ <short pause> جَ <short pause> دَ <short pause> وَجَدَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_abasa",
+   "task": "reexport",
+   "script": "عَ <short pause> بَ <short pause> سَ <short pause> عَبَسَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_kufuwan",
+   "task": "reexport",
+   "script": "كُ <short pause> فُ <short pause> وَنْ <short pause> كُفُوًا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_masadin",
+   "task": "reexport",
+   "script": "مَ <short pause> سَ <short pause> دِنْ <short pause> مَسَدٍ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_rafara__darj",
+   "task": "reexport",
+   "script": "رَفَعَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_dhakara__darj",
+   "task": "reexport",
+   "script": "ذَكَرَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_nadhara__darj",
+   "task": "reexport",
+   "script": "نَظَرَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_suhufan__darj",
+   "task": "reexport",
+   "script": "صُحُفًا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_suhufan",
+   "task": "reexport",
+   "script": "صُ <short pause> حُ <short pause> فَنْ <short pause> صُحُفًا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_dhakara",
+   "task": "reexport",
+   "script": "ذَ <short pause> كَ <short pause> رَ <short pause> ذَكَرَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_rafara",
+   "task": "reexport",
+   "script": "رَ <short pause> فَ <short pause> عَ <short pause> رَفَعَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c6_nadhara",
+   "task": "reexport",
+   "script": "نَ <short pause> ظَ <short pause> رَ <short pause> نَظَرَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c7_baa__darj",
+   "task": "reexport",
+   "script": "بَا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c7_bii__darj",
+   "task": "reexport",
+   "script": "بِي",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c7_maliki",
+   "task": "reexport",
+   "script": "مَالِكِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c7_buu__darj",
+   "task": "reexport",
+   "script": "بُو",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c7_bii",
+   "task": "reexport",
+   "script": "بَاءْ يَاءْ صَغِيرَة بِي",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c7_hadha",
+   "task": "reexport",
+   "script": "هَاذَا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c7_buu",
+   "task": "reexport",
+   "script": "بَاءْ وَاوْ صَغِيرَة بُو",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c7_baa",
+   "task": "reexport",
+   "script": "بَاءْ أَلِفْ صَغِيرَة بَا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c7_bihi",
+   "task": "reexport",
+   "script": "بِهِي",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c7_dawood",
+   "task": "reexport",
+   "script": "دَاوُودَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c8_qala",
+   "task": "reexport",
+   "script": "قَالَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c8_baytin",
+   "task": "reexport",
+   "script": "بَيْتٍ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c8_yaqulu",
+   "task": "reexport",
+   "script": "يَقُولُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c8_qila",
+   "task": "reexport",
+   "script": "قِيلَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c8_khawfin",
+   "task": "reexport",
+   "script": "خَوْفٍ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c8_quraysh",
+   "task": "reexport",
+   "script": "قُرَيْشٍ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c8_yawmi",
+   "task": "reexport",
+   "script": "يَوْمِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c8_nuhiha",
+   "task": "reexport",
+   "script": "نُوحِيهَا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c9_amana",
+   "task": "reexport",
+   "script": "آمَنَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c9_jaaa",
+   "task": "reexport",
+   "script": "جَآآءَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c9_yatiman",
+   "task": "reexport",
+   "script": "يَتِيمًا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c9_khalidin",
+   "task": "reexport",
+   "script": "خَالِدِينَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c9_fiha",
+   "task": "reexport",
+   "script": "فِيهَا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c9_samawat",
+   "task": "reexport",
+   "script": "سَمَاوَاتٍ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_aj__darj",
+   "task": "reexport",
+   "script": "أَجْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_ad__darj",
+   "task": "reexport",
+   "script": "أَدْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_ab__darj",
+   "task": "reexport",
+   "script": "أَبْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_ath__darj",
+   "task": "reexport",
+   "script": "أَطْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_ad",
+   "task": "reexport",
+   "script": "هَمْزَةْ فَتْحَة دَالْ سُكُونْ أَدْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_ab",
+   "task": "reexport",
+   "script": "هَمْزَةْ فَتْحَة بَاءْ سُكُونْ أَبْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_ath",
+   "task": "reexport",
+   "script": "هَمْزَةْ فَتْحَة طَاءْ سُكُونْ أَطْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_aj",
+   "task": "reexport",
+   "script": "هَمْزَةْ فَتْحَة جِيمْ سُكُونْ أَجْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_aq__darj",
+   "task": "reexport",
+   "script": "أَقْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_at__darj",
+   "task": "reexport",
+   "script": "أَتْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_aq",
+   "task": "reexport",
+   "script": "هَمْزَةْ فَتْحَة قَافْ سُكُونْ أَقْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_an__darj",
+   "task": "reexport",
+   "script": "أَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_am",
+   "task": "reexport",
+   "script": "هَمْزَةْ فَتْحَة مِيمْ سُكُونْ أَمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_at",
+   "task": "reexport",
+   "script": "هَمْزَةْ فَتْحَة تَاءْ سُكُونْ أَتْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_am__darj",
+   "task": "reexport",
+   "script": "أَمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c10_an",
+   "task": "reexport",
+   "script": "هَمْزَةْ فَتْحَة نُونْ سُكُونْ أَنْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c11_yalamu",
+   "task": "reexport",
+   "script": "يَعْلَمُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c11_anamta",
+   "task": "reexport",
+   "script": "أَنْعَمْتَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c11_nabudu",
+   "task": "reexport",
+   "script": "نَعْبُدُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c11_alamtara",
+   "task": "reexport",
+   "script": "أَلَمْ تَرَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c11_hamd",
+   "task": "reexport",
+   "script": "الْحَمْدُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c11_ulaika",
+   "task": "reexport",
+   "script": "أُولَآآئِكَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c12_abba",
+   "task": "reexport",
+   "script": "أَبَّ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c12_amma",
+   "task": "reexport",
+   "script": "أَمَّ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c12_thumma",
+   "task": "reexport",
+   "script": "ثُمَّ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c12_inna",
+   "task": "reexport",
+   "script": "إِنَّ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c12_anna",
+   "task": "reexport",
+   "script": "أَنَّ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c12_rabba",
+   "task": "reexport",
+   "script": "رَبَّ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c13_jannatin",
+   "task": "reexport",
+   "script": "جَنَّةٍ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c13_tabbat",
+   "task": "reexport",
+   "script": "تَبَّتْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c13_rabbi",
+   "task": "reexport",
+   "script": "رَبِّ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c13_iyyaka",
+   "task": "reexport",
+   "script": "إِيَّاكَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c13_kalla",
+   "task": "reexport",
+   "script": "كَلَّا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c14_shams",
+   "task": "reexport",
+   "script": "وَالشَّمْسِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c14_rahman",
+   "task": "reexport",
+   "script": "الرَّحْمَانِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c14_samad",
+   "task": "reexport",
+   "script": "الصَّمَدُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c14_duha",
+   "task": "reexport",
+   "script": "وَالضُّحَى",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c15_mud",
+   "task": "reexport",
+   "script": "مُدَّثِّرُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c15_ill",
+   "task": "reexport",
+   "script": "عِلِّيِّينَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c15_muz",
+   "task": "reexport",
+   "script": "مُزَّمِّلُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c15_mut",
+   "task": "reexport",
+   "script": "مُطَهَّرَةٌ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c16_dal",
+   "task": "reexport",
+   "script": "الضَّآآآلِّينَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c16_dab",
+   "task": "reexport",
+   "script": "دَآآآبَّةٍ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c16_haq",
+   "task": "reexport",
+   "script": "الْحَآآآقَّةُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c16_tam",
+   "task": "reexport",
+   "script": "الطَّآآآمَّةُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_ikh",
+   "task": "reexport",
+   "script": "مِنْ شَرِّ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_iq",
+   "task": "reexport",
+   "script": "مِمْ بَعْدِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_iq__darj",
+   "task": "reexport",
+   "script": "مِمْ بَعْدْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_ikh__darj",
+   "task": "reexport",
+   "script": "مِنْ شَرّْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_idg",
+   "task": "reexport",
+   "script": "مَنْ يَقُولُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_waq2__darj",
+   "task": "reexport",
+   "script": "رَحْمَهْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_waq1__darj",
+   "task": "reexport",
+   "script": "عَلِيمَا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_waq2",
+   "task": "reexport",
+   "script": "رَحْمَةٌ <short pause> رَحْمَهْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_waq1",
+   "task": "reexport",
+   "script": "عَلِيمًا <short pause> عَلِيمَا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_idg__darj",
+   "task": "reexport",
+   "script": "مَنْ يَقُولْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_lafz",
+   "task": "reexport",
+   "script": "قُلْ هُوَ اللَّهُ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c17_lafz__darj",
+   "task": "reexport",
+   "script": "قُلْ هُوَ اللَّهْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c18_mal",
+   "task": "reexport",
+   "script": "مَالِكِ يَوْمِ الدِّينِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c18_rab",
+   "task": "reexport",
+   "script": "رَبِّ الْعَالَمِينَ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c18_rab__darj",
+   "task": "reexport",
+   "script": "رَبِّ الْعَالَمِينْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c18_bis",
+   "task": "reexport",
+   "script": "بِسْمِ اللَّهِ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c18_mal__darj",
+   "task": "reexport",
+   "script": "مَالِكِ يَوْمِ الدِّينْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c18_jid",
+   "task": "reexport",
+   "script": "فِي جِيدِهَا",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c19_f3",
+   "task": "reexport",
+   "script": "الرَّحْمَانِ الرَّحِيمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c19_f1",
+   "task": "reexport",
+   "script": "بِسْمِ اللَّهِ الرَّحْمَانِ الرَّحِيمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c19_f2",
+   "task": "reexport",
+   "script": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c19_f4",
+   "task": "reexport",
+   "script": "مَالِكِ يَوْمِ الدِّينْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c19_f5",
+   "task": "reexport",
+   "script": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c19_f7",
+   "task": "reexport",
+   "script": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّآآآلِّينْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c19_f6",
+   "task": "reexport",
+   "script": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_ik2",
+   "task": "reexport",
+   "script": "اللَّهُ الصَّمَدْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_ik3",
+   "task": "reexport",
+   "script": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_ik1",
+   "task": "reexport",
+   "script": "قُلْ هُوَ اللَّهُ أَحَدْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_as1",
+   "task": "reexport",
+   "script": "وَالْعَصْرْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_kw2",
+   "task": "reexport",
+   "script": "فَصَلِّ لِرَبِّكَ وَانْحَرْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_kw1",
+   "task": "reexport",
+   "script": "إِنَّآ أَعْطَيْنَاكَ الْكَوْثَرْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_kw3",
+   "task": "reexport",
+   "script": "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_as2",
+   "task": "reexport",
+   "script": "إِنَّ الْإِنْسَانَ لَفِي خُسْرْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_fl2",
+   "task": "reexport",
+   "script": "مِنْ شَرِّ مَا خَلَقْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_fl1",
+   "task": "reexport",
+   "script": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_as3",
+   "task": "reexport",
+   "script": "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_ns1",
+   "task": "reexport",
+   "script": "قُلْ أَعُوذُ بِرَبِّ النَّاسْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_fl5",
+   "task": "reexport",
+   "script": "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_fl4",
+   "task": "reexport",
+   "script": "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_fl3",
+   "task": "reexport",
+   "script": "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_ns4",
+   "task": "reexport",
+   "script": "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_ns2",
+   "task": "reexport",
+   "script": "مَلِكِ النَّاسْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_ns5",
+   "task": "reexport",
+   "script": "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  },
+  {
+   "key": "c20_ns6",
+   "task": "reexport",
+   "script": "مِنَ الْجِنَّةِ وَالنَّاسْ",
+   "why": "Fix 8: saved at phone-call quality (8-13 kbps, 16 kHz). Re-encode from the original audio if you still have it, otherwise regenerate from this script."
+  }
+ ]
+}
