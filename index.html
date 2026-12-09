@@ -148,6 +148,12 @@
       padding: 6px 6px; direction: rtl;
     }
     .rings-bar::-webkit-scrollbar { display: none; }
+    /* Baba mode dock: the parent's way back to the console from any screen */
+    .baba-dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(10px, env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: 6px;
+      padding: 6px 8px; border-radius: 999px; background: rgba(11,59,36,0.94); box-shadow: 0 6px 18px rgba(0,0,0,0.28); direction: ltr; }
+    .baba-dock button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: #fff; color: #0b3b24; font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    .baba-dock-tag { color: #ffe9a8; font-size: 12px; font-weight: 900; padding: 0 6px; white-space: nowrap; }
+    .verifier-top { position: sticky; top: 0; z-index: 40; background: #faf6ee; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
     .rings-bar .mastery-ring-item { flex: 0 0 auto; }
     /* Panel fix 21: the bead bar sits in one fixed slot under the top bar on every lesson step. */
     .session-progress { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 14px 6px; min-height: 36px; display: flex; align-items: center; justify-content: center; }
@@ -1735,7 +1741,9 @@
     let backupMsg = '', storagePersisted = null;
     function buildBackupText() {
       saveState();
-      return JSON.stringify({ app: BACKUP_APP_ID, backupVersion: 1, exportedAt: new Date().toISOString(), profileStore }, null, 0);
+      const profiles = Object.fromEntries(Object.entries(profileStore.profiles).filter(([id]) => id !== 'baba_test'));
+      const activeId = profiles[profileStore.activeId] ? profileStore.activeId : (profileStore.testReturnId || Object.keys(profiles)[0]);
+      return JSON.stringify({ app: BACKUP_APP_ID, backupVersion: 1, exportedAt: new Date().toISOString(), profileStore: { activeId, profiles } }, null, 0);
     }
     function noteBackupMade() { try { localStorage.setItem(LAST_BACKUP_KEY, new Date().toISOString()); } catch {} }
     function getLastBackupLabel() {
@@ -4296,7 +4304,7 @@
       const viewH = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
       stage.classList.add('is-fitted');
       const top = stage.getBoundingClientRect().top + window.scrollY;
-      const avail = viewH - top - padBottom;
+      const avail = viewH - top - padBottom - (document.querySelector('.baba-dock') ? 52 : 0); // leave room for the Baba dock
       const need = stage.offsetHeight;
       if (need <= avail + 1 || avail <= 0) { stage.classList.remove('is-fitted'); return; }
       const k = Math.max(0.55, avail / need);
@@ -4404,7 +4412,7 @@
               ${ch.islands.map((isl, idx) => {
                 const pct = getIslandMasteryPct(isl), isDone = isIslandMastered(isl);
                 const isNext = !boosterIds.length && idx === nextIdx;
-                const isUnl = isDone || idx === 0 || (nextIdx !== -1 && idx <= nextIdx) || nextIdx === -1;
+                const isUnl = Boolean(state.isTest) || isDone || idx === 0 || (nextIdx !== -1 && idx <= nextIdx) || nextIdx === -1;
                 const posCls = stonePos[idx % stonePos.length];
                 const ctaHtml = !isUnl ? '<span style="font-size:16px">🔒</span>'
                   : isDone ? '<span style="color:#c48f0c;font-size:18px;letter-spacing:2px">★★★</span>'
@@ -4968,14 +4976,16 @@
 
         html = `
         <div class="app-shell">
-          <header class="top-bar">
-            <button class="mode-pill-btn active" onclick="backToKhalid()">← ${childName}’s Journey</button>
-            <div style="font-size:12px;font-weight:800;color:#115a38;text-align:right">
-              Pure-Ink: ${masteredCount}/${tiles.length} · Badges: ${Object.keys(state.earnedBadges || {}).length}/${WAX_BADGES.length}
+          <header class="top-bar verifier-top" style="flex-wrap:wrap">
+            <button class="mode-pill-btn active" onclick="backToKhalid()">← ${childName}’s screens</button>
+            <div style="display:flex;gap:6px;align-items:center">
+              <button class="mode-pill-btn is-gold" onclick="enterTestMode()">🧪 Test all chapters</button>
+              <button class="mode-pill-btn is-subtle" onclick="lockBabaMode()" aria-label="Lock and hand back">🔒 Lock</button>
             </div>
           </header>
 
           <main class="verifier-wrap">
+            <div class="whisper" style="font-size:12.5px">You are in ${parentLabel} mode for 15 minutes. Open any of ${childName}’s screens and use the <strong>${parentLabel} console</strong> button at the bottom to come back here. <strong>Test all chapters</strong> opens every lesson on a practice profile that never touches ${childName}’s progress. Tap <strong>Lock</strong> before handing the phone back.</div>
             <div class="verifier-card" id="parent-summary">
               <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">
                 <h2 style="margin:0;font-size:19px;font-weight:900">Where ${childName} stands</h2>
@@ -5153,7 +5163,7 @@
         html += `<div class="modal-bg" onclick="closeModal()"><div class="sheet" style="max-width:480px" onclick="event.stopPropagation()">
           <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:19px;font-weight:900">👨‍👩‍👦 Young Illuminators</h2><button class="btn-sec" onclick="closeModal()">✕</button></div>
           <div style="display:flex;flex-direction:column;gap:8px">
-            ${Object.entries(profileStore.profiles).map(([pid, prof]) => {
+            ${Object.entries(profileStore.profiles).filter(([pid]) => pid !== TEST_PROFILE_ID).map(([pid, prof]) => {
               const isAct = pid === profileStore.activeId;
               return `<button class="btn-sec" style="justify-content:space-between;min-height:52px;padding:0 14px;${isAct ? 'border-color:#146c43;background:#eef8f2' : ''}" onclick="switchChildProfile('${pid}')">
                 <span style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:900"><span>${escHtml(prof.avatar || '🏮')}</span><span>${escHtml(prof.profileName)}</span></span>
@@ -5366,7 +5376,7 @@
         </div></div>`;
       }
 
-      root.innerHTML = html;
+      root.innerHTML = html + renderBabaDock();
       applyA11y(root);
       fitLessonToScreen();
       if (screen === 'session' && session?.stepType === 'trace') {
@@ -5531,8 +5541,97 @@
       if (adultGateSecondsLeft() > 0) adultGateTimer = setTimeout(tickAdultGateLock, 1000);
       else { const el = document.getElementById('adultGateInput'); if (el) el.focus(); }
     }
+    // ==================== BABA MODE ====================
+    // After one correct answer the parent stays in Baba mode for 15 minutes: no second gate, and a floating
+    // button on every screen leads back to the console. It locks on the Lock button, after 15 minutes,
+    // or as soon as the app goes to the background. Nothing is saved, so a reload always locks it.
+    const BABA_MODE_MS = 15 * 60 * 1000;
+    let babaUntil = 0, babaTimer = null;
+    function babaActive() { return Date.now() < babaUntil; }
+    function startBabaMode() {
+      babaUntil = Date.now() + BABA_MODE_MS;
+      clearTimeout(babaTimer);
+      babaTimer = setTimeout(() => { if (!babaActive()) lockBabaMode(); }, BABA_MODE_MS + 500);
+    }
+    function lockBabaMode() {
+      babaUntil = 0; clearTimeout(babaTimer);
+      if (state.isTest) { leaveTestMode(true); return; }
+      if (screen === 'verifier') { screen = 'map'; }
+      if (modal && ['profiles', 'restore_confirm', 'restore_paste', 'checkpoint', 'graduation'].includes(modal.type)) modal = null;
+      render();
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden && babaActive()) lockBabaMode(); });
+    function runAdultAction(next) {
+      if (next === 'checkpoint') { openCheckpoint(state.activeChapterId); return; }
+      if (next === 'profiles') { openProfileSwitcher(true); return; }
+      if (next === 'graduation') { openGraduationExam(); return; }
+      openBabaConsole();
+    }
+    function openBabaConsole() {
+      if (!babaActive()) { openAdultGate('verifier'); return; }
+      clearSessionTimers(); stopSpeech(); resetVoiceRec(false); bookRowSeq++; mushafPlaySeq++;
+      session = null; modal = null;
+      state.verifierChapterId = state.activeChapterId; screen = 'verifier';
+      render(); window.scrollTo(0, 0);
+    }
+
+    // ---- Test mode: a throw-away profile with every chapter and lesson open, so the parent can try anything
+    //      without touching the child's progress. It is never listed, never backed up, and is deleted on exit.
+    const TEST_PROFILE_ID = 'baba_test';
+    function enterTestMode() {
+      if (!babaActive()) { openAdultGate('verifier'); return; }
+      const back = state.isTest ? profileStore.testReturnId : profileStore.activeId;
+      const t = makeEmptyChildState('Test', '🧪', state.parentLabel || 'Baba');
+      t.isTest = true;
+      for (let c = 1; c <= 20; c++) t.unlocked[c] = true;
+      t.guidesHeard = { ...(state.guidesHeard || {}) };
+      t.activeChapterId = state.activeChapterId || 1;
+      profileStore.profiles[TEST_PROFILE_ID] = t;
+      profileStore.testReturnId = back;
+      profileStore.activeId = TEST_PROFILE_ID; state = t;
+      clearSessionTimers(); stopSpeech(); session = null; modal = null; screen = 'map';
+      saveState(); render(); window.scrollTo(0, 0);
+    }
+    function leaveTestMode(toChildHome) {
+      const back = profileStore.profiles[profileStore.testReturnId] ? profileStore.testReturnId : Object.keys(profileStore.profiles).find(id => id !== TEST_PROFILE_ID);
+      clearSessionTimers(); stopSpeech(); session = null; modal = null;
+      delete profileStore.profiles[TEST_PROFILE_ID]; delete profileStore.testReturnId;
+      profileStore.activeId = back; state = profileStore.profiles[back];
+      saveState();
+      if (!toChildHome && babaActive()) { state.verifierChapterId = state.activeChapterId; screen = 'verifier'; } else screen = 'map';
+      render(); window.scrollTo(0, 0);
+    }
+    // In test mode only: finish the current item and move to the next step, so a whole lesson can be walked through quickly.
+    function testSkipStep() {
+      if (!state.isTest || !session) return;
+      const t = session.activeTile;
+      if (t) { const m = getMastery(t.id); m.score = 1; m.cleanFinalHits = 2; syncMasteryHits(m); m.tracedDone = true; }
+      clearSessionTimers(); stopSpeech(); session.roundSeq++;
+      pickNextAdaptiveStep();
+    }
+    // A test profile left behind by a reload is removed at start-up.
+    if (profileStore.profiles[TEST_PROFILE_ID]) {
+      const backId = profileStore.profiles[profileStore.testReturnId] ? profileStore.testReturnId : Object.keys(profileStore.profiles).find(id => id !== TEST_PROFILE_ID);
+      delete profileStore.profiles[TEST_PROFILE_ID]; delete profileStore.testReturnId;
+      if (backId) { profileStore.activeId = backId; state = profileStore.profiles[backId]; saveState(); }
+    }
+    function renderBabaDock() {
+      if (!babaActive()) return '';
+      const inTest = Boolean(state.isTest);
+      if (screen === 'verifier' && !inTest) return '';
+      return `<div class="baba-dock" role="region" aria-label="Baba mode">
+        ${inTest ? `<span class="baba-dock-tag">🧪 Test mode</span>` : ''}
+        ${inTest && screen === 'session' ? `<button onclick="testSkipStep()">⏭ Skip</button>` : ''}
+        ${inTest ? `<button onclick="leaveTestMode()">Exit test</button>` : `<button onclick="openBabaConsole()">🛡️ ${escHtml(state.parentLabel || 'Baba')} console</button>`}
+        <button onclick="lockBabaMode()" aria-label="Lock Baba mode">🔒</button>
+      </div>`;
+    }
+    window.openBabaConsole = openBabaConsole; window.lockBabaMode = lockBabaMode;
+    window.enterTestMode = enterTestMode; window.leaveTestMode = leaveTestMode; window.testSkipStep = testSkipStep;
+
     window.openAdultGate = (nextAction) => {
       resetVoiceRec(false);
+      if (babaActive()) { startBabaMode(); runAdultAction(nextAction); return; }
       newAdultGateQuestion(nextAction, false);
       tickAdultGateLock();
     };
@@ -5544,11 +5643,8 @@
       if (Number(typed) === modal.ans) {
         adultGateMisses = 0;
         playChime('tap'); const next = modal.nextAction; modal = null;
-        if (next === 'checkpoint') { openCheckpoint(state.activeChapterId); return; }
-        if (next === 'profiles') { openProfileSwitcher(true); return; }
-        if (next === 'graduation') { openGraduationExam(); return; }
-        state.verifierChapterId = state.activeChapterId; screen = 'verifier';
-        render();
+        startBabaMode();
+        runAdultAction(next);
         return;
       }
       playChime('hint');
