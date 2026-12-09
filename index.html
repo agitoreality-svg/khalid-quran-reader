@@ -1427,8 +1427,8 @@
         bodySvg = '<path d="M35 14 C35 25 27 33 16 34" stroke="' + stroke + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
         cueSvg = d.pos === 'above' ? drawDots(34, 8.2, 1) : '<circle cx="34" cy="8.2" r="3.4" stroke="#9eb2a7" stroke-width="1.5" stroke-dasharray="2 2"/>';
       } else if (d.shape === 'waves') {
-        bodySvg = '<path d="M10 26 Q15 19 20 26 Q25 19 30 26 Q35 19 46 25" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round" fill="none"/>';
-        cueSvg = d.pos === 'above' ? drawDots(26, 12, 3) : '<circle cx="26" cy="13" r="3.4" stroke="#9eb2a7" stroke-width="1.5" stroke-dasharray="2 2"/>';
+        bodySvg = '<path d="M47 19 Q42.5 28 38 19 Q33.5 28 29 19 C29 33 11 33 11 21" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+        cueSvg = d.pos === 'above' ? drawDots(38, 10, 3) : '';
       } else if (d.shape === 'dome' || d.shape === 'tall_dome') {
         bodySvg = '<path class="cue-dome" d="M12 29 C16 15 36 15 44 29 Z" stroke="' + stroke + '" stroke-width="2.9" fill="' + fillTint + '" stroke-linejoin="round"/>' + (d.shape === 'tall_dome' ? '<line x1="25" y1="7" x2="25" y2="21" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round"/>' : '');
         cueSvg = d.pos === 'above' ? drawDots(d.shape === 'tall_dome' ? 35 : 28, 10, 1) : '<circle cx="35" cy="10" r="3.3" stroke="#89a9c4" stroke-width="1.5" stroke-dasharray="2 2"/>';
@@ -2265,16 +2265,36 @@
       return chunks;
     }
 
-    // Finds the exact next unmastered island for One-Tap 7-Minute Daily Quest!
-    function getNextRecommendedTarget() {
-      const ch = getChapter(state.activeChapterId);
+    function syncChapterProgression() {
+      let changed = false;
+      CHAPTERS.forEach(c => {
+        if (c.id >= 20) return;
+        const doneAll = c.islands.length > 0 && c.islands.every(i => isIslandMastered(i)) && !(state.boosters?.[c.id]?.length);
+        if ((doneAll || state.passed?.[c.id]) && !state.unlocked[c.id + 1]) {
+          state.unlocked[c.id + 1] = true;
+          changed = true;
+        }
+      });
+      if (changed) saveState();
+    }
+
+    // Finds the exact next unmastered island (or automatically advances to the next chapter!)
+    function getNextRecommendedTarget(fromChId) {
+      syncChapterProgression();
+      const ch = getChapter(fromChId || state.activeChapterId);
       const boosterIds = state.boosters[ch.id] || [];
       if (boosterIds.length) {
         return { kind: 'booster', chId: ch.id, tiles: boosterIds.map(id => TILES_BY_ID[id]).filter(Boolean) };
       }
       const nextIsl = ch.islands.find(i => !isIslandMastered(i));
       if (nextIsl) return { kind: 'island', chId: ch.id, island: nextIsl };
-      return { kind: 'sight_gate', chId: ch.id, tiles: ch.islands.flatMap(i => i.tiles) };
+      if (ch.id < 20) {
+        const nextCh = getChapter(ch.id + 1);
+        state.unlocked[nextCh.id] = true;
+        const firstNextIsl = nextCh.islands.find(i => !isIslandMastered(i)) || nextCh.islands[0];
+        return { kind: 'next_chapter', chId: nextCh.id, island: firstNextIsl };
+      }
+      return { kind: 'mushaf_done', chId: 20, tiles: ch.islands.flatMap(i => i.tiles) };
     }
 
     function startDailyQuest() {
@@ -2284,9 +2304,32 @@
         startAdaptiveSession(rec.chId, rec.chId + '_booster', rec.tiles, true, 'daily');
       } else if (rec.kind === 'island') {
         startAdaptiveSession(rec.chId, rec.island.id, rec.island.tiles, false, 'daily');
+      } else if (rec.kind === 'next_chapter' && rec.island) {
+        state.activeChapterId = rec.chId;
+        state.unlocked[rec.chId] = true;
+        saveState();
+        startAdaptiveSession(rec.chId, rec.island.id, rec.island.tiles, false, 'daily');
       } else {
-        // Chapter is 100% mastered -> run Eyes-First Sight-Read Warmup before Parent Gate!
-        startSightReadWarmup(rec.chId, rec.tiles);
+        openGoldenMushaf(20, 0);
+      }
+    }
+
+    function advanceAfterMastery() {
+      if (modal?.type === 'badge_unlock') modal = null;
+      playChime('star');
+      const curChId = session ? session.chId : state.activeChapterId;
+      const rec = getNextRecommendedTarget(curChId);
+      if (rec.kind === 'booster' && rec.tiles.length) {
+        startAdaptiveSession(rec.chId, rec.chId + '_booster', rec.tiles, true, 'daily');
+      } else if (rec.kind === 'island') {
+        startAdaptiveSession(rec.chId, rec.island.id, rec.island.tiles, false, 'daily');
+      } else if (rec.kind === 'next_chapter' && rec.island) {
+        state.activeChapterId = rec.chId;
+        state.unlocked[rec.chId] = true;
+        saveState();
+        startAdaptiveSession(rec.chId, rec.island.id, rec.island.tiles, false, 'daily');
+      } else {
+        openGoldenMushaf(20, 0);
       }
     }
 
@@ -2296,6 +2339,7 @@
     }
 
     function startAdaptiveSession(chId, islId, tiles, isBooster, forceMode) {
+      if (modal?.type === 'badge_unlock') modal = null;
       clearSessionTimers(); resetVoiceRec(false); bookRowSeq++; mushafPlaySeq++;
       const spiralPool = [], curIds = new Set(tiles.map(t => t.id));
       CHAPTERS.forEach(c => {
@@ -3445,6 +3489,7 @@
       if (allUnlocked && allMastered) {
         if (session.isBooster) delete state.boosters[session.chId];
         state.islandLessonDone[session.islId] = true;
+        syncChapterProgression();
         recordHabitDay();
         if (session.isDailyQuest) state.dailyQuestsDone++;
         saveState();
@@ -4003,6 +4048,7 @@
         const wMeta = WORLD_META[ch.world] || WORLD_META[1];
         const boosterIds = state.boosters[ch.id] || [];
         const chPct = getChapterMasteryPct(ch);
+        syncChapterProgression();
         const masteredIslands = ch.islands.filter(i => isIslandMastered(i)).length;
         const gateReady = masteredIslands === ch.islands.length && boosterIds.length === 0;
         const nextIdx = ch.islands.findIndex(i => !isIslandMastered(i));
@@ -4051,11 +4097,12 @@
 
               <button class="daily-play-btn" data-action="daily-quest" onclick="startDailyQuest()">
                 <span class="daily-play-icon">▶</span>
-                <span class="arabic-display" style="font-size:25px;line-height:1.2;padding-bottom:4px">${gateReady ? 'مُرَاجَعَةُ الْقِرَاءَةِ' : 'ابْدَأْ رِحْلَةَ الْيَوْمِ'}</span>
+                <span class="arabic-display" style="font-size:25px;line-height:1.2;padding-bottom:4px">${gateReady ? (ch.id < 20 ? ('الدَّرْسُ ' + getChapter(ch.id + 1).arNum + ' · ' + getChapter(ch.id + 1).arTitle) : 'الْمُصْحَفُ الذَّهَبِيُّ') : 'ابْدَأْ رِحْلَةَ الْيَوْمِ'}</span>
               </button>
 
               <div style="display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
                 <div style="display:flex;gap:8px;direction:rtl;flex-wrap:wrap">
+                  ${gateReady && !state.passed[ch.id] ? `<button class="btn-gold" style="min-height:38px" onclick="openAdultGate('checkpoint')">🔑 <span class="arabic-display" style="font-size:17px">اخْتِبَارُ ${ch.arNum}</span></button>` : ''}
                   <button class="btn-sec" onclick="openChapterBook(${ch.id})">📖 <span class="arabic-display" style="font-size:17px">الدَّرْسُ</span></button>
                   <button class="btn-sec" onclick="openTreasury()">❖ <span class="arabic-display" style="font-size:17px">الْأَوْسِمَةُ</span></button>
                   ${ch.id >= 14 ? `<button class="btn-sec" style="min-height:38px" onclick="openMushafFieldGuide('${ch.id === 14 ? 'wasl' : (ch.id === 17 ? 'waqf' : 'hamzah')}')" aria-label="Mushaf Symbols Guide">🧭</button>` : ''}
@@ -4602,14 +4649,24 @@
             </div>`;
         }
 
-        // --- ISLAND MASTERY CELEBRATION ---
+        // --- ISLAND MASTERY CELEBRATION (WITH DIRECT 1-TAP ADVANCE TO NEXT ISLAND / NEXT CHAPTER!) ---
         else if (session.stepType === 'mastered') {
+          const nextRec = getNextRecommendedTarget(session.chId);
+          const nextLabel = nextRec.kind === 'island' ? (nextRec.island.badge || 'التَّالِي')
+            : nextRec.kind === 'next_chapter' ? ('الدَّرْسُ ' + getChapter(nextRec.chId).arNum)
+            : 'الْمُصْحَفُ';
+          const chNowDone = nextRec.kind === 'next_chapter' || nextRec.kind === 'mushaf_done';
           html += `
-            <img src="${ART.lantern}" alt="Lantern" class="art-blend" style="width:185px;height:185px" />
-            <div style="font-size:44px;color:#dfa81b;letter-spacing:8px">★★★</div>
+            <img src="${ART.lantern}" alt="Lantern" class="art-blend" style="width:175px;height:175px" />
+            <div style="font-size:42px;color:#dfa81b;letter-spacing:8px">★★★</div>
+            <button class="daily-play-btn" style="max-width:340px" data-action="advance-next-lesson" onclick="advanceAfterMastery()">
+              <span class="daily-play-icon">▶</span>
+              <span class="arabic-display" style="font-size:24px;line-height:1.25;padding-bottom:4px">${nextLabel}</span>
+            </button>
             <div class="dock">
-              <button class="dock-btn dock-listen pulse-cta" style="width:88px;height:88px;font-size:38px" onclick="exitSession()">✓</button>
-              <button class="dock-btn dock-next" style="width:78px;height:78px;font-size:30px" onclick="${session.chId >= 19 ? ('openGoldenMushaf(' + session.chId + ', 0)') : 'openTreasury()'}" aria-label="Treasury">${session.chId >= 19 ? '📜' : '❖'}</button>
+              ${chNowDone && !state.passed[session.chId] ? `<button class="dock-btn dock-next" style="width:74px;height:74px;font-size:30px" onclick="exitSession();openAdultGate('checkpoint')" aria-label="Parent Gate">🔑</button>` : ''}
+              <button class="icon-circle-btn" style="width:68px;height:68px" onclick="exitSession()" aria-label="Home">${SVG_HOME}</button>
+              <button class="dock-btn dock-next" style="width:68px;height:68px;font-size:26px" onclick="${session.chId >= 19 ? ('openGoldenMushaf(' + session.chId + ', 0)') : 'openTreasury()'}" aria-label="Treasury">${session.chId >= 19 ? '📜' : '❖'}</button>
             </div>`;
         }
 
@@ -4971,11 +5028,12 @@
     // ==================== GLOBAL HANDLERS ====================
     window.selectChapter = id => { playChime('tap'); state.activeChapterId = id; saveState(); render(); };
     window.startDailyQuest = startDailyQuest;
+    window.advanceAfterMastery = advanceAfterMastery;
     window.startSightReadWarmup = startSightReadWarmup;
     window.launchIsland = (chId, islId, forceMode) => { playChime('tap'); const isl = getChapter(chId).islands.find(i => i.id === islId); if (isl) startAdaptiveSession(chId, islId, isl.tiles, false, forceMode); };
     window.launchDirectSorter = (chId, tileIds) => { playChime('star'); const tiles = (tileIds || []).map(id => TILES_BY_ID[id]).filter(Boolean); if (tiles.length >= 2) startAdaptiveSession(chId, chId + '_direct_sort', tiles, false, 'sorter'); };
     window.launchBooster = chId => { playChime('star'); const tiles = (state.boosters[chId] || []).map(id => TILES_BY_ID[id]).filter(Boolean); if (tiles.length) startAdaptiveSession(chId, chId + '_booster', tiles, true, 'lesson'); };
-    window.exitSession = () => { clearSessionTimers(); resetVoiceRec(false); bookRowSeq++; mushafPlaySeq++; playChime('tap'); session = null; screen = 'map'; render(); };
+    window.exitSession = () => { if (modal?.type === 'badge_unlock') modal = null; clearSessionTimers(); resetVoiceRec(false); bookRowSeq++; mushafPlaySeq++; playChime('tap'); session = null; screen = 'map'; render(); };
     window.resumeAfterPause = () => { playChime('tap'); if (session) { session.dailyBeads = 0; } pickNextAdaptiveStep(); };
     window.setTeachMode = m => { playChime('tap'); if (!session) return; session.mode = m; render(); playTeachCard(false); };
     window.setReadRowMode = m => { playChime('tap'); if (!session) return; session.readMode = m; render(); };
