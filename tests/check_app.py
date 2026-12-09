@@ -15,6 +15,7 @@ Needs: pip install playwright fonttools brotli && playwright install chromium
 import asyncio, base64, functools, http.server, io, json, os, re, socketserver, sys, threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MUTE_GUIDES = "state.guidesHeard = Object.fromEntries(['home','teach','trace','readrow','quiz','sort','sight','decode','build'].map(k=>['guide_'+k,true])); saveState()"
 RESULTS = []
 
 
@@ -56,6 +57,15 @@ async def main():
         pg.on('console', lambda m: errs.append(m.text[:200]) if m.type == 'error' else None)
         await pg.goto(url)
         await pg.wait_for_timeout(900)
+
+        # ------------------------------------------------------------------ 0. spoken guidance (runs first, on a clean profile)
+        g = await pg.evaluate("""(async()=>{ const keep = EMBEDDED_CLIPS.guide_home; EMBEDDED_CLIPS.guide_home = EMBEDDED_CLIPS.c1_baa;
+          state.guidesHeard = {}; startDailyQuest(); const waited = session === null;
+          await new Promise(r=>setTimeout(r, 6000)); const started = session !== null; exitSession();
+          startDailyQuest(); const second = session !== null; exitSession(); if (keep) EMBEDDED_CLIPS.guide_home = keep; else delete EMBEDDED_CLIPS.guide_home; return [waited, started, second]; })()""")
+        ok('guidance: the first tap plays the spoken line, then the lesson starts', g[0] and g[1], g)
+        ok('guidance: it plays once only', g[2])
+        await pg.evaluate(MUTE_GUIDES)
 
         # ------------------------------------------------------------------ 1. lesson data
         d = await pg.evaluate("""()=>{
@@ -190,6 +200,7 @@ async def main():
         for (w, h) in ((320, 568), (375, 667), (390, 844)):
             c2 = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True)
             p2 = await c2.new_page(); await p2.goto(url); await p2.wait_for_timeout(700)
+            await p2.evaluate(MUTE_GUIDES)
             bad = []
             await p2.evaluate("startDailyQuest()"); await p2.wait_for_timeout(2300)
             steps = [('teach', None), ('trace', "launchTraceCanvas(session.activeTile,'stay_teach')"), ('quiz', "launchQuizRound(session.tiles[0],'quiz',false,null)"),

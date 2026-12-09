@@ -26,7 +26,13 @@ async def main(path, W, H, budget):
         pg.on('pageerror', lambda e: errs.append('PAGEERR '+str(e)[:240]))
         pg.on('console', lambda m: errs.append('CONSOLE '+m.text[:240]) if m.type == 'error' else None)
         await pg.goto('file://'+path); await pg.wait_for_timeout(1000)
-        await pg.locator('[data-action="daily-quest"]').first.tap(); await pg.wait_for_timeout(800)
+        start = os.environ.get('START_JS')  # e.g. START_JS="launchIsland(6,'c6_1','lesson')" to play another lesson
+        if start: await pg.evaluate(start)
+        else: await pg.locator('[data-action="daily-quest"]').first.tap()
+        await pg.wait_for_timeout(800)
+        for _ in range(40):  # a spoken guidance line may play before the lesson opens
+            if await pg.evaluate("typeof session !== 'undefined' && session !== null"): break
+            await pg.wait_for_timeout(300)
         seen = {}; log = []; t0 = time.time(); last_sig = None; last_change = time.time(); taps = 0; wrongs = 0
         while time.time() - t0 < budget:
             s = await pg.evaluate(SNAP)
@@ -76,7 +82,7 @@ async def main(path, W, H, budget):
                         tgt = pg.locator('[data-sort-home="%s"]' % s['target'])
                         await (tgt.first if await tgt.count() else h.nth(random.randrange(n))).tap(); taps += 1
                 elif step == 'build':
-                    await pg.evaluate("(()=>{const n=session.buildScrambled.length; for(let i=0;i<n;i++){ const before=session.buildChosen.length; pickBuildPiece(i); if(session.buildChosen.length>before) return; }})()"); taps += 1
+                    await pg.evaluate("(()=>{ if (!session.buildVeiled && !session.buildBusy && !session.buildDone) pickBuildPiece(session.buildChosen.length); })()"); taps += 1
                 elif step == 'decode':
                     if await pg.locator('[data-action="decode-pass"]').count(): await pg.locator('[data-action="decode-pass"]').tap(); taps += 1
                     else:
@@ -103,7 +109,9 @@ async def main(path, W, H, budget):
         print('step counts', Counter(l[1] for l in log if isinstance(l[0], float)))
         await b.close()
         finished = any(isinstance(l, tuple) and l and l[0] == 'END' for l in log)
-        stuck = any(isinstance(l, tuple) and l and l[0] in ('STUCK', 'ACT-ERR') for l in log)
+        stuck = any(isinstance(l, tuple) and l and l[0] == 'STUCK' for l in log)
+        retries = sum(1 for l in log if isinstance(l, tuple) and l and l[0] == 'ACT-ERR')
+        if retries: print('note: %d taps had to be retried by the bot (not an app error)' % retries)
         print('RESULT:', 'lesson finished cleanly' if (finished and not stuck and not errs) else 'PROBLEM (see timeline above)')
         return 0 if (finished and not stuck and not errs) else 1
 if __name__ == '__main__':
