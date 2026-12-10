@@ -76,7 +76,7 @@ The chapter gate stays closed until the whole chapter is in the app.
 | `tools/voice_job.py` | Makes the voice clips and writes them into `index.html` |
 | `audio-job/job.json` | Every clip to make, with its script (written by the build) |
 | `content/mushaf_reference.json` | The verses used as verse cards, in the Madinah mushaf spelling, for the checks |
-| `tests/check_app.py` | 119 automated checks |
+| `tests/check_app.py` | 120 automated checks |
 | `tests/playthrough.py` | A bot that plays a full lesson, wrong answers included |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Lets the app be installed to a home screen and opened with no signal |
 
@@ -96,8 +96,10 @@ voice always agree.
 Never edit lesson data inside `index.html`. Edit the book file and rebuild:
 
 1. Fix the word in `content/baghdadi_book.txt` (each line is one printed row, right to left).
-2. `python3 tools/build_book.py` — it checks the whole file (every letter has its mark, each drill practises what its
-   page teaches, the sessions add up to the book's 70) and refuses to write if anything is wrong.
+2. `python3 tools/build_book.py` — it checks the whole file and refuses to write if anything is wrong: every letter
+   has its mark, every grid follows the alphabet rule it is printed on, every drill word has the vowel pattern its
+   drill practises (so one slipped fatha or kasra is caught), and the sessions add up to the book's 70.
+   `python3 tools/build_book.py --check` runs the checks alone and writes nothing.
 3. `python3 tests/check_app.py`
 4. If the word already had a clip, `python3 tools/voice_job.py` makes it again, because its script changed.
 
@@ -106,6 +108,10 @@ moves an id and never touches a child's progress.
 
 Where the book's print differs from common usage, the print is kept and noted in the book file
 (for example يَهِزُّ on page 49 and كَلِمَنْ on page 53).
+
+The book file was typed from the printed pages and then proofed three ways: each page read back against an enlarged
+scan, the rule checks above (661 drill words and 469 grid cells follow a rule the build can test), and a last pass
+with every scanned page set beside the typed rows.
 
 ## Using it
 

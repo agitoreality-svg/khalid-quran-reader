@@ -207,8 +207,95 @@ def check_word(word, where, problems, allow_no_final_vowel=False):
         problems.append('%s: %s has a bare %s (letter %d)' % (where, word, l, i + 1))
 
 
+def shape(word):
+    """The vowel pattern of a word, one token per letter: a i u (short), A I U (long), 0 (sukoon), an in un (tanween),
+    a plus sign before a doubled letter, L and l for the bare alif and laam of al-.  دَرَسَ -> a-a-a ,  يُعَلِّمُ -> u-a-+i-u"""
+    us, out, i = A.units(word), [], 0
+    while i < len(us):
+        l, m = us[i]
+        nxt = us[i + 1] if i + 1 < len(us) else None
+        v = A._vowel(m)
+        plus = '+' if A.SHADDA in m else ''
+        bare_next = nxt is not None and not nxt[1]
+        if l == 'آ':
+            out.append('A')
+        elif v == A.FATHA and bare_next and nxt[0] in 'اى':
+            out.append(plus + 'A'); i += 1
+        elif v == A.KASRA and bare_next and nxt[0] == 'ي':
+            out.append(plus + 'I'); i += 1
+        elif v == A.DAMMA and bare_next and nxt[0] == 'و':
+            out.append(plus + 'U'); i += 1
+        elif v and v in A.SHORT:
+            out.append(plus + {A.FATHA: 'a', A.KASRA: 'i', A.DAMMA: 'u'}[v])
+        elif v and v in A.TANWEEN:
+            out.append(plus + {A.FATHATAN: 'an', A.KASRATAN: 'in', A.DAMMATAN: 'un'}[v])
+            if v == A.FATHATAN and bare_next and nxt[0] in 'اى':
+                i += 1
+        elif A.SUKUN in m:
+            out.append('0')
+        else:
+            out.append('L' if l == 'ا' else ('l' if l == 'ل' else '?'))
+        i += 1
+    return '-'.join(out)
+
+
+# What each drill of the book practises, as the vowel pattern every word in it must have (see shape()).
+# The book builds each drill on one word pattern, so a slip of a single mark in the master list shows up here.
+DRILL_SHAPES = {
+    'p15a': r'a-a-a', 'p15b': r'a-a-a', 'p16a': r'a-a-a',
+    'p17b': r'a-i-a', 'p18a': r'a-i-a', 'p18b': r'a-i-a',
+    'p20b': r'u-i-a', 'p21a': r'a-u-a', 'p21b': r'a-i-u',
+    'p25a': r'A-a', 'p25b': r'A-a-a|u-A-i-u',
+    'p26b': r'[aiu]-[aiu]-I|[aiu]-A-I', 'p27a': r'I-a|[au]-I-u', 'p27b': r'A-i-I-a|a-A-I-u',
+    'p28b': r'a-U-u', 'p29a': r'A-i-U-a',
+    'p31a': r'A-i-an', 'p31b': r'a-I-an', 'p33a': r'A-i-in', 'p33b': r'a-I-in', 'p34b': r'A-i-un', 'p35a': r'u-U-un',
+    'p39a': r'[aiu]-0', 'p39b': r'[aiu]-0-un',
+    'p46a': r'a-\+a-a', 'p46b': r'a-\+A-un',
+    'p48a': r'u-a-\+i-u', 'p48b': r'L-l-\+i-A-u',
+    'p49b': r'a-[aiu]-\+u', 'p50a': r'[au]-[aiu]-\+U-a', 'p50b': r'[aiu]-\+(an|in|un)',
+}
+ALPHABET = 'ء ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن و ه ي'.split()
+
+
+def expected_grids():
+    """The grids of the book follow the alphabet, so each can be written out from its rule and compared with the master list."""
+    F, K, D, S, SH = A.FATHA, A.KASRA, A.DAMMA, A.SUKUN, A.SHADDA
+    rest = ALPHABET[1:]
+    with_laa = lambda cells: cells[:-2] + ['لَا'] + cells[-2:]           # the book puts لا between ه and ء
+    tail = lambda mark, seat: [seat + mark] + [l + mark for l in rest[:-1]] + ['ء' + mark, 'ي' + mark]   # ... ه ء ي
+    g = {
+        'p14a': with_laa(tail(F, 'أ')), 'p17a': tail(K, 'إ'), 'p20a': tail(D, 'أ'),
+        'p24a': ['آ'] + [l + F + 'ا' for l in rest], 'p26a': ['إ' + K + 'ي'] + [l + K + 'ي' for l in rest], 'p28a': ['أ' + D + 'و'] + [l + D + 'و' for l in rest],
+        'p30a': ['ء' + A.FATHATAN + 'ا'] + [l + A.FATHATAN + 'ا' for l in rest], 'p32a': tail(A.KASRATAN, 'إ'), 'p34a': tail(A.DAMMATAN, 'أ'),
+        'p38a': ['أ' + F + 'ئ' + S + 'و' + F + 'ا'] + ['أ' + F + l + S + 'و' + F + 'ا' for l in rest],
+        'p45a': ['أ' + F + 'ل' + F + SH + 'ا'] + [l + F + 'ل' + F + SH + 'ا' for l in rest],
+        'p47a': ['إ' + K + 'ن' + K + SH + 'ي'] + [l + K + 'ن' + K + SH + 'ي' for l in rest],
+        'p49a': ['أ' + D + 'ن' + D + SH + 'و'] + [l + D + 'ن' + D + SH + 'و' for l in rest],
+    }
+    row41 = lambda l, h: [(h[0] if h else l + F + 'ا') + 'نَكُمْ', (h[1] if h else l + F) + 'يْنَكُمْ', (h[2] if h else l + K) + 'ينَكُمْ', (h[3] if h else l + F) + 'وْنَكُمْ', (h[4] if h else l + D) + 'ونَكُمْ']
+    g['p41a'] = row41('', ['آ', 'أَ', 'إِ', 'أَ', 'أُ']) + [w for l in 'بتثجحخدذ' for w in row41(l, None)]
+    g['p42a'] = [w for l in 'دذرزسشصضط' for w in (l + 'َانَ', l + 'َوْنَ', l + 'ُونَ', l + 'َيْنَ', l + 'ِينَ', l + 'َانٌ')]
+    return {k: [A.normalise(c) for c in v] for k, v in g.items()}
+
+
 def check_blocks(blocks):
     problems, notes = [], []
+    grids = expected_grids()
+    for b in blocks:
+        where = 'p%d %s' % (b['page'], b['en'])
+        items = [A.normalise(w) for row in b['rows'] for w in row.split()] if b['kind'] in ('cells', 'words') else []
+        if b['tag'] in grids and items != grids[b['tag']]:
+            diff = [(n + 1, got, want) for n, (got, want) in enumerate(zip(items, grids[b['tag']])) if got != want][:4]
+            problems.append('%s: the grid does not follow its rule: %s%s' % (where, ' '.join('#%d %s (rule gives %s)' % d for d in diff), '' if len(items) == len(grids[b['tag']]) else ' [%d cells, rule gives %d]' % (len(items), len(grids[b['tag']]))))
+        if b['tag'] in DRILL_SHAPES:
+            off = [w for w in items if not re.fullmatch(DRILL_SHAPES[b['tag']], shape(w))]
+            if off:
+                problems.append('%s: %d word(s) do not have the pattern of this drill (%s): %s' % (where, len(off), DRILL_SHAPES[b['tag']], ' '.join('%s[%s]' % (w, shape(w)) for w in off[:6])))
+        if b['tag'] == 'p50b':
+            for r, (row, want) in enumerate(zip(b['rows'], ['an', 'an', 'in', 'in', 'un', 'un']), 1):
+                off = [w for w in row.split() if not shape(A.normalise(w)).endswith(want)]
+                if off:
+                    problems.append('%s row %d: expected tanween "%s": %s' % (where, r, want, ' '.join(off)))
     for b in blocks:
         where = 'p%d %s' % (b['page'], b['en'])
         if b['kind'] in ('cells', 'words'):

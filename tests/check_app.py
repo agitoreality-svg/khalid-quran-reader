@@ -64,6 +64,19 @@ def part_a():
     blocks = G.read_book()
     problems, _ = G.check_blocks(blocks)
     ok('book: the master list passes its own checks (marks, patterns, 70 sessions)', not problems, problems[:3])
+    # the rule checks must notice one slipped mark: in a grid (it no longer follows the alphabet rule) and in a drill
+    # (the word no longer has the vowel pattern the drill practises)
+    def slip(tag, old, new):
+        import copy
+        bad = copy.deepcopy(blocks)
+        for b in bad:
+            if b['tag'] == tag:
+                b['rows'][0] = b['rows'][0].replace(old, new, 1)
+        return ' '.join(G.check_blocks(bad)[0])
+    caught = ['does not follow its rule' in slip('p14a', 'ب' + A.FATHA, 'ب' + A.KASRA),
+              'pattern of this drill' in slip('p48a', A.KASRA, A.FATHA),
+              'pattern of this drill' in slip('p28b', A.DAMMA + 'و', A.FATHA + 'و')]
+    ok('book: one slipped mark in a grid or in a drill is caught by the rule checks', all(caught), caught)
     quran_src = json.load(open(G.QURAN, encoding='utf-8'))
     B = G.Build(blocks, quran_src['chapters'], json.load(open(G.LEGACY, encoding='utf-8')), json.load(open(G.QTEXT, encoding='utf-8')))
     built, sessions = G.build_book_chapters(B, quran_src['letters'])
