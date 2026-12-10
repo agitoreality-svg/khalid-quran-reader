@@ -1,15 +1,58 @@
 # Alif to Ayah
 
-A web app that teaches a child to read Arabic and then the Quran, from the first letter to full surahs.
-It follows the order of Al-Qaida An-Nuraniyyah (the green book): single letters, joined letters, the
-disjoined openers, short vowels, tanween, standing vowels, madd and leen, sukoon, shaddah, tajweed and
-stopping, then Al-Fatihah and five short surahs.
+A web app that teaches a child to read Arabic, and then the Quran.
+
+It follows **Al-Qaida Al-Baghdadiyya** (the green book; Maktabat al-Sahaba edition, Sharjah) page by page and row by
+row: the letters, the three short vowels, the long vowels, tanween, sukoon and shaddah, with every grid, drill and
+reading passage of the book. After the book comes a Quran stage: mushaf spelling, tajweed and stopping, Al-Fatihah
+and five short surahs.
 
 The child uses it alone. A parent listens to him read at the end of each chapter and signs it off.
 
+## The path
+
+| Chapters | What | Book pages |
+| --- | --- | --- |
+| 1 | The letters (with the book's لا) | 13 |
+| 2 to 5 | Fatha, kasra, damma, then the first two-word sentences | 14 to 23 |
+| 6 to 8 | Long vowels with alif, yaa and waw, then four sentences | 24 to 29 |
+| 9 to 11 | Tanween with fatha, kasra and damma, then short passages | 30 to 37 |
+| 12 to 14 | Sukoon, long and soft letters, then reading passages | 38 to 44 |
+| 15 to 18 | Shaddah with each vowel, shaddah with tanween, the final passage, the closing verses, abjad | 45 to 53 |
+| 19 to 34 | The Quran stage | |
+
+The book part is 1,279 cards in 286 lessons. One lesson is one printed row (a long row is cut in two), so the child
+and the parent can open the book to the same page: every lesson shows its page number.
+`content/lesson_index.md` lists every chapter, lesson and card.
+
+How a card is taught:
+
+- **A sound** (a grid cell such as بَ) is heard on its own. A long vowel or tanween cell is taught the book's way:
+  the short sound first, then the new one (بَ … بَنْ).
+- **A word** is spelled out piece by piece and then said whole (دَ … رَ … سَ … دَرَسَ). Nothing is ever spelled by
+  letter names ("baa fatha ba"); the book's author asks for sounds only.
+- **A sentence** is read once, slowly, and each word can be tapped.
+
+## Lessons appear when their voice clips exist
+
+Every lesson of the book is already written into the app. **A lesson is shown only when every card in it has a voice
+clip**, and lessons open in order. Today chapter 1 and the whole Quran stage are voiced, plus the first rows of the
+fatha and kasra grids. The rest waits for the voice job:
+
+```
+python3 tools/voice_job.py --status     # what is voiced and what is missing
+python3 tools/voice_job.py              # make every missing clip (needs a Gemini API key)
+```
+
+Full instructions, written so that a person or an AI can follow them without asking anything, are in
+[`audio-job/README.md`](audio-job/README.md).
+
+While lessons are waiting, the child's home screen says so kindly and offers a review of what he has mastered.
+The chapter gate stays closed until the whole chapter is in the app.
+
 ## How it is built
 
-- **One file.** The whole app is `index.html`: styles, code, lesson data, the Quran font and every voice clip.
+- **One file.** The whole app is `index.html`: styles, code, lesson data, the Arabic font and every voice clip.
 - **Voice.** Every clip is Google (Gemini) TTS, voice "Charon". This is a deliberate choice.
 - **No accounts, no tracking.** Progress is saved in the browser on the device. Nothing is sent anywhere.
   The only outside call is the optional "re-record" button in the parent console, which needs a Google API key.
@@ -17,17 +60,31 @@ The child uses it alone. A parent listens to him read at the end of each chapter
 | Path | What it is |
 | --- | --- |
 | `index.html` | The app |
-| `manifest.webmanifest`, `sw.js`, `icons/` | Lets the app be installed to a home screen and opened with no signal |
-| `tests/check_app.py` | 65 automated checks plus a coverage report |
-| `tests/playthrough.py` | A bot that plays a full first lesson, wrong answers included |
-| `tools/build_content.py` | Builds the new lesson items and the voice job |
+| `content/baghdadi_book.txt` | The book, page by page: the master list the lessons are built from |
+| `content/quran_stage.json` | The Quran stage |
+| `content/lesson_index.md` | A plain list of every chapter, lesson and card (written by the build) |
+| `tools/build_book.py` | Builds the lessons and the voice job from the two files above |
 | `tools/voice_job.py` | Makes the voice clips and writes them into `index.html` |
-| `audio-job/` | The list of clips to make (`job.json`) and how to run it |
+| `audio-job/job.json` | Every clip to make, with its script (written by the build) |
+| `tests/check_app.py` | 110 automated checks |
+| `tests/playthrough.py` | A bot that plays a full lesson, wrong answers included |
+| `manifest.webmanifest`, `sw.js`, `icons/` | Lets the app be installed to a home screen and opened with no signal |
 
-## Letter shapes chart
+## Changing a lesson
 
-The button showing `بـ ـبـ ـب` on the home screen opens a chart of all 29 letters: alone, and at the start, middle
-and end of a word. Tap a row to hear the letter. The six letters that never join forward are tinted gold.
+Never edit lesson data inside `index.html`. Edit the book file and rebuild:
+
+1. Fix the word in `content/baghdadi_book.txt` (each line is one printed row, right to left).
+2. `python3 tools/build_book.py` — it checks the whole file (every letter has its mark, each drill practises what its
+   page teaches, the sessions add up to the book's 70) and refuses to write if anything is wrong.
+3. `python3 tests/check_app.py`
+4. If the word already had a clip, `python3 tools/voice_job.py` makes it again, because its script changed.
+
+Card ids come from the page and position (`p15a_03` is page 15, first block, third item), so fixing a word never
+moves an id and never touches a child's progress.
+
+Where the book's print differs from common usage, the print is kept and noted in the book file
+(for example يَهِزُّ on page 49 and كَلِمَنْ on page 53).
 
 ## Using it
 
@@ -44,35 +101,34 @@ Tap the shield on the home screen and answer the multiplication question (typed;
 - **Where the child stands**: chapters passed, items mastered, practice days, what comes next.
 - **Backup**: save a backup file or copy it as text; restore from either. Do this before changing phones or
   clearing browser data. The Google API key is never part of a backup.
-- **Test all chapters**: opens every lesson on a practice profile that never touches the child's progress.
+- **Test all chapters**: opens every voiced lesson on a practice profile that never touches the child's progress.
   You stay in parent mode for 15 minutes; a button at the bottom of every screen leads back to the console.
-- **Read-to-Baba gate**: the child reads each card aloud and you mark it. Three unseen Quran words are part of
-  every gate from chapter 6 on, and a missed unseen word blocks the pass.
+- **Read-to-Baba gate**: the child reads a sample of the chapter aloud and you mark each card. A long book chapter is
+  tested on at most 14 cards. In the Quran stage three unseen Quran words are part of every gate, and a missed unseen
+  word blocks the pass.
 - **Audio checks and re-record**: folded away at the bottom.
 
-## New lesson items and the voice job
+### Progress from before the book
 
-225 new lesson items are already written into `index.html` (`PENDING_CONTENT`): the full short-vowel and tanween
-grids, sukoon on every letter, and more words for the rule chapters.
-**Each one stays hidden until a voice clip with the same id exists.** Run the voice job and they appear.
-
-Chapter 2 is different. Its 27 added cards (every letter at the start, middle and end of a word) only name
-letters, so they are voiced by playing the lesson-1 letter clips back to back (`AUDIO_CHAIN_MAP`) and are live now.
-See [`audio-job/README.md`](audio-job/README.md).
+The app used to follow a different order with 20 chapters. Progress saved then is carried over the first time the
+new version opens: chapter 1 stays chapter 1, Quran-stage chapters keep their progress under their new numbers, and
+an untouched copy of the old progress is kept on the device. Backups made before the change restore correctly.
 
 ## Checking a change
 
 ```
 pip install playwright fonttools brotli && playwright install chromium
-python3 tests/check_app.py        # about one minute
+python3 tests/check_app.py        # about three minutes
 python3 tests/playthrough.py      # about five minutes
 ```
 
-Both exit with an error code if anything fails. `tests/ci-workflow.yml.example` runs them on every push;
-copy it to `.github/workflows/checks.yml` to switch it on.
+Both exit with an error code if anything fails. `check_app.py` also opens a throw-away copy of the app in which
+every clip of the voice job exists as a placeholder sound, so the lessons that are still waiting for their clips
+are checked too. `tests/ci-workflow.yml.example` runs the checks on every push; copy it to
+`.github/workflows/checks.yml` to switch it on.
 
 ## Things to leave alone
 
 These parts were graded highest in review: the mastery rule (0.95 score plus two clean answers with no hints),
 the review of older items every fourth round, the confused-pair tracking, the fade from colour to plain ink,
-and the Uthmani verse text with its embedded Amiri Quran font.
+and the mushaf verse text with its embedded Amiri Quran font.

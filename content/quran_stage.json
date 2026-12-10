@@ -1,0 +1,6090 @@
+{
+ "about": "The Quran stage of Alif to Ayah: the lessons that follow the Qaida Baghdadiyya. Each chapter keeps the id it had before the move to the book (\"id\"); tools/build_book.py puts them in teaching order after the book and renumbers them. \"letters\" is chapter 1 (its lessons and card ids are kept so a child's progress stays). \"voice_fixes\" lists clips of this stage that need a new recording.",
+ "letters": {
+  "id": 1,
+  "world": 1,
+  "arNum": "١",
+  "arTitle": "الْحُرُوفُ الْمُفْرَدَةُ",
+  "enTitle": "Single Arabic Letters (All 29)",
+  "style": "letter",
+  "rubric": [
+   "Khalid names each letter instantly in shuffled order (without reciting the alphabet to guess).",
+   "Clean dot & sound contrast: ب vs ت vs ث, ح vs خ, light س vs heavy ص, and ق vs ك."
+  ],
+  "islands": [
+   {
+    "id": "c1_1",
+    "badge": "ا ب ت ث",
+    "title": "Alif to Thaa (Dot Count)",
+    "tiles": [
+     {
+      "id": "c1_alif",
+      "ar": "ا",
+      "tr": "Alif",
+      "tts": "أَلِفْ",
+      "c": "ink",
+      "d": [
+       "c1_laam",
+       "c1_baa",
+       "c1_daal"
+      ],
+      "cue": "",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_baa",
+      "ar": "ب",
+      "tr": "Baa (1 bottom dot)",
+      "tts": "بَاءْ",
+      "c": "ink",
+      "d": [
+       "c1_taa",
+       "c1_thaa",
+       "c1_noon"
+      ],
+      "cue": "lips",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_taa",
+      "ar": "ت",
+      "tr": "Taa (2 top dots)",
+      "tts": "تَاءْ",
+      "c": "ink",
+      "d": [
+       "c1_baa",
+       "c1_thaa",
+       "c1_yaa"
+      ],
+      "cue": "",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_thaa",
+      "ar": "ث",
+      "tr": "Thaa (3 top dots, tongue-tip)",
+      "tts": "ثَاءْ",
+      "c": "ink",
+      "d": [
+       "c1_taa",
+       "c1_baa",
+       "c1_sheen"
+      ],
+      "cue": "tongue",
+      "sc": "letter"
+     }
+    ]
+   },
+   {
+    "id": "c1_2",
+    "badge": "ج ح خ",
+    "title": "Jeem, Haa, Khaa",
+    "tiles": [
+     {
+      "id": "c1_jeem",
+      "ar": "ج",
+      "tr": "Jeem (belly dot)",
+      "tts": "جِيمْ",
+      "c": "ink",
+      "d": [
+       "c1_haa",
+       "c1_khaa",
+       "c1_baa"
+      ],
+      "cue": "",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_haa",
+      "ar": "ح",
+      "tr": "Haa (clean throat)",
+      "tts": "حَاءْ",
+      "c": "ink",
+      "d": [
+       "c1_jeem",
+       "c1_khaa",
+       "c1_ayn"
+      ],
+      "cue": "throat",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_khaa",
+      "ar": "خ",
+      "tr": "Khaa (heavy top dot)",
+      "tts": "خَاءْ",
+      "c": "heavy_blue",
+      "d": [
+       "c1_haa",
+       "c1_jeem",
+       "c1_ghayn"
+      ],
+      "cue": "heavy",
+      "sc": "letter"
+     }
+    ]
+   },
+   {
+    "id": "c1_3",
+    "badge": "د ذ ر ز",
+    "title": "Daal to Zaay",
+    "tiles": [
+     {
+      "id": "c1_daal",
+      "ar": "د",
+      "tr": "Daal",
+      "tts": "دَالْ",
+      "c": "ink",
+      "d": [
+       "c1_dhaal",
+       "c1_raa",
+       "c1_waaw"
+      ],
+      "cue": "",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_dhaal",
+      "ar": "ذ",
+      "tr": "Dhaal (tongue-tip)",
+      "tts": "ذَالْ",
+      "c": "ink",
+      "d": [
+       "c1_daal",
+       "c1_zaay",
+       "c1_thaa"
+      ],
+      "cue": "tongue",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_raa",
+      "ar": "ر",
+      "tr": "Raa",
+      "tts": "رَاءْ",
+      "c": "ink",
+      "d": [
+       "c1_zaay",
+       "c1_daal",
+       "c1_waaw"
+      ],
+      "cue": "",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_zaay",
+      "ar": "ز",
+      "tr": "Zaay",
+      "tts": "زَايْ",
+      "c": "ink",
+      "d": [
+       "c1_raa",
+       "c1_dhaal",
+       "c1_noon"
+      ],
+      "cue": "",
+      "sc": "letter"
+     }
+    ]
+   },
+   {
+    "id": "c1_4",
+    "badge": "س ش ص ض",
+    "title": "Light vs Heavy S-Sounds",
+    "tiles": [
+     {
+      "id": "c1_seen",
+      "ar": "س",
+      "tr": "Seen (light)",
+      "tts": "سِينْ",
+      "c": "ink",
+      "d": [
+       "c1_sheen",
+       "c1_saad",
+       "c1_thaa"
+      ],
+      "cue": "",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_sheen",
+      "ar": "ش",
+      "tr": "Sheen (3 dots)",
+      "tts": "شِينْ",
+      "c": "ink",
+      "d": [
+       "c1_seen",
+       "c1_thaa",
+       "c1_daad"
+      ],
+      "cue": "",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_saad",
+      "ar": "ص",
+      "tr": "Saad (heavy)",
+      "tts": "صَادْ",
+      "c": "heavy_blue",
+      "d": [
+       "c1_daad",
+       "c1_seen",
+       "c1_taa_h"
+      ],
+      "cue": "heavy",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_daad",
+      "ar": "ض",
+      "tr": "Daad (heavy)",
+      "tts": "ضَادْ",
+      "c": "heavy_blue",
+      "d": [
+       "c1_saad",
+       "c1_dhaa_h",
+       "c1_sheen"
+      ],
+      "cue": "heavy",
+      "sc": "letter"
+     }
+    ]
+   },
+   {
+    "id": "c1_5",
+    "badge": "ط ظ ع غ ف ق",
+    "title": "Heavy Dome & Throat Letters",
+    "tiles": [
+     {
+      "id": "c1_taa_h",
+      "ar": "ط",
+      "tr": "Taa (heavy)",
+      "tts": "طَاءْ",
+      "c": "heavy_blue",
+      "d": [
+       "c1_dhaa_h",
+       "c1_saad",
+       "c1_taa"
+      ],
+      "cue": "heavy",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_dhaa_h",
+      "ar": "ظ",
+      "tr": "Dhaa (heavy tongue-tip)",
+      "tts": "ظَاءْ",
+      "c": "heavy_blue",
+      "d": [
+       "c1_taa_h",
+       "c1_dhaal",
+       "c1_daad"
+      ],
+      "cue": "tongue",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_ayn",
+      "ar": "ع",
+      "tr": "Ayn (deep throat)",
+      "tts": "عَيْنْ",
+      "c": "ink",
+      "d": [
+       "c1_ghayn",
+       "c1_haa",
+       "c1_hamza"
+      ],
+      "cue": "throat",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_ghayn",
+      "ar": "غ",
+      "tr": "Ghayn (heavy)",
+      "tts": "غَيْنْ",
+      "c": "heavy_blue",
+      "d": [
+       "c1_ayn",
+       "c1_khaa",
+       "c1_faa"
+      ],
+      "cue": "heavy",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_faa",
+      "ar": "ف",
+      "tr": "Faa (1 dot)",
+      "tts": "فَاءْ",
+      "c": "ink",
+      "d": [
+       "c1_qaaf",
+       "c1_waaw",
+       "c1_ghayn"
+      ],
+      "cue": "lips",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_qaaf",
+      "ar": "ق",
+      "tr": "Qaaf (2 dots, heavy)",
+      "tts": "قَافْ",
+      "c": "heavy_blue",
+      "d": [
+       "c1_faa",
+       "c1_kaaf",
+       "c1_noon"
+      ],
+      "cue": "heavy",
+      "sc": "letter"
+     }
+    ]
+   },
+   {
+    "id": "c1_6",
+    "badge": "ك ل م ن و ه ء ي",
+    "title": "Kaaf to Hamza",
+    "tiles": [
+     {
+      "id": "c1_kaaf",
+      "ar": "ك",
+      "tr": "Kaaf (light)",
+      "tts": "كَافْ",
+      "c": "ink",
+      "d": [
+       "c1_laam",
+       "c1_qaaf",
+       "c1_daal"
+      ],
+      "cue": "",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_laam",
+      "ar": "ل",
+      "tr": "Laam",
+      "tts": "لَامْ",
+      "c": "ink",
+      "d": [
+       "c1_alif",
+       "c1_kaaf",
+       "c1_noon"
+      ],
+      "cue": "",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_meem",
+      "ar": "م",
+      "tr": "Meem",
+      "tts": "مِيمْ",
+      "c": "ink",
+      "d": [
+       "c1_haa_s",
+       "c1_waaw",
+       "c1_faa"
+      ],
+      "cue": "lips",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_noon",
+      "ar": "ن",
+      "tr": "Noon (1 top dot)",
+      "tts": "نُونْ",
+      "c": "ink",
+      "d": [
+       "c1_baa",
+       "c1_taa",
+       "c1_qaaf"
+      ],
+      "cue": "",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_waaw",
+      "ar": "و",
+      "tr": "Waaw",
+      "tts": "وَاوْ",
+      "c": "ink",
+      "d": [
+       "c1_raa",
+       "c1_faa",
+       "c1_daal"
+      ],
+      "cue": "lips",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_haa_s",
+      "ar": "ه",
+      "tr": "Haa (soft)",
+      "tts": "هَاءْ",
+      "c": "ink",
+      "d": [
+       "c1_meem",
+       "c1_waaw",
+       "c1_haa"
+      ],
+      "cue": "throat",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_hamza",
+      "ar": "ء",
+      "tr": "Hamzah",
+      "tts": "هَمْزَةْ",
+      "c": "ink",
+      "d": [
+       "c1_ayn",
+       "c1_alif",
+       "c1_daal"
+      ],
+      "cue": "throat",
+      "sc": "letter"
+     },
+     {
+      "id": "c1_yaa",
+      "ar": "ي",
+      "tr": "Yaa (2 bottom dots)",
+      "tts": "يَاءْ",
+      "c": "ink",
+      "d": [
+       "c1_baa",
+       "c1_taa",
+       "c1_noon"
+      ],
+      "cue": "",
+      "sc": "letter"
+     }
+    ]
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "id": 3,
+   "world": 1,
+   "arNum": "٣",
+   "arTitle": "الْحُرُوفُ الْمُقَطَّعَاتُ",
+   "enTitle": "Disjoined Quranic Initials",
+   "style": "muqattaat",
+   "rubric": [
+    "Holds crimson Madd wave letters steadily (6 beats) while keeping Alif short.",
+    "Names letters smoothly in Quranic cadence."
+   ],
+   "islands": [
+    {
+     "id": "c3_1",
+     "badge": "الٓمٓ الٓر طه يسٓ",
+     "title": "Alif-Laam-Meem & Ya-Seen",
+     "tiles": [
+      {
+       "id": "c3_alm",
+       "ar": "الٓمٓ",
+       "tr": "Alif — Laaaam — Meeem",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "ا",
+         "c": "ink"
+        },
+        {
+         "t": "لٓ",
+         "c": "madd_red"
+        },
+        {
+         "t": "مٓ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "أَلِفْ <short pause> لَآآآمْ مِيييمْ",
+       "darj": "أَلِفْ لَآآآمْ مِيييمْ",
+       "d": [
+        "c3_alr",
+        "c3_taha",
+        "c3_ys"
+       ]
+      },
+      {
+       "id": "c3_alr",
+       "ar": "الٓر",
+       "tr": "Alif — Laaaam — Raa",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "ا",
+         "c": "ink"
+        },
+        {
+         "t": "لٓ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ر",
+         "c": "heavy_blue"
+        }
+       ],
+       "tts": "أَلِفْ <short pause> لَآآآمْ رَا",
+       "darj": "أَلِفْ لَآآآمْ رَا",
+       "d": [
+        "c3_alm",
+        "c3_taha",
+        "c3_ys"
+       ]
+      },
+      {
+       "id": "c3_taha",
+       "ar": "طه",
+       "tr": "Taa — Haa (2 beats)",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "طـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـه",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "طَا هَا",
+       "darj": "طَا هَا",
+       "d": [
+        "c3_ys",
+        "c3_hm",
+        "c3_alr"
+       ]
+      },
+      {
+       "id": "c3_ys",
+       "ar": "يسٓ",
+       "tr": "Yaa — Seeeen",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "يـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـسٓ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "يَا سِييينْ",
+       "darj": "يَا سِييينْ",
+       "d": [
+        "c3_taha",
+        "c3_hm",
+        "c3_alm"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c3_2",
+     "badge": "صٓ قٓ نٓ حمٓ",
+     "title": "Heavy Single & Dual Initials",
+     "tiles": [
+      {
+       "id": "c3_saad",
+       "ar": "صٓ",
+       "tr": "Saaaad (6 beats)",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "صٓ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "صَآآآدْ",
+       "darj": "صَآآآدْ",
+       "d": [
+        "c3_qaaf",
+        "c3_noon",
+        "c3_hm"
+       ]
+      },
+      {
+       "id": "c3_qaaf",
+       "ar": "قٓ",
+       "tr": "Qaaaaf (6 beats)",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "قٓ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "قَآآآفْ",
+       "darj": "قَآآآفْ",
+       "d": [
+        "c3_saad",
+        "c3_noon",
+        "c3_ys"
+       ]
+      },
+      {
+       "id": "c3_noon",
+       "ar": "نٓ",
+       "tr": "Noooon (6 beats)",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "نٓ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "نُووونْ",
+       "darj": "نُووونْ",
+       "d": [
+        "c3_qaaf",
+        "c3_saad",
+        "c3_taha"
+       ]
+      },
+      {
+       "id": "c3_hm",
+       "ar": "حمٓ",
+       "tr": "Haa — Meeem",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "حـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـمٓ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "حَا مِيييمْ",
+       "darj": "حَا مِيييمْ",
+       "d": [
+        "c3_ys",
+        "c3_taha",
+        "c3_alm"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c3_3",
+     "badge": "الٓمٓصٓ كٓهيعٓصٓ عٓسٓقٓ",
+     "title": "Long Quranic Chains",
+     "tiles": [
+      {
+       "id": "c3_alms",
+       "ar": "الٓمٓصٓ",
+       "tr": "Alif-Laaaam-Meeem-Saaaad",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "ا",
+         "c": "ink"
+        },
+        {
+         "t": "لٓ",
+         "c": "madd_red"
+        },
+        {
+         "t": "مٓ",
+         "c": "madd_red"
+        },
+        {
+         "t": "صٓ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "أَلِفْ لَآآآمْ مِيييمْ صَآآآدْ",
+       "darj": "أَلِفْ لَآآآمْ مِيييمْ صَآآآدْ",
+       "d": [
+        "c3_alm",
+        "c3_khy",
+        "c3_asq"
+       ]
+      },
+      {
+       "id": "c3_khy",
+       "ar": "كٓهيعٓصٓ",
+       "tr": "Kaaaaf-Haa-Yaa-Ayyyn-Saaaad",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "كٓـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـهـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـيـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـعٓـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـصٓ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "كَآآآفْ هَا يَا عَييينْ صَآآآدْ",
+       "darj": "كَآآآفْ هَا يَا عَييينْ صَآآآدْ",
+       "d": [
+        "c3_alms",
+        "c3_asq",
+        "c3_alm"
+       ]
+      },
+      {
+       "id": "c3_asq",
+       "ar": "عٓسٓقٓ",
+       "tr": "Ayyyn-Seeeen-Qaaaaf",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "عٓـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـسٓـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـقٓ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "عَييينْ سِييينْ قَآآآفْ",
+       "darj": "عَييينْ سِييينْ قَآآآفْ",
+       "d": [
+        "c3_khy",
+        "c3_alms",
+        "c3_qaaf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "world": 2,
+   "arNum": "٦",
+   "arTitle": "تَدْرِيبَاتٌ عَلَى الْحَرَكَاتِ وَالتَّنْوِينِ",
+   "enTitle": "First Real Quranic Words!",
+   "style": "word",
+   "rubric": [
+    "Blends 3 letters into a smooth word without stretching any middle vowel.",
+    "Spots vowel swaps accurately (خَلَقَ \"Kha-la-qa\" vs خُلِقَ \"Khu-li-qa\")."
+   ],
+   "islands": [
+    {
+     "id": "c6_1",
+     "badge": "أَبَدًا أَحَدٌ أَخَذَ أَمَرَ",
+     "title": "First Quranic Words",
+     "tiles": [
+      {
+       "id": "c6_abadan",
+       "ar": "أَبَدًا",
+       "tr": "A-ba-dan",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "بَ",
+         "c": "ink"
+        },
+        {
+         "t": "دًا",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "أَ <short pause> بَ <short pause> دَنْ <short pause> أَبَدًا",
+       "darj": "أَبَدًا",
+       "d": [
+        "c6_ahad",
+        "c6_akhadha",
+        "c6_amara"
+       ]
+      },
+      {
+       "id": "c6_ahad",
+       "ar": "أَحَدٌ",
+       "tr": "A-ha-dun",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "حَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـدٌ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "أَ <short pause> حَ <short pause> دُنْ <short pause> أَحَدٌ",
+       "darj": "أَحَدٌ",
+       "d": [
+        "c6_abadan",
+        "c6_akhadha",
+        "c6_amara"
+       ]
+      },
+      {
+       "id": "c6_akhadha",
+       "ar": "أَخَذَ",
+       "tr": "A-kha-dha",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "خَـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـذَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "أَ <short pause> خَ <short pause> ذَ <short pause> أَخَذَ",
+       "darj": "أَخَذَ",
+       "d": [
+        "c6_ahad",
+        "c6_amara",
+        "c6_abadan"
+       ]
+      },
+      {
+       "id": "c6_amara",
+       "ar": "أَمَرَ",
+       "tr": "A-ma-ra",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "مَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـرَ",
+         "c": "heavy_blue"
+        }
+       ],
+       "tts": "أَ <short pause> مَ <short pause> رَ <short pause> أَمَرَ",
+       "darj": "أَمَرَ",
+       "d": [
+        "c6_abadan",
+        "c6_ahad",
+        "c6_akhadha"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c6_2",
+     "badge": "خَلَقَ خُلِقَ كَتَبَ قُتِلَ",
+     "title": "Vowel-Swap Challenge",
+     "tiles": [
+      {
+       "id": "c6_khalaqa",
+       "ar": "خَلَقَ",
+       "tr": "Kha-la-qa",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "خَـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـلَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـقَ",
+         "c": "heavy_blue"
+        }
+       ],
+       "tts": "خَ <short pause> لَ <short pause> قَ <short pause> خَلَقَ",
+       "darj": "خَلَقَ",
+       "d": [
+        "c6_khuliqa",
+        "c6_kataba",
+        "c6_qutila"
+       ]
+      },
+      {
+       "id": "c6_khuliqa",
+       "ar": "خُلِقَ",
+       "tr": "Khu-li-qa",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "خُـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـلِـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـقَ",
+         "c": "heavy_blue"
+        }
+       ],
+       "tts": "خُ <short pause> لِ <short pause> قَ <short pause> خُلِقَ",
+       "darj": "خُلِقَ",
+       "d": [
+        "c6_khalaqa",
+        "c6_qutila",
+        "c6_kataba"
+       ]
+      },
+      {
+       "id": "c6_kataba",
+       "ar": "كَتَبَ",
+       "tr": "Ka-ta-ba",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "كَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـتَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـبَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "كَ <short pause> تَ <short pause> بَ <short pause> كَتَبَ",
+       "darj": "كَتَبَ",
+       "d": [
+        "c6_khalaqa",
+        "c6_qutila",
+        "c6_wajada"
+       ]
+      },
+      {
+       "id": "c6_qutila",
+       "ar": "قُتِلَ",
+       "tr": "Qu-ti-la",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "قُـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـتِـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـلَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "قُ <short pause> تِ <short pause> لَ <short pause> قُتِلَ",
+       "darj": "قُتِلَ",
+       "d": [
+        "c6_khuliqa",
+        "c6_kataba",
+        "c6_khalaqa"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c6_3",
+     "badge": "كُفُوًا مَسَدٍ عَبَسَ وَجَدَ",
+     "title": "Juz Amma Words",
+     "tiles": [
+      {
+       "id": "c6_kufuwan",
+       "ar": "كُفُوًا",
+       "tr": "Ku-fu-wan",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "كُـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـفُـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـوًا",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "كُ <short pause> فُ <short pause> وَنْ <short pause> كُفُوًا",
+       "darj": "كُفُوًا",
+       "d": [
+        "c6_masadin",
+        "c6_abasa",
+        "c6_wajada"
+       ]
+      },
+      {
+       "id": "c6_masadin",
+       "ar": "مَسَدٍ",
+       "tr": "Ma-sa-din",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "مَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـسَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـدٍ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "مَ <short pause> سَ <short pause> دِنْ <short pause> مَسَدٍ",
+       "darj": "مَسَدٍ",
+       "d": [
+        "c6_kufuwan",
+        "c6_abasa",
+        "c6_wajada"
+       ]
+      },
+      {
+       "id": "c6_abasa",
+       "ar": "عَبَسَ",
+       "tr": "A-ba-sa",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "عَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـبَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـسَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "عَ <short pause> بَ <short pause> سَ <short pause> عَبَسَ",
+       "darj": "عَبَسَ",
+       "d": [
+        "c6_masadin",
+        "c6_wajada",
+        "c6_kufuwan"
+       ]
+      },
+      {
+       "id": "c6_wajada",
+       "ar": "وَجَدَ",
+       "tr": "Wa-ja-da",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "وَ",
+         "c": "ink"
+        },
+        {
+         "t": "جَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـدَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "وَ <short pause> جَ <short pause> دَ <short pause> وَجَدَ",
+       "darj": "وَجَدَ",
+       "d": [
+        "c6_abasa",
+        "c6_masadin",
+        "c6_kataba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c6_4",
+     "badge": "ذَكَرَ رَفَعَ نَظَرَ صُحُفًا",
+     "title": "Heavy & Interdental Words",
+     "tiles": [
+      {
+       "id": "c6_dhakara",
+       "ar": "ذَكَرَ",
+       "tr": "Dha-ka-ra",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "ذَ",
+         "c": "ink"
+        },
+        {
+         "t": "كَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـرَ",
+         "c": "heavy_blue"
+        }
+       ],
+       "tts": "ذَ <short pause> كَ <short pause> رَ <short pause> ذَكَرَ",
+       "darj": "ذَكَرَ",
+       "d": [
+        "c6_rafara",
+        "c6_nadhara",
+        "c6_suhufan"
+       ]
+      },
+      {
+       "id": "c6_rafara",
+       "ar": "رَفَعَ",
+       "tr": "Ra-fa-a",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "رَ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "فَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـعَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "رَ <short pause> فَ <short pause> عَ <short pause> رَفَعَ",
+       "darj": "رَفَعَ",
+       "d": [
+        "c6_dhakara",
+        "c6_nadhara",
+        "c6_suhufan"
+       ]
+      },
+      {
+       "id": "c6_nadhara",
+       "ar": "نَظَرَ",
+       "tr": "Na-dha-ra",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "نَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـظَـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـرَ",
+         "c": "heavy_blue"
+        }
+       ],
+       "tts": "نَ <short pause> ظَ <short pause> رَ <short pause> نَظَرَ",
+       "darj": "نَظَرَ",
+       "d": [
+        "c6_dhakara",
+        "c6_rafara",
+        "c6_suhufan"
+       ]
+      },
+      {
+       "id": "c6_suhufan",
+       "ar": "صُحُفًا",
+       "tr": "Su-hu-fan",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "صُـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـحُـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـفًا",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "صُ <short pause> حُ <short pause> فَنْ <short pause> صُحُفًا",
+       "darj": "صُحُفًا",
+       "d": [
+        "c6_nadhara",
+        "c6_rafara",
+        "c6_dhakara"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "world": 3,
+   "arNum": "٧",
+   "arTitle": "الْأَلِفُ الصَّغِيرَةُ وَالْيَاءُ وَالْوَاوُ",
+   "enTitle": "Standing Vowels (2-Beat Stretch)",
+   "style": "madd",
+   "rubric": [
+    "Stretches crimson standing vowels smoothly for 2 full beats.",
+    "Keeps surrounding normal short vowels crisp at 1 beat (مَٰلِكِ)."
+   ],
+   "islands": [
+    {
+     "id": "c7_1",
+     "badge": "بٰ بٖ بٗ",
+     "title": "Standing Fatha, Kasra, Damma",
+     "tiles": [
+      {
+       "id": "c7_baa",
+       "ar": "بٰ",
+       "tr": "Baa (2 beats)",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "بٰ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "بَاءْ أَلِفْ صَغِيرَة بَا",
+       "darj": "بَا",
+       "d": [
+        "c7_bii",
+        "c7_buu",
+        "c7_maliki"
+       ]
+      },
+      {
+       "id": "c7_bii",
+       "ar": "بٖ",
+       "tr": "Bii (2 beats)",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "بٖ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "بَاءْ يَاءْ صَغِيرَة بِي",
+       "darj": "بِي",
+       "d": [
+        "c7_baa",
+        "c7_buu",
+        "c7_bihi"
+       ]
+      },
+      {
+       "id": "c7_buu",
+       "ar": "بٗ",
+       "tr": "Buu (2 beats)",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "بٗ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "بَاءْ وَاوْ صَغِيرَة بُو",
+       "darj": "بُو",
+       "d": [
+        "c7_baa",
+        "c7_bii",
+        "c7_dawood"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c7_2",
+     "badge": "مَٰلِكِ هَٰذَا بِهِۦ دَاوُۥدَ",
+     "title": "Quranic Standing-Vowel Words",
+     "tiles": [
+      {
+       "id": "c7_maliki",
+       "ar": "مَٰلِكِ",
+       "tr": "Maa-li-ki",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "مَٰ",
+         "c": "madd_red"
+        },
+        {
+         "t": "لِـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـكِ",
+         "c": "ink"
+        }
+       ],
+       "tts": "مَالِكِ",
+       "darj": "مَالِكِ",
+       "d": [
+        "c7_hadha",
+        "c7_bihi",
+        "c7_dawood"
+       ]
+      },
+      {
+       "id": "c7_hadha",
+       "ar": "هَٰذَا",
+       "tr": "Haa-dhaa",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "هَٰ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ذَا",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "هَاذَا",
+       "darj": "هَاذَا",
+       "d": [
+        "c7_maliki",
+        "c7_bihi",
+        "c7_dawood"
+       ]
+      },
+      {
+       "id": "c7_bihi",
+       "ar": "بِهِۦ",
+       "tr": "Bi-hii",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "بِـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـهِۦ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "بِهِي",
+       "darj": "بِهِي",
+       "d": [
+        "c7_maliki",
+        "c7_hadha",
+        "c7_bii"
+       ]
+      },
+      {
+       "id": "c7_dawood",
+       "ar": "دَاوُۥدَ",
+       "tr": "Daa-wuu-da",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "دَا",
+         "c": "madd_red"
+        },
+        {
+         "t": "وُۥ",
+         "c": "madd_red"
+        },
+        {
+         "t": "دَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "دَاوُودَ",
+       "darj": "دَاوُودَ",
+       "d": [
+        "c7_maliki",
+        "c7_hadha",
+        "c7_buu"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "world": 3,
+   "arNum": "٨",
+   "arTitle": "حُرُوفُ الْمَدِّ وَاللِّينِ",
+   "enTitle": "Madd (Stretching) & Leen (Gliding)",
+   "style": "madd",
+   "rubric": [
+    "Distinguishes smooth Madd (قِيلَ / يَقُولُ) from soft Leen glides (خَوۡفٍ / بَيۡتٍ).",
+    "Holds all three Madd beats evenly in نُوحِيهَا."
+   ],
+   "islands": [
+    {
+     "id": "c8_1",
+     "badge": "قَالَ قِيلَ يَقُولُ نُوحِيهَا",
+     "title": "Madd Alif, Yaa & Waaw",
+     "tiles": [
+      {
+       "id": "c8_qala",
+       "ar": "قَالَ",
+       "tr": "Qaa-la (Alif Madd)",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "قَ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ا",
+         "c": "madd_red"
+        },
+        {
+         "t": "لَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "قَالَ",
+       "darj": "قَالَ",
+       "d": [
+        "c8_qila",
+        "c8_yaqulu",
+        "c8_khawfin"
+       ]
+      },
+      {
+       "id": "c8_qila",
+       "ar": "قِيلَ",
+       "tr": "Qii-la (Yaa Madd)",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "قِـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـيـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـلَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "قِيلَ",
+       "darj": "قِيلَ",
+       "d": [
+        "c8_qala",
+        "c8_yaqulu",
+        "c8_baytin"
+       ]
+      },
+      {
+       "id": "c8_yaqulu",
+       "ar": "يَقُولُ",
+       "tr": "Ya-quu-lu (Waaw Madd)",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "يَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـقُ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "و",
+         "c": "madd_red"
+        },
+        {
+         "t": "لُ",
+         "c": "ink"
+        }
+       ],
+       "tts": "يَقُولُ",
+       "darj": "يَقُولُ",
+       "d": [
+        "c8_qala",
+        "c8_qila",
+        "c8_nuhiha"
+       ]
+      },
+      {
+       "id": "c8_nuhiha",
+       "ar": "نُوحِيهَا",
+       "tr": "Nuu-hii-haa",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "نُو",
+         "c": "madd_red"
+        },
+        {
+         "t": "حِيـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـهَا",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "نُوحِيهَا",
+       "darj": "نُوحِيهَا",
+       "d": [
+        "c8_yaqulu",
+        "c8_qala",
+        "c8_quraysh"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c8_2",
+     "badge": "خَوۡفٍ بَيۡتٍ قُرَيۡشٍ يَوۡمِ",
+     "title": "Soft Leen Glides",
+     "tiles": [
+      {
+       "id": "c8_khawfin",
+       "ar": "خَوۡفٍ",
+       "tr": "Khaw-fin (Waaw Leen)",
+       "sc": "leen",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "خَـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـوۡ",
+         "c": "leen_gold"
+        },
+        {
+         "t": "فٍ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "خَوْفٍ",
+       "darj": "خَوْفٍ",
+       "d": [
+        "c8_baytin",
+        "c8_quraysh",
+        "c8_yawmi"
+       ]
+      },
+      {
+       "id": "c8_baytin",
+       "ar": "بَيۡتٍ",
+       "tr": "Bay-tin (Yaa Leen)",
+       "sc": "leen",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "بَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـيۡـ",
+         "c": "leen_gold"
+        },
+        {
+         "t": "ـتٍ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "بَيْتٍ",
+       "darj": "بَيْتٍ",
+       "d": [
+        "c8_khawfin",
+        "c8_quraysh",
+        "c8_qila"
+       ]
+      },
+      {
+       "id": "c8_quraysh",
+       "ar": "قُرَيۡشٍ",
+       "tr": "Qu-ray-shin",
+       "sc": "leen",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "قُـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـرَ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "يۡـ",
+         "c": "leen_gold"
+        },
+        {
+         "t": "ـشٍ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "قُرَيْشٍ",
+       "darj": "قُرَيْشٍ",
+       "d": [
+        "c8_khawfin",
+        "c8_baytin",
+        "c8_yawmi"
+       ]
+      },
+      {
+       "id": "c8_yawmi",
+       "ar": "يَوۡمِ",
+       "tr": "Yaw-mi (Al-Fatihah)",
+       "sc": "leen",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "يَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـوۡ",
+         "c": "leen_gold"
+        },
+        {
+         "t": "مِ",
+         "c": "ink"
+        }
+       ],
+       "tts": "يَوْمِ",
+       "darj": "يَوْمِ",
+       "d": [
+        "c8_khawfin",
+        "c8_baytin",
+        "c8_quraysh"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "world": 3,
+   "arNum": "٩",
+   "arTitle": "تَدْرِيبَاتٌ عَلَى الْمَدِّ وَاللِّينِ",
+   "enTitle": "Multi-Syllable Quranic Words",
+   "style": "madd",
+   "rubric": [
+    "Reads multi-syllable words steadily without losing rhythm between 1-beat and 2-beat syllables.",
+    "Holds 4-beat crimson wave smoothly on جَآءَ."
+   ],
+   "islands": [
+    {
+     "id": "c9_1",
+     "badge": "ءَامَنَ فِيهَا جَآءَ",
+     "title": "Connected Madd Words",
+     "tiles": [
+      {
+       "id": "c9_amana",
+       "ar": "ءَامَنَ",
+       "tr": "Aa-ma-na",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "ءَا",
+         "c": "madd_red"
+        },
+        {
+         "t": "مَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـنَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "آمَنَ",
+       "darj": "آمَنَ",
+       "d": [
+        "c9_fiha",
+        "c9_jaaa",
+        "c9_yatiman"
+       ]
+      },
+      {
+       "id": "c9_fiha",
+       "ar": "فِيهَا",
+       "tr": "Fii-haa",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "فِيـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـهَا",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "فِيهَا",
+       "darj": "فِيهَا",
+       "d": [
+        "c9_amana",
+        "c9_yatiman",
+        "c9_khalidin"
+       ]
+      },
+      {
+       "id": "c9_jaaa",
+       "ar": "جَآءَ",
+       "tr": "Jaaaa-a (4 beats)",
+       "sc": "madd",
+       "beats": 4,
+       "segs": [
+        {
+         "t": "جَآ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ءَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "جَآآءَ",
+       "darj": "جَآآءَ",
+       "d": [
+        "c9_amana",
+        "c9_fiha",
+        "c9_khalidin"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c9_2",
+     "badge": "يَتِيمًا خَٰلِدِينَ سَمَٰوَٰتٍ",
+     "title": "Long Vocabulary Builder",
+     "tiles": [
+      {
+       "id": "c9_yatiman",
+       "ar": "يَتِيمًا",
+       "tr": "Ya-tii-man",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "يَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـتِيـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـمً",
+         "c": "ghunnah_green"
+        },
+        {
+         "t": "ا",
+         "c": "silent_gray"
+        }
+       ],
+       "tts": "يَتِيمًا",
+       "darj": "يَتِيمًا",
+       "d": [
+        "c9_khalidin",
+        "c9_samawat",
+        "c9_fiha"
+       ]
+      },
+      {
+       "id": "c9_khalidin",
+       "ar": "خَٰلِدِينَ",
+       "tr": "Khaa-li-dii-na",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "خَٰ",
+         "c": "madd_red"
+        },
+        {
+         "t": "لِـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـدِيـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـنَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "خَالِدِينَ",
+       "darj": "خَالِدِينَ",
+       "d": [
+        "c9_yatiman",
+        "c9_samawat",
+        "c9_jaaa"
+       ]
+      },
+      {
+       "id": "c9_samawat",
+       "ar": "سَمَٰوَٰتٍ",
+       "tr": "Sa-maa-waa-tin",
+       "sc": "madd",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "سَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـمَٰ",
+         "c": "madd_red"
+        },
+        {
+         "t": "وَٰ",
+         "c": "madd_red"
+        },
+        {
+         "t": "تٍ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "سَمَاوَاتٍ",
+       "darj": "سَمَاوَاتٍ",
+       "d": [
+        "c9_yatiman",
+        "c9_khalidin",
+        "c9_amana"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "world": 4,
+   "arNum": "١٠",
+   "arTitle": "السُّكُونُ",
+   "enTitle": "Sukoon (ـۡ) & Qalqalah Bounce",
+   "style": "sukoon",
+   "rubric": [
+    "Stops cleanly on Madinah Mushaf sukoon (ـۡ) without inserting an extra \"uh\" vowel.",
+    "Gives teal Qalqalah letters (ق ط ب ج د) a crisp natural echo bounce."
+   ],
+   "islands": [
+    {
+     "id": "c10_1",
+     "badge": "أَبۡ أَجۡ أَدۡ أَطۡ",
+     "title": "Bouncing Qalqalah Magnets",
+     "tiles": [
+      {
+       "id": "c10_ab",
+       "ar": "أَبۡ",
+       "tr": "Ab (Qalqalah)",
+       "sc": "magnet",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "بۡ",
+         "c": "qalqalah_teal"
+        }
+       ],
+       "tts": "هَمْزَةْ فَتْحَة بَاءْ سُكُونْ أَبْ",
+       "darj": "أَبْ",
+       "d": [
+        "c10_aj",
+        "c10_ad",
+        "c10_at"
+       ],
+       "cue": "qalqalah"
+      },
+      {
+       "id": "c10_aj",
+       "ar": "أَجۡ",
+       "tr": "Aj (Qalqalah)",
+       "sc": "magnet",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "جۡ",
+         "c": "qalqalah_teal"
+        }
+       ],
+       "tts": "هَمْزَةْ فَتْحَة جِيمْ سُكُونْ أَجْ",
+       "darj": "أَجْ",
+       "d": [
+        "c10_ab",
+        "c10_ad",
+        "c10_aq"
+       ],
+       "cue": "qalqalah"
+      },
+      {
+       "id": "c10_ad",
+       "ar": "أَدۡ",
+       "tr": "Ad (Qalqalah)",
+       "sc": "magnet",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "دۡ",
+         "c": "qalqalah_teal"
+        }
+       ],
+       "tts": "هَمْزَةْ فَتْحَة دَالْ سُكُونْ أَدْ",
+       "darj": "أَدْ",
+       "d": [
+        "c10_ab",
+        "c10_aj",
+        "c10_ath"
+       ],
+       "cue": "qalqalah"
+      },
+      {
+       "id": "c10_ath",
+       "ar": "أَطۡ",
+       "tr": "At (Heavy Qalqalah)",
+       "sc": "magnet",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "طۡ",
+         "c": "qalqalah_teal"
+        }
+       ],
+       "tts": "هَمْزَةْ فَتْحَة طَاءْ سُكُونْ أَطْ",
+       "darj": "أَطْ",
+       "d": [
+        "c10_aq",
+        "c10_at",
+        "c10_ad"
+       ],
+       "cue": "qalqalah"
+      }
+     ]
+    },
+    {
+     "id": "c10_2",
+     "badge": "أَقۡ أَتۡ أَنۡ أَمۡ",
+     "title": "Heavy Qalqalah & Clean Stops",
+     "tiles": [
+      {
+       "id": "c10_aq",
+       "ar": "أَقۡ",
+       "tr": "Aq (Heavy Qalqalah)",
+       "sc": "magnet",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "قۡ",
+         "c": "qalqalah_teal"
+        }
+       ],
+       "tts": "هَمْزَةْ فَتْحَة قَافْ سُكُونْ أَقْ",
+       "darj": "أَقْ",
+       "d": [
+        "c10_ath",
+        "c10_an",
+        "c10_am"
+       ],
+       "cue": "qalqalah"
+      },
+      {
+       "id": "c10_at",
+       "ar": "أَتۡ",
+       "tr": "At (Soft whisper)",
+       "sc": "magnet",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "تۡ",
+         "c": "ink"
+        }
+       ],
+       "tts": "هَمْزَةْ فَتْحَة تَاءْ سُكُونْ أَتْ",
+       "darj": "أَتْ",
+       "d": [
+        "c10_ath",
+        "c10_ab",
+        "c10_an"
+       ]
+      },
+      {
+       "id": "c10_an",
+       "ar": "أَنۡ",
+       "tr": "An (Noon Sukoon)",
+       "sc": "magnet",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "نۡ",
+         "c": "ink"
+        }
+       ],
+       "tts": "هَمْزَةْ فَتْحَة نُونْ سُكُونْ أَنْ",
+       "darj": "أَنْ",
+       "d": [
+        "c10_am",
+        "c10_at",
+        "c10_aq"
+       ]
+      },
+      {
+       "id": "c10_am",
+       "ar": "أَمۡ",
+       "tr": "Am (Meem Sukoon)",
+       "sc": "magnet",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "مۡ",
+         "c": "ink"
+        }
+       ],
+       "tts": "هَمْزَةْ فَتْحَة مِيمْ سُكُونْ أَمْ",
+       "darj": "أَمْ",
+       "d": [
+        "c10_an",
+        "c10_ab",
+        "c10_at"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "world": 4,
+   "arNum": "١١",
+   "arTitle": "تَدْرِيبَاتٌ عَلَى السُّكُونِ",
+   "enTitle": "Sukoon Words & Silent Circles (ـ۟)",
+   "style": "sukoon",
+   "rubric": [
+    "Reads closed syllables cleanly inside words (ٱلۡحَمۡدُ، أَنۡعَمۡتَ، نَعۡبُدُ).",
+    "Skips the Mushaf silent circle (ـ۟) in أُو۟لَٰٓئِكَ."
+   ],
+   "islands": [
+    {
+     "id": "c11_1",
+     "badge": "ٱلۡحَمۡدُ نَعۡبُدُ أَنۡعَمۡتَ",
+     "title": "Al-Fatihah Sukoon Words",
+     "tiles": [
+      {
+       "id": "c11_hamd",
+       "ar": "ٱلۡحَمۡدُ",
+       "tr": "Al-ham-du",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "ٱلۡ",
+         "c": "ink"
+        },
+        {
+         "t": "حَمۡـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـدُ",
+         "c": "ink"
+        }
+       ],
+       "tts": "الْحَمْدُ",
+       "darj": "الْحَمْدُ",
+       "d": [
+        "c11_nabudu",
+        "c11_anamta",
+        "c11_yalamu"
+       ]
+      },
+      {
+       "id": "c11_nabudu",
+       "ar": "نَعۡبُدُ",
+       "tr": "Na-bu-du",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "نَعۡـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـبُـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـدُ",
+         "c": "ink"
+        }
+       ],
+       "tts": "نَعْبُدُ",
+       "darj": "نَعْبُدُ",
+       "d": [
+        "c11_hamd",
+        "c11_yalamu",
+        "c11_anamta"
+       ]
+      },
+      {
+       "id": "c11_anamta",
+       "ar": "أَنۡعَمۡتَ",
+       "tr": "An-am-ta",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَنۡ",
+         "c": "ink"
+        },
+        {
+         "t": "عَمۡـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـتَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "أَنْعَمْتَ",
+       "darj": "أَنْعَمْتَ",
+       "d": [
+        "c11_hamd",
+        "c11_nabudu",
+        "c11_ulaika"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c11_2",
+     "badge": "يَعۡلَمُ أَلَمۡ تَرَ أُو۟لَٰٓئِكَ",
+     "title": "Connected Sukoon & Silent Circle",
+     "tiles": [
+      {
+       "id": "c11_yalamu",
+       "ar": "يَعۡلَمُ",
+       "tr": "Ya-la-mu",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "يَعۡـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـلَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـمُ",
+         "c": "ink"
+        }
+       ],
+       "tts": "يَعْلَمُ",
+       "darj": "يَعْلَمُ",
+       "d": [
+        "c11_nabudu",
+        "c11_alamtara",
+        "c11_ulaika"
+       ]
+      },
+      {
+       "id": "c11_alamtara",
+       "ar": "أَلَمۡ تَرَ",
+       "tr": "A-lam ta-ra",
+       "sc": "builder",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "لَمۡ ",
+         "c": "ink"
+        },
+        {
+         "t": "تَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـرَ",
+         "c": "heavy_blue"
+        }
+       ],
+       "tts": "أَلَمْ تَرَ",
+       "darj": "أَلَمْ تَرَ",
+       "d": [
+        "c11_yalamu",
+        "c11_ulaika",
+        "c11_hamd"
+       ]
+      },
+      {
+       "id": "c11_ulaika",
+       "ar": "أُو۟لَٰٓئِكَ",
+       "tr": "U-laaa-i-ka (Silent Circle و۟)",
+       "sc": "madd",
+       "beats": 4,
+       "segs": [
+        {
+         "t": "أُ",
+         "c": "ink"
+        },
+        {
+         "t": "و۟",
+         "c": "silent_gray"
+        },
+        {
+         "t": "لَٰٓ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ئِكَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "أُولَآآئِكَ",
+       "darj": "أُولَآآئِكَ",
+       "d": [
+        "c11_anamta",
+        "c11_alamtara",
+        "c11_hamd"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "world": 5,
+   "arNum": "١٢",
+   "arTitle": "الشَّدَّةُ",
+   "enTitle": "Shaddah (Twin Letters) & 2-Beat Ghunnah",
+   "style": "shaddah",
+   "rubric": [
+    "Holds & releases doubled Shaddah consonants clearly (never flattening أَبَّ into أَبَ).",
+    "Holds emerald green nasal Ghunnah for 2 full beats on نّ and مّ."
+   ],
+   "islands": [
+    {
+     "id": "c12_1",
+     "badge": "أَبَّ أَنَّ إِنَّ",
+     "title": "Twin Letters & Noon Ghunnah",
+     "tiles": [
+      {
+       "id": "c12_abba",
+       "ar": "أَبَّ",
+       "tr": "Ab-ba (بۡ + بَ)",
+       "sc": "shaddah",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "بَّ",
+         "c": "ink"
+        }
+       ],
+       "tts": "أَبَّ",
+       "darj": "أَبَّ",
+       "d": [
+        "c12_anna",
+        "c12_amma",
+        "c12_rabba"
+       ],
+       "split": [
+        "أَ",
+        "بۡ",
+        "بَ"
+       ]
+      },
+      {
+       "id": "c12_anna",
+       "ar": "أَنَّ",
+       "tr": "An-na (2-beat Ghunnah)",
+       "sc": "shaddah",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "نَّ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "أَنَّ",
+       "darj": "أَنَّ",
+       "d": [
+        "c12_amma",
+        "c12_abba",
+        "c12_inna"
+       ],
+       "split": [
+        "أَ",
+        "نۡ",
+        "نَ"
+       ],
+       "cue": "ghunnah"
+      },
+      {
+       "id": "c12_inna",
+       "ar": "إِنَّ",
+       "tr": "In-na (2-beat Ghunnah)",
+       "sc": "shaddah",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "إِ",
+         "c": "ink"
+        },
+        {
+         "t": "نَّ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "إِنَّ",
+       "darj": "إِنَّ",
+       "d": [
+        "c12_anna",
+        "c12_amma",
+        "c12_thumma"
+       ],
+       "split": [
+        "إِ",
+        "نۡ",
+        "نَ"
+       ],
+       "cue": "ghunnah"
+      }
+     ]
+    },
+    {
+     "id": "c12_2",
+     "badge": "أَمَّ ثُمَّ رَبَّ",
+     "title": "Meem Ghunnah & Raa-Baa",
+     "tiles": [
+      {
+       "id": "c12_amma",
+       "ar": "أَمَّ",
+       "tr": "Am-ma (2-beat Ghunnah)",
+       "sc": "shaddah",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "أَ",
+         "c": "ink"
+        },
+        {
+         "t": "مَّ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "أَمَّ",
+       "darj": "أَمَّ",
+       "d": [
+        "c12_thumma",
+        "c12_anna",
+        "c12_rabba"
+       ],
+       "split": [
+        "أَ",
+        "مۡ",
+        "مَ"
+       ],
+       "cue": "ghunnah"
+      },
+      {
+       "id": "c12_thumma",
+       "ar": "ثُمَّ",
+       "tr": "Thum-ma (2-beat Ghunnah)",
+       "sc": "shaddah",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "ثُـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـمَّ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "ثُمَّ",
+       "darj": "ثُمَّ",
+       "d": [
+        "c12_amma",
+        "c12_inna",
+        "c12_rabba"
+       ],
+       "split": [
+        "ثُ",
+        "مۡ",
+        "مَ"
+       ],
+       "cue": "ghunnah"
+      },
+      {
+       "id": "c12_rabba",
+       "ar": "رَبَّ",
+       "tr": "Rab-ba",
+       "sc": "shaddah",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "رَ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "بَّ",
+         "c": "ink"
+        }
+       ],
+       "tts": "رَبَّ",
+       "darj": "رَبَّ",
+       "d": [
+        "c12_abba",
+        "c12_thumma",
+        "c12_anna"
+       ],
+       "split": [
+        "رَ",
+        "بۡ",
+        "بَ"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "world": 5,
+   "arNum": "١٣",
+   "arTitle": "تَدْرِيبَاتٌ عَلَى الشَّدَّةِ",
+   "enTitle": "Shaddah in Quranic Words",
+   "style": "shaddah",
+   "rubric": [
+    "Reads key Al-Fatihah words with firm Shaddah (رَبِّ، إِيَّاكَ).",
+    "Combines Shaddah with 2-beat Madd smoothly (إِيَّاكَ، كَلَّا)."
+   ],
+   "islands": [
+    {
+     "id": "c13_1",
+     "badge": "رَبِّ إِيَّاكَ جَنَّةٍ كَلَّا تَبَّتۡ مُطَهَّرَةٌ",
+     "title": "Essential Shaddah Words",
+     "tiles": [
+      {
+       "id": "c13_rabbi",
+       "ar": "رَبِّ",
+       "tr": "Rab-bi",
+       "sc": "shaddah",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "رَ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "بِّ",
+         "c": "ink"
+        }
+       ],
+       "tts": "رَبِّ",
+       "darj": "رَبِّ",
+       "d": [
+        "c13_iyyaka",
+        "c13_jannatin",
+        "c13_kalla"
+       ],
+       "split": [
+        "رَ",
+        "بۡ",
+        "بِ"
+       ]
+      },
+      {
+       "id": "c13_iyyaka",
+       "ar": "إِيَّاكَ",
+       "tr": "Iy-yaa-ka",
+       "sc": "shaddah",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "إِ",
+         "c": "ink"
+        },
+        {
+         "t": "يَّا",
+         "c": "madd_red"
+        },
+        {
+         "t": "كَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "إِيَّاكَ",
+       "darj": "إِيَّاكَ",
+       "d": [
+        "c13_rabbi",
+        "c13_jannatin",
+        "c13_kalla"
+       ],
+       "split": [
+        "إِ",
+        "يۡ",
+        "يَا",
+        "كَ"
+       ]
+      },
+      {
+       "id": "c13_jannatin",
+       "ar": "جَنَّةٍ",
+       "tr": "Jan-na-tin",
+       "sc": "shaddah",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "جَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـنَّـ",
+         "c": "ghunnah_green"
+        },
+        {
+         "t": "ـةٍ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "جَنَّةٍ",
+       "darj": "جَنَّةٍ",
+       "d": [
+        "c13_rabbi",
+        "c13_iyyaka",
+        "c13_tabbat"
+       ],
+       "split": [
+        "جَ",
+        "نۡ",
+        "نَ",
+        "ةٍ"
+       ],
+       "cue": "ghunnah"
+      },
+      {
+       "id": "c13_kalla",
+       "ar": "كَلَّا",
+       "tr": "Kal-laa",
+       "sc": "shaddah",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "كَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـلَّا",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "كَلَّا",
+       "darj": "كَلَّا",
+       "d": [
+        "c13_rabbi",
+        "c13_iyyaka",
+        "c13_tabbat"
+       ],
+       "split": [
+        "كَ",
+        "لۡ",
+        "لَا"
+       ]
+      },
+      {
+       "id": "c13_tabbat",
+       "ar": "تَبَّتۡ",
+       "tr": "Tab-bat",
+       "sc": "shaddah",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "تَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـبَّـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـتۡ",
+         "c": "ink"
+        }
+       ],
+       "tts": "تَبَّتْ",
+       "darj": "تَبَّتْ",
+       "d": [
+        "c13_rabbi",
+        "c13_kalla",
+        "c13_jannatin"
+       ],
+       "split": [
+        "تَ",
+        "بۡ",
+        "بَ",
+        "تۡ"
+       ]
+      },
+      {
+       "id": "c15_mut",
+       "ar": "مُطَهَّرَةٌ",
+       "tr": "Mu-tah-ha-ra-tun",
+       "sc": "shaddah",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "مُـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـطَـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـهَّـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـرَ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ةٌ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "مُطَهَّرَةٌ",
+       "darj": "مُطَهَّرَةٌ",
+       "d": [
+        "c13_tabbat",
+        "c13_jannatin",
+        "c13_kalla"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "world": 5,
+   "arNum": "١٤",
+   "arTitle": "الشَّدَّةُ مَعَ السُّكُونِ",
+   "enTitle": "Moon (ٱلۡ) vs. Sun (ٱل) Letters",
+   "style": "shaddah",
+   "rubric": [
+    "Pronounces the Sukoon Laam clearly on Moon words (🌙 ٱلۡحَمۡدُ، ٱلۡفَلَقِ) and skips silent Laam on Sun words (☀️ ٱلشَّمۡسِ).",
+    "Never drops a Moon Laam or pronounces a Sun Laam when reading cold."
+   ],
+   "islands": [
+    {
+     "id": "c14_1",
+     "badge": "وَٱلشَّمۡسِ وَٱلضُّحَىٰ ٱلرَّحۡمَٰنِ ٱلصَّمَدُ",
+     "title": "Sun-Letter Jumps",
+     "tiles": [
+      {
+       "id": "c14_shams",
+       "ar": "وَٱلشَّمۡسِ",
+       "tr": "Wash-sham-si",
+       "sc": "sun_laam",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "وَ",
+         "c": "ink"
+        },
+        {
+         "t": "ٱل",
+         "c": "silent_gray"
+        },
+        {
+         "t": "شَّمۡـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـسِ",
+         "c": "ink"
+        }
+       ],
+       "tts": "وَالشَّمْسِ",
+       "darj": "وَالشَّمْسِ",
+       "d": [
+        "c14_duha",
+        "c14_rahman",
+        "c14_samad"
+       ]
+      },
+      {
+       "id": "c14_duha",
+       "ar": "وَٱلضُّحَىٰ",
+       "tr": "Wad-du-haa",
+       "sc": "sun_laam",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "وَ",
+         "c": "ink"
+        },
+        {
+         "t": "ٱل",
+         "c": "silent_gray"
+        },
+        {
+         "t": "ضُّـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـحَىٰ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "وَالضُّحَى",
+       "darj": "وَالضُّحَى",
+       "d": [
+        "c14_shams",
+        "c14_rahman",
+        "c14_samad"
+       ]
+      },
+      {
+       "id": "c14_rahman",
+       "ar": "ٱلرَّحۡمَٰنِ",
+       "tr": "Ar-rah-maa-ni",
+       "sc": "sun_laam",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "ٱ",
+         "c": "ink"
+        },
+        {
+         "t": "ل",
+         "c": "silent_gray"
+        },
+        {
+         "t": "رَّحۡـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـمَٰ",
+         "c": "madd_red"
+        },
+        {
+         "t": "نِ",
+         "c": "ink"
+        }
+       ],
+       "tts": "الرَّحْمَانِ",
+       "darj": "الرَّحْمَانِ",
+       "d": [
+        "c14_shams",
+        "c14_duha",
+        "c14_samad"
+       ]
+      },
+      {
+       "id": "c14_samad",
+       "ar": "ٱلصَّمَدُ",
+       "tr": "As-sa-ma-du",
+       "sc": "sun_laam",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "ٱ",
+         "c": "ink"
+        },
+        {
+         "t": "ل",
+         "c": "silent_gray"
+        },
+        {
+         "t": "صَّـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـمَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـدُ",
+         "c": "ink"
+        }
+       ],
+       "tts": "الصَّمَدُ",
+       "darj": "الصَّمَدُ",
+       "d": [
+        "c14_shams",
+        "c14_duha",
+        "c14_rahman"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c14_2",
+     "badge": "🌙 ٱلۡحَمۡدُ · ٱلۡفَلَقِ",
+     "title": "Moon-Letter Keeps (Lam Qamariyyah)",
+     "tiles": [
+      {
+       "id": "c14_hamd",
+       "ar": "ٱلۡحَمۡدُ",
+       "tr": "Al-ham-du (Moon ٱلۡ)",
+       "d": [
+        "c14_shams",
+        "c14_falaq",
+        "c14_samad"
+       ],
+       "sc": "moon_laam",
+       "beats": 1,
+       "tts": "الْحَمْدُ",
+       "darj": "الْحَمْدُ",
+       "segs": [
+        {
+         "t": "ٱلۡ",
+         "c": "ink"
+        },
+        {
+         "t": "حَمۡـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـدُ",
+         "c": "ink"
+        }
+       ]
+      },
+      {
+       "id": "c14_falaq",
+       "ar": "ٱلۡفَلَقِ",
+       "tr": "Al-fa-la-qi (Moon ٱلۡ)",
+       "d": [
+        "c14_samad",
+        "c14_hamd",
+        "c14_kawthar"
+       ],
+       "sc": "moon_laam",
+       "beats": 1,
+       "tts": "الْفَلَقْ",
+       "darj": "الْفَلَقْ",
+       "segs": [
+        {
+         "t": "ٱلۡ",
+         "c": "ink"
+        },
+        {
+         "t": "فَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـلَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـقِ",
+         "c": "qalqalah_teal"
+        }
+       ]
+      },
+      {
+       "id": "c14_kawthar",
+       "ar": "ٱلۡكَوۡثَرَ",
+       "tr": "Al-kaw-tha-ra (Moon ٱلۡ)",
+       "d": [
+        "c14_rahman",
+        "c14_falaq",
+        "c14_mustaqim"
+       ],
+       "sc": "moon_laam",
+       "beats": 1,
+       "tts": "الْكَوْثَرْ",
+       "darj": "الْكَوْثَرْ",
+       "segs": [
+        {
+         "t": "ٱلۡ",
+         "c": "ink"
+        },
+        {
+         "t": "كَوۡ",
+         "c": "leen_gold"
+        },
+        {
+         "t": "ثَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـرَ",
+         "c": "heavy_blue"
+        }
+       ]
+      },
+      {
+       "id": "c14_mustaqim",
+       "ar": "ٱلۡمُسۡتَقِيمَ",
+       "tr": "Al-mus-ta-qeem (Moon ٱلۡ)",
+       "d": [
+        "c14_duha",
+        "c14_kawthar",
+        "c14_hamd"
+       ],
+       "sc": "moon_laam",
+       "beats": 2,
+       "tts": "الْمُسْتَقِيمْ",
+       "darj": "الْمُسْتَقِيمْ",
+       "segs": [
+        {
+         "t": "ٱلۡ",
+         "c": "ink"
+        },
+        {
+         "t": "مُسۡـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـتَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـقِيـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـمَ",
+         "c": "ink"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "world": 5,
+   "arNum": "١٥",
+   "arTitle": "تَشْدِيدَانِ فِي كَلِمَةٍ",
+   "enTitle": "Double Shaddah in One Word",
+   "style": "shaddah",
+   "rubric": [
+    "Gives BOTH doubled letters full weight without rushing the second Shaddah.",
+    "Holds nasal Ghunnah on مِّ inside مُزَّمِّلُ."
+   ],
+   "islands": [
+    {
+     "id": "c15_1",
+     "badge": "مُدَّثِّرُ مُزَّمِّلُ عِلِّيِّينَ",
+     "title": "Back-to-Back Shaddah",
+     "tiles": [
+      {
+       "id": "c15_mud",
+       "ar": "مُدَّثِّرُ",
+       "tr": "Mud-dath-thi-ru",
+       "sc": "shaddah",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "مُـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـدَّ",
+         "c": "ink"
+        },
+        {
+         "t": "ثِّـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـرُ",
+         "c": "heavy_blue"
+        }
+       ],
+       "tts": "مُدَّثِّرُ",
+       "darj": "مُدَّثِّرُ",
+       "d": [
+        "c15_muz",
+        "c15_ill"
+       ]
+      },
+      {
+       "id": "c15_muz",
+       "ar": "مُزَّمِّلُ",
+       "tr": "Muz-zam-mi-lu",
+       "sc": "shaddah",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "مُـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـزَّ",
+         "c": "ink"
+        },
+        {
+         "t": "مِّـ",
+         "c": "ghunnah_green"
+        },
+        {
+         "t": "ـلُ",
+         "c": "ink"
+        }
+       ],
+       "tts": "مُزَّمِّلُ",
+       "darj": "مُزَّمِّلُ",
+       "d": [
+        "c15_mud",
+        "c15_ill"
+       ],
+       "cue": "ghunnah"
+      },
+      {
+       "id": "c15_ill",
+       "ar": "عِلِّيِّينَ",
+       "tr": "Il-liy-yii-na",
+       "sc": "shaddah",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "عِـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـلِّـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـيِّيـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـنَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "عِلِّيِّينَ",
+       "darj": "عِلِّيِّينَ",
+       "d": [
+        "c15_mud",
+        "c15_muz"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "world": 5,
+   "arNum": "١٦",
+   "arTitle": "الشَّدَّةُ بَعْدَ حَرْفِ الْمَدِّ",
+   "enTitle": "6-Beat Madd Lazim + Shaddah",
+   "style": "madd",
+   "rubric": [
+    "Holds a full 6-beat stretch before landing firmly onto the Shaddah (ٱلضَّآلِّينَ).",
+    "Keeps voice smooth and steady across all 6 beats."
+   ],
+   "islands": [
+    {
+     "id": "c16_1",
+     "badge": "ٱلضَّآلِّينَ ٱلۡحَآقَّةُ ٱلطَّآمَّةُ دَآبَّةٍ",
+     "title": "6-Beat Madd Lazim",
+     "tiles": [
+      {
+       "id": "c16_dal",
+       "ar": "ٱلضَّآلِّينَ",
+       "tr": "Ad-daaaaal-liin",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "ٱ",
+         "c": "ink"
+        },
+        {
+         "t": "ل",
+         "c": "silent_gray"
+        },
+        {
+         "t": "ضَّآ",
+         "c": "madd_red"
+        },
+        {
+         "t": "لِّيـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـنَ",
+         "c": "ink"
+        }
+       ],
+       "tts": "الضَّآآآلِّينَ",
+       "darj": "الضَّآآآلِّينَ",
+       "d": [
+        "c16_haq",
+        "c16_tam",
+        "c16_dab"
+       ]
+      },
+      {
+       "id": "c16_haq",
+       "ar": "ٱلۡحَآقَّةُ",
+       "tr": "Al-haaaaaq-qa-tu",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "ٱلۡ",
+         "c": "ink"
+        },
+        {
+         "t": "حَآ",
+         "c": "madd_red"
+        },
+        {
+         "t": "قَّـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـةُ",
+         "c": "ink"
+        }
+       ],
+       "tts": "الْحَآآآقَّةُ",
+       "darj": "الْحَآآآقَّةُ",
+       "d": [
+        "c16_dal",
+        "c16_tam",
+        "c16_dab"
+       ]
+      },
+      {
+       "id": "c16_tam",
+       "ar": "ٱلطَّآمَّةُ",
+       "tr": "At-taaaaam-ma-tu",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "ٱ",
+         "c": "ink"
+        },
+        {
+         "t": "ل",
+         "c": "silent_gray"
+        },
+        {
+         "t": "طَّآ",
+         "c": "madd_red"
+        },
+        {
+         "t": "مَّـ",
+         "c": "ghunnah_green"
+        },
+        {
+         "t": "ـةُ",
+         "c": "ink"
+        }
+       ],
+       "tts": "الطَّآآآمَّةُ",
+       "darj": "الطَّآآآمَّةُ",
+       "d": [
+        "c16_dal",
+        "c16_haq",
+        "c16_dab"
+       ]
+      },
+      {
+       "id": "c16_dab",
+       "ar": "دَآبَّةٍ",
+       "tr": "Daaaaab-ba-tin",
+       "sc": "madd",
+       "beats": 6,
+       "segs": [
+        {
+         "t": "دَآ",
+         "c": "madd_red"
+        },
+        {
+         "t": "بَّـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـةٍ",
+         "c": "ghunnah_green"
+        }
+       ],
+       "tts": "دَآآآبَّةٍ",
+       "darj": "دَآآآبَّةٍ",
+       "d": [
+        "c16_dal",
+        "c16_haq",
+        "c16_tam"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "world": 5,
+   "arNum": "١٧",
+   "arTitle": "أَحْكَامُ التَّجْوِيدِ وَالْوَقْفِ",
+   "enTitle": "Capstone Tajweed & Stopping (Waqf)",
+   "style": "quran",
+   "rubric": [
+    "Follows green Ghunnah cues naturally for Iqlab, Ikhfa, and Idgham.",
+    "Applies Waqf stopping rules cleanly (عَلِيمًا -> عَلِيمَا, رَحۡمَةٌ -> رَحۡمَهۡ)."
+   ],
+   "islands": [
+    {
+     "id": "c17_1",
+     "badge": "مِنۢ بَعۡدِ مِن شَرِّ مَن يَقُولُ",
+     "title": "Iqlab, Ikhfa & Idgham",
+     "tiles": [
+      {
+       "id": "c17_iq",
+       "ar": "مِنۢ بَعۡدِ",
+       "tr": "Mim-ba-di (Iqlab)",
+       "sc": "waqf",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "مِ",
+         "c": "ink"
+        },
+        {
+         "t": "نۢ ",
+         "c": "ghunnah_green"
+        },
+        {
+         "t": "بَعۡـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـدِ",
+         "c": "ink",
+         "waqf": "ـدۡ"
+        }
+       ],
+       "tts": "مِمْ بَعْدِ",
+       "darj": "مِمْ بَعْدْ",
+       "d": [
+        "c17_ikh",
+        "c17_idg",
+        "c17_waq1"
+       ],
+       "cue": "ghunnah"
+      },
+      {
+       "id": "c17_ikh",
+       "ar": "مِن شَرِّ",
+       "tr": "Min shar-ri (Ikhfa)",
+       "sc": "waqf",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "مِ",
+         "c": "ink"
+        },
+        {
+         "t": "ن ",
+         "c": "ghunnah_green"
+        },
+        {
+         "t": "شَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـرِّ",
+         "c": "ink",
+         "waqf": "ـرّۡ"
+        }
+       ],
+       "tts": "مِنْ شَرِّ",
+       "darj": "مِنْ شَرّْ",
+       "d": [
+        "c17_iq",
+        "c17_idg",
+        "c17_waq2"
+       ],
+       "cue": "ghunnah"
+      },
+      {
+       "id": "c17_idg",
+       "ar": "مَن يَقُولُ",
+       "tr": "May-ya-quu-lu (Idgham)",
+       "sc": "waqf",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "مَ",
+         "c": "ink"
+        },
+        {
+         "t": "ن يَـ",
+         "c": "ghunnah_green"
+        },
+        {
+         "t": "ـقُو",
+         "c": "madd_red"
+        },
+        {
+         "t": "لُ",
+         "c": "ink",
+         "waqf": "لۡ"
+        }
+       ],
+       "tts": "مَنْ يَقُولُ",
+       "darj": "مَنْ يَقُولْ",
+       "d": [
+        "c17_iq",
+        "c17_ikh",
+        "c17_waq1"
+       ],
+       "cue": "ghunnah"
+      }
+     ]
+    },
+    {
+     "id": "c17_2",
+     "badge": "عَلِيمًا رَحۡمَةٌ قُلۡ هُوَ ٱللَّهُ",
+     "title": "Waqf Stopping & Lafzul-Jalalah",
+     "tiles": [
+      {
+       "id": "c17_waq1",
+       "ar": "عَلِيمًا",
+       "tr": "A-lii-man -> Stop: A-lii-maa",
+       "sc": "waqf",
+       "beats": 2,
+       "segs": [
+        {
+         "t": "عَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـلِيـ",
+         "c": "madd_red"
+        },
+        {
+         "t": "ـمًا",
+         "c": "ghunnah_green",
+         "waqf": "ـمَا"
+        }
+       ],
+       "tts": "عَلِيمًا <short pause> عَلِيمَا",
+       "darj": "عَلِيمَا",
+       "d": [
+        "c17_waq2",
+        "c17_lafz",
+        "c17_iq"
+       ]
+      },
+      {
+       "id": "c17_waq2",
+       "ar": "رَحۡمَةٌ",
+       "tr": "Rah-ma-tun -> Stop: Rah-mah",
+       "sc": "waqf",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "رَحۡـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـمَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـةٌ",
+         "c": "ghunnah_green",
+         "waqf": "ـهۡ"
+        }
+       ],
+       "tts": "رَحْمَةٌ <short pause> رَحْمَهْ",
+       "darj": "رَحْمَهْ",
+       "d": [
+        "c17_waq1",
+        "c17_lafz",
+        "c17_ikh"
+       ]
+      },
+      {
+       "id": "c17_lafz",
+       "ar": "قُلۡ هُوَ ٱللَّهُ",
+       "tr": "Qul Hu-wal-laa-hu",
+       "sc": "waqf",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "قُلۡ ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "هُوَ ",
+         "c": "ink"
+        },
+        {
+         "t": "ٱ",
+         "c": "silent_gray"
+        },
+        {
+         "t": "للَّـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـهُ",
+         "c": "ink",
+         "waqf": "ـهۡ"
+        }
+       ],
+       "tts": "قُلْ هُوَ اللَّهُ",
+       "darj": "قُلْ هُوَ اللَّهْ",
+       "d": [
+        "c17_waq1",
+        "c17_waq2",
+        "c17_idg"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "world": 6,
+   "arNum": "١٨",
+   "arTitle": "جِسْرُ الْوَصْلِ بَيْنَ الْكَلِمَاتِ",
+   "enTitle": "Bridge 1: Connecting Across Words",
+   "style": "quran",
+   "rubric": [
+    "Links two words smoothly across silent gray Hamzatul-Wasl without stopping between them.",
+    "Reads short Quranic phrases steadily with calm confidence."
+   ],
+   "islands": [
+    {
+     "id": "c18_1",
+     "badge": "بِسۡمِ ٱللَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+     "title": "First Quranic Phrases",
+     "tiles": [
+      {
+       "id": "c18_bis",
+       "ar": "بِسۡمِ ٱللَّهِ",
+       "tr": "Bis-mil-laa-hi",
+       "sc": "wasl",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "بِسۡمِ",
+         "c": "ink"
+        },
+        {
+         "t": " ٱ",
+         "c": "silent_gray"
+        },
+        {
+         "t": "للَّهِ",
+         "c": "ink"
+        }
+       ],
+       "tts": "بِسْمِ اللَّهِ",
+       "darj": "بِسْمِ اللَّهِ",
+       "d": [
+        "c18_rab",
+        "c18_mal",
+        "c18_jid"
+       ]
+      },
+      {
+       "id": "c18_rab",
+       "ar": "رَبِّ ٱلۡعَٰلَمِينَ",
+       "tr": "Rab-bil-aa-la-miin",
+       "sc": "wasl",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "رَبِّ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": " ٱ",
+         "c": "silent_gray"
+        },
+        {
+         "t": "لۡعَٰلَمِينَ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "رَبِّ الْعَالَمِينَ",
+       "darj": "رَبِّ الْعَالَمِينْ",
+       "d": [
+        "c18_bis",
+        "c18_mal",
+        "c18_jid"
+       ]
+      },
+      {
+       "id": "c18_mal",
+       "ar": "مَٰلِكِ يَوۡمِ ٱلدِّينِ",
+       "tr": "Maa-li-ki yaw-mid-diin",
+       "sc": "wasl",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "مَٰلِكِ ",
+         "c": "madd_red"
+        },
+        {
+         "t": "يَوۡمِ",
+         "c": "ink"
+        },
+        {
+         "t": " ٱل",
+         "c": "silent_gray"
+        },
+        {
+         "t": "دِّينِ",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "مَالِكِ يَوْمِ الدِّينِ",
+       "darj": "مَالِكِ يَوْمِ الدِّينْ",
+       "d": [
+        "c18_bis",
+        "c18_rab",
+        "c18_jid"
+       ]
+      },
+      {
+       "id": "c18_jid",
+       "ar": "فِى جِيدِهَا",
+       "tr": "Fii jii-di-haa",
+       "sc": "wasl",
+       "beats": 1,
+       "segs": [
+        {
+         "t": "فِى ",
+         "c": "madd_red"
+        },
+        {
+         "t": "جِيدِهَا",
+         "c": "madd_red"
+        }
+       ],
+       "tts": "فِي جِيدِهَا",
+       "darj": "فِي جِيدِهَا",
+       "d": [
+        "c18_bis",
+        "c18_rab",
+        "c18_mal"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c18_2",
+     "badge": "ٱهۡدِنَا · ٱلصِّرَٰطَ",
+     "title": "Starting on Hamzatul-Wasl (Ibtida)",
+     "tiles": [
+      {
+       "id": "c18_ihdina",
+       "ar": "ٱهۡدِنَا",
+       "tr": "Ih-di-naa (3rd letter Kasra -> I)",
+       "d": [
+        "c18_sirat",
+        "c18_abtar",
+        "c18_bis"
+       ],
+       "sc": "wasl",
+       "beats": 2,
+       "tts": "اهْدِنَا",
+       "darj": "اهْدِنَا",
+       "segs": [
+        {
+         "t": "ٱهۡـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـدِ",
+         "c": "ink"
+        },
+        {
+         "t": "نَا",
+         "c": "madd_red"
+        }
+       ]
+      },
+      {
+       "id": "c18_sirat",
+       "ar": "ٱلصِّرَٰطَ",
+       "tr": "As-si-raa-ta (ٱل always -> A)",
+       "d": [
+        "c18_ihdina",
+        "c18_abtar",
+        "c18_rab"
+       ],
+       "sc": "sun_laam",
+       "beats": 2,
+       "tts": "الصِّرَاطَ",
+       "darj": "الصِّرَاطَ",
+       "segs": [
+        {
+         "t": "ٱ",
+         "c": "ink"
+        },
+        {
+         "t": "ل",
+         "c": "silent_gray"
+        },
+        {
+         "t": "صِّـ",
+         "c": "heavy_blue"
+        },
+        {
+         "t": "ـرَٰ",
+         "c": "madd_red"
+        },
+        {
+         "t": "طَ",
+         "c": "heavy_blue"
+        }
+       ]
+      },
+      {
+       "id": "c18_abtar",
+       "ar": "ٱلۡأَبۡتَرُ",
+       "tr": "Al-ab-ta-ru (Moon ٱلۡ -> Al-)",
+       "d": [
+        "c18_ihdina",
+        "c18_sirat",
+        "c18_mal"
+       ],
+       "sc": "moon_laam",
+       "beats": 1,
+       "tts": "الْأَبْتَرُ",
+       "darj": "الْأَبْتَرُ",
+       "segs": [
+        {
+         "t": "ٱلۡ",
+         "c": "ink"
+        },
+        {
+         "t": "أَبۡـ",
+         "c": "qalqalah_teal"
+        },
+        {
+         "t": "ـتَـ",
+         "c": "ink"
+        },
+        {
+         "t": "ـرُ",
+         "c": "heavy_blue"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "world": 6,
+   "arNum": "١٩",
+   "arTitle": "سُورَةُ الْفَاتِحَةِ",
+   "enTitle": "Bridge 2: Surah Al-Fatihah (All 7 Ayat)",
+   "style": "quran",
+   "rubric": [
+    "Reads Ayat 1–7 smoothly from Mushaf Line View (try toggling Pure Black Mushaf Ink ON!).",
+    "Stops cleanly at each Ayah medallion with accurate 6-beat Madd on ٱلضَّآلِّينَ."
+   ],
+   "islands": [
+    {
+     "id": "c19_1",
+     "badge": "آيَات ١-٤",
+     "title": "Al-Fatihah Ayat 1–4",
+     "tiles": [
+      {
+       "id": "c19_f1",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَاتِحَةِ",
+       "ayah": "١",
+       "tr": "Bis-mil-laa-hir-rah-maa-nir-ra-hiim",
+       "ar": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+       "words": [
+        {
+         "t": "بِسۡمِ",
+         "c": "ink"
+        },
+        {
+         "t": "ٱللَّهِ",
+         "c": "ink",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "للَّهِ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلرَّحۡمَٰنِ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "رَّ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "حۡ",
+           "c": "ink"
+          },
+          {
+           "t": "مَٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "نِ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلرَّحِيمِ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "رَّ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "حِي",
+           "c": "madd_red"
+          },
+          {
+           "t": "مِ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "بِسْمِ اللَّهِ الرَّحْمَانِ الرَّحِيمْ",
+       "darj": "بِسْمِ اللَّهِ الرَّحْمَانِ الرَّحِيمْ",
+       "d": [
+        "c19_f2",
+        "c19_f3",
+        "c19_f4"
+       ]
+      },
+      {
+       "id": "c19_f2",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَاتِحَةِ",
+       "ayah": "٢",
+       "tr": "Al-ham-du lil-laa-hi rab-bil-aa-la-miin",
+       "ar": "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+       "words": [
+        {
+         "t": "ٱلۡحَمۡدُ",
+         "c": "ink"
+        },
+        {
+         "t": "لِلَّهِ",
+         "c": "ink"
+        },
+        {
+         "t": "رَبِّ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "رَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "بِّ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلۡعَٰلَمِينَ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡ",
+           "c": "ink"
+          },
+          {
+           "t": "عَٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "لَ",
+           "c": "ink"
+          },
+          {
+           "t": "مِي",
+           "c": "madd_red"
+          },
+          {
+           "t": "نَ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينْ",
+       "darj": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينْ",
+       "d": [
+        "c19_f1",
+        "c19_f3",
+        "c19_f4"
+       ]
+      },
+      {
+       "id": "c19_f3",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَاتِحَةِ",
+       "ayah": "٣",
+       "tr": "Ar-rah-maa-nir-ra-hiim",
+       "ar": "ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+       "words": [
+        {
+         "t": "ٱلرَّحۡمَٰنِ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "رَّ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "حۡ",
+           "c": "ink"
+          },
+          {
+           "t": "مَٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "نِ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلرَّحِيمِ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "رَّ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "حِي",
+           "c": "madd_red"
+          },
+          {
+           "t": "مِ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "الرَّحْمَانِ الرَّحِيمْ",
+       "darj": "الرَّحْمَانِ الرَّحِيمْ",
+       "d": [
+        "c19_f1",
+        "c19_f2",
+        "c19_f4"
+       ]
+      },
+      {
+       "id": "c19_f4",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَاتِحَةِ",
+       "ayah": "٤",
+       "tr": "Maa-li-ki yaw-mid-diin",
+       "ar": "مَٰلِكِ يَوۡمِ ٱلدِّينِ",
+       "words": [
+        {
+         "t": "مَٰلِكِ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "مَٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "لِكِ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "يَوۡمِ",
+         "c": "ink"
+        },
+        {
+         "t": "ٱلدِّينِ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "دِّي",
+           "c": "madd_red"
+          },
+          {
+           "t": "نِ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "مَالِكِ يَوْمِ الدِّينْ",
+       "darj": "مَالِكِ يَوْمِ الدِّينْ",
+       "d": [
+        "c19_f2",
+        "c19_f3",
+        "c19_f5"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c19_2",
+     "badge": "آيَات ٥-٧",
+     "title": "Al-Fatihah Ayat 5–7",
+     "tiles": [
+      {
+       "id": "c19_f5",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَاتِحَةِ",
+       "ayah": "٥",
+       "tr": "Iy-yaa-ka na-bu-du wa iy-yaa-ka nas-ta-iin",
+       "ar": "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ",
+       "words": [
+        {
+         "t": "إِيَّاكَ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "إِيَّا",
+           "c": "madd_red"
+          },
+          {
+           "t": "كَ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "نَعۡبُدُ",
+         "c": "ink"
+        },
+        {
+         "t": "وَإِيَّاكَ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "وَإِيَّا",
+           "c": "madd_red"
+          },
+          {
+           "t": "كَ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "نَسۡتَعِينُ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "نَسۡتَ",
+           "c": "ink"
+          },
+          {
+           "t": "عِي",
+           "c": "madd_red"
+          },
+          {
+           "t": "نُ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينْ",
+       "darj": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينْ",
+       "d": [
+        "c19_f6",
+        "c19_f7",
+        "c19_f4"
+       ]
+      },
+      {
+       "id": "c19_f6",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَاتِحَةِ",
+       "ayah": "٦",
+       "tr": "Ih-di-nas-si-raa-tal-mus-ta-qiim",
+       "ar": "ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
+       "words": [
+        {
+         "t": "ٱهۡدِنَا",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱهۡدِ",
+           "c": "ink"
+          },
+          {
+           "t": "نَا",
+           "c": "madd_red"
+          }
+         ]
+        },
+        {
+         "t": "ٱلصِّرَٰطَ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "صِّ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "رَٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "طَ",
+           "c": "heavy_blue"
+          }
+         ]
+        },
+        {
+         "t": "ٱلۡمُسۡتَقِيمَ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡمُسۡتَ",
+           "c": "ink"
+          },
+          {
+           "t": "قِ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "ي",
+           "c": "madd_red"
+          },
+          {
+           "t": "مَ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمْ",
+       "darj": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمْ",
+       "d": [
+        "c19_f5",
+        "c19_f7",
+        "c19_f2"
+       ]
+      },
+      {
+       "id": "c19_f7",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَاتِحَةِ",
+       "ayah": "٧",
+       "tr": "Si-raa-tal-la-dhii-na an-am-ta a-lay-him...",
+       "ar": "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ",
+       "words": [
+        {
+         "t": "صِرَٰطَ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "صِ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "رَٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "طَ",
+           "c": "heavy_blue"
+          }
+         ]
+        },
+        {
+         "t": "ٱلَّذِينَ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لَّذِي",
+           "c": "madd_red"
+          },
+          {
+           "t": "نَ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "أَنۡعَمۡتَ",
+         "c": "ink"
+        },
+        {
+         "t": "عَلَيۡهِمۡ",
+         "c": "ink"
+        },
+        {
+         "t": "غَيۡرِ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "غَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "يۡرِ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلۡمَغۡضُوبِ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡمَ",
+           "c": "ink"
+          },
+          {
+           "t": "غۡضُ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "و",
+           "c": "madd_red"
+          },
+          {
+           "t": "بِ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "عَلَيۡهِمۡ",
+         "c": "ink"
+        },
+        {
+         "t": "وَلَا",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "وَلَ",
+           "c": "ink"
+          },
+          {
+           "t": "ا",
+           "c": "madd_red"
+          }
+         ]
+        },
+        {
+         "t": "ٱلضَّآلِّينَ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "ضَّآ",
+           "c": "madd_red"
+          },
+          {
+           "t": "لِّي",
+           "c": "madd_red"
+          },
+          {
+           "t": "نَ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّآآآلِّينْ",
+       "darj": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّآآآلِّينْ",
+       "d": [
+        "c19_f5",
+        "c19_f6",
+        "c19_f1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "world": 6,
+   "arNum": "٢٠",
+   "arTitle": "سُوَرٌ مِنْ جُزْءِ عَمَّ",
+   "enTitle": "Bridge 3: 5 Complete Juz Amma Surahs",
+   "style": "quran",
+   "rubric": [
+    "Khalid decodes full verses of Al-Ikhlas, Al-Kawthar, Al-Asr, Al-Falaq & An-Nas visually!",
+    "Final Proof: Open a real paper Madinah Mushaf and have Khalid read 5 unseen words aloud."
+   ],
+   "islands": [
+    {
+     "id": "c20_1",
+     "badge": "سُورَةُ الْإِخْلَاصِ",
+     "title": "Surah Al-Ikhlas (Full)",
+     "tiles": [
+      {
+       "id": "c20_ik1",
+       "sc": "verse",
+       "surah": "سُورَةُ الْإِخْلَاصِ",
+       "ayah": "١",
+       "tr": "Qul hu-wal-laa-hu a-had",
+       "ar": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
+       "words": [
+        {
+         "t": "قُلۡ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "قُ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "لۡ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "هُوَ",
+         "c": "ink"
+        },
+        {
+         "t": "ٱللَّهُ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "للَّ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "هُ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "أَحَدٌ",
+         "c": "qalqalah_teal",
+         "segs": [
+          {
+           "t": "أَحَ",
+           "c": "ink"
+          },
+          {
+           "t": "دٌ",
+           "c": "qalqalah_teal"
+          }
+         ]
+        }
+       ],
+       "tts": "قُلْ هُوَ اللَّهُ أَحَدْ",
+       "darj": "قُلْ هُوَ اللَّهُ أَحَدْ",
+       "d": [
+        "c20_ik2",
+        "c20_ik3",
+        "c20_ik4"
+       ]
+      },
+      {
+       "id": "c20_ik2",
+       "sc": "verse",
+       "surah": "سُورَةُ الْإِخْلَاصِ",
+       "ayah": "٢",
+       "tr": "Al-laa-hus-sa-mad",
+       "ar": "ٱللَّهُ ٱلصَّمَدُ",
+       "words": [
+        {
+         "t": "ٱللَّهُ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "ink"
+          },
+          {
+           "t": "للَّ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "هُ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلصَّمَدُ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "صَّ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "مَ",
+           "c": "ink"
+          },
+          {
+           "t": "دُ",
+           "c": "qalqalah_teal"
+          }
+         ]
+        }
+       ],
+       "tts": "اللَّهُ الصَّمَدْ",
+       "darj": "اللَّهُ الصَّمَدْ",
+       "d": [
+        "c20_ik1",
+        "c20_ik3",
+        "c20_ik4"
+       ]
+      },
+      {
+       "id": "c20_ik3",
+       "sc": "verse",
+       "surah": "سُورَةُ الْإِخْلَاصِ",
+       "ayah": "٣",
+       "tr": "Lam ya-lid wa lam yuu-lad",
+       "ar": "لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ",
+       "words": [
+        {
+         "t": "لَمۡ",
+         "c": "ink"
+        },
+        {
+         "t": "يَلِدۡ",
+         "c": "qalqalah_teal",
+         "segs": [
+          {
+           "t": "يَلِ",
+           "c": "ink"
+          },
+          {
+           "t": "دۡ",
+           "c": "qalqalah_teal"
+          }
+         ]
+        },
+        {
+         "t": "وَلَمۡ",
+         "c": "ink"
+        },
+        {
+         "t": "يُولَدۡ",
+         "c": "qalqalah_teal",
+         "segs": [
+          {
+           "t": "يُو",
+           "c": "madd_red"
+          },
+          {
+           "t": "لَ",
+           "c": "ink"
+          },
+          {
+           "t": "دۡ",
+           "c": "qalqalah_teal"
+          }
+         ]
+        }
+       ],
+       "tts": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+       "darj": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+       "d": [
+        "c20_ik1",
+        "c20_ik2",
+        "c20_ik4"
+       ]
+      },
+      {
+       "id": "c20_ik4",
+       "sc": "verse",
+       "surah": "سُورَةُ الْإِخْلَاصِ",
+       "ayah": "٤",
+       "tr": "Wa lam ya-kul-la-huu ku-fu-wan a-had",
+       "ar": "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدٌ",
+       "words": [
+        {
+         "t": "وَلَمۡ",
+         "c": "ink"
+        },
+        {
+         "t": "يَكُن",
+         "c": "ink",
+         "segs": [
+          {
+           "t": "يَكُ",
+           "c": "ink"
+          },
+          {
+           "t": "ن",
+           "c": "silent_gray"
+          }
+         ]
+        },
+        {
+         "t": "لَّهُۥ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "لَّهُ",
+           "c": "ink"
+          },
+          {
+           "t": "ۥ",
+           "c": "madd_red"
+          }
+         ]
+        },
+        {
+         "t": "كُفُوًا",
+         "c": "ink"
+        },
+        {
+         "t": "أَحَدٌ",
+         "c": "qalqalah_teal",
+         "segs": [
+          {
+           "t": "أَحَ",
+           "c": "ink"
+          },
+          {
+           "t": "دٌ",
+           "c": "qalqalah_teal"
+          }
+         ]
+        }
+       ],
+       "tts": "وَلَمْ يَكُلْ لَهُو كُفُوًا أَحَدْ",
+       "darj": "وَلَمْ يَكُلْ لَهُو كُفُوًا أَحَدْ",
+       "d": [
+        "c20_ik1",
+        "c20_ik2",
+        "c20_ik3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c20_2",
+     "badge": "سُورَةُ الْكَوْثَرِ",
+     "title": "Surah Al-Kawthar (Full)",
+     "tiles": [
+      {
+       "id": "c20_kw1",
+       "sc": "verse",
+       "surah": "سُورَةُ الْكَوْثَرِ",
+       "ayah": "١",
+       "tr": "In-naaa a-tay-naa-kal-kaw-thar",
+       "ar": "إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ",
+       "words": [
+        {
+         "t": "إِنَّآ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "إِ",
+           "c": "ink"
+          },
+          {
+           "t": "نَّ",
+           "c": "ghunnah_green"
+          },
+          {
+           "t": "آ",
+           "c": "madd_red"
+          }
+         ]
+        },
+        {
+         "t": "أَعۡطَيۡنَٰكَ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "أَعۡ",
+           "c": "ink"
+          },
+          {
+           "t": "طَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "يۡ",
+           "c": "ink"
+          },
+          {
+           "t": "نَٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "كَ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلۡكَوۡثَرَ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡكَوۡثَ",
+           "c": "ink"
+          },
+          {
+           "t": "رَ",
+           "c": "heavy_blue"
+          }
+         ]
+        }
+       ],
+       "tts": "إِنَّآ أَعْطَيْنَاكَ الْكَوْثَرْ",
+       "darj": "إِنَّآ أَعْطَيْنَاكَ الْكَوْثَرْ",
+       "d": [
+        "c20_kw2",
+        "c20_kw3",
+        "c20_as1"
+       ]
+      },
+      {
+       "id": "c20_kw2",
+       "sc": "verse",
+       "surah": "سُورَةُ الْكَوْثَرِ",
+       "ayah": "٢",
+       "tr": "Fa-sal-li li-rab-bi-ka wan-har",
+       "ar": "فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ",
+       "words": [
+        {
+         "t": "فَصَلِّ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "فَ",
+           "c": "ink"
+          },
+          {
+           "t": "صَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "لِّ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "لِرَبِّكَ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "لِ",
+           "c": "ink"
+          },
+          {
+           "t": "رَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "بِّكَ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "وَٱنۡحَرۡ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "وَ",
+           "c": "ink"
+          },
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "نۡحَ",
+           "c": "ink"
+          },
+          {
+           "t": "رۡ",
+           "c": "heavy_blue"
+          }
+         ]
+        }
+       ],
+       "tts": "فَصَلِّ لِرَبِّكَ وَانْحَرْ",
+       "darj": "فَصَلِّ لِرَبِّكَ وَانْحَرْ",
+       "d": [
+        "c20_kw1",
+        "c20_kw3",
+        "c20_as2"
+       ]
+      },
+      {
+       "id": "c20_kw3",
+       "sc": "verse",
+       "surah": "سُورَةُ الْكَوْثَرِ",
+       "ayah": "٣",
+       "tr": "In-na shaa-ni-a-ka hu-wal-ab-tar",
+       "ar": "إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ",
+       "words": [
+        {
+         "t": "إِنَّ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "إِ",
+           "c": "ink"
+          },
+          {
+           "t": "نَّ",
+           "c": "ghunnah_green"
+          }
+         ]
+        },
+        {
+         "t": "شَانِئَكَ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "شَا",
+           "c": "madd_red"
+          },
+          {
+           "t": "نِئَكَ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "هُوَ",
+         "c": "ink"
+        },
+        {
+         "t": "ٱلۡأَبۡتَرُ",
+         "c": "qalqalah_teal",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡأَ",
+           "c": "ink"
+          },
+          {
+           "t": "بۡ",
+           "c": "qalqalah_teal"
+          },
+          {
+           "t": "تَ",
+           "c": "ink"
+          },
+          {
+           "t": "رُ",
+           "c": "heavy_blue"
+          }
+         ]
+        }
+       ],
+       "tts": "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرْ",
+       "darj": "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرْ",
+       "d": [
+        "c20_kw1",
+        "c20_kw2",
+        "c20_as3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c20_3",
+     "badge": "سُورَةُ الْعَصْرِ",
+     "title": "Surah Al-Asr (Full)",
+     "tiles": [
+      {
+       "id": "c20_as1",
+       "sc": "verse",
+       "surah": "سُورَةُ الْعَصْرِ",
+       "ayah": "١",
+       "tr": "Wal-asr",
+       "ar": "وَٱلۡعَصۡرِ",
+       "words": [
+        {
+         "t": "وَٱلۡعَصۡرِ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "وَ",
+           "c": "ink"
+          },
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡعَ",
+           "c": "ink"
+          },
+          {
+           "t": "صۡ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "رِ",
+           "c": "heavy_blue"
+          }
+         ]
+        }
+       ],
+       "tts": "وَالْعَصْرْ",
+       "darj": "وَالْعَصْرْ",
+       "d": [
+        "c20_as2",
+        "c20_as3",
+        "c20_kw1"
+       ]
+      },
+      {
+       "id": "c20_as2",
+       "sc": "verse",
+       "surah": "سُورَةُ الْعَصْرِ",
+       "ayah": "٢",
+       "tr": "In-nal-in-saa-na la-fii khusr",
+       "ar": "إِنَّ ٱلۡإِنسَٰنَ لَفِى خُسۡرٍ",
+       "words": [
+        {
+         "t": "إِنَّ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "إِ",
+           "c": "ink"
+          },
+          {
+           "t": "نَّ",
+           "c": "ghunnah_green"
+          }
+         ]
+        },
+        {
+         "t": "ٱلۡإِنسَٰنَ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡإِ",
+           "c": "ink"
+          },
+          {
+           "t": "ن",
+           "c": "ghunnah_green"
+          },
+          {
+           "t": "سَٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "نَ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "لَفِى",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "لَ",
+           "c": "ink"
+          },
+          {
+           "t": "فِى",
+           "c": "madd_red"
+          }
+         ]
+        },
+        {
+         "t": "خُسۡرٍ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "خُ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "سۡ",
+           "c": "ink"
+          },
+          {
+           "t": "رٍ",
+           "c": "heavy_blue"
+          }
+         ]
+        }
+       ],
+       "tts": "إِنَّ الْإِنْسَانَ لَفِي خُسْرْ",
+       "darj": "إِنَّ الْإِنْسَانَ لَفِي خُسْرْ",
+       "d": [
+        "c20_as1",
+        "c20_as3",
+        "c20_kw2"
+       ]
+      },
+      {
+       "id": "c20_as3",
+       "sc": "verse",
+       "surah": "سُورَةُ الْعَصْرِ",
+       "ayah": "٣",
+       "tr": "Il-lal-la-dhii-na aa-ma-nuu wa a-mi-lus-saa-li-haat...",
+       "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوۡا۟ بِٱلۡحَقِّ وَتَوَاصَوۡا۟ بِٱلصَّبۡرِ",
+       "words": [
+        {
+         "t": "إِلَّا",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "إِلَّ",
+           "c": "ink"
+          },
+          {
+           "t": "ا",
+           "c": "madd_red"
+          }
+         ]
+        },
+        {
+         "t": "ٱلَّذِينَ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لَّذِي",
+           "c": "madd_red"
+          },
+          {
+           "t": "نَ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ءَامَنُوا۟",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ءَا",
+           "c": "madd_red"
+          },
+          {
+           "t": "مَنُو",
+           "c": "madd_red"
+          },
+          {
+           "t": "ا۟",
+           "c": "silent_gray"
+          }
+         ]
+        },
+        {
+         "t": "وَعَمِلُوا۟",
+         "c": "ink",
+         "segs": [
+          {
+           "t": "وَعَمِلُو",
+           "c": "ink"
+          },
+          {
+           "t": "ا۟",
+           "c": "silent_gray"
+          }
+         ]
+        },
+        {
+         "t": "ٱلصَّٰلِحَٰتِ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "صَّٰ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "لِ",
+           "c": "ink"
+          },
+          {
+           "t": "حَٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "تِ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "وَتَوَاصَوۡا۟",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "وَتَوَا",
+           "c": "ink"
+          },
+          {
+           "t": "صَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "وۡ",
+           "c": "ink"
+          },
+          {
+           "t": "ا۟",
+           "c": "silent_gray"
+          }
+         ]
+        },
+        {
+         "t": "بِٱلۡحَقِّ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "بِ",
+           "c": "ink"
+          },
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡحَ",
+           "c": "ink"
+          },
+          {
+           "t": "قِّ",
+           "c": "qalqalah_teal"
+          }
+         ]
+        },
+        {
+         "t": "وَتَوَاصَوۡا۟",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "وَتَوَا",
+           "c": "ink"
+          },
+          {
+           "t": "صَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "وۡ",
+           "c": "ink"
+          },
+          {
+           "t": "ا۟",
+           "c": "silent_gray"
+          }
+         ]
+        },
+        {
+         "t": "بِٱلصَّبۡرِ",
+         "c": "qalqalah_teal",
+         "segs": [
+          {
+           "t": "بِ",
+           "c": "ink"
+          },
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "صَّ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "بۡ",
+           "c": "qalqalah_teal"
+          },
+          {
+           "t": "رِ",
+           "c": "heavy_blue"
+          }
+         ]
+        }
+       ],
+       "tts": "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرْ",
+       "darj": "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرْ",
+       "d": [
+        "c20_as1",
+        "c20_as2",
+        "c20_kw3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c20_4",
+     "badge": "سُورَةُ الْفَلَقِ",
+     "title": "Surah Al-Falaq (Full)",
+     "tiles": [
+      {
+       "id": "c20_fl1",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَلَقِ",
+       "ayah": "١",
+       "tr": "Qul a-uu-dhu bi-rab-bil-fa-laq",
+       "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",
+       "words": [
+        {
+         "t": "قُلۡ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "قُ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "لۡ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "أَعُوذُ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "أَ",
+           "c": "ink"
+          },
+          {
+           "t": "عُو",
+           "c": "madd_red"
+          },
+          {
+           "t": "ذُ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "بِرَبِّ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "بِ",
+           "c": "ink"
+          },
+          {
+           "t": "رَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "بِّ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلۡفَلَقِ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡفَلَ",
+           "c": "ink"
+          },
+          {
+           "t": "قِ",
+           "c": "qalqalah_teal"
+          }
+         ]
+        }
+       ],
+       "tts": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقْ",
+       "darj": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقْ",
+       "d": [
+        "c20_fl2",
+        "c20_fl3",
+        "c20_fl4"
+       ]
+      },
+      {
+       "id": "c20_fl2",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَلَقِ",
+       "ayah": "٢",
+       "tr": "Min shar-ri maa kha-laq",
+       "ar": "مِن شَرِّ مَا خَلَقَ",
+       "words": [
+        {
+         "t": "مِن",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "مِ",
+           "c": "ink"
+          },
+          {
+           "t": "ن",
+           "c": "ghunnah_green"
+          }
+         ]
+        },
+        {
+         "t": "شَرِّ",
+         "c": "ink",
+         "segs": [
+          {
+           "t": "شَرِّ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "مَا",
+         "c": "madd_red"
+        },
+        {
+         "t": "خَلَقَ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "خَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "لَ",
+           "c": "ink"
+          },
+          {
+           "t": "قَ",
+           "c": "qalqalah_teal"
+          }
+         ]
+        }
+       ],
+       "tts": "مِنْ شَرِّ مَا خَلَقْ",
+       "darj": "مِنْ شَرِّ مَا خَلَقْ",
+       "d": [
+        "c20_fl1",
+        "c20_fl3",
+        "c20_fl5"
+       ]
+      },
+      {
+       "id": "c20_fl3",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَلَقِ",
+       "ayah": "٣",
+       "tr": "Wa min shar-ri ghaa-si-qin i-dhaa wa-qab",
+       "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+       "words": [
+        {
+         "t": "وَمِن",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "وَمِ",
+           "c": "ink"
+          },
+          {
+           "t": "ن",
+           "c": "ghunnah_green"
+          }
+         ]
+        },
+        {
+         "t": "شَرِّ",
+         "c": "ink",
+         "segs": [
+          {
+           "t": "شَرِّ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "غَاسِقٍ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "غَا",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "سِ",
+           "c": "ink"
+          },
+          {
+           "t": "قٍ",
+           "c": "heavy_blue"
+          }
+         ]
+        },
+        {
+         "t": "إِذَا",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "إِ",
+           "c": "ink"
+          },
+          {
+           "t": "ذَا",
+           "c": "madd_red"
+          }
+         ]
+        },
+        {
+         "t": "وَقَبَ",
+         "c": "qalqalah_teal",
+         "segs": [
+          {
+           "t": "وَ",
+           "c": "ink"
+          },
+          {
+           "t": "قَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "بَ",
+           "c": "qalqalah_teal"
+          }
+         ]
+        }
+       ],
+       "tts": "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبْ",
+       "darj": "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبْ",
+       "d": [
+        "c20_fl1",
+        "c20_fl2",
+        "c20_fl4"
+       ]
+      },
+      {
+       "id": "c20_fl4",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَلَقِ",
+       "ayah": "٤",
+       "tr": "Wa min shar-rin-naf-faa-thaa-ti fil-u-qad",
+       "ar": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلۡعُقَدِ",
+       "words": [
+        {
+         "t": "وَمِن",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "وَمِ",
+           "c": "ink"
+          },
+          {
+           "t": "ن",
+           "c": "ghunnah_green"
+          }
+         ]
+        },
+        {
+         "t": "شَرِّ",
+         "c": "ink",
+         "segs": [
+          {
+           "t": "شَرِّ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلنَّفَّٰثَٰتِ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "نَّ",
+           "c": "ghunnah_green"
+          },
+          {
+           "t": "فَّٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "ثَٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "تِ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "فِى",
+         "c": "madd_red"
+        },
+        {
+         "t": "ٱلۡعُقَدِ",
+         "c": "qalqalah_teal",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡعُ",
+           "c": "ink"
+          },
+          {
+           "t": "قَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "دِ",
+           "c": "qalqalah_teal"
+          }
+         ]
+        }
+       ],
+       "tts": "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدْ",
+       "darj": "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدْ",
+       "d": [
+        "c20_fl3",
+        "c20_fl5",
+        "c20_fl1"
+       ]
+      },
+      {
+       "id": "c20_fl5",
+       "sc": "verse",
+       "surah": "سُورَةُ الْفَلَقِ",
+       "ayah": "٥",
+       "tr": "Wa min shar-ri haa-si-din i-dhaa ha-sad",
+       "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+       "words": [
+        {
+         "t": "وَمِن",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "وَمِ",
+           "c": "ink"
+          },
+          {
+           "t": "ن",
+           "c": "ghunnah_green"
+          }
+         ]
+        },
+        {
+         "t": "شَرِّ",
+         "c": "ink",
+         "segs": [
+          {
+           "t": "شَرِّ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "حَاسِدٍ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "حَا",
+           "c": "madd_red"
+          },
+          {
+           "t": "سِدٍ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "إِذَا",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "إِ",
+           "c": "ink"
+          },
+          {
+           "t": "ذَا",
+           "c": "madd_red"
+          }
+         ]
+        },
+        {
+         "t": "حَسَدَ",
+         "c": "qalqalah_teal",
+         "segs": [
+          {
+           "t": "حَسَ",
+           "c": "ink"
+          },
+          {
+           "t": "دَ",
+           "c": "qalqalah_teal"
+          }
+         ]
+        }
+       ],
+       "tts": "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدْ",
+       "darj": "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدْ",
+       "d": [
+        "c20_fl2",
+        "c20_fl4",
+        "c20_fl1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c20_5",
+     "badge": "سُورَةُ النَّاسِ",
+     "title": "Surah An-Nas (Full)",
+     "tiles": [
+      {
+       "id": "c20_ns1",
+       "sc": "verse",
+       "surah": "سُورَةُ النَّاسِ",
+       "ayah": "١",
+       "tr": "Qul a-uu-dhu bi-rab-bin-naas",
+       "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+       "words": [
+        {
+         "t": "قُلۡ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "قُ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "لۡ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "أَعُوذُ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "أَ",
+           "c": "ink"
+          },
+          {
+           "t": "عُو",
+           "c": "madd_red"
+          },
+          {
+           "t": "ذُ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "بِرَبِّ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "بِ",
+           "c": "ink"
+          },
+          {
+           "t": "رَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "بِّ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلنَّاسِ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "نَّ",
+           "c": "ghunnah_green"
+          },
+          {
+           "t": "ا",
+           "c": "madd_red"
+          },
+          {
+           "t": "سِ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "قُلْ أَعُوذُ بِرَبِّ النَّاسْ",
+       "darj": "قُلْ أَعُوذُ بِرَبِّ النَّاسْ",
+       "d": [
+        "c20_ns2",
+        "c20_ns3",
+        "c20_ns4"
+       ]
+      },
+      {
+       "id": "c20_ns2",
+       "sc": "verse",
+       "surah": "سُورَةُ النَّاسِ",
+       "ayah": "٢",
+       "tr": "Ma-li-kin-naas",
+       "ar": "مَلِكِ ٱلنَّاسِ",
+       "words": [
+        {
+         "t": "مَلِكِ",
+         "c": "ink"
+        },
+        {
+         "t": "ٱلنَّاسِ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "نَّ",
+           "c": "ghunnah_green"
+          },
+          {
+           "t": "ا",
+           "c": "madd_red"
+          },
+          {
+           "t": "سِ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "مَلِكِ النَّاسْ",
+       "darj": "مَلِكِ النَّاسْ",
+       "d": [
+        "c20_ns1",
+        "c20_ns3",
+        "c20_ns5"
+       ]
+      },
+      {
+       "id": "c20_ns3",
+       "sc": "verse",
+       "surah": "سُورَةُ النَّاسِ",
+       "ayah": "٣",
+       "tr": "I-laa-hin-naas",
+       "ar": "إِلَٰهِ ٱلنَّاسِ",
+       "words": [
+        {
+         "t": "إِلَٰهِ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "إِ",
+           "c": "ink"
+          },
+          {
+           "t": "لَٰ",
+           "c": "madd_red"
+          },
+          {
+           "t": "هِ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلنَّاسِ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "نَّ",
+           "c": "ghunnah_green"
+          },
+          {
+           "t": "ا",
+           "c": "madd_red"
+          },
+          {
+           "t": "سِ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "إِلَاهِ النَّاسْ",
+       "darj": "إِلَاهِ النَّاسْ",
+       "d": [
+        "c20_ns1",
+        "c20_ns2",
+        "c20_ns6"
+       ]
+      },
+      {
+       "id": "c20_ns4",
+       "sc": "verse",
+       "surah": "سُورَةُ النَّاسِ",
+       "ayah": "٤",
+       "tr": "Min shar-ril-was-waa-sil-khan-naas",
+       "ar": "مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ",
+       "words": [
+        {
+         "t": "مِن",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "مِ",
+           "c": "ink"
+          },
+          {
+           "t": "ن",
+           "c": "ghunnah_green"
+          }
+         ]
+        },
+        {
+         "t": "شَرِّ",
+         "c": "ink",
+         "segs": [
+          {
+           "t": "شَرِّ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلۡوَسۡوَاسِ",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡوَسۡ",
+           "c": "ink"
+          },
+          {
+           "t": "وَا",
+           "c": "madd_red"
+          },
+          {
+           "t": "سِ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "ٱلۡخَنَّاسِ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡ",
+           "c": "ink"
+          },
+          {
+           "t": "خَ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "نَّ",
+           "c": "ghunnah_green"
+          },
+          {
+           "t": "ا",
+           "c": "madd_red"
+          },
+          {
+           "t": "سِ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسْ",
+       "darj": "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسْ",
+       "d": [
+        "c20_ns5",
+        "c20_ns6",
+        "c20_ns1"
+       ]
+      },
+      {
+       "id": "c20_ns5",
+       "sc": "verse",
+       "surah": "سُورَةُ النَّاسِ",
+       "ayah": "٥",
+       "tr": "Al-la-dhii yu-was-wi-su fii su-duu-rin-naas",
+       "ar": "ٱلَّذِى يُوَسۡوِسُ فِى صُدُورِ ٱلنَّاسِ",
+       "words": [
+        {
+         "t": "ٱلَّذِى",
+         "c": "madd_red",
+         "segs": [
+          {
+           "t": "ٱلَّ",
+           "c": "ink"
+          },
+          {
+           "t": "ذِى",
+           "c": "madd_red"
+          }
+         ]
+        },
+        {
+         "t": "يُوَسۡوِسُ",
+         "c": "ink"
+        },
+        {
+         "t": "فِى",
+         "c": "madd_red"
+        },
+        {
+         "t": "صُدُورِ",
+         "c": "heavy_blue",
+         "segs": [
+          {
+           "t": "صُ",
+           "c": "heavy_blue"
+          },
+          {
+           "t": "دُو",
+           "c": "madd_red"
+          },
+          {
+           "t": "رِ",
+           "c": "heavy_blue"
+          }
+         ]
+        },
+        {
+         "t": "ٱلنَّاسِ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "نَّ",
+           "c": "ghunnah_green"
+          },
+          {
+           "t": "ا",
+           "c": "madd_red"
+          },
+          {
+           "t": "سِ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسْ",
+       "darj": "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسْ",
+       "d": [
+        "c20_ns4",
+        "c20_ns6",
+        "c20_ns2"
+       ]
+      },
+      {
+       "id": "c20_ns6",
+       "sc": "verse",
+       "surah": "سُورَةُ النَّاسِ",
+       "ayah": "٦",
+       "tr": "Mi-nal-jin-na-ti wan-naas",
+       "ar": "مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
+       "words": [
+        {
+         "t": "مِنَ",
+         "c": "ink"
+        },
+        {
+         "t": "ٱلۡجِنَّةِ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "ٱ",
+           "c": "silent_gray"
+          },
+          {
+           "t": "لۡجِ",
+           "c": "ink"
+          },
+          {
+           "t": "نَّ",
+           "c": "ghunnah_green"
+          },
+          {
+           "t": "ةِ",
+           "c": "ink"
+          }
+         ]
+        },
+        {
+         "t": "وَٱلنَّاسِ",
+         "c": "ghunnah_green",
+         "segs": [
+          {
+           "t": "وَ",
+           "c": "ink"
+          },
+          {
+           "t": "ٱل",
+           "c": "silent_gray"
+          },
+          {
+           "t": "نَّ",
+           "c": "ghunnah_green"
+          },
+          {
+           "t": "ا",
+           "c": "madd_red"
+          },
+          {
+           "t": "سِ",
+           "c": "ink"
+          }
+         ]
+        }
+       ],
+       "tts": "مِنَ الْجِنَّةِ وَالنَّاسْ",
+       "darj": "مِنَ الْجِنَّةِ وَالنَّاسْ",
+       "d": [
+        "c20_ns4",
+        "c20_ns5",
+        "c20_ns3"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voice_fixes": []
+}

@@ -1,0 +1,272 @@
+{
+"أَ": {
+"key": "c4_a__darj",
+"tile": "c4_a",
+"darj": "أَ"
+},
+"إِ": {
+"key": "c4_i__darj",
+"tile": "c4_i",
+"darj": "إِ"
+},
+"أُ": {
+"key": "c4_u__darj",
+"tile": "c4_u",
+"darj": "أُ"
+},
+"بَ": {
+"key": "c4_ba__darj",
+"tile": "c4_ba",
+"darj": "بَ"
+},
+"بِ": {
+"key": "c4_bi__darj",
+"tile": "c4_bi",
+"darj": "بِ"
+},
+"بُ": {
+"key": "c4_bu__darj",
+"tile": "c4_bu",
+"darj": "بُ"
+},
+"تَ": {
+"key": "c4_ta__darj",
+"tile": "c4_ta",
+"darj": "تَ"
+},
+"تِ": {
+"key": "c4_ti__darj",
+"tile": "c4_ti",
+"darj": "تِ"
+},
+"تُ": {
+"key": "c4_tu__darj",
+"tile": "c4_tu",
+"darj": "تُ"
+},
+"ثَ": {
+"key": "c4_tha__darj",
+"tile": "c4_tha",
+"darj": "ثَ"
+},
+"ثِ": {
+"key": "c4_thi__darj",
+"tile": "c4_thi",
+"darj": "ثِ"
+},
+"ثُ": {
+"key": "c4_thu__darj",
+"tile": "c4_thu",
+"darj": "ثُ"
+},
+"جَ": {
+"key": "c4_ja__darj",
+"tile": "c4_ja",
+"darj": "جَ"
+},
+"جِ": {
+"key": "c4_ji__darj",
+"tile": "c4_ji",
+"darj": "جِ"
+},
+"حَ": {
+"key": "c4_ha__darj",
+"tile": "c4_ha",
+"darj": "حَ"
+},
+"حِ": {
+"key": "c4_hi__darj",
+"tile": "c4_hi",
+"darj": "حِ"
+},
+"خَ": {
+"key": "c4_kha__darj",
+"tile": "c4_kha",
+"darj": "خَ"
+},
+"خِ": {
+"key": "c4_khi__darj",
+"tile": "c4_khi",
+"darj": "خِ"
+},
+"سَ": {
+"key": "c4_sa__darj",
+"tile": "c4_sa",
+"darj": "سَ"
+},
+"صَ": {
+"key": "c4_saa__darj",
+"tile": "c4_saa",
+"darj": "صَ"
+},
+"كَ": {
+"key": "c4_ka__darj",
+"tile": "c4_ka",
+"darj": "كَ"
+},
+"قَ": {
+"key": "c4_qa__darj",
+"tile": "c4_qa",
+"darj": "قَ"
+},
+"طَ": {
+"key": "c4_tah__darj",
+"tile": "c4_tah",
+"darj": "طَ"
+},
+"لَ": {
+"key": "c4_la__darj",
+"tile": "c4_la",
+"darj": "لَ"
+},
+"مَ": {
+"key": "c4_ma__darj",
+"tile": "c4_ma",
+"darj": "مَ"
+},
+"مِ": {
+"key": "c4_mi__darj",
+"tile": "c4_mi",
+"darj": "مِ"
+},
+"نَ": {
+"key": "c4_na__darj",
+"tile": "c4_na",
+"darj": "نَ"
+},
+"نِ": {
+"key": "c4_ni__darj",
+"tile": "c4_ni",
+"darj": "نِ"
+},
+"رَ": {
+"key": "c4_ra__darj",
+"tile": "c4_ra",
+"darj": "رَ"
+},
+"دَ": {
+"key": "c4_da__darj",
+"tile": "c4_da",
+"darj": "دَ"
+},
+"وَ": {
+"key": "c4_wa__darj",
+"tile": "c4_wa",
+"darj": "وَ"
+},
+"ذَ": {
+"key": "c4_dha",
+"tile": "c4_dha",
+"darj": "ذَ"
+},
+"ظَ": {
+"key": "c4_dhah",
+"tile": "c4_dhah",
+"darj": "ظَ"
+},
+"عَ": {
+"key": "c4_aa",
+"tile": "c4_aa",
+"darj": "عَ"
+},
+"فَ": {
+"key": "c4_fa",
+"tile": "c4_fa",
+"darj": "فَ"
+},
+"يَ": {
+"key": "c4_ya",
+"tile": "c4_ya",
+"darj": "يَ"
+},
+"حُ": {
+"key": "c4_hu",
+"tile": "c4_hu",
+"darj": "حُ"
+},
+"خُ": {
+"key": "c4_khu",
+"tile": "c4_khu",
+"darj": "خُ"
+},
+"صُ": {
+"key": "c4_su",
+"tile": "c4_su",
+"darj": "صُ"
+},
+"لِ": {
+"key": "c4_li",
+"tile": "c4_li",
+"darj": "لِ"
+},
+"كُ": {
+"key": "c4_ku",
+"tile": "c4_ku",
+"darj": "كُ"
+},
+"فُ": {
+"key": "c4_fu",
+"tile": "c4_fu",
+"darj": "فُ"
+},
+"قُ": {
+"key": "c4_qu__darj",
+"tile": "c4_qu",
+"darj": "قُ"
+},
+"بًا": {
+"key": "c5_ban__darj",
+"tile": "c5_ban",
+"darj": "بَنْ"
+},
+"بٍ": {
+"key": "c5_bin__darj",
+"tile": "c5_bin",
+"darj": "بِنْ"
+},
+"بٌ": {
+"key": "c5_bun__darj",
+"tile": "c5_bun",
+"darj": "بُنْ"
+},
+"تًا": {
+"key": "c5_tan__darj",
+"tile": "c5_tan",
+"darj": "تَنْ"
+},
+"تٍ": {
+"key": "c5_tin__darj",
+"tile": "c5_tin",
+"darj": "تِنْ"
+},
+"تٌ": {
+"key": "c5_tun__darj",
+"tile": "c5_tun",
+"darj": "تُنْ"
+},
+"دًا": {
+"key": "c5_dan__darj",
+"tile": "c5_dan",
+"darj": "دَنْ"
+},
+"دٌ": {
+"key": "c5_dun__darj",
+"tile": "c5_dun",
+"darj": "دُنْ"
+},
+"رًا": {
+"key": "c5_ran__darj",
+"tile": "c5_ran",
+"darj": "رَنْ"
+},
+"مًا": {
+"key": "c5_man__darj",
+"tile": "c5_man",
+"darj": "مَنْ"
+},
+"مٌ": {
+"key": "c5_mun__darj",
+"tile": "c5_mun",
+"darj": "مُنْ"
+}
+}

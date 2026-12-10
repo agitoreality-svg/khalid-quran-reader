@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Alif to Ayah — full first-lesson play-through.
+"""Alif to Ayah — full lesson play-through.
 
-Plays the daily lesson the way a child would (taps the right card, gets about one in five wrong on purpose),
+Plays a lesson the way a child would (taps the right card, gets about one in five wrong on purpose),
 and fails if the lesson throws an error or gets stuck.
 
-Run:   python3 tests/playthrough.py            (takes about five minutes)
+Run:   python3 tests/playthrough.py            the daily lesson of a new child (about five minutes)
        SHOTS_DIR=shots python3 tests/playthrough.py   to also save a screenshot of each step type
+       START_JS="launchIsland(CH_BY_KEY.q6.id,'c6_1','lesson')" python3 tests/playthrough.py      another lesson
+       VOICED=1 START_JS="launchIsland(CH_BY_KEY.fatha.id,'i15a_1','lesson')" python3 tests/playthrough.py
+           a book lesson that is still waiting for its voice clips, played on a throw-away copy with placeholder sounds
 """
 import sys, os, asyncio, json, random, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -117,4 +120,8 @@ async def main(path, W, H, budget):
 if __name__ == '__main__':
     a = sys.argv[1:]
     path = os.path.abspath(a[0]) if a else os.path.join(ROOT, 'index.html')
+    if os.environ.get('VOICED'):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import fixtures
+        path = fixtures.voiced_copy()
     sys.exit(asyncio.run(main(path, int(a[1]) if len(a) > 1 else 390, int(a[2]) if len(a) > 2 else 844, int(a[3]) if len(a) > 3 else 420)))
