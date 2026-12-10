@@ -50,7 +50,7 @@ def voiced_copy(dst_dir=None):
     stand_in = clips['c1_baa']
     job = json.load(open(JOB, encoding='utf-8'))
     for e in job['clips']:
-        if e['key'] in clips:
+        if e['key'] in clips and e.get('task') != 'fix':
             continue
         clips[e['key']] = {'durMs': stand_in['durMs'], 'verdict': 'PASS', 'heard': '', 'note': 'placeholder for the checks', 'ttsUsed': e['script'], 'mp3Base64': stand_in['mp3Base64']}
         if e.get('recipe') == 'tail':

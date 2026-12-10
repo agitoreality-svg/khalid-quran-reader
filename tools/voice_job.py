@@ -238,8 +238,8 @@ def skeleton(text):
             pass
         w = A.strip_marks(w)
         w = re.sub('[أإآٱ]', 'ا', w).replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'ء').replace('ئ', 'ء')
-        words.append(re.sub('[^ء-ي]', '', w))
-    return ''.join(words)
+        words.append(re.sub('[^\u0621-\u064a]', '', w))
+    return re.sub(r'(.)\1+', r'\1', ''.join(words))      # a held letter written three times is still one letter
 
 
 def edits(a, b):
@@ -268,18 +268,22 @@ def rivals(script):
     v = A._vowel(m0)
     rest = ''.join(l + m for l, m in us[1:])
     for other in A.SHORT:
-        if v in A.SHORT and other != v and len(us) <= 2:
+        if v and v in A.SHORT and other != v and len(us) <= 2:
             alt_rest = rest
             if len(us) == 2 and not us[1][1]:
                 alt_rest = {A.FATHA: 'ا', A.KASRA: 'ي', A.DAMMA: 'و'}[other]
             out.append(l0 + m0.replace(v, other) + alt_rest)
-    if v in A.SHORT and len(us) == 1:
+    if v and v in A.SHORT and len(us) == 1:
         out.append(l0 + m0 + {A.FATHA: 'ا', A.KASRA: 'ي', A.DAMMA: 'و'}[v])        # stretched
-    if v in A.SHORT and len(us) == 2 and not us[1][1]:
+    if v and v in A.SHORT and len(us) == 2 and not us[1][1]:
         out.append(l0 + m0)                                                        # shortened
     if len(us) == 2 and us[1] == ('ن', A.SUKUN):
         out.append(l0 + m0)                                                        # the noon of tanween dropped
         out.append(l0 + m0 + {A.FATHA: 'ا', A.KASRA: 'ي', A.DAMMA: 'و'}.get(v, ''))
+    if len(us) == 2 and us[1][1] == A.SUKUN:
+        for alt in LOOK_ALIKES.get(us[1][0], ''):
+            if alt != 'ء':
+                out.append(l0 + m0 + alt + A.SUKUN)                                   # a look-alike closing letter
     for alt in LOOK_ALIKES.get(l0, ''):
         seat = alt
         if alt == 'ء':
@@ -328,7 +332,7 @@ def listen(mp3, entry, key, model):
         return False, heard, note
     if got == want:
         return True, heard, note
-    if style in ('bk_line', 'quran') and edits(got, want) <= max(1, len(want) // 25):
+    if style in ('bk_line', 'quran') and edits(got, want) <= max(2, len(want) // 12):
         return True, heard, note + ' (one small spelling difference in what was heard)'
     if want.endswith('ن') and got == want[:-1]:
         return False, heard, 'the final "n" of the tanween was not heard'

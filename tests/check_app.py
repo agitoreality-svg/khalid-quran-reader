@@ -11,7 +11,7 @@ Part C opens a throw-away copy in which every clip of the voice job exists (plac
 Run:   python3 tests/check_app.py            (exit code 1 if any check fails)
 Needs: pip install playwright fonttools brotli && playwright install chromium
 """
-import asyncio, base64, collections, io, json, math, os, re, sys, tempfile
+import asyncio, base64, collections, io, json, math, os, re, sys, tempfile, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -129,6 +129,33 @@ def part_a():
     quran_unvoiced = [t['id'] for ch, _, t in tiles if 'oldId' in ch and not has_source(t['id'])]
     ok('audio: every Quran-stage card has its clip', not quran_unvoiced, quran_unvoiced[:5])
 
+    # the Quran: every verse card is the mushaf text
+    ref = json.load(open(os.path.join(ROOT, 'content', 'mushaf_reference.json'), encoding='utf-8'))['verses']
+    surah_no = {'الفاتحة': 1, 'الأنعام': 6, 'الصافات': 37, 'العصر': 103, 'الكوثر': 108, 'الإخلاص': 112, 'الفلق': 113, 'الناس': 114}
+    digits = {c: str(i) for i, c in enumerate('٠١٢٣٤٥٦٧٨٩')}
+
+    def mushaf(t):
+        # same letters and marks. Folded: stop signs, the dataset's open tanween shape and its space before a silent alif.
+        t = re.sub('[' + '\u06d6-\u06dc\u06dd\u06de\u06e9' + ']', '', t).replace('\u0640', '')
+        t = re.sub('(\u08f0) (ا|ى)(?= |$)', r'\1\2', t)
+        t = t.replace('\u08f0', '\u064b').replace('\u08f1', '\u064c').replace('\u08f2', '\u064d')
+        t = t.replace('ى', 'ي').replace('\u06df', '\u0652')   # the dataset dots the final yaa and marks a silent letter with a plain sukoon
+        return re.sub(r'\s+', ' ', unicodedata.normalize('NFD', t)).strip()
+    verse_cards, verse_bad = 0, []
+    for _, _, t in tiles:
+        if t.get('ayah') and t.get('surah'):
+            name = A.strip_marks(t['surah']).replace('سورة', '').strip()
+            where = '%d:%s' % (surah_no.get(name, 0), ''.join(digits[c] for c in t['ayah']))
+            verse_cards += 1
+            if where not in ref or mushaf(t['ar']) != mushaf(ref[where]):
+                verse_bad.append((t['id'], where))
+    ok('quran: all %d verse cards match the Madinah mushaf text, letter for letter and mark for mark' % verse_cards, verse_cards == 32 and not verse_bad, verse_bad[:5])
+    c7 = {t['id']: t['ar'] for _, _, t in tiles if t['id'] in ('c7_baa', 'c7_bii', 'c7_buu')}
+    ok('quran: the standing vowels are written as the Madinah mushaf writes them', c7 == {'c7_baa': 'بَ\u0670', 'c7_bii': 'بِ\u06e6', 'c7_buu': 'بُ\u06e5'}, c7)
+    fixes = [e for e in job['clips'] if e.get('task') == 'fix']
+    fix_cards = {t['id']: t['fix'] for _, _, t in tiles if t.get('fix')}
+    ok('quran: every correction that waits for a recording has that recording in the voice job', len(fixes) == 25 and all(any(e['key'] == k and e['script'] == f['tts'] for e in fixes) for k, f in fix_cards.items()) and len(fix_cards) == 13, (len(fixes), len(fix_cards)))
+
     # charts
     chart_bad = [c['id'] for c in D['charts'] if any(i not in by_id for row in c['rows'] for i in row)]
     ok('charts: the alphabet page and the three revision pages point at real cards, six to a row', [c['id'] for c in D['charts']] == ['chart13', 'chart19', 'chart23', 'chart37'] and not chart_bad
@@ -230,7 +257,9 @@ async def part_b(p, D):
     else:
         print('NOTE  every chapter is fully voiced, so the "waiting" checks are covered by Part C only')
 
-    SH = 'ّ'
+    fx = await pg.evaluate("({mud: TILES_BY_ID.c15_mud.ar, baaTts: TILES_BY_ID.c7_baa.tts, left: Object.values(TILES_BY_ID).filter(t=>t.fix).length, ik4: TILES_BY_ID.c20_ik4.ar.slice(-2)})")
+    ok('corrections: a card whose new recording is not in yet keeps its old text, so card and voice agree', A.strip_marks(fx['mud']) == 'مدثر' and fx['baaTts'] != 'بَا' and fx['left'] == 0, fx)
+    SH = '\u0651'
     c15 = [x for x in d['items'] if x['c'] == Q(15)]
     ok('content: double-shaddah lesson holds only words with two shaddahs', c15 and all(x['ar'].count(SH) == 2 for x in c15), [x['ar'] for x in c15 if x['ar'].count(SH) != 2])
     c16 = [x for x in d['items'] if x['c'] == Q(16)]
@@ -500,6 +529,9 @@ async def part_c(p, D):
     ok('all voiced: all 1,409 cards have a playable clip, the book\'s لا included', d['n'] == 1409 and not d['noClip'] and d['laa'], (d['n'], d['noClip'][:4]))
     ok('all voiced: every cell of the four charts can be played', len(d['charts']) == 4 and all(d['charts']), d['charts'])
     chs = {c['key']: c for c in d['chapters']}
+    fx = await pg.evaluate("({mud: TILES_BY_ID.c15_mud.ar, muz: TILES_BY_ID.c15_muz.ar, badge: getIslandById('c15_1').badge, baa: [TILES_BY_ID.c7_baa.tts, TILES_BY_ID.c7_baa.darj], ab: [TILES_BY_ID.c10_ab.tts, TILES_BY_ID.c10_ab.darj], segs: TILES_BY_ID.c15_mud.segs.length})")
+    ok('corrections: once the new recordings are in, the two words gain their al- and the sound cards stop spelling by letter names',
+       A.strip_marks(fx['mud']) == 'ٱلمدثر' and A.strip_marks(fx['muz']) == 'ٱلمزمل' and 'ٱل' in fx['badge'] and fx['baa'][0] == fx['baa'][1] and fx['ab'][0] == fx['ab'][1] and fx['segs'] == 4, fx)
     # the path opens chapter by chapter
     r = await pg.evaluate("""(()=>{ const out = []; state.passed = {}; state.unlocked = {1:true}; state.tileMastery = {};
       for (const c of CHAPTERS) { c.islands.flatMap(i=>i.tiles).forEach(t=>{ const m=getMastery(t.id); m.score=1; m.cleanFinalHits=2; syncMasteryHits(m); }); syncChapterProgression(); out.push(!!state.unlocked[Math.min(LAST_CH_ID, c.id+1)]); }

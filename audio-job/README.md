@@ -32,7 +32,8 @@ It prints, chapter by chapter, how many lessons can be shown today out of how ma
 python3 tools/voice_job.py
 ```
 
-That is the whole job: about 1,250 clips, made four at a time, in book order. Expect one to two hours.
+That is the whole job: 1,250 clips for the book and 25 corrections to older clips, made four at a time, in book
+order. Expect one to two hours.
 It is safe to stop it (Ctrl-C) and start it again; finished clips are skipped.
 
 To go in steps instead, a chapter at a time:
@@ -123,6 +124,9 @@ check output.
 | `bk_spell` | 243 | A word in pieces and then whole (أَكْ … لُنْ … أَكْلُنْ), or a two-word sentence word by word and then together |
 | `bk_line` | 52 | One line of a passage, read slowly |
 | `quran` | 4 | The four closing verses of the book |
+
+The job also holds 25 corrections to clips of the Quran stage and three letter names (`"task": "fix"`). Each says why
+in its `why` field. They are made in the same run. To make only them: `python3 tools/voice_job.py --task fix`.
 
 Each entry has `key` (where the clip is stored), `script` (what the voice says), `shows` (what the card shows),
 `page` (the page of the book) and `chapter`.

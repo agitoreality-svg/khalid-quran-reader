@@ -779,7 +779,10 @@ def write_job(B, chapters, styles, extra_jobs):
         e['chapter'] = ch_of.get(e['card'])
         e['task'] = 'book'
         clips.append(e)
-    clips.extend(extra_jobs)
+    for e in extra_jobs:
+        e = dict(e)
+        e.setdefault('chapter', ch_of.get(e.get('card')))
+        clips.append(e)
     old = {}
     if os.path.exists(JOB):
         try:

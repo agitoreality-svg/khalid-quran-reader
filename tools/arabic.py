@@ -5,13 +5,13 @@ letters with their marks, cut into the reading chunks a teacher would say one at
 """
 import re
 
-FATHA, DAMMA, KASRA = 'َ', 'ُ', 'ِ'
-FATHATAN, DAMMATAN, KASRATAN = 'ً', 'ٌ', 'ٍ'
-SHADDA, SUKUN, DAGGER, TATWEEL = 'ّ', 'ْ', 'ٰ', 'ـ'
+FATHA, DAMMA, KASRA = '\u064e', '\u064f', '\u0650'
+FATHATAN, DAMMATAN, KASRATAN = '\u064b', '\u064c', '\u064d'
+SHADDA, SUKUN, DAGGER, TATWEEL = '\u0651', '\u0652', '\u0670', '\u0640'
 SHORT = FATHA + DAMMA + KASRA
 TANWEEN = FATHATAN + DAMMATAN + KASRATAN
 MARKS = SHORT + TANWEEN + SHADDA + SUKUN + DAGGER
-ALL_MARKS_RE = re.compile('[ً-ٰٟۖ-ۭ࣓-ࣿـ]')
+ALL_MARKS_RE = re.compile('[\u064b-\u065f\u0670\u06d6-\u06ed\u08d3-\u08ff\u0640]')
 PUNCT = '.،:؛!؟'
 HAMZAS = 'ءأإؤئ'
 NO_FORWARD_JOIN = 'اأإآدذرزوؤءةى'      # letters that never join to the letter after them
@@ -21,7 +21,7 @@ MARK_ORDER = {FATHATAN: 0, DAMMATAN: 1, KASRATAN: 2, FATHA: 3, DAMMA: 4, KASRA: 
 
 
 def is_letter(ch):
-    return 'ء' <= ch <= 'ي' and ch != TATWEEL
+    return '\u0621' <= ch <= '\u064a' and ch != TATWEEL
 
 
 def strip_marks(text):

@@ -75,9 +75,21 @@ The chapter gate stays closed until the whole chapter is in the app.
 | `tools/build_book.py` | Builds the lessons and the voice job from the two files above |
 | `tools/voice_job.py` | Makes the voice clips and writes them into `index.html` |
 | `audio-job/job.json` | Every clip to make, with its script (written by the build) |
-| `tests/check_app.py` | 114 automated checks |
+| `content/mushaf_reference.json` | The verses used as verse cards, in the Madinah mushaf spelling, for the checks |
+| `tests/check_app.py` | 119 automated checks |
 | `tests/playthrough.py` | A bot that plays a full lesson, wrong answers included |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Lets the app be installed to a home screen and opened with no signal |
+
+## The Quran stage
+
+Chapters 19 to 34 are the lessons the app had before the book came first: first Quranic words, the standing vowels
+and other mushaf spellings, sukoon and shaddah as the mushaf writes them, sun and moon letters, the disjoined
+letters, tajweed and stopping, joining across words, Al-Fatihah and five short surahs.
+Every verse card is checked against the Madinah mushaf text, letter for letter and mark for mark.
+
+Some of its cards are being corrected (25 clips in the voice job, marked `fix`). A correction that needs a new
+recording, such as the al- on ٱلۡمُدَّثِّرُ, takes effect by itself when that recording is in the app, so a card and its
+voice always agree.
 
 ## Changing a lesson
 

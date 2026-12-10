@@ -684,7 +684,7 @@ Chapters 1 to 18 follow the Qaida Baghdadiyya page by page (70 sessions in the b
 2 lessons, 7 cards
 
 1. `c7_1` Standing Fatha, Kasra, Damma
-   بٰ ، بٖ ، بٗ
+   بَٰ ، بِۦ ، بُۥ
 2. `c7_2` Quranic Standing-Vowel Words
    مَٰلِكِ ، هَٰذَا ، بِهِۦ ، دَاوُۥدَ
 
@@ -806,7 +806,7 @@ Chapters 1 to 18 follow the Qaida Baghdadiyya page by page (70 sessions in the b
 5 lessons, 21 cards
 
 1. `c20_1` Surah Al-Ikhlas (Full)
-   قُلۡ هُوَ ٱللَّهُ أَحَدٌ ، ٱللَّهُ ٱلصَّمَدُ ، لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ، وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدٌ
+   قُلۡ هُوَ ٱللَّهُ أَحَدٌ ، ٱللَّهُ ٱلصَّمَدُ ، لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ، وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ
 2. `c20_2` Surah Al-Kawthar (Full)
    إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ ، فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ ، إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ
 3. `c20_3` Surah Al-Asr (Full)

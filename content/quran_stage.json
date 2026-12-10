@@ -1,5 +1,5 @@
 {
- "about": "The Quran stage of Alif to Ayah: the lessons that follow the Qaida Baghdadiyya. Each chapter keeps the id it had before the move to the book (\"id\"); tools/build_book.py puts them in teaching order after the book and renumbers them. \"letters\" is chapter 1 (its lessons and card ids are kept so a child's progress stays). \"voice_fixes\" lists clips of this stage that need a new recording.",
+ "about": "The Quran stage of Alif to Ayah: the lessons that follow the Qaida Baghdadiyya. Each chapter keeps the id it had before the move to the book (\"id\"); tools/build_book.py puts them in teaching order after the book and renumbers them. \"letters\" is chapter 1 (its lessons and card ids are kept so a child's progress stays). \"voice_fixes\" lists clips of this stage that need a new recording. A card may carry \"fix\": a correction that needs a new recording. It takes effect by itself when a clip whose script equals fix.tts is in the app, so a card and its voice always agree.",
  "letters": {
   "id": 1,
   "world": 1,
@@ -1286,18 +1286,18 @@
    "islands": [
     {
      "id": "c7_1",
-     "badge": "بٰ بٖ بٗ",
+     "badge": "بَٰ بِۦ بُۥ",
      "title": "Standing Fatha, Kasra, Damma",
      "tiles": [
       {
        "id": "c7_baa",
-       "ar": "بٰ",
+       "ar": "بَٰ",
        "tr": "Baa (2 beats)",
        "sc": "madd",
        "beats": 2,
        "segs": [
         {
-         "t": "بٰ",
+         "t": "بَٰ",
          "c": "madd_red"
         }
        ],
@@ -1307,17 +1307,20 @@
         "c7_bii",
         "c7_buu",
         "c7_maliki"
-       ]
+       ],
+       "fix": {
+        "tts": "بَا"
+       }
       },
       {
        "id": "c7_bii",
-       "ar": "بٖ",
+       "ar": "بِۦ",
        "tr": "Bii (2 beats)",
        "sc": "madd",
        "beats": 2,
        "segs": [
         {
-         "t": "بٖ",
+         "t": "بِۦ",
          "c": "madd_red"
         }
        ],
@@ -1327,17 +1330,20 @@
         "c7_baa",
         "c7_buu",
         "c7_bihi"
-       ]
+       ],
+       "fix": {
+        "tts": "بِي"
+       }
       },
       {
        "id": "c7_buu",
-       "ar": "بٗ",
+       "ar": "بُۥ",
        "tr": "Buu (2 beats)",
        "sc": "madd",
        "beats": 2,
        "segs": [
         {
-         "t": "بٗ",
+         "t": "بُۥ",
          "c": "madd_red"
         }
        ],
@@ -1347,7 +1353,10 @@
         "c7_baa",
         "c7_bii",
         "c7_dawood"
-       ]
+       ],
+       "fix": {
+        "tts": "بُو"
+       }
       }
      ]
     },
@@ -1964,7 +1973,10 @@
         "c10_ad",
         "c10_at"
        ],
-       "cue": "qalqalah"
+       "cue": "qalqalah",
+       "fix": {
+        "tts": "أَبْ"
+       }
       },
       {
        "id": "c10_aj",
@@ -1989,7 +2001,10 @@
         "c10_ad",
         "c10_aq"
        ],
-       "cue": "qalqalah"
+       "cue": "qalqalah",
+       "fix": {
+        "tts": "أَجْ"
+       }
       },
       {
        "id": "c10_ad",
@@ -2014,7 +2029,10 @@
         "c10_aj",
         "c10_ath"
        ],
-       "cue": "qalqalah"
+       "cue": "qalqalah",
+       "fix": {
+        "tts": "أَدْ"
+       }
       },
       {
        "id": "c10_ath",
@@ -2039,7 +2057,10 @@
         "c10_at",
         "c10_ad"
        ],
-       "cue": "qalqalah"
+       "cue": "qalqalah",
+       "fix": {
+        "tts": "أَطْ"
+       }
       }
      ]
     },
@@ -2071,7 +2092,10 @@
         "c10_an",
         "c10_am"
        ],
-       "cue": "qalqalah"
+       "cue": "qalqalah",
+       "fix": {
+        "tts": "أَقْ"
+       }
       },
       {
        "id": "c10_at",
@@ -2095,7 +2119,10 @@
         "c10_ath",
         "c10_ab",
         "c10_an"
-       ]
+       ],
+       "fix": {
+        "tts": "أَتْ"
+       }
       },
       {
        "id": "c10_an",
@@ -2119,7 +2146,10 @@
         "c10_am",
         "c10_at",
         "c10_aq"
-       ]
+       ],
+       "fix": {
+        "tts": "أَنْ"
+       }
       },
       {
        "id": "c10_am",
@@ -2143,7 +2173,10 @@
         "c10_an",
         "c10_ab",
         "c10_at"
-       ]
+       ],
+       "fix": {
+        "tts": "أَمْ"
+       }
       }
      ]
     }
@@ -2976,8 +3009,8 @@
        ],
        "sc": "moon_laam",
        "beats": 1,
-       "tts": "الْفَلَقْ",
-       "darj": "الْفَلَقْ",
+       "tts": "الْفَلَقِ",
+       "darj": "الْفَلَقِ",
        "segs": [
         {
          "t": "ٱلۡ",
@@ -3008,8 +3041,8 @@
        ],
        "sc": "moon_laam",
        "beats": 1,
-       "tts": "الْكَوْثَرْ",
-       "darj": "الْكَوْثَرْ",
+       "tts": "الْكَوْثَرَ",
+       "darj": "الْكَوْثَرَ",
        "segs": [
         {
          "t": "ٱلۡ",
@@ -3040,8 +3073,8 @@
        ],
        "sc": "moon_laam",
        "beats": 2,
-       "tts": "الْمُسْتَقِيمْ",
-       "darj": "الْمُسْتَقِيمْ",
+       "tts": "الْمُسْتَقِيمَ",
+       "darj": "الْمُسْتَقِيمَ",
        "segs": [
         {
          "t": "ٱلۡ",
@@ -3115,7 +3148,31 @@
        "d": [
         "c15_muz",
         "c15_ill"
-       ]
+       ],
+       "fix": {
+        "ar": "ٱلۡمُدَّثِّرُ",
+        "tr": "Al-mud-dath-thi-ru",
+        "tts": "الْمُدَّثِّرُ",
+        "darj": "الْمُدَّثِّرُ",
+        "segs": [
+         {
+          "t": "ٱلۡمُـ",
+          "c": "ink"
+         },
+         {
+          "t": "ـدَّ",
+          "c": "ink"
+         },
+         {
+          "t": "ثِّـ",
+          "c": "ink"
+         },
+         {
+          "t": "ـرُ",
+          "c": "heavy_blue"
+         }
+        ]
+       }
       },
       {
        "id": "c15_muz",
@@ -3147,7 +3204,31 @@
         "c15_mud",
         "c15_ill"
        ],
-       "cue": "ghunnah"
+       "cue": "ghunnah",
+       "fix": {
+        "ar": "ٱلۡمُزَّمِّلُ",
+        "tr": "Al-muz-zam-mi-lu",
+        "tts": "الْمُزَّمِّلُ",
+        "darj": "الْمُزَّمِّلُ",
+        "segs": [
+         {
+          "t": "ٱلۡمُـ",
+          "c": "ink"
+         },
+         {
+          "t": "ـزَّ",
+          "c": "ink"
+         },
+         {
+          "t": "مِّـ",
+          "c": "ghunnah_green"
+         },
+         {
+          "t": "ـلُ",
+          "c": "ink"
+         }
+        ]
+       }
       },
       {
        "id": "c15_ill",
@@ -4587,7 +4668,7 @@
        "surah": "سُورَةُ الْإِخْلَاصِ",
        "ayah": "٤",
        "tr": "Wa lam ya-kul-la-huu ku-fu-wan a-had",
-       "ar": "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدٌ",
+       "ar": "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ",
        "words": [
         {
          "t": "وَلَمۡ",
@@ -4626,7 +4707,7 @@
          "c": "ink"
         },
         {
-         "t": "أَحَدٌ",
+         "t": "أَحَدُۢ",
          "c": "qalqalah_teal",
          "segs": [
           {
@@ -4634,7 +4715,7 @@
            "c": "ink"
           },
           {
-           "t": "دٌ",
+           "t": "دُۢ",
            "c": "qalqalah_teal"
           }
          ]
@@ -6086,5 +6167,256 @@
    ]
   }
  ],
- "voice_fixes": []
+ "voice_fixes": [
+  {
+   "key": "c1_faa",
+   "script": "فَاءْ",
+   "style": "letter",
+   "task": "fix",
+   "card": "c1_faa",
+   "shows": "ف",
+   "recipe": "single",
+   "why": "This letter name was recorded without its final hamza; the other names ending in -aa have it."
+  },
+  {
+   "key": "c1_dhaa_h",
+   "script": "ظَاءْ",
+   "style": "letter",
+   "task": "fix",
+   "card": "c1_dhaa_h",
+   "shows": "ظ",
+   "recipe": "single",
+   "why": "This letter name was recorded without its final hamza; the other names ending in -aa have it."
+  },
+  {
+   "key": "c1_haa_s",
+   "script": "هَاءْ",
+   "style": "letter",
+   "task": "fix",
+   "card": "c1_haa_s",
+   "shows": "ه",
+   "recipe": "single",
+   "why": "This letter name was recorded without its final hamza; the other names ending in -aa have it."
+  },
+  {
+   "key": "c20_ns3",
+   "script": "إِلَاهِ النَّاسْ",
+   "style": "quran",
+   "task": "fix",
+   "card": "c20_ns3",
+   "shows": "إِلَٰهِ ٱلنَّاسِ",
+   "recipe": "single",
+   "why": "The clip was recorded from an older script with no long vowel in the first word (An-Nas 3)."
+  },
+  {
+   "key": "c20_ik4",
+   "script": "وَلَمْ يَكُلْ لَهُو كُفُوًا أَحَدْ",
+   "style": "quran",
+   "task": "fix",
+   "card": "c20_ik4",
+   "shows": "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ",
+   "recipe": "single",
+   "why": "The clip was recorded from an older script with no merge into the laam and no long ending on lahuu (Al-Ikhlas 4)."
+  },
+  {
+   "key": "c3_saad",
+   "script": "صَآآآدْ",
+   "style": "muqattaat",
+   "task": "fix",
+   "card": "c3_saad",
+   "shows": "صٓ",
+   "recipe": "single",
+   "why": "The three single six-beat letters run 2.6, 3.1 and 3.9 seconds. They should be the same length, about three seconds."
+  },
+  {
+   "key": "c3_qaaf",
+   "script": "قَآآآفْ",
+   "style": "muqattaat",
+   "task": "fix",
+   "card": "c3_qaaf",
+   "shows": "قٓ",
+   "recipe": "single",
+   "why": "The three single six-beat letters run 2.6, 3.1 and 3.9 seconds. They should be the same length, about three seconds."
+  },
+  {
+   "key": "c3_noon",
+   "script": "نُووونْ",
+   "style": "muqattaat",
+   "task": "fix",
+   "card": "c3_noon",
+   "shows": "نٓ",
+   "recipe": "single",
+   "why": "The three single six-beat letters run 2.6, 3.1 and 3.9 seconds. They should be the same length, about three seconds."
+  },
+  {
+   "key": "c7_baa",
+   "script": "بَا",
+   "style": "bk_sound",
+   "task": "fix",
+   "card": "c7_baa",
+   "shows": "بَٰ",
+   "recipe": "single",
+   "why": "The slow clip names the letter and the mark (\"baa, small alif, baa\"). Sounds are taught as sounds: record the sound alone."
+  },
+  {
+   "key": "c7_bii",
+   "script": "بِي",
+   "style": "bk_sound",
+   "task": "fix",
+   "card": "c7_bii",
+   "shows": "بِۦ",
+   "recipe": "single",
+   "why": "The slow clip names the letter and the mark (\"baa, small alif, baa\"). Sounds are taught as sounds: record the sound alone."
+  },
+  {
+   "key": "c7_buu",
+   "script": "بُو",
+   "style": "bk_sound",
+   "task": "fix",
+   "card": "c7_buu",
+   "shows": "بُۥ",
+   "recipe": "single",
+   "why": "The slow clip names the letter and the mark (\"baa, small alif, baa\"). Sounds are taught as sounds: record the sound alone."
+  },
+  {
+   "key": "c10_ab",
+   "script": "أَبْ",
+   "style": "bk_sound",
+   "task": "fix",
+   "card": "c10_ab",
+   "shows": "أَبۡ",
+   "recipe": "single",
+   "why": "The slow clip spells the cell out by letter names (\"hamza fatha baa sukoon ab\"). Record the sound alone."
+  },
+  {
+   "key": "c10_aj",
+   "script": "أَجْ",
+   "style": "bk_sound",
+   "task": "fix",
+   "card": "c10_aj",
+   "shows": "أَجۡ",
+   "recipe": "single",
+   "why": "The slow clip spells the cell out by letter names (\"hamza fatha baa sukoon ab\"). Record the sound alone."
+  },
+  {
+   "key": "c10_ad",
+   "script": "أَدْ",
+   "style": "bk_sound",
+   "task": "fix",
+   "card": "c10_ad",
+   "shows": "أَدۡ",
+   "recipe": "single",
+   "why": "The slow clip spells the cell out by letter names (\"hamza fatha baa sukoon ab\"). Record the sound alone."
+  },
+  {
+   "key": "c10_ath",
+   "script": "أَطْ",
+   "style": "bk_sound",
+   "task": "fix",
+   "card": "c10_ath",
+   "shows": "أَطۡ",
+   "recipe": "single",
+   "why": "The slow clip spells the cell out by letter names (\"hamza fatha baa sukoon ab\"). Record the sound alone."
+  },
+  {
+   "key": "c10_aq",
+   "script": "أَقْ",
+   "style": "bk_sound",
+   "task": "fix",
+   "card": "c10_aq",
+   "shows": "أَقۡ",
+   "recipe": "single",
+   "why": "The slow clip spells the cell out by letter names (\"hamza fatha baa sukoon ab\"). Record the sound alone."
+  },
+  {
+   "key": "c10_at",
+   "script": "أَتْ",
+   "style": "bk_sound",
+   "task": "fix",
+   "card": "c10_at",
+   "shows": "أَتۡ",
+   "recipe": "single",
+   "why": "The slow clip spells the cell out by letter names (\"hamza fatha baa sukoon ab\"). Record the sound alone."
+  },
+  {
+   "key": "c10_an",
+   "script": "أَنْ",
+   "style": "bk_sound",
+   "task": "fix",
+   "card": "c10_an",
+   "shows": "أَنۡ",
+   "recipe": "single",
+   "why": "The slow clip spells the cell out by letter names (\"hamza fatha baa sukoon ab\"). Record the sound alone."
+  },
+  {
+   "key": "c10_am",
+   "script": "أَمْ",
+   "style": "bk_sound",
+   "task": "fix",
+   "card": "c10_am",
+   "shows": "أَمۡ",
+   "recipe": "single",
+   "why": "The slow clip spells the cell out by letter names (\"hamza fatha baa sukoon ab\"). Record the sound alone."
+  },
+  {
+   "key": "c15_mud",
+   "script": "الْمُدَّثِّرُ",
+   "style": "bk_word",
+   "task": "fix",
+   "card": "c15_mud",
+   "shows": "مُدَّثِّرُ",
+   "recipe": "single",
+   "why": "In the Quran this word has al- (74:1). The card changes to match as soon as this clip is in."
+  },
+  {
+   "key": "c15_muz",
+   "script": "الْمُزَّمِّلُ",
+   "style": "bk_word",
+   "task": "fix",
+   "card": "c15_muz",
+   "shows": "مُزَّمِّلُ",
+   "recipe": "single",
+   "why": "In the Quran this word has al- (73:1). The card changes to match as soon as this clip is in."
+  },
+  {
+   "key": "c14_falaq",
+   "script": "الْفَلَقِ",
+   "style": "bk_word",
+   "task": "fix",
+   "card": "c14_falaq",
+   "shows": "ٱلۡفَلَقِ",
+   "recipe": "single",
+   "why": "The card shows the last vowel but the clip, cut from a verse, stops on it. Record the word with its last vowel sounded."
+  },
+  {
+   "key": "c14_kawthar",
+   "script": "الْكَوْثَرَ",
+   "style": "bk_word",
+   "task": "fix",
+   "card": "c14_kawthar",
+   "shows": "ٱلۡكَوۡثَرَ",
+   "recipe": "single",
+   "why": "The card shows the last vowel but the clip, cut from a verse, stops on it. Record the word with its last vowel sounded."
+  },
+  {
+   "key": "c14_mustaqim",
+   "script": "الْمُسْتَقِيمَ",
+   "style": "bk_word",
+   "task": "fix",
+   "card": "c14_mustaqim",
+   "shows": "ٱلۡمُسۡتَقِيمَ",
+   "recipe": "single",
+   "why": "The card shows the last vowel but the clip, cut from a verse, stops on it. Record the word with its last vowel sounded."
+  },
+  {
+   "key": "c18_abtar",
+   "script": "الْأَبْتَرُ",
+   "style": "bk_word",
+   "task": "fix",
+   "card": "c18_abtar",
+   "shows": "ٱلۡأَبۡتَرُ",
+   "recipe": "single",
+   "why": "The card shows the last vowel but the clip, cut from a verse, stops on it. Record the word with its last vowel sounded."
+  }
+ ]
 }
