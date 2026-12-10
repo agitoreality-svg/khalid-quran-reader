@@ -641,7 +641,7 @@ def quran_chapters(quran):
 
 
 def build_charts(B, chapters):
-    """The book's revision pages become tap-to-hear charts. Each chart is rows of card ids."""
+    """The book's revision pages become tap-to-hear charts. Each chart is rows of six card ids, in the printed order."""
     cell_by_text = {}
     for ch in chapters:
         if 'oldId' in ch:
@@ -658,6 +658,12 @@ def build_charts(B, chapters):
     def first_letter(c):
         return A.units(c)[0][0]
     charts = []
+    # the alphabet page itself, to be said as a chant (the book: the pupil first learns the letters by heart, in order)
+    lb = [x for x in B.blocks if x['kind'] == 'letters'][0]
+    letter_ids = [t['id'] for isl in chapters[0]['islands'] for t in isl['tiles']]
+    rows = [letter_ids[i:i + 6] for i in range(0, len(letter_ids), 6)]
+    charts.append({'id': 'chart%d' % lb['page'], 'ch': chapters[0]['key'], 'pg': lb['page'], 'ar': lb['ar'], 'en': lb['en'] + ' (the alphabet page)', 'rows': rows,
+                   'opt': [t['id'] for isl in chapters[0]['islands'] for t in isl['tiles'] if t.get('opt')]})
     for ch in chapters:
         for b in ch.get('charts', []):
             if b['rows'] and b['rows'][0].startswith('='):
@@ -677,7 +683,9 @@ def build_charts(B, chapters):
                     flat.extend([x1, x2, x3])
                 rows = [flat[i:i + 6] for i in range(0, len(flat), 6)]
             else:
-                rows = [[A.normalise(c) for c in row.split()] for row in b['rows']]
+                # printed as a run of pairs that breaks wherever the line ends; shown six to a row so no pair is split
+                flat = [A.normalise(c) for row in b['rows'] for c in row.split()]
+                rows = [flat[i:i + 6] for i in range(0, len(flat), 6)]
             id_rows = []
             for row in rows:
                 ids = [cell_by_text.get(c) for c in row]

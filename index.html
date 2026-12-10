@@ -83,6 +83,12 @@
     .book-page-tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px 3px; border-radius: 999px; background: #f3efe2; border: 1.5px solid #e2d6bf; color: #53645b; font-size: 12px; margin-inline-end: 6px; vertical-align: middle; }
     .book-page-tag .arabic-display { font-size: 15px; line-height: 1.3; }
     .stone-page-tag { position: absolute; top: 7px; left: 10px; font-size: 14px; line-height: 1.2; color: #7c8c83; }
+    /* The book's revision pages as tap-to-hear charts */
+    .chart-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); direction: rtl; gap: 6px; padding: 7px 0; border-bottom: 1.5px dashed #e2d5bc; }
+    .chart-row:last-child { border-bottom: none; }
+    .chart-cell { min-width: 0; min-height: 58px; padding: 2px 0 8px; border-radius: 14px; border: 2px solid #e2d5bc; background: #fffdf8; cursor: pointer; font-family: var(--font-arabic); font-size: clamp(22px, 7.4vw, 32px); line-height: 1.5; color: #14241b; }
+    .chart-cell.is-speaking { border-color: var(--gold-500); background: var(--gold-100); box-shadow: 0 0 0 4px rgba(223,168,27,0.26); }
+    .chart-cell.is-said { border-color: #9bcbb0; background: #f2faf5; }
     .waiting-card { width: 100%; display: flex; flex-direction: row-reverse; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 24px; border: 2px dashed #d9cfb8; background: rgba(255,255,255,0.72); }
     .top-bar {
       width: 100%; max-width: 960px; margin: 0 auto;
@@ -907,7 +913,7 @@
     // A grid cell that replaces an older card keeps that card's progress.
     const MASTERY_CARRY = {"p14a_01":"c4_a","p14a_02":"c4_ba","p14a_03":"c4_ta","p14a_04":"c4_tha","p14a_05":"c4_ja","p14a_06":"c4_ha","p14a_07":"c4_kha","p14a_08":"c4_da","p14a_09":"c4_dha","p14a_10":"c4_ra","p14a_12":"c4_sa","p14a_14":"c4_saa","p14a_16":"c4_tah","p14a_17":"c4_dhah","p14a_18":"c4_aa","p14a_20":"c4_fa","p14a_21":"c4_qa","p14a_22":"c4_ka","p14a_23":"c4_la","p14a_24":"c4_ma","p14a_25":"c4_na","p14a_26":"c4_wa","p14a_29":"c4_a","p14a_30":"c4_ya","p17a_01":"c4_i","p17a_02":"c4_bi","p17a_03":"c4_ti","p17a_04":"c4_thi","p17a_05":"c4_ji","p17a_06":"c4_hi","p17a_07":"c4_khi","p17a_23":"c4_li","p17a_24":"c4_mi","p17a_25":"c4_ni","p17a_28":"c4_i","p20a_01":"c4_u","p20a_02":"c4_bu","p20a_03":"c4_tu","p20a_04":"c4_thu","p20a_06":"c4_hu","p20a_07":"c4_khu","p20a_14":"c4_su","p20a_20":"c4_fu","p20a_21":"c4_qu","p20a_22":"c4_ku","p20a_28":"c4_u","p30a_02":"c5_ban","p30a_03":"c5_tan","p30a_08":"c5_dan","p30a_10":"c5_ran","p30a_24":"c5_man","p32a_02":"c5_bin","p32a_03":"c5_tin","p34a_02":"c5_bun","p34a_03":"c5_tun","p34a_08":"c5_dun","p34a_24":"c5_mun"};
     // The book's revision pages, as rows of card ids, and its timetable.
-    const BOOK_CHARTS = [{"id":"chart19","ch":"kasra","pg":19,"ar":"الْحُرُوفُ بِالْفَتْحِ وَالْكَسْرِ","en":"Fatha and Kasra Together","rows":[["p14a_01","p17a_01","p14a_02","p17a_02","p14a_03","p17a_03","p14a_04"],["p17a_04","p14a_05","p17a_05","p14a_06","p17a_06","p14a_07","p17a_07"],["p14a_08","p17a_08","p14a_09","p17a_09","p14a_10","p17a_10","p14a_11","p17a_11"],["p14a_12","p17a_12","p14a_13","p17a_13","p14a_14","p17a_14","p14a_15"],["p17a_15","p14a_16","p17a_16","p14a_17","p17a_17","p14a_18","p17a_18"],["p14a_19","p17a_19","p14a_20","p17a_20","p14a_21","p17a_21","p14a_22"],["p17a_22","p14a_23","p17a_23","p14a_24","p17a_24","p14a_25","p17a_25"],["p14a_26","p17a_26","p14a_27","p17a_27","p14a_29","p17a_28","p14a_30","p17a_29"]]},{"id":"chart23","ch":"vowels_review","pg":23,"ar":"الْحُرُوفُ بِجَمِيعِ حَرَكَاتِهَا","en":"Every Letter with Every Vowel","rows":[["p14a_01","p17a_01","p20a_01","p14a_02","p17a_02","p20a_02"],["p14a_03","p17a_03","p20a_03","p14a_04","p17a_04","p20a_04"],["p14a_05","p17a_05","p20a_05","p14a_06","p17a_06","p20a_06"],["p14a_07","p17a_07","p20a_07","p14a_08","p17a_08","p20a_08"],["p14a_09","p17a_09","p20a_09","p14a_10","p17a_10","p20a_10"],["p14a_11","p17a_11","p20a_11","p14a_12","p17a_12","p20a_12"],["p14a_13","p17a_13","p20a_13","p14a_14","p17a_14","p20a_14"],["p14a_15","p17a_15","p20a_15","p14a_16","p17a_16","p20a_16"],["p14a_17","p17a_17","p20a_17","p14a_18","p17a_18","p20a_18"],["p14a_19","p17a_19","p20a_19","p14a_20","p17a_20","p20a_20"],["p14a_21","p17a_21","p20a_21","p14a_22","p17a_22","p20a_22"],["p14a_23","p17a_23","p20a_23","p14a_24","p17a_24","p20a_24"],["p14a_25","p17a_25","p20a_25","p14a_26","p17a_26","p20a_26"],["p14a_27","p17a_27","p20a_27","p14a_29","p17a_28","p20a_28"],["p14a_30","p17a_29","p20a_29"]]},{"id":"chart37","ch":"tan_damm","pg":37,"ar":"الْحُرُوفُ مُنَوَّنَةٌ","en":"Every Letter with Tanween","rows":[["p30a_01","p32a_01","p34a_01","p30a_02","p32a_02","p34a_02"],["p30a_03","p32a_03","p34a_03","p30a_04","p32a_04","p34a_04"],["p30a_05","p32a_05","p34a_05","p30a_06","p32a_06","p34a_06"],["p30a_07","p32a_07","p34a_07","p30a_08","p32a_08","p34a_08"],["p30a_09","p32a_09","p34a_09","p30a_10","p32a_10","p34a_10"],["p30a_11","p32a_11","p34a_11","p30a_12","p32a_12","p34a_12"],["p30a_13","p32a_13","p34a_13","p30a_14","p32a_14","p34a_14"],["p30a_15","p32a_15","p34a_15","p30a_16","p32a_16","p34a_16"],["p30a_17","p32a_17","p34a_17","p30a_18","p32a_18","p34a_18"],["p30a_19","p32a_19","p34a_19","p30a_20","p32a_20","p34a_20"],["p30a_21","p32a_21","p34a_21","p30a_22","p32a_22","p34a_22"],["p30a_23","p32a_23","p34a_23","p30a_24","p32a_24","p34a_24"],["p30a_25","p32a_25","p34a_25","p30a_26","p32a_26","p34a_26"],["p30a_27","p32a_27","p34a_27","p30a_01","p32a_28","p34a_28"],["p30a_28","p32a_29","p34a_29"]]}];
+    const BOOK_CHARTS = [{"id":"chart13","ch":"letters","pg":13,"ar":"حُرُوفُ الْهِجَاءِ","en":"The Letters (the alphabet page)","rows":[["c1_alif","c1_baa","c1_taa","c1_thaa","c1_jeem","c1_haa"],["c1_khaa","c1_daal","c1_dhaal","c1_raa","c1_zaay","c1_seen"],["c1_sheen","c1_saad","c1_daad","c1_taa_h","c1_dhaa_h","c1_ayn"],["c1_ghayn","c1_faa","c1_qaaf","c1_kaaf","c1_laam","c1_meem"],["c1_noon","c1_waaw","c1_haa_s","c1_laa","c1_hamza","c1_yaa"]],"opt":["c1_laa"]},{"id":"chart19","ch":"kasra","pg":19,"ar":"الْحُرُوفُ بِالْفَتْحِ وَالْكَسْرِ","en":"Fatha and Kasra Together","rows":[["p14a_01","p17a_01","p14a_02","p17a_02","p14a_03","p17a_03"],["p14a_04","p17a_04","p14a_05","p17a_05","p14a_06","p17a_06"],["p14a_07","p17a_07","p14a_08","p17a_08","p14a_09","p17a_09"],["p14a_10","p17a_10","p14a_11","p17a_11","p14a_12","p17a_12"],["p14a_13","p17a_13","p14a_14","p17a_14","p14a_15","p17a_15"],["p14a_16","p17a_16","p14a_17","p17a_17","p14a_18","p17a_18"],["p14a_19","p17a_19","p14a_20","p17a_20","p14a_21","p17a_21"],["p14a_22","p17a_22","p14a_23","p17a_23","p14a_24","p17a_24"],["p14a_25","p17a_25","p14a_26","p17a_26","p14a_27","p17a_27"],["p14a_29","p17a_28","p14a_30","p17a_29"]]},{"id":"chart23","ch":"vowels_review","pg":23,"ar":"الْحُرُوفُ بِجَمِيعِ حَرَكَاتِهَا","en":"Every Letter with Every Vowel","rows":[["p14a_01","p17a_01","p20a_01","p14a_02","p17a_02","p20a_02"],["p14a_03","p17a_03","p20a_03","p14a_04","p17a_04","p20a_04"],["p14a_05","p17a_05","p20a_05","p14a_06","p17a_06","p20a_06"],["p14a_07","p17a_07","p20a_07","p14a_08","p17a_08","p20a_08"],["p14a_09","p17a_09","p20a_09","p14a_10","p17a_10","p20a_10"],["p14a_11","p17a_11","p20a_11","p14a_12","p17a_12","p20a_12"],["p14a_13","p17a_13","p20a_13","p14a_14","p17a_14","p20a_14"],["p14a_15","p17a_15","p20a_15","p14a_16","p17a_16","p20a_16"],["p14a_17","p17a_17","p20a_17","p14a_18","p17a_18","p20a_18"],["p14a_19","p17a_19","p20a_19","p14a_20","p17a_20","p20a_20"],["p14a_21","p17a_21","p20a_21","p14a_22","p17a_22","p20a_22"],["p14a_23","p17a_23","p20a_23","p14a_24","p17a_24","p20a_24"],["p14a_25","p17a_25","p20a_25","p14a_26","p17a_26","p20a_26"],["p14a_27","p17a_27","p20a_27","p14a_29","p17a_28","p20a_28"],["p14a_30","p17a_29","p20a_29"]]},{"id":"chart37","ch":"tan_damm","pg":37,"ar":"الْحُرُوفُ مُنَوَّنَةٌ","en":"Every Letter with Tanween","rows":[["p30a_01","p32a_01","p34a_01","p30a_02","p32a_02","p34a_02"],["p30a_03","p32a_03","p34a_03","p30a_04","p32a_04","p34a_04"],["p30a_05","p32a_05","p34a_05","p30a_06","p32a_06","p34a_06"],["p30a_07","p32a_07","p34a_07","p30a_08","p32a_08","p34a_08"],["p30a_09","p32a_09","p34a_09","p30a_10","p32a_10","p34a_10"],["p30a_11","p32a_11","p34a_11","p30a_12","p32a_12","p34a_12"],["p30a_13","p32a_13","p34a_13","p30a_14","p32a_14","p34a_14"],["p30a_15","p32a_15","p34a_15","p30a_16","p32a_16","p34a_16"],["p30a_17","p32a_17","p34a_17","p30a_18","p32a_18","p34a_18"],["p30a_19","p32a_19","p34a_19","p30a_20","p32a_20","p34a_20"],["p30a_21","p32a_21","p34a_21","p30a_22","p32a_22","p34a_22"],["p30a_23","p32a_23","p34a_23","p30a_24","p32a_24","p34a_24"],["p30a_25","p32a_25","p34a_25","p30a_26","p32a_26","p34a_26"],["p30a_27","p32a_27","p34a_27","p30a_01","p32a_28","p34a_28"],["p30a_28","p32a_29","p34a_29"]]}];
     const BOOK_SESSIONS = 70;
     // <<< LESSON DATA <<<
     const TTS_STYLES = {"letter":"Classical Arabic (Fusha) Al-Qaida An-Nooraniya teacher speaking slowly and warmly to a 6-year-old boy. Articulate the exact classical Arabic letter name with crisp authentic makharij: clean deep throat for Haa and Ayn, full-mouth tafkheem heaviness for Saad, Daad, Taa, Dhaa, Qaaf, Khaa, and Ghayn, and gentle interdental tongue-tip for Thaa, Dhaal, and Dhaa. Studio clarity, zero echo.","joined":"Classical Arabic (Fusha) Al-Qaida An-Nooraniya teacher naming each joined Arabic letter clearly in sequence from right to left with a brief pause between letters for a 6-year-old boy.","muqattaat":"Classical Arabic Quranic Tajweed teacher reciting Disjoined Quranic Initials (Al-Muqattaat). Hold 6-beat Madd Lazim letters smoothly and steadily, and 2-beat natural Madd cleanly, with calm melodious clarity.","harakaat":"Classical Arabic Al-Qaida An-Nooraniya phonics teacher. Speak slowly: name the letter, name the short vowel (fatha, kasra, or damma), then pronounce the resulting short syllable crisply for strictly ONE short beat. NEVER stretch a short vowel into a long madd, and NEVER drop the final short vowel into sukoon.","tanween":"Classical Arabic Al-Qaida An-Nooraniya phonics teacher. Pronounce Tanween (fathatain, kasratain, dammatain) crisply and evenly for a 6-year-old without stretching the vowel.","word":"Classical Arabic Al-Qaida An-Nooraniya word-blending teacher. Pronounce the Quranic word slowly and clearly with crisp strictly one-beat short vowels and accurate Tajweed for a 6-year-old boy.","madd":"Classical Arabic Quranic Tajweed teacher. Clearly contrast crisp one-beat short vowels against smooth two-beat Madd elongation and gentle Leen diphthongs without rushing.","sukoon":"Classical Arabic Al-Qaida An-Nooraniya Tajweed teacher. Close sukoon syllables cleanly without inserting an imaginary trailing vowel. Apply crisp natural Qalqalah bounce on Qaf, Taa, Baa, Jeem, and Daal with sukoon.","shaddah":"Classical Arabic Al-Qaida An-Nooraniya Tajweed teacher. Articulate doubled Shaddah consonants with clear hold and release, and hold a warm two-beat nasal Ghunnah on Noon Mushaddadah and Meem Mushaddadah.","quran":"Reverent, slow, crystal-clear Murattal Quran recitation (Hafs an Asim) paced gently for a 6-year-old child learning to read the Madinah Mushaf. Perfect Tajweed rules, smooth Wasl linking across words, and clean Waqf stopping at the end of the Ayah.","bk_sound":"A warm, patient Arabic teacher recording the sounds of a first reading book (a Qaida) for a six-year-old boy. Say only the one sound in the text, once, clearly, in classical Arabic with the correct point of articulation. A short vowel is one short beat and is never stretched. A long vowel is held for two beats. A final noon with sukoon must be heard. Do not say the name of the letter, do not add any other word, do not repeat it. Studio clarity, no echo.","bk_word":"A warm, patient Arabic teacher recording the words of a first reading book (a Qaida) for a six-year-old boy. Say only the word in the text, once, slowly and clearly, in classical Arabic. Sound every vowel mark exactly as written, including the vowel on the last letter: do not drop it and do not stop on a sukoon unless a sukoon is written. Short vowels are one beat, long vowels two beats, a doubled letter is held and released, a final noon with sukoon must be heard. No other word, no repetition. Studio clarity, no echo.","bk_spell":"A warm, patient Arabic teacher recording a first reading book (a Qaida) for a six-year-old boy. The text is a word cut into the pieces a child reads one at a time, and then the whole word. Say each piece on its own, then stay completely silent for half a second before the next piece. After the last piece and one more silence, say the last item smoothly as one word. Sound every vowel mark exactly as written, including final vowels. Never name the letters. Studio clarity, no echo.","bk_line":"A warm, patient Arabic teacher reading a line from a first reading book (a Qaida) to a six-year-old boy who follows each word with his finger. Read the line once, slowly and evenly, in fully vowelled classical Arabic, with a very small gap between words. Sound every vowel inside the line; at the very end of the line stop naturally. Nothing before or after the line. Studio clarity, no echo."};
@@ -979,6 +985,7 @@
           isl.tiles = isl.tiles.filter(t => !t.opt || clipSourceExists(t.id)); // an optional card waits for its clip without holding its lesson back
           if (open && isl.tiles.length && isl.tiles.every(t => clipSourceExists(t.id))) ready.push(isl); else open = false;
         });
+        ch.allIslands = all;
         ch.totalIslands = all.length;
         ch.waiting = all.length - ready.length;                                     // lessons written but not voiced yet
         ch.waitingCards = all.slice(ready.length).reduce((n, i) => n + i.tiles.length, 0);
@@ -1435,6 +1442,7 @@
         dailyQuestsDone: 0,
         graduatedMushaf: false,
         graduationMarks: {},
+        gateLog: [], // one line per chapter gate: date, chapter, cards read out of cards shown
         telemetry: { impulsiveTaps: 0, totalTaps: 0, repairsCompleted: 0, sortsCompleted: 0, ayahBuildsCompleted: 0, tracesCompleted: 0, sightChecksDone: 0, silentDecodesCompleted: 0 },
         tileMastery: {}
       };
@@ -1458,6 +1466,7 @@
       if (!Array.isArray(s.habitDays)) s.habitDays = [];
       if (typeof s.dailyQuestsDone !== 'number') s.dailyQuestsDone = 0;
       if (!s.voiceMode) s.voiceMode = 'tap_only';
+      if (!Array.isArray(s.gateLog)) s.gateLog = [];
       if (!s.telemetry) s.telemetry = {};
       ['impulsiveTaps', 'totalTaps', 'repairsCompleted', 'sortsCompleted', 'ayahBuildsCompleted', 'tracesCompleted', 'sightChecksDone'].forEach(k => {
         if (typeof s.telemetry[k] !== 'number') s.telemetry[k] = 0;
@@ -4341,6 +4350,7 @@
                   ${gateReady && !state.passed[ch.id] ? `<button class="btn-gold" style="min-height:38px" onclick="openAdultGate('checkpoint')">🔑 <span class="arabic-display" style="font-size:17px">اخْتِبَارُ ${ch.arNum}</span></button>` : ''}
                   <button class="btn-sec" onclick="openChapterBook(${ch.id})">📖 <span class="arabic-display" style="font-size:17px">الدَّرْسُ</span></button>
                   <button class="btn-sec" onclick="openLetterShapes()" aria-label="Letter shapes chart"><span class="arabic-display" style="font-size:17px">بـ ـبـ ـب</span></button>
+                  ${chartsForChapter(ch).map(c => `<button class="btn-sec" data-action="open-chart" onclick="openBookChart('${c.id}')" aria-label="${escHtml(c.en)}">📋 <span class="arabic-display" style="font-size:17px">ص ${arNum(c.pg)}</span></button>`).join('')}
                   <button class="btn-sec" onclick="openTreasury()">❖ <span class="arabic-display" style="font-size:17px">الْأَوْسِمَةُ</span></button>
                   ${chFlag(ch, 'guide') ? `<button class="btn-sec" style="min-height:38px" onclick="openMushafFieldGuide('${chFlag(ch, 'guide')}')" aria-label="Mushaf Symbols Guide">🧭</button>` : ''}
                   ${chFlag(ch, 'mushaf') ? `<button class="btn-gold" style="min-height:38px" onclick="openGoldenMushaf(${ch.id}, 0)">📜 <span class="arabic-display" style="font-size:17px">الْمُصْحَفُ</span></button>` : ''}
@@ -4499,6 +4509,27 @@
       }
 
       // ==================== SCREEN 1B: INTERACTIVE BOOK PAGE ====================
+      else if (screen === 'chart') {
+        const c = BOOK_CHARTS.find(x => x.id === chartId) || BOOK_CHARTS[0];
+        html = `
+        <div class="app-shell child-zone">
+          <header class="top-bar is-rtl">
+            <button class="icon-circle-btn" onclick="backToKhalid()" aria-label="Home">${SVG_HOME}</button>
+            <div class="arabic-display" style="font-size:22px;color:#0b3b24;text-align:center;flex:1;line-height:1.5">${c.ar}</div>
+            <button class="icon-circle-btn" data-action="chart-play-all" onclick="playWholeChart()" aria-label="Play the whole page" style="font-size:20px;color:#146c43">${chartRunning ? '■' : '▶'}</button>
+          </header>
+          <main class="book-wrap">
+            <div class="book-sheet" style="gap:4px">
+              <div style="display:flex;justify-content:space-between;align-items:center;direction:ltr;gap:8px">
+                <span style="font-size:12.5px;font-weight:700;color:#53645b">Tap a sound to hear it. ▶ reads the whole page in order.</span>
+                <span class="book-page-tag"><span>📗</span><span class="arabic-display">ص ${arNum(c.pg)}</span></span>
+              </div>
+              ${chartCells(c).map(row => `<div class="chart-row">${row.map(id => { const t = TILES_BY_ID[id];
+                return `<button class="chart-cell ${chartSpeakingId === id ? 'is-speaking' : (chartSaid[id] ? 'is-said' : '')}" data-chart-id="${id}" onclick="tapChartCell('${id}')" aria-label="${escHtml(String(t.tr || '').split(' (')[0])}"><span class="arabic-display">${t.ar}</span></button>`; }).join('')}</div>`).join('')}
+            </div>
+          </main>
+        </div>`;
+      }
       else if (screen === 'shapes') {
         // Letter shapes chart: every letter alone and at the start, middle and end of a word. Tap a row to hear its name.
         const rows = CH_LETTERS.islands.flatMap(i => i.tiles).filter(t => t.ar.length === 1);
@@ -4540,6 +4571,7 @@
             <div style="display:flex;gap:8px;align-items:center">
               ${anyDarj ? `<button class="chip-btn ${bookMode === 'tahajji' ? 'active' : ''}" onclick="setBookMode('tahajji')">🐢</button><button class="chip-btn ${bookMode === 'darj' ? 'active' : ''}" onclick="setBookMode('darj')">🐇</button>` : ''}
               ${chFlag(ch, 'mushaf') ? `<button class="chip-btn" onclick="openGoldenMushaf(${ch.id}, 0)">📜</button>` : ''}
+              ${chartsForChapter(ch).map(c => `<button class="chip-btn" onclick="openBookChart('${c.id}')" aria-label="${escHtml(c.en)}">📋 <span class="arabic-display" style="font-size:15px">ص ${arNum(c.pg)}</span></button>`).join('')}
               ${chFlag(ch, 'shapes') ? `<button class="chip-btn" onclick="openLetterShapes()" aria-label="Letter shapes chart"><span class="arabic-display" style="font-size:16px">بـ ـبـ ـب</span></button>` : ''}
             </div>
           </header>
@@ -4965,6 +4997,11 @@
         const sumMasteredCh = sumTiles.filter(t => isTileMastered(t.id)).length;
         const sumPassed = CHAPTERS.filter(c => state.passed[c.id]).length;
         const sumSelfTicked = sumTiles.filter(t => getMastery(t.id).selfTicked).length;
+        // Where the child is in the book's own timetable of sessions: the session of the first lesson not yet mastered.
+        const bookLessons = CHAPTERS.filter(c => chFlag(c, 'book')).flatMap(c => c.allIslands);
+        const bookNextLesson = bookLessons.find(i => !isIslandMastered(i));
+        const bookDone = bookLessons.filter(i => isIslandMastered(i)).length;
+        const gateRows = (state.gateLog || []).slice(-10).reverse();
         const sumLastDay = (state.habitDays || []).slice().sort().pop() || '';
         const sumAllShown = sumTiles.length > 0 && sumMasteredCh === sumTiles.length;
         const sumGateReady = sumAllShown && chapterComplete(sumCh) && !state.passed[sumCh.id];
@@ -4996,6 +5033,8 @@
                 <div class="telemetry-stat"><span style="font-size:11px;font-weight:800;color:#53645b">Chapters passed</span><strong style="font-size:17px;color:#0b3b24">${sumPassed} / ${LAST_CH_ID}</strong></div>
                 <div class="telemetry-stat"><span style="font-size:11px;font-weight:800;color:#53645b">This chapter mastered</span><strong style="font-size:17px;color:#0b3b24">${sumMasteredCh} / ${sumTiles.length}</strong></div>
                 <div class="telemetry-stat"><span style="font-size:11px;font-weight:800;color:#53645b">All items mastered</span><strong style="font-size:17px;color:#0b3b24">${sumMasteredAll} / ${allTiles.length}</strong></div>
+                <div class="telemetry-stat"><span style="font-size:11px;font-weight:800;color:#53645b">Book session</span><strong style="font-size:17px;color:#0b3b24">${bookNextLesson ? (bookNextLesson.ses || 1) + ' / ' + BOOK_SESSIONS : 'finished'}</strong></div>
+                <div class="telemetry-stat"><span style="font-size:11px;font-weight:800;color:#53645b">Book lessons done</span><strong style="font-size:17px;color:#0b3b24">${bookDone} / ${bookLessons.length}</strong></div>
                 <div class="telemetry-stat"><span style="font-size:11px;font-weight:800;color:#53645b">Practice days, last 7</span><strong style="font-size:17px;color:#0b3b24">${getLitCrescentsCount()} / 7</strong></div>
                 <div class="telemetry-stat"><span style="font-size:11px;font-weight:800;color:#53645b">Last practice</span><strong style="font-size:17px;color:#0b3b24">${sumLastDay ? escHtml(sumLastDay) : 'not yet'}</strong></div>
                 <div class="telemetry-stat"><span style="font-size:11px;font-weight:800;color:#53645b">Self-checked, waiting for you</span><strong style="font-size:17px;color:${sumSelfTicked ? '#9a6e06' : '#0b3b24'}">${sumSelfTicked}</strong></div>
@@ -5004,6 +5043,22 @@
                 <div style="font-size:13.5px;font-weight:800;color:#0b3b24">Next: ${escHtml(sumNext)}</div>
                 ${sumGateReady ? `<button class="btn-primary" onclick="openCheckpoint(${sumCh.id})">🔑 Run the gate now</button>` : ''}
               </div>
+            </div>
+
+            <div class="verifier-card" id="parent-record">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">
+                <h2 style="margin:0;font-size:16px;font-weight:900">Reading record</h2>
+                <span style="font-size:12px;font-weight:800;color:#53645b">like the table at the back of the book</span>
+              </div>
+              ${gateRows.length ? `
+                <table style="width:100%;border-collapse:collapse;font-size:12.5px">
+                  <tr style="text-align:left;color:#53645b"><th style="padding:4px 6px 4px 0">Date</th><th style="padding:4px 6px">Chapter</th><th style="padding:4px 6px">Read</th><th style="padding:4px 0 4px 6px">Mark</th></tr>
+                  ${gateRows.map(g => { const gc = CH_BY_KEY[g.key] || getChapter(g.ch); return `<tr style="border-top:1px solid #ece3ce">
+                    <td style="padding:5px 6px 5px 0;white-space:nowrap">${escHtml(g.at)}</td>
+                    <td style="padding:5px 6px">${gc.id}. ${escHtml(gc.enTitle)}${gc.pg ? ' <span style="color:#7c8c83">(p. ' + gc.pg[0] + (gc.pg[1] !== gc.pg[0] ? '–' + gc.pg[1] : '') + ')</span>' : ''}</td>
+                    <td style="padding:5px 6px;white-space:nowrap">${g.read} of ${g.n}</td>
+                    <td style="padding:5px 0 5px 6px;white-space:nowrap;font-weight:900;color:${g.ok ? '#146c43' : '#9a6e06'}">${Math.round(10 * g.read / Math.max(1, g.n))} / 10 ${g.ok ? '✓' : '↻'}</td></tr>`; }).join('')}
+                </table>` : `<div style="font-size:12.5px;color:#53645b">Each time ${childName} reads a chapter to you at its gate, the date and a mark out of ten are written here.</div>`}
             </div>
 
             <div class="verifier-card" id="parent-backup">
@@ -5487,6 +5542,43 @@
       playClip(id, () => { if (shapesSpeakingId === id) { shapesSpeakingId = null; document.querySelectorAll('.shape-row').forEach(el => el.classList.remove('is-speaking')); } });
     }
     window.openLetterShapes = openLetterShapes; window.playShapeRow = playShapeRow;
+
+    // ==================== THE BOOK'S REVISION PAGES (TAP-TO-HEAR CHARTS) ====================
+    // The alphabet page and the three revision grids of the book, laid out as printed. Tap a cell to hear it,
+    // or play the whole page as a chant. A chart is offered once every sound on it is voiced.
+    let chartId = null, chartSpeakingId = null, chartSaid = {}, chartSeq = 0, chartRunning = false;
+    function chartCells(c) { return c.rows.map(r => r.filter(id => TILES_BY_ID[id])); }
+    function chartReady(c) { const opt = new Set(c.opt || []); return c.rows.every(r => r.every(id => TILES_BY_ID[id] || opt.has(id))); }
+    function chartsForChapter(ch) { return BOOK_CHARTS.filter(c => c.ch === ch.key && chartReady(c)); }
+    function openBookChart(id) {
+      const c = BOOK_CHARTS.find(x => x.id === id); if (!c || !chartReady(c)) return;
+      clearSessionTimers(); stopSpeech(); resetVoiceRec(false); bookRowSeq++; mushafPlaySeq++; chartSeq++; playChime('tap');
+      session = null; chartId = id; chartSpeakingId = null; chartSaid = {}; chartRunning = false; screen = 'chart'; render(); window.scrollTo(0, 0);
+    }
+    function markChartCell(id, speaking) {
+      chartSpeakingId = speaking ? id : null;
+      document.querySelectorAll('.chart-cell').forEach(el => { const mine = el.getAttribute('data-chart-id') === id; el.classList.toggle('is-speaking', speaking && mine); if (mine && !speaking) el.classList.add('is-said'); });
+    }
+    function tapChartCell(id) {
+      chartSeq++; chartRunning = false; const my = chartSeq;
+      document.querySelectorAll('[data-action="chart-play-all"]').forEach(b => { b.textContent = '▶'; });
+      markChartCell(id, true); chartSaid[id] = true;
+      playClip(quizAudioKey(id), () => { if (chartSeq === my) markChartCell(id, false); });
+    }
+    function playWholeChart() {
+      const c = BOOK_CHARTS.find(x => x.id === chartId); if (!c) return;
+      if (chartRunning) { chartSeq++; chartRunning = false; stopSpeech(); chartSpeakingId = null; render(); return; }
+      const ids = chartCells(c).flat(), my = ++chartSeq; chartRunning = true; chartSaid = {}; render();
+      const step = i => {
+        if (chartSeq !== my || screen !== 'chart') return;
+        if (i >= ids.length) { chartRunning = false; chartSpeakingId = null; render(); return; }
+        const id = ids[i]; markChartCell(id, true); chartSaid[id] = true;
+        const el = document.querySelector('.chart-cell[data-chart-id="' + id + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+        playClip(quizAudioKey(id), () => { if (chartSeq !== my) return; markChartCell(id, false); setTimeout(() => step(i + 1), 140); });
+      };
+      step(0);
+    }
+    window.openBookChart = openBookChart; window.tapChartCell = tapChartCell; window.playWholeChart = playWholeChart;
     window.openChapterBook = openChapterBook;
     window.tapBookTile = tapBookTile;
     window.playBookIslandRow = playBookIslandRow;
@@ -5752,7 +5844,13 @@
       const unseen = modal.unseenTiles || [];
       if (unseen.some(u => (modal.unseenMarks?.[u.id] || 'pending') === 'pending')) return;
       const unseenMissed = unseen.filter(u => modal.unseenMarks[u.id] === 'flag').length;
-      if (unseenMissed === 0 && flagged.length <= 1 && passed.length >= Math.max(1, modal.tiles.length - 1)) {
+      const gatePassed = unseenMissed === 0 && flagged.length <= 1 && passed.length >= Math.max(1, modal.tiles.length - 1);
+      if (!state.isTest) {
+        if (!Array.isArray(state.gateLog)) state.gateLog = [];
+        state.gateLog.push({ ch: modal.chId, key: getChapter(modal.chId).key, at: todayIso(), n: modal.tiles.length + unseen.length, read: passed.length + (unseen.length - unseenMissed), ok: gatePassed });
+        if (state.gateLog.length > 200) state.gateLog = state.gateLog.slice(-200);
+      }
+      if (gatePassed) {
         clearSelfTicks();
         state.passed[modal.chId] = true; delete state.boosters[modal.chId];
         const nextId = nextChapterId(modal.chId);

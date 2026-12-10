@@ -131,7 +131,8 @@ def part_a():
 
     # charts
     chart_bad = [c['id'] for c in D['charts'] if any(i not in by_id for row in c['rows'] for i in row)]
-    ok('charts: the three revision pages point at real grid cells', len(D['charts']) == 3 and not chart_bad, chart_bad)
+    ok('charts: the alphabet page and the three revision pages point at real cards, six to a row', [c['id'] for c in D['charts']] == ['chart13', 'chart19', 'chart23', 'chart37'] and not chart_bad
+       and all(len(r) <= 6 for c in D['charts'] for r in c['rows']) and [sum(len(r) for r in c['rows']) for c in D['charts']] == [30, 58, 87, 87], chart_bad)
 
     # font
     try:
@@ -263,6 +264,14 @@ async def part_b(p, D):
     await pg.locator('.shape-row[data-shape-id="c1_jeem"]').tap(); await pg.wait_for_timeout(150)
     ok('shapes chart: tapping a row plays that letter', await pg.evaluate("shapesSpeakingId") == 'c1_jeem')
     await pg.evaluate("backToKhalid()"); await pg.wait_for_timeout(150)
+    # the alphabet page as a chant
+    ch = await pg.evaluate("""(async()=>{ const wait = ms => new Promise(r=>setTimeout(r, ms)); const btn = document.querySelector('[data-action="open-chart"]'); const hadBtn = !!btn;
+      openBookChart('chart13'); const cells = [...document.querySelectorAll('.chart-cell')]; const out = { hadBtn, screen, n: cells.length, first: cells[0] && cells[0].textContent.trim(), last: cells[cells.length-1] && cells[cells.length-1].textContent.trim(),
+        wide: document.documentElement.scrollWidth - innerWidth, later: chartReady(BOOK_CHARTS.find(c=>c.id==='chart23')) };
+      tapChartCell('c1_jeem'); out.tap = chartSpeakingId; playWholeChart(); await wait(250); out.run = [chartRunning, chartSpeakingId];
+      await wait(2600); out.moved = chartSpeakingId; playWholeChart(); out.stopped = !chartRunning; backToKhalid(); return out; })()""")
+    ok('charts: the alphabet page opens from the home screen as printed, 29 letters today', ch['hadBtn'] and ch['screen'] == 'chart' and ch['n'] == 29 and ch['first'] == 'ا' and ch['last'] == 'ي' and ch['wide'] <= 0, ch)
+    ok('charts: a tap plays one letter; play-all reads the page in order and can be stopped', ch['tap'] == 'c1_jeem' and ch['run'] == [True, 'c1_alif'] and ch['moved'] not in (None, 'c1_alif') and ch['stopped'], ch)
 
     # ---------------------------------------------------------------- 2. safety
     vp = await pg.evaluate("document.querySelector('meta[name=viewport]').content")
@@ -359,6 +368,8 @@ async def part_b(p, D):
     ok('chapter gate: three flagged cards still fail', o['stage'] == 'booster')
     dis, o, _ = await run_gate(1, None)
     ok('chapter gate: the letters gate passes and opens the first vowel chapter of the book', o['stage'] == 'ceremony' and o['passed'] and o['next'])
+    log = await pg.evaluate("(state.gateLog || []).map(g => [g.ch, g.n, g.read, g.ok, g.at.length])")
+    ok('reading record: every finished gate is written down with its date and mark', [x[3] for x in log] == [False, True, False, True] and log[1][1] == log[1][2] and log[0][2] == log[0][1] - 1 and log[3][0] == 1 and all(x[4] == 10 for x in log), log)
     await pg.evaluate("delete state.passed[1]; delete state.unlocked[2]; delete state.passed[%d]; delete state.boosters[%d]; delete state.unlocked[%d]; saveState()" % (g6, g6, g6 + 1))
     # self-ticks are queued for the parent
     r = await pg.evaluate("""(()=>{const C=%d; const ts=getChapter(C).islands.flatMap(i=>i.tiles); ts.forEach(t=>{getMastery(t.id).selfTicked=false}); const pick=ts.slice(-2); pick.forEach(t=>{getMastery(t.id).selfTicked=true});
@@ -422,6 +433,8 @@ async def part_b(p, D):
     await gate_through(pg, 'verifier')
     txt = await pg.evaluate("document.querySelector('#parent-summary').innerText")
     ok('parent console: opens with a summary of where the child stands', 'Chapters passed' in txt and 'Next:' in txt)
+    rec = await pg.evaluate("document.querySelector('#parent-record').innerText")
+    ok('parent console: shows the book session reached and the reading record', 'Book session' in txt and '/ 70' in txt and 'Book lessons done' in txt and '/ 10' in rec, (txt[:200], rec[:200]))
     ok('parent console: the long audio list is folded away', await pg.evaluate("!document.querySelector('details.audio-tools').open"))
     ok('parent console: no leftover pilot label', 'Worldwide Pilot' not in await pg.evaluate("document.body.innerText"))
     r = await pg.evaluate("""(()=>{getMastery('c1_alif').score=0.77; state.dailyQuestsDone=41; saveState(); const text=buildBackupText();
@@ -485,7 +498,7 @@ async def part_c(p, D):
         charts: BOOK_CHARTS.map(c=>c.rows.flat().every(id=>TILES_BY_ID[id] && getClipMeta(id))) })""")
     ok('all voiced: every chapter is complete and every lesson is shown', all(c['complete'] and c['waiting'] == 0 for c in d['chapters']), [c for c in d['chapters'] if not c['complete']][:3])
     ok('all voiced: all 1,409 cards have a playable clip, the book\'s لا included', d['n'] == 1409 and not d['noClip'] and d['laa'], (d['n'], d['noClip'][:4]))
-    ok('all voiced: every cell of the three revision charts can be played', all(d['charts']), d['charts'])
+    ok('all voiced: every cell of the four charts can be played', len(d['charts']) == 4 and all(d['charts']), d['charts'])
     chs = {c['key']: c for c in d['chapters']}
     # the path opens chapter by chapter
     r = await pg.evaluate("""(()=>{ const out = []; state.passed = {}; state.unlocked = {1:true}; state.tileMastery = {};

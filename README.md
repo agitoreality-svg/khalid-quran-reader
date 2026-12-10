@@ -33,6 +33,15 @@ How a card is taught:
   letter names ("baa fatha ba"); the book's author asks for sounds only.
 - **A sentence** is read once, slowly, and each word can be tapped.
 
+## The book's own pages and timetable
+
+- **Revision pages.** The alphabet page (13) and the book's three revision grids (pages 19, 23 and 37) open from the
+  home screen of their chapter as charts. Tap a sound to hear it, or press play and the whole page is read in order,
+  the way the book asks the pupil to chant it. A chart appears once every sound on it is voiced.
+- **Sessions.** The book sets out 70 sessions. The parent console shows which session the child has reached.
+- **Reading record.** Each time the child reads a chapter to the parent at its gate, the date and a mark out of ten
+  are written into a table in the parent console, like the pupil's table at the back of the book.
+
 ## Lessons appear when their voice clips exist
 
 Every lesson of the book is already written into the app. **A lesson is shown only when every card in it has a voice
@@ -66,7 +75,7 @@ The chapter gate stays closed until the whole chapter is in the app.
 | `tools/build_book.py` | Builds the lessons and the voice job from the two files above |
 | `tools/voice_job.py` | Makes the voice clips and writes them into `index.html` |
 | `audio-job/job.json` | Every clip to make, with its script (written by the build) |
-| `tests/check_app.py` | 110 automated checks |
+| `tests/check_app.py` | 114 automated checks |
 | `tests/playthrough.py` | A bot that plays a full lesson, wrong answers included |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Lets the app be installed to a home screen and opened with no signal |
 
@@ -98,7 +107,8 @@ Open `index.html` in a browser. To install it on a phone, it has to be served fr
 
 Tap the shield on the home screen and answer the multiplication question (typed; two misses lock it for 30 seconds).
 
-- **Where the child stands**: chapters passed, items mastered, practice days, what comes next.
+- **Where the child stands**: chapters passed, the book session reached, items mastered, practice days, what comes next.
+- **Reading record**: the date and mark of every chapter gate.
 - **Backup**: save a backup file or copy it as text; restore from either. Do this before changing phones or
   clearing browser data. The Google API key is never part of a backup.
 - **Test all chapters**: opens every voiced lesson on a practice profile that never touches the child's progress.
