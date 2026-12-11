@@ -889,6 +889,32 @@ def add_meets(chapters):
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# 4c. Reading aloud: what the ear should hear for each card
+# ---------------------------------------------------------------------------------------------------------------
+def add_ear(chapters):
+    """Write on every card of the letters and the book what the listening ear should hear when it is read right
+    (tools/ear_script.py): 'e' is the reading in the ear's phonetic script, 'eo' says which letter of the card each
+    symbol belongs to. A card without 'e' is never judged by ear. Returns how many cards got one."""
+    import ear_script
+    n = 0
+    for ch in chapters:
+        if 'oldId' in ch:
+            continue                                   # the Quran stage is written in mushaf script: not yet
+        for isl in ch['islands']:
+            for t in isl['tiles']:
+                # a letter is read by its name (the card's 'tts'); everything else is read as it is written
+                text = t['tts'] if ch.get('key') == 'letters' and t.get('tts') else t['ar']
+                try:
+                    e, own = ear_script.ear(text)
+                except ValueError:
+                    continue                           # the four closing verses, in mushaf script
+                if e:
+                    t['e'], t['eo'] = e, own
+                    n += 1
+    return n
+
+
+# ---------------------------------------------------------------------------------------------------------------
 # 5. Write
 # ---------------------------------------------------------------------------------------------------------------
 STYLES = {
@@ -1029,6 +1055,7 @@ def main():
     charts = build_charts(B, chapters)
     chapters = finish(chapters)
     marks, name_jobs = add_meets(chapters)
+    heard = add_ear(chapters)
     # report
     cards = sum(len(i['tiles']) for c in chapters[:len(BOOK_CHAPTERS)] for i in c['islands'])
     print('book: %d chapters, %d lessons, %d cards, %d sessions' % (len(book), sum(len(c['islands']) for c in book), cards, sessions))
@@ -1037,6 +1064,7 @@ def main():
         print('  %-40s %d' % (k, v))
     print('clips to record: %d (%s)' % (len(B.jobs), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(j['style'] for j in B.jobs).items()))))
     print('mark intros: %d chapters, %d names to record' % (sum(1 for c in chapters if c.get('meet')), len(name_jobs)))
+    print('reading aloud: %d cards carry what the ear should hear' % heard)
     print('grid cells voiced today by older clips: %d' % len(B.alias))
     for n in notes:
         print('note: ' + n)

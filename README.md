@@ -50,6 +50,36 @@ stops once before the lesson: it shows the mark by itself on a pale letter, says
   and damma are named by older "baa, fatha, ba" clips, and the other intros show the name and play the example.
 - The intros are written in `tools/build_book.py` (`MARKS` and `MEET`).
 
+## Reading aloud
+
+A parent can turn on **reading aloud** in the parent console. The child then reads a card and the app listens.
+
+- **It listens on the device.** The speech model runs in the browser. The child's voice is not stored and not sent
+  anywhere. The model is `HisnLabs/tajweed-v2` (23 MB, Apache-2.0): it hears Arabic recitation and writes what it heard
+  in a phonetic script of 42 symbols. It has no language model, so it cannot quietly "correct" a misreading.
+- **Where the files are.** The listening code and the engine that runs the model are in `ear/`, fetched only when
+  reading aloud is on. The model itself is fetched once from Hugging Face and kept on the device, or from
+  `ear/model/tajweed-v2-int8.onnx` if that file is put next to the app (`ear/NOTICE.md` says how). Without the `ear/`
+  folder the app works as before, by tapping.
+- **What a card should sound like.** `tools/ear_script.py` writes every card in the model's script, read the way the
+  book reads it (every vowel sounded, tanween as a vowel and a noon, a long vowel as two counts). The build puts that
+  on each card (`e`).
+- **The ear earns each card.** Before it may judge a card it must hear the teacher's own clip of that card as right.
+  A card it has not earned is never judged by ear.
+- **Three answers.** Right; wrong, with the slip named (another vowel, a long sound said short, a look-alike letter…);
+  or not sure. It says "wrong" only when the model clearly heard one particular other reading. Anything less is
+  "not sure".
+- **Proof on the child's own voice.** At each chapter gate the parent marks the reading as before. With reading aloud
+  on, the ear hears the same reading and its marks are set beside the parent's in the parent console: how often it
+  wrongly said "wrong", and how many real slips it caught.
+- **Speed.** The model is loaded and has already run once before the first card. The microphone is opened once and
+  stays warm; listening needs no button and ends by itself when the child stops.
+
+What is tested here and what is not: `tests/check_ear.py` checks the arithmetic against a reference, and the whole
+path from microphone to verdict in a browser, with a small stand-in model and a pretend microphone. The real model
+cannot be downloaded where these checks run, so how well it hears a real child is measured on the device: the
+"earns each card" count and the proof table in the parent console.
+
 ## The book's own pages and timetable
 
 - **Revision pages.** The alphabet page (13) and the book's three revision grids (pages 19, 23 and 37) open from the
@@ -94,6 +124,9 @@ The chapter gate stays closed until the whole chapter is in the app.
 | `audio-job/job.json` | Every clip to make, with its script (written by the build) |
 | `content/mushaf_reference.json` | The verses used as verse cards, in the Madinah mushaf spelling, for the checks |
 | `tests/check_app.py` | 134 automated checks |
+| `tests/check_ear.py` | 77 checks of reading aloud |
+| `ear/` | The listening ear: microphone, sound picture, verdicts, and the engine that runs the model |
+| `tools/ear_script.py` | Writes each card the way the ear should hear it |
 | `tests/playthrough.py` | A bot that plays a full lesson, wrong answers included |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Lets the app be installed to a home screen and opened with no signal |
 
@@ -164,6 +197,7 @@ an untouched copy of the old progress is kept on the device. Backups made before
 ```
 pip install playwright fonttools brotli && playwright install chromium
 python3 tests/check_app.py        # about three minutes
+python3 tests/check_ear.py        # reading aloud, about two minutes (needs node)
 python3 tests/playthrough.py      # about five minutes
 ```
 

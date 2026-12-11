@@ -87,6 +87,7 @@ def part_a():
     G.build_charts(B, full)
     full = G.finish(full)
     built_marks, name_jobs = G.add_meets(full)
+    G.add_ear(full)
     ok('book: index.html holds exactly the lessons that content/baghdadi_book.txt builds', json.dumps(full, ensure_ascii=False, sort_keys=True) == json.dumps(chapters, ensure_ascii=False, sort_keys=True),
        'run python3 tools/build_book.py')
     # an independent read of the master list: page by page, the cards are the printed items, in order
