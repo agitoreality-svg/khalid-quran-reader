@@ -783,6 +783,9 @@
     .say-chip .mk { font-size: 17px; font-weight: 900; color: #b45309; direction: ltr; }
     .say-chip.is-right .mk { color: #146c43; }
     .say-chip.is-on { box-shadow: 0 6px 14px rgba(20, 108, 67, 0.18); }
+    .say-at { color: #d9820b; }      /* the letter where the slip was */
+    .say-at-x { color: #c2410c; }
+    .say-by { font-size: 10.5px; font-weight: 900; color: #6b7a72; letter-spacing: 0.02em; }
     .dock-btn.say-mini { width: 54px; height: 54px; box-shadow: none; }
     .dock-btn.say-mini svg { width: 24px; height: 24px; }
     .dock { display: flex; flex-direction: row-reverse; align-items: center; justify-content: center; gap: 22px; padding: 4px 0; }
@@ -1522,6 +1525,9 @@
         earOn: false, // reading aloud: a parent has turned the listening ear on
         earProof: [], // the ear's marks at the gate beside the parent's: { id, k, ear, slip, baba, at }
         earTally: {}, // how his readings in lessons were marked, by kind of card: { right, wrong, unclear }
+        earCounts: false, // false: reading aloud is practice. true (a parent's choice): a card read wrongly twice goes back for more practice
+        earSecond: false, // a parent has allowed a second opinion from Google when the ear on the device is not sure
+        earSlips: {}, earHear: {}, earSecondStats: {}, // slips heard by kind; cards missed twice, for the parent to hear; how the second opinion answered
         telemetry: { impulsiveTaps: 0, totalTaps: 0, repairsCompleted: 0, sortsCompleted: 0, ayahBuildsCompleted: 0, tracesCompleted: 0, sightChecksDone: 0, silentDecodesCompleted: 0 },
         tileMastery: {}
       };
@@ -1550,6 +1556,8 @@
       if (!Array.isArray(s.earProof)) s.earProof = [];
       s.earOn = Boolean(s.earOn);
       if (!s.earTally || typeof s.earTally !== 'object') s.earTally = {};
+      s.earCounts = Boolean(s.earCounts); s.earSecond = Boolean(s.earSecond);
+      ['earSlips', 'earHear', 'earSecondStats'].forEach(k => { if (!s[k] || typeof s[k] !== 'object') s[k] = {}; });
       if (!s.telemetry) s.telemetry = {};
       ['impulsiveTaps', 'totalTaps', 'repairsCompleted', 'sortsCompleted', 'ayahBuildsCompleted', 'tracesCompleted', 'sightChecksDone'].forEach(k => {
         if (typeof s.telemetry[k] !== 'number') s.telemetry[k] = 0;
@@ -2488,7 +2496,9 @@
       const childName = escHtml(state.profileName || 'Khalid');
       const head = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <div><h2 style="margin:0;font-size:16px;font-weight:900">Reading aloud</h2>
-          <div style="font-size:12px;font-weight:800;color:#53645b">${childName} reads a card and the app listens. His voice is judged on this device and is not sent anywhere.</div></div>
+          <div style="font-size:12px;font-weight:800;color:#53645b" data-ear-privacy="${ear2On() ? 'second' : 'device'}">${childName} reads a card and the app listens. ${ear2On()
+            ? 'His voice is judged on this device. You have allowed a second opinion: a reading the device is not sure of is sent to Google (see below).'
+            : 'His voice is judged on this device and is not sent anywhere.'}</div></div>
           <button class="${state.earOn ? 'btn-sec' : 'btn-primary'}" data-action="ear-toggle" onclick="earToggle()">${state.earOn ? 'Turn off' : 'Turn on'}</button>
         </div>`;
       if (!state.earOn) return `<div class="verifier-card" id="parent-ear">${head}</div>`;
@@ -2522,13 +2532,6 @@
             : earTry.res.verdict === 'wrong' ? `<span style="color:#9a3412" data-ear-verdict="wrong">✗ Not this card</span> <span style="color:#53645b">· heard <span class="arabic-display" style="font-size:18px">${window.EarCore.spell(earTry.res.said || earTry.res.heard)}</span> (${EAR_SLIP[earTry.res.slip.type] || 'a slip'}) · ${earTry.ms} ms</span>`
             : `<span style="color:#9a6e06" data-ear-verdict="unclear">Not sure</span> <span style="color:#53645b">· ${earTry.res.why === 'silence' ? 'it heard nothing' : earTry.res.heard ? 'it heard something like <span class="arabic-display" style="font-size:18px">' + window.EarCore.spell(earTry.res.heard) + '</span>' : 'say it again'}${earTry.ms ? ' · ' + earTry.ms + ' ms' : ''}</span>`}</div>` : ''}
         </div>`;
-        const tally = state.earTally || {}, tk = { l: 'Letters', c: 'Sounds', w: 'Words', p: 'Two words', v: 'Lines' };
-        body += `<div style="border-top:1px solid #ece3ce;padding-top:10px">
-          <div style="font-size:13px;font-weight:900">In ${childName}'s lessons</div>
-          <div style="font-size:12px;font-weight:700;color:#53645b;margin:2px 0 6px">When a lesson is mastered, and before each day's celebration, he reads its ${Object.keys(EAR_KINDS).map(k => tk[k].toLowerCase()).join(' and ')} aloud. Right: it moves on. A slip: he is shown what was heard, hears the card, and tries once more. Not sure twice: the sound is played and he checks himself, as before. For now this is practice and does not change what counts as mastered.</div>
-          ${state.earMicBlocked ? `<div style="font-size:12.5px;font-weight:800;color:#8a2f1d" data-ear-blocked="1">The microphone was refused the last time. Allow it for this page in the browser's site settings, then use "Try it yourself" above.</div>` : ''}
-          <div style="font-size:12.5px;font-weight:800" data-ear-tally="1">${Object.keys(tally).length ? Object.keys(tally).map(k => `${tk[k] || k}: ${tally[k].right || 0} right · ${tally[k].wrong || 0} corrected · ${tally[k].unclear || 0} not sure`).join(' &nbsp;|&nbsp; ') : 'No readings yet.'}</div>
-        </div>`;
         const proof = earProofSummary(state.earProof || []);
         body += `<div style="border-top:1px solid #ece3ce;padding-top:10px">
           <div style="font-size:13px;font-weight:900">3 · Proof, on ${childName}'s own voice</div>
@@ -2540,6 +2543,36 @@
           </table><button class="btn-sec" style="min-height:30px;font-size:11.5px;margin-top:8px" onclick="earClearProof()">Clear this table</button>`
           : `<div style="font-size:12.5px;color:#53645b">Nothing yet. The table fills the next time he reads a chapter to you at its gate.</div>`}
         </div>`;
+        const tally = state.earTally || {}, tk = { l: 'Letters', c: 'Sounds', w: 'Words', p: 'Two words', v: 'Lines' };
+        body += `<div style="border-top:1px solid #ece3ce;padding-top:10px">
+          <div style="font-size:13px;font-weight:900">4 · In ${childName}'s lessons</div>
+          <div style="font-size:12px;font-weight:700;color:#53645b;margin:2px 0 6px">When a lesson is mastered, and before each day's celebration, he reads its cards aloud (letters, single sounds, words and two words; lines come later). Right: it moves on. A slip: he is shown what was heard and which letter, hears the card, and tries once more. Not sure twice: the sound is played and he checks himself, as before.</div>
+          ${state.earMicBlocked ? `<div style="font-size:12.5px;font-weight:800;color:#8a2f1d" data-ear-blocked="1">The microphone was refused the last time. Allow it for this page in the browser's site settings, then use "Try it yourself" above.</div>` : ''}
+          <div style="font-size:12.5px;font-weight:800" data-ear-tally="1">${Object.keys(tally).length ? Object.keys(tally).map(k => `${tk[k] || k}: ${tally[k].right || 0} right · ${tally[k].wrong || 0} corrected · ${tally[k].unclear || 0} not sure`).join(' &nbsp;|&nbsp; ') : 'No readings yet.'}</div>
+          ${Object.keys(state.earSlips || {}).length ? `<div style="font-size:12px;font-weight:700;color:#53645b;margin-top:4px" data-ear-slips="1">Slips heard: ${Object.entries(state.earSlips).sort((x, y) => y[1] - x[1]).map(([k, n]) => (EAR_SLIP[k] || k) + ' ×' + n).join(' · ')}</div>` : ''}
+          ${Object.keys(state.earHear || {}).length ? `<div style="font-size:12.5px;font-weight:800;color:#9a3412;margin-top:6px" data-ear-hear="1">Hear these yourself (missed twice, even after more practice): <span class="arabic-display" style="font-size:19px">${Object.keys(state.earHear).map(id => TILES_BY_ID[id] ? TILES_BY_ID[id].ar : '').filter(Boolean).join(' ، ')}</span>
+            <button class="btn-sec" style="min-height:28px;font-size:11.5px;margin-left:6px" onclick="earClearHear()">Done</button></div>` : ''}
+        </div>`;
+        const pv = earProofVerdict();
+        body += `<div style="border-top:1px solid #ece3ce;padding-top:10px" data-ear-counts="${state.earCounts ? 'on' : 'off'}">
+          <div style="font-size:13px;font-weight:900">5 · Does his reading count? ${state.earCounts ? '<span style="color:#146c43">Yes</span>' : '<span style="color:#53645b">Not yet: practice</span>'}</div>
+          <div style="font-size:12px;font-weight:700;color:#53645b;margin:2px 0 6px">${state.earCounts
+            ? 'A card he reads wrongly twice goes back for more practice and is read once more at the end of the lesson. If he misses it again the lesson still ends, and the card is listed above for you to hear. A slip also teaches the tapping rounds which look-alike to show him. "Not sure" never counts against him.'
+            : 'For now a reading never changes what is mastered. When you let it count, a card he reads wrongly twice goes back for more practice. Only a clear slip counts. "Not sure" never does.'}</div>
+          <div style="font-size:12.5px;font-weight:800;color:${pv.ready ? '#146c43' : '#7a5b12'}" data-ear-ready="${pv.ready ? 1 : 0}">${pv.ready
+            ? `The proof is good: in ${pv.good} readings you marked right at the gates, the ear wrongly said "wrong" ${pv.falseWrong} time${pv.falseWrong === 1 ? '' : 's'}.`
+            : pv.good < pv.need ? `Proof so far: ${pv.good} of the ${pv.need} gate readings needed before this is advised.`
+            : `Not advised yet: in ${pv.good} readings you marked right, the ear wrongly said "wrong" ${pv.falseWrong} times. That is too many.`}</div>
+          <button class="${state.earCounts || !pv.ready ? 'btn-sec' : 'btn-primary'}" style="margin-top:8px" data-action="ear-counts" onclick="earSetCounts(${state.earCounts ? 'false' : 'true'})">${state.earCounts ? 'Back to practice only' : pv.ready ? 'Let his reading count' : 'Let it count anyway'}</button>
+        </div>`;
+        const s2 = state.earSecondStats || {}, hasKey = Boolean(getTtsKey());
+        body += `<div style="border-top:1px solid #ece3ce;padding-top:10px" data-ear-second="${ear2On() ? 'on' : 'off'}">
+          <div style="font-size:13px;font-weight:900">6 · A second opinion from Google ${ear2On() ? '<span style="color:#146c43">On</span>' : '<span style="color:#53645b">Off</span>'}</div>
+          <div style="font-size:12px;font-weight:700;color:#53645b;margin:2px 0 6px">Off unless you turn it on. When on: only if the ear on this device is not sure of a reading (or has not earned that card), that one short recording of his voice is sent to Google's Gemini with your own key. Gemini is asked which of a few look-alike readings it heard. It can only confirm a reading as right; it never marks him wrong. The app keeps no recording. On a free Google key, Google may use what is sent to improve its products; on a paid key it does not. It adds a second or two on those cards, and needs a signal.</div>
+          ${ear2On() && Object.keys(s2).length ? `<div style="font-size:12.5px;font-weight:800" data-ear-second-stats="1">Asked ${s2.asked || 0} times: confirmed ${s2.right || 0} · did not confirm ${s2.no || 0} · no answer ${s2.fail || 0}${state.earSecondMs ? ' · last answer in ' + (state.earSecondMs / 1000).toFixed(1) + ' s' : ''}</div>` : ''}
+          ${hasKey ? `<button class="btn-sec" style="margin-top:8px" data-action="ear-second" onclick="earSetSecond(${ear2On() ? 'false' : 'true'})">${ear2On() ? 'Turn the second opinion off' : 'Allow the second opinion'}</button>`
+            : `<div style="font-size:12.5px;font-weight:800;color:#7a5b12" data-ear-second-key="0">It needs your Gemini API key. Paste it in the "Gemini API key" box further down this page (it stays on this device), then come back here.</div>`}
+        </div>`;
       }
       return `<div class="verifier-card" id="parent-ear">${head}${body}</div>`;
     }
@@ -2547,10 +2580,10 @@
     // "Read to me": when a lesson is mastered (and before the daily celebration) the child reads its cards aloud, one by one,
     // on the same screen as the read-it-yourself step. The ear marks each reading. When it is not sure twice, the card falls
     // back to the old way: the sound is played and the child checks himself.
-    const EAR_KINDS = { l: 1, c: 1 };             // what is read aloud so far: letters and single sounds
+    const EAR_KINDS = { l: 1, c: 1, w: 1, p: 1 }; // what is read aloud so far: letters, single sounds, words and two words
     const SVG_MIC = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v4"/></svg>';
     function earKind(tile) { return tile.k || (tile.sc === 'letter' ? 'l' : 'c'); }
-    function earMayRead(tile) { return Boolean(isVoiceActive() && session && !session.sayOff && EAR_KINDS[earKind(tile)] && earKnows(tile)); }
+    function earMayRead(tile) { return Boolean(isVoiceActive() && session && !session.sayOff && tile.e && EAR_KINDS[earKind(tile)] && (earKnows(tile) || ear2Ready())); }
     function earTally(tile, verdict) {
       if (state.isTest) return;
       if (!state.earTally || typeof state.earTally !== 'object') state.earTally = {};
@@ -2558,13 +2591,138 @@
       row[verdict] = (row[verdict] || 0) + 1;
     }
     function sayMaxMs(tile) { return Math.min(12000, 2200 + (tile.e ? tile.e.length : 4) * 260); }
+    // The pause that ends a turn: short for one sound, longer for a word, so a child who sounds it out piece by piece is not cut off.
+    function sayEndMs(tile) { const k = earKind(tile); return k === 'p' ? 800 : k === 'w' ? 650 : 400; }
+
+    // A card's letters, each with its marks, in the order the build counts them (tile.eo points into this).
+    function arUnits(text) {
+      const out = [];
+      for (const ch of Array.from(text || '')) {
+        const n = ch.codePointAt(0);
+        const mark = (n >= 0x64B && n <= 0x655) || n === 0x670 || n === 0x640 || (n >= 0x6D6 && n <= 0x6ED);
+        const letter = (n >= 0x621 && n <= 0x64A) || n === 0x671 || (n >= 0x672 && n <= 0x6D3);
+        if (mark) { if (out.length && out[out.length - 1].l) out[out.length - 1].t += ch; else out.push({ t: ch }); }
+        else out.push(letter ? { t: ch, l: 1 } : { t: ch });
+      }
+      return out;
+    }
+    // The letter (index among the card's letters) where a slip was heard, or -1.
+    function sayAt(tile, res) {
+      const at = res && res.slip && typeof res.slip.at === 'number' ? res.slip.at : -1;
+      if (at < 0 || !tile.eo || earKind(tile) === 'l' || tile.eo[Math.min(at, tile.eo.length - 1)] === undefined) return -1;
+      const letters = arUnits(tile.ar).filter(u => u.l).length;
+      return letters > 1 ? tile.eo[Math.min(at, tile.eo.length - 1)] : -1;
+    }
+    function sayMarked(text, at, cls) { let i = -1; return arUnits(text).map(u => { if (u.l) i++; return u.l && i === at ? '<span class="' + cls + '">' + u.t + '</span>' : u.t; }).join(''); }
+    function sayArabic(tile, at) { return '<span class="glyph-seg tajweed-ink is-hi">' + sayMarked(tile.ar, at, 'say-at') + '</span>'; }
+    // What was heard, written out; when it has the card's own letters, the one that differs is marked too.
+    function sayHeard(tile, res, at) {
+      const heard = window.EarCore.spell(res.said || res.heard || ''), n = t => arUnits(t).filter(u => u.l).length;
+      return at >= 0 && n(heard) === n(tile.ar) ? sayMarked(heard, at, 'say-at-x') : heard;
+    }
+
+    // ---------- does his reading count? ----------
+    // Practice (the start): a reading never changes what is mastered. Counting (a parent's choice, advised once the gate
+    // proof is good): a card read wrongly twice goes back for more practice and is read again at the end of the lesson.
+    function earProofVerdict() {
+      const rows = state.earProof || [], good = rows.filter(x => x.baba === 1), fw = good.filter(x => x.ear === 'wrong').length;
+      return { good: good.length, falseWrong: fw, need: 20, ready: good.length >= 20 && fw / good.length <= 0.05 };
+    }
+    let earByScript = null;
+    function earTileSaying(script, tile) {          // another card that is read exactly as what was heard
+      if (!earByScript) { earByScript = {}; Object.values(TILES_BY_ID).forEach(t => { if (t.e) (earByScript[t.e] || (earByScript[t.e] = [])).push(t); }); }
+      const c = (earByScript[script] || []).filter(t => t.id !== tile.id);
+      return c.find(t => t.chapterId === tile.chapterId) || c[0] || null;
+    }
+    function earNoteSlip(tile, res) {
+      if (state.isTest) return;
+      const m = getMastery(tile.id), type = res.slip && res.slip.type ? res.slip.type : 'other';
+      if (!m.spokenConfusions) m.spokenConfusions = {};
+      m.spokenConfusions[type] = (m.spokenConfusions[type] || 0) + 1;
+      if (!state.earSlips || typeof state.earSlips !== 'object') state.earSlips = {};
+      state.earSlips[type] = (state.earSlips[type] || 0) + 1;
+      if (state.earCounts && res.said) {            // the tapping rounds learn which look-alike to show him
+        const other = earTileSaying(res.said, tile);
+        if (other) { if (!m.confusedWith) m.confusedWith = {}; m.confusedWith[other.id] = (m.confusedWith[other.id] || 0) + 1; }
+      }
+    }
+
+    // ---------- a second opinion from Google (a parent's choice, off until he turns it on) ----------
+    // Only when the ear on this device is not sure of a reading, or has not earned the card, that one short recording is
+    // sent to Gemini with the parent's own key. Gemini is asked which of a few look-alike readings it heard and is not
+    // told which one is on the screen. It can only confirm a reading as right. It never marks the child wrong.
+    const EAR2_MODELS = ['gemini-3.8-flash', 'gemini-3-flash-preview'];
+    let ear2Model = 0, ear2Plain = false;
+    function ear2On() { return Boolean(state.earSecond && getTtsKey()); }
+    function ear2Ready() { return Boolean(ear2On() && session && !session.ear2Off && navigator.onLine !== false); }
+    function earWavB64(audio) {
+      const n = audio.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), str = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+      str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true);
+      for (let i = 0; i < n; i++) { const x = Math.max(-1, Math.min(1, audio[i])); v.setInt16(44 + i * 2, x < 0 ? x * 32768 : x * 32767, true); }
+      const b = new Uint8Array(buf); let bin = '';
+      for (let i = 0; i < b.length; i += 8192) bin += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+      return btoa(bin);
+    }
+    // The readings Gemini chooses between: the card and a few of its likely slips, one of each kind first, in a shuffled order.
+    function ear2Options(tile) {
+      const C = window.EarCore, card = earCard(tile), byType = {}, rivals = [];
+      C.slips(card.e, card).forEach(x => { (byType[x.slip.type] || (byType[x.slip.type] = [])).push(x.script); });
+      const lists = Object.values(byType);
+      for (let r = 0; rivals.length < 5 && lists.some(l => l.length > r); r++) lists.forEach(l => { if (l[r] && rivals.length < 5) rivals.push(l[r]); });
+      const all = [card.e].concat(rivals);
+      for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = all[i]; all[i] = all[j]; all[j] = t; }
+      return { texts: all.map(x => C.spell(x)), target: all.indexOf(card.e) + 1 };
+    }
+    function ear2Stat(k) { if (state.isTest) return; if (!state.earSecondStats || typeof state.earSecondStats !== 'object') state.earSecondStats = {}; state.earSecondStats[k] = (state.earSecondStats[k] || 0) + 1; }
+    /** 'right' (Gemini heard the card), 'no' (it heard something else or nothing clear), 'fail' (no answer in time). */
+    async function earSecondOpinion(audio, tile) {
+      const key = getTtsKey(), o = ear2Options(tile);
+      if (!key || o.texts.length < 2) return 'fail';
+      const prompt = 'A young child who is learning to read Arabic reads ONE short item aloud: the name of a letter, a letter with its vowel mark, or a short word. '
+        + 'Every vowel mark is sounded, as in Quran reading practice: a final vowel is pronounced, and tanween is heard as an "n".\n'
+        + 'Listen to the recording and decide which ONE of the numbered readings below the child said. They differ only in small details (one vowel, a long or a short vowel, one similar letter), '
+        + 'so listen closely to every letter and every vowel. Do not pick the most likely word. Report only what you hear.\n\n'
+        + o.texts.map((t, i) => (i + 1) + '. ' + t).join('\n')
+        + '\n\nAnswer 0 if there is no clear speech, if it is not one single reading, or if it is none of these. Reply with JSON only: {"choice": <number>}';
+      const body = think => ({ contents: [{ role: 'user', parts: [{ inlineData: { mimeType: 'audio/wav', data: earWavB64(audio) } }, { text: prompt }] }],
+        generationConfig: Object.assign({ temperature: 0, responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { choice: { type: 'INTEGER' } }, required: ['choice'] } },
+          think ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) });
+      const t0 = performance.now(), ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 4500);
+      ear2Stat('asked');
+      try {
+        for (let tries = 0; tries < 3; tries++) {
+          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + EAR2_MODELS[ear2Model] + ':generateContent',
+            { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: ctrl.signal, body: JSON.stringify(body(!ear2Plain)) });
+          if (res.status === 400 && !ear2Plain) { ear2Plain = true; continue; }                                  // this model does not take the "think briefly" setting
+          if (res.status === 404 && ear2Model + 1 < EAR2_MODELS.length) { ear2Model++; continue; }               // an older key or region: the earlier model
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json(), text = ((data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || []).map(x => x.text || '').join('');
+          const m = text.match(/"choice"\s*:\s*(-?\d+)/), choice = m ? parseInt(m[1], 10) : -1;
+          if (choice < 0) throw new Error('no choice');
+          if (session) session.ear2Fails = 0;
+          state.earSecondMs = Math.round(performance.now() - t0);
+          const out = choice === o.target ? 'right' : 'no'; ear2Stat(out);
+          return out;
+        }
+        throw new Error('no model');
+      } catch (err) {
+        ear2Stat('fail');
+        if (session) { session.ear2Fails = (session.ear2Fails || 0) + 1; if (session.ear2Fails >= 2) session.ear2Off = true; }   // no signal: stop asking for this lesson
+        return 'fail';
+      } finally { clearTimeout(timer); }
+    }
+    window.earSetCounts = on => { state.earCounts = Boolean(on); saveState(); render(); };
+    window.earSetSecond = on => { state.earSecond = Boolean(on) && Boolean(getTtsKey()); saveState(); render(); };
+    window.earClearHear = () => { state.earHear = {}; saveState(); render(); };
+
     function sayCaption() {
       const s = session && session.say, ar = t => `<span class="arabic-display">${t}</span>`;
       if (!s) return '';
       if (s.phase === 'wrong' && s.res) {         // what was heard beside what is written
-        const tile = session.activeTile, heard = window.EarCore.spell(s.res.said || s.res.heard || ''), long = tile.ar.length > 6 ? ' is-long' : '';
-        return `<div class="say-heard"><span class="say-chip${long}" data-say-heard="1"><span class="mk">✗</span><span class="arabic-display">${heard}</span></span>
-          <span class="say-chip is-right is-on${long}"><span class="mk">✓</span><span class="arabic-display">${renderArabic(tile, true, false)}</span></span></div>`;
+        const tile = session.activeTile, long = tile.ar.length > 6 ? ' is-long' : '', at = sayAt(tile, s.res);
+        return `<div class="say-heard"><span class="say-chip${long}" data-say-heard="1"><span class="mk">✗</span><span class="arabic-display">${sayHeard(tile, s.res, at)}</span></span>
+          <span class="say-chip is-right is-on${long}"><span class="mk">✓</span><span class="arabic-display">${at >= 0 ? sayArabic(tile, at) : renderArabic(tile, true, false)}</span></span></div>`;
       }
       return s.phase === 'listening' ? ar('اِقْرَأْ') + '<span>Read it</span>' : s.phase === 'again' ? ar('مَرَّةً أُخْرَى') + '<span>Once more</span>'
         : s.phase === 'right' ? ar('أَحْسَنْتَ') : '';
@@ -2596,12 +2754,25 @@
         const begin = async () => {
           if (!live()) return;
           session.say.phase = session.say.tries ? 'again' : 'listening'; paintSay(); E.mic.mark();
-          const got = await E.mic.listen({ endMs: 400, waitMs: 7500, maxMs: sayMaxMs(tile), onLevel: sayLevel });
+          const got = await E.mic.listen({ endMs: sayEndMs(tile), waitMs: 7500, maxMs: sayMaxMs(tile), onLevel: sayLevel });
           if (!live()) return;
           if (!got.audio) { if (got.reason === 'silence') sayResult({ verdict: 'unclear', why: 'silence' }); return; }
           session.say.phase = 'thinking'; paintSay();
-          let res;
-          try { res = await E.hear(got.audio, earCard(tile)); } catch (err) { res = { verdict: 'unclear', why: 'error' }; }
+          let res = { verdict: 'unclear', why: 'unearned' };
+          if (earKnows(tile)) {
+            const card = earCard(tile);
+            try {
+              res = await E.hear(got.audio, card);
+              // a word sounded out and then said whole, in one breath, is a right reading
+              if (res.verdict === 'unclear' && live() && earKind(tile) !== 'c' && earKind(tile) !== 'l') {
+                const twice = await E.hear(got.audio, Object.assign({}, card, { e: card.e + card.e }));
+                if (twice.verdict === 'right') res = Object.assign(twice, { why: 'spelled' });
+              }
+            } catch (err) { res = { verdict: 'unclear', why: 'error' }; }
+          }
+          if (res.verdict === 'unclear' && live() && ear2Ready()) {      // the parent has allowed a second opinion: it can only say "right"
+            if ((await earSecondOpinion(got.audio, tile)) === 'right') res = { verdict: 'right', why: 'second', by: 'google' };
+          }
           if (live()) sayResult(res);
         };
         let turned = false;
@@ -2621,11 +2792,13 @@
       s.res = res; s.tries++;
       earTally(tile, res.verdict);
       if (res.verdict === 'right') {
+        if (!state.isTest) { const m = getMastery(tile.id); m.spokenPasses = (m.spokenPasses || 0) + 1; }
         s.phase = 'right'; session.sayUnsure = 0; playChime('star'); render();
         setTimeout(() => { if (live()) earSightDone(true); }, 760);
         return;
       }
       if (res.verdict === 'wrong') {              // show what was heard beside the card, say the card, then it is his turn once more
+        earNoteSlip(tile, res);
         s.phase = 'wrong'; s.wrong = (s.wrong || 0) + 1; session.sayUnsure = 0; playChime('hint'); render();
         setTimeout(() => {
           if (!live()) return;
@@ -2645,10 +2818,19 @@
       }
       s.phase = 'again'; render(); sightListen(170, 'again');
     }
-    // The ear has marked this card: move on. (So far reading aloud is practice: it does not change what is mastered.)
+    // The ear has marked this card: move on. In practice nothing about mastery changes. When a parent has let reading count,
+    // a card read wrongly twice goes back for more practice and is read once more at the end; a second miss is left for the parent to hear.
     function earSightDone(gotIt) {
+      const tile = session.activeTile, m = getMastery(tile.id), atEnd = session.sightThen === 'lesson', counts = Boolean(state.earCounts) && !state.isTest;
+      if (!session.sayDone) session.sayDone = {};
       state.telemetry.sightChecksDone = (state.telemetry.sightChecksDone || 0) + 1;
-      if (gotIt) bumpSessionBead(1);
+      if (gotIt) { bumpSessionBead(1); if (counts) m.selfTicked = true; if (atEnd) session.sayDone[tile.id] = true; }
+      else if (counts) {
+        if (atEnd && (session.sayRounds && session.sayRounds[tile.id] || 0) >= 2) {
+          if (!state.earHear || typeof state.earHear !== 'object') state.earHear = {};
+          state.earHear[tile.id] = todayIso(); session.sayDone[tile.id] = true;
+        } else { m.score = Math.max(0.55, m.score - 0.15); m.cleanFinalHits = 0; syncMasteryHits(m); }
+      } else if (atEnd) session.sayDone[tile.id] = true;
       saveState();
       sightNext();
     }
@@ -3921,6 +4103,7 @@
       const t = session.activeTile;
       state.telemetry.sightChecksDone = (state.telemetry.sightChecksDone || 0) + 1;
       bumpSessionBead(2);
+      if (gotIt && session.sightThen === 'lesson') { if (!session.sayDone) session.sayDone = {}; session.sayDone[t.id] = true; }
       if (gotIt) { playChime('star'); getMastery(t.id).selfTicked = true; }
       else {
         playChime('hint');
@@ -4127,8 +4310,10 @@
       const allMastered = session.tiles.every(t => isTileMastered(t.id));
       if (allUnlocked && allMastered) {
         // the last thing in a lesson: he reads its cards aloud to the ear (when reading aloud is on and the ear has earned them)
-        const toRead = session.readToMe ? [] : session.tiles.filter(earMayRead);
-        if (toRead.length) { session.readToMe = true; launchReadToMe(toRead, 'lesson'); return; }
+        if (!session.sayDone) session.sayDone = {};
+        if (!session.sayRounds) session.sayRounds = {};
+        const toRead = session.tiles.filter(t => earMayRead(t) && !session.sayDone[t.id] && (session.sayRounds[t.id] || 0) < 2);
+        if (toRead.length) { toRead.forEach(t => { session.sayRounds[t.id] = (session.sayRounds[t.id] || 0) + 1; }); session.readToMe = true; launchReadToMe(toRead, 'lesson'); return; }
         if (session.isBooster) delete state.boosters[session.chId];
         state.islandLessonDone[session.islId] = true;
         syncChapterProgression();
@@ -4145,7 +4330,7 @@
       if (session.isDailyQuest && session.dailyBeads >= session.dailyBeadGoal && session.lastPauseAt !== session.dailyBeads) {
         // before the day's celebration he reads aloud what he has learned so far today
         const learned = session.readAtPause ? [] : getActiveUnlockedTiles().filter(t => getMastery(t.id).score >= 0.74 && earMayRead(t)).slice(0, 6);
-        if (learned.length) { session.readAtPause = true; launchReadToMe(learned, 'lesson'); return; }
+        if (learned.length) { session.readAtPause = true; launchReadToMe(learned, 'pause'); return; }
         session.lastPauseAt = session.dailyBeads;
         recordHabitDay();
         state.dailyQuestsDone++;
@@ -5297,7 +5482,7 @@
                 <span style="font-size:20px">${session.say && session.say.phase !== 'off' ? '👁️ 🎙️' : '👁️ 🖋️'}</span>
                 <span style="font-size:13px;font-weight:900;color:#53645b">${session.sightIdx + 1} / ${session.sightDeck.length}</span>
               </div>
-              <div class="arabic-display" style="font-size:${sz};text-align:center">${renderArabic(t, session.sightRevealed, false)}</div>
+              <div class="arabic-display" style="font-size:${sz};text-align:center">${session.say && session.say.phase === 'wrong' && sayAt(t, session.say.res) >= 0 ? sayArabic(t, sayAt(t, session.say.res)) : renderArabic(t, session.sightRevealed || Boolean(session.say && session.say.phase === 'right'), false)}</div>
             </div>
             ${!session.sightRevealed && session.say && session.say.phase !== 'off' ? `
               <div class="say-zone" data-say="${session.say.phase}">

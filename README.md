@@ -75,16 +75,27 @@ A parent can turn on **reading aloud** in the parent console. The child then rea
 - **Speed.** The model is loaded and has already run once before the first card. The microphone is opened once and
   stays warm; listening needs no button and ends by itself when the child stops.
 - **In the lessons: "read to me".** When a lesson is mastered, and before each day's celebration, the child reads its
-  cards aloud one by one (so far: letters and single sounds; only cards the ear has earned). A small sound says it is
-  his turn. Right: a chime and the next card. A slip: what was heard is shown beside what is written, the card is said
-  for him, and he reads it once more. Not sure twice: the sound is played and he checks himself, as before reading
-  aloud existed. The 🔊 button does the same at any time. For now this is practice: it does not change what counts as
-  mastered. The parent console counts how his readings were marked.
+  cards aloud one by one: letters, single sounds, words and two words (only cards the ear has earned). A small sound
+  says it is his turn. Right: a chime and the next card. A slip: what was heard is shown beside what is written, the
+  letter it was on is marked, the card is said for him, and he reads it once more. Not sure twice: the sound is played
+  and he checks himself, as before reading aloud existed. The 🔊 button does the same at any time. A word gets a longer
+  pause than a single sound before the turn ends, and a word sounded out and then said whole in one breath is right.
+- **Practice first, then it counts.** At the start a reading never changes what is mastered. The parent console shows
+  the gate proof and advises counting after 20 gate readings with at most 1 in 20 wrongly marked "wrong"; the parent
+  decides. When reading counts, a card read wrongly twice goes back for more practice and is read once more at the end
+  of the lesson; a second miss ends the lesson anyway and lists the card for the parent to hear. A slip that is
+  another card's reading is added to that card's look-alikes for the tapping rounds. "Not sure" never counts.
+- **A second opinion from Google, only if the parent allows it.** Off by default, and it needs the parent's Gemini
+  key on the device. When on, a reading the device is not sure of (or a card it has not earned) is sent as one short
+  recording to Gemini (`gemini-3.8-flash`), which is asked which of a few look-alike readings it heard and is not told
+  which one is on the screen. It can only confirm a reading as right. It never marks the child wrong. Two failed
+  calls in a lesson stop it for that lesson.
 - **The teacher's two words.** "اِقْرَأْ" (read) at the start of a turn and "مَرَّةً أُخْرَى" (once more) are in the
   voice job (`say_read`, `say_again`). Until they are recorded the app uses the small sound alone.
 
 What is tested here and what is not: `tests/check_ear.py` checks the arithmetic against a reference, and the whole
-path from microphone to verdict in a browser, with a small stand-in model and a pretend microphone. The real model
+path from microphone to verdict in a browser, with a small stand-in model and a pretend microphone. In the
+second-opinion checks Google is played by the test, so the real Gemini call has not been made here. The real model
 cannot be downloaded where these checks run, so how well it hears a real child is measured on the device: the
 "earns each card" count and the proof table in the parent console.
 
@@ -132,7 +143,7 @@ The chapter gate stays closed until the whole chapter is in the app.
 | `audio-job/job.json` | Every clip to make, with its script (written by the build) |
 | `content/mushaf_reference.json` | The verses used as verse cards, in the Madinah mushaf spelling, for the checks |
 | `tests/check_app.py` | 134 automated checks |
-| `tests/check_ear.py` | 93 checks of reading aloud |
+| `tests/check_ear.py` | 118 checks of reading aloud |
 | `ear/` | The listening ear: microphone, sound picture, verdicts, and the engine that runs the model |
 | `tools/ear_script.py` | Writes each card the way the ear should hear it |
 | `tests/playthrough.py` | A bot that plays a full lesson, wrong answers included |

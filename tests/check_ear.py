@@ -9,7 +9,7 @@ these checks is the teacher's voice played into a pretend microphone, at normal 
 What these checks prove is the machinery: listening, timing, verdicts, the screens. How well the real model hears a
 real child is measured on the device, in the parent console.
 """
-import asyncio, json, os, subprocess, sys, time
+import asyncio, json, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -290,9 +290,181 @@ async def part_b(D):
         ok('read: the teacher\'s "read" (when recorded) is said once at the start of a turn, and listening waits for it to end',
            r == {'before': False, 'during': 'opening', 'words1': 1, 'words2': 1, 'card': 1}, r)
 
+        # ---- words, and where the slip was
+        r = await pg.evaluate("""() => { const out = {}; Object.values(TILES_BY_ID).forEach(t => { if (t.eo && t.k) out[t.id] = [arUnits(t.ar).filter(u => u.l).length, Math.max.apply(null, t.eo)]; }); return out; }""")
+        by_id = {t['id']: t for ch in D['chapters'] for isl in (ch.get('allIslands') or ch['islands']) for t in isl['tiles']}
+        off = [k for k, (n, mx) in r.items() if mx >= n or n != len(ES.letters_of(by_id[k]['ar']))]
+        ok('words: the app counts a card\'s letters exactly as the build does, so a slip can be shown on its letter', len(r) > 1000 and not off, (len(r), off[:5]))
+        r = await pg.evaluate("""async () => { %s
+          const ch = getChapter(2), isl = ch.islands.find(i => i.tiles.every(t => t.k === 'w'));
+          window.__wordLesson = async () => { modal = null; screen = 'map'; render(); launchIsland(2, isl.id, 'lesson'); await wait(250); if (modal) { modal = null; render(); }
+            session.unlockedCount = session.tiles.length;
+            session.tiles.forEach(t => { const m = getMastery(t.id); m.score = 1; m.cleanFinalHits = 2; m.stage = 3; m.confusedWith = {}; m.spokenConfusions = {}; syncMasteryHits(m); });
+            await until(() => session.tiles.every(t => earKnows(t) || earReadyMap.no[t.id]), 12000);
+            pickNextAdaptiveStep(); await until(() => session.say && session.say.phase === 'listening', 6000); return session.sightDeck.map(t => t.id); };
+          window.__slip = (said, at) => { Ear.mic.cancel(); const t = session.activeTile, c = Array.from(t.e); if (!said) { c[at] = c[at] === 'ِ' ? 'ُ' : 'ِ'; said = c.join(''); }
+            sayResult({ verdict: 'wrong', why: 'slip', slip: { type: 'vowel', at }, said }); };
+          window.__wrongTwice = async said => { const id = session.activeTile.id; await until(() => session.say && session.say.phase === 'listening', 6000); __slip(said, 3);
+            await until(() => session.say && session.say.phase === 'again', 9000); await wait(500); __slip(said, 3);
+            await until(() => !session || session.stepType !== 'sight' || session.activeTile.id !== id, 9000); };
+          window.__rightAll = async () => { while (session && session.stepType === 'sight') { const id = session.activeTile.id; await until(() => session.say && session.say.phase === 'listening', 6000);
+            Ear.mic.cancel(); sayResult({ verdict: 'right', why: 'match' }); await until(() => !session || session.stepType !== 'sight' || session.activeTile.id !== id, 4000); } };
+          state.earTally = {}; state.earSlips = {};
+          const deck = await __wordLesson();
+          return { deck, kinds: session.sightDeck.map(t => t.k), end: [sayEndMs({ k: 'c' }), sayEndMs({ k: 'w' }), sayEndMs({ k: 'p' })] }; }""" % WAIT)
+        wdeck = r['deck']
+        ok('words: a lesson of words is read aloud too, and a word is given a longer pause than a single sound before the turn ends',
+           len(wdeck) >= 3 and set(r['kinds']) == {'w'} and r['end'] == [400, 650, 800], r)
+        await read(wdeck[0], 1.15); ph = await wait_phase(['right', 'wrong', 'again'])
+        ok('words: a word read rightly is marked right', ph == 'right', ph)
+        await pg.wait_for_timeout(1000); await wait_phase(['listening'])
+        r = await pg.evaluate("""async () => { %s const t = session.activeTile; __slip(null, 3); await wait(200);
+          const q = x => { const e = document.querySelector(x); return e ? e.textContent : null; };
+          return { units: arUnits(t.ar).filter(u => u.l).map(u => u.t), card: q('.sight-card .say-at'), chip: q('.say-chip.is-right .say-at'), heard: q('[data-say-heard] .say-at-x'), whole: q('[data-say-heard] .arabic-display'), ar: t.ar }; }""" % WAIT)
+        ok('words: after a slip the letter it was on is marked on the card, beside what was heard',
+           r['card'] == r['units'][1] and r['chip'] == r['units'][1] and r['heard'] and r['heard'][0] == r['units'][1][0] and r['whole'] != r['ar'], r)
+        # practice: a card read wrongly twice changes nothing about mastery
+        r = await pg.evaluate("""async () => { %s await until(() => session.say && session.say.phase === 'again', 9000); await wait(500); const id = session.activeTile.id; __slip(null, 3);
+          await until(() => session.stepType !== 'sight' || session.activeTile.id !== id, 9000); const m = getMastery(id);
+          const a = { mastered: isTileMastered(id), done: Boolean(session.sayDone[id]), slips: state.earSlips.vowel, own: m.spokenConfusions.vowel, rivals: Object.keys(m.confusedWith).length };
+          await __rightAll(); await wait(300);
+          return { a, step: session.stepType, passes: getMastery(session.tiles.find(t => session.sayDone[t.id] && t.id !== id).id).spokenPasses, hear: Object.keys(state.earHear).length }; }""" % WAIT)
+        ok('practice: a card read wrongly twice is corrected and left as it was; the lesson ends as always and the slips are counted for the parent',
+           r['a'] == {'mastered': True, 'done': True, 'slips': 2, 'own': 2, 'rivals': 0} and r['step'] == 'mastered' and r['passes'] >= 1 and r['hear'] == 0, r)
+        # counting: a parent has let his reading count
+        r = await pg.evaluate("""async () => { %s exitSession(); state.earProof = []; screen = 'verifier'; render();
+          const line = () => document.querySelector('[data-ear-ready]'), btn = () => document.querySelector('[data-action="ear-counts"]');
+          const a = { ready: line().dataset.earReady, text: line().innerText, btn: btn().innerText, mode: document.querySelector('[data-ear-counts]').dataset.earCounts };
+          state.earProof = Array.from({ length: 24 }, (_, i) => ({ id: 'x' + i, k: 'c', ear: i < 3 ? 'wrong' : 'right', baba: 1 })); render();
+          const b2 = { ready: line().dataset.earReady, text: line().innerText };
+          state.earProof = Array.from({ length: 26 }, (_, i) => ({ id: 'x' + i, k: 'c', ear: i === 0 ? 'wrong' : i < 3 ? 'unclear' : 'right', baba: i < 24 ? 1 : 0 })); render();
+          const c = { ready: line().dataset.earReady, text: line().innerText, btn: btn().innerText };
+          btn().click(); await wait(50);
+          return { a, b: b2, c, on: state.earCounts, mode: document.querySelector('[data-ear-counts]').dataset.earCounts, btn: btn().innerText }; }""" % WAIT)
+        ok('counting: it starts as practice, and the parent console advises counting only after 20 gate readings with at most 1 in 20 wrongly marked "wrong"',
+           r['a']['ready'] == '0' and '0 of the 20' in r['a']['text'] and r['a']['mode'] == 'off' and r['a']['btn'] == 'Let it count anyway'
+           and r['b']['ready'] == '0' and 'too many' in r['b']['text'] and r['c']['ready'] == '1' and r['c']['btn'] == 'Let his reading count', r)
+        ok('counting: the parent turns it on with one tap', r['on'] is True and r['mode'] == 'on' and r['btn'] == 'Back to practice only', r)
+        r = await pg.evaluate("""async () => { %s const deck = await __wordLesson(); const id = deck[0], rival = session.sightDeck[1];
+          await __wrongTwice(rival.e); const m = getMastery(id);
+          const a = { score: m.score, clean: m.cleanFinalHits, mastered: isTileMastered(id), rival: m.confusedWith[rival.id] || 0, done: Boolean(session.sayDone[id]) };
+          await __rightAll(); await wait(300);
+          const b2 = { step: session.stepType, ended: session.stepType === 'mastered' };
+          m.score = 1; m.cleanFinalHits = 2; syncMasteryHits(m); pickNextAdaptiveStep(); await until(() => session.say && session.say.phase === 'listening', 6000);
+          const c = { step: session.stepType, deck: session.sightDeck.map(t => t.id) };
+          await __wrongTwice(rival.e); await wait(300);
+          const d = { step: session.stepType, mastered: isTileMastered(id), hear: Object.keys(state.earHear), mic: Ear.mic.isOpen() };
+          exitSession(); screen = 'verifier'; render(); const e = document.querySelector('[data-ear-hear]');
+          const out = { id, a, b: b2, c, d, hear: e ? e.innerText : null, ar: TILES_BY_ID[id].ar };
+          earClearHear(); earSetCounts(false); state.earProof = []; saveState(); return out; }""" % WAIT)
+        ok('counting: a card read wrongly twice goes back for more practice, and the tapping rounds learn which look-alike he said',
+           abs(r['a']['score'] - 0.85) < 1e-6 and r['a']['clean'] == 0 and not r['a']['mastered'] and r['a']['rival'] == 2 and not r['a']['done'] and not r['b']['ended'], (r['a'], r['b']))
+        ok('counting: after that practice he reads just that card once more', r['c'] == {'step': 'sight', 'deck': [r['id']]}, r['c'])
+        ok('counting: a second miss does not trap him: the lesson ends and the card is listed for the parent to hear',
+           r['d'] == {'step': 'mastered', 'mastered': True, 'hear': [r['id']], 'mic': False} and r['hear'] and r['ar'] in r['hear'], (r['d'], r['hear']))
+        # a word sounded out and then said whole counts as right
+        r = await pg.evaluate("""async () => { %s const deck = await __wordLesson(); const t = session.activeTile, real = Ear.hear, seen = [];
+          Ear.hear = async (a, card) => { seen.push(card.e); return card.e === t.e + t.e ? { verdict: 'right', why: 'match' } : { verdict: 'unclear', why: 'low' }; };
+          await wait(280); await __sayKey(quizAudioKey(t.id), 1.0); await until(() => session.say && session.say.phase !== 'listening' && session.say.phase !== 'thinking', 8000);
+          const out = { phase: session.say && session.say.phase, why: session.say && session.say.res && session.say.res.why, seen: seen.length, twice: seen[1] === t.e + t.e };
+          Ear.hear = real; exitSession(); return out; }""" % WAIT)
+        ok('words: a word sounded out and then said whole, in one breath, is a right reading', r == {'phase': 'right', 'why': 'spelled', 'seen': 2, 'twice': True}, r)
+        r = await pg.evaluate("""(() => { screen = 'verifier'; render(); const e = document.querySelector('[data-ear-second]');
+          return { state: e.dataset.earSecond, key: !!document.querySelector('[data-ear-second-key]'), btn: !!document.querySelector('[data-action="ear-second"]'), privacy: document.querySelector('[data-ear-privacy]').dataset.earPrivacy, on: state.earSecond }; })()""")
+        ok('second opinion: it is off, and with no Google key on the device it cannot be turned on', r == {'state': 'off', 'key': True, 'btn': False, 'privacy': 'device', 'on': False}, r)
+
         ok('errors: no script error through all of this', not errs, errs[:3])
         other = [u for u in reqs if not u.startswith(base) and not u.startswith(('data:', 'blob:'))]
         ok('privacy: the page spoke to no other site while listening', not other, other[:3])
+        await ctx.close()
+
+        # ---- a second opinion from Google (the parent's choice). Google is played by the test: nothing leaves this machine.
+        calls = []; plan = {'mode': 'agree'}
+
+        async def google(route):
+            req = route.request; body = json.loads(req.post_data or '{}'); parts = body['contents'][0]['parts']
+            prompt = next(x['text'] for x in parts if 'text' in x); audio = next(x['inlineData'] for x in parts if 'inlineData' in x)
+            opts = re.findall(r'^(\d+)\. (.+)$', prompt, re.M)
+            calls.append({'url': req.url, 'key': req.headers.get('x-goog-api-key'), 'opts': [t for _, t in opts], 'mime': audio['mimeType'], 'wav': audio['data'][:6], 'bytes': len(audio['data']),
+                          'think': 'thinkingConfig' in body['generationConfig'], 'prompt': prompt})
+            mode = plan['mode']
+            if mode == 'error' or (mode == 'nothink' and 'thinkingConfig' in body['generationConfig']):
+                return await route.fulfill(status=500 if mode == 'error' else 400, content_type='application/json', body='{"error":{"message":"no"}}')
+            want = plan.get('want'); idx = next((int(n) for n, t in opts if t == want), 0)
+            choice = idx if mode in ('agree', 'nothink') else (0 if mode == 'none' else next(int(n) for n, t in opts if t != want))
+            await route.fulfill(status=200, content_type='application/json', body=json.dumps({'candidates': [{'content': {'parts': [{'text': json.dumps({'choice': choice})}]}}]}))
+        reqs2 = []
+        ctx, pg, errs = await new_page(b, base, record=reqs2)
+        await ctx.route('https://generativelanguage.googleapis.com/**', google)
+        await turn_on(pg)
+        r = await pg.evaluate("""async () => { %s setTtsKey('TEST-KEY'); screen = 'verifier'; render();
+          const a = { btn: !!document.querySelector('[data-action="ear-second"]'), state: document.querySelector('[data-ear-second]').dataset.earSecond };
+          document.querySelector('[data-action="ear-second"]').click(); await wait(60);
+          const b2 = { on: state.earSecond, state: document.querySelector('[data-ear-second]').dataset.earSecond, privacy: document.querySelector('[data-ear-privacy]').innerText };
+          state.unlocked[2] = true; state.passed[1] = true; state.activeChapterId = 2; state.metMarks = { fatha: true };
+          window.__lesson = async () => { modal = null; screen = 'map'; render(); launchIsland(2, 'i14a_1', 'sight'); await wait(200);
+            await until(() => session.tiles.every(t => earKnows(t) || earReadyMap.no[t.id]), 9000); await until(() => session.say && session.say.phase === 'listening', 6000);
+            return { id: session.activeTile.id, want: EarCore.spell(session.activeTile.e) }; };
+          window.__settle = () => until(() => session.say && !['listening', 'thinking', 'opening'].includes(session.say.phase), 9000);
+          return { a, b: b2 }; }""" % WAIT)
+        ok('second opinion: with a key on the device the parent can allow it, and the card then says plainly that a reading may be sent to Google',
+           r['a'] == {'btn': True, 'state': 'off'} and r['b']['on'] is True and r['b']['state'] == 'on' and 'sent to Google' in r['b']['privacy'], r)
+
+        async def one(mode, device, say=True):
+            """One reading: what the ear on the device says, what Google says. Returns the phase the card ends in and what was sent."""
+            plan['mode'] = mode; n0 = len(calls)
+            card = await pg.evaluate("__lesson()"); plan['want'] = card['want']
+            await pg.evaluate("d => { window.__realHear = window.__realHear || Ear.hear; Ear.hear = d ? (async () => d) : window.__realHear; }", device)
+            await pg.wait_for_timeout(280); await pg.evaluate("k => __sayKey(quizAudioKey(k), 1.2)", card['id']); await pg.evaluate("__settle()")
+            out = await pg.evaluate("({ phase: session.say && session.say.phase, res: session.say && session.say.res, off: Boolean(session.ear2Off) })")
+            out['calls'] = calls[n0:]; out['want'] = card['want']
+            return out
+        unsure = {'verdict': 'unclear', 'why': 'low'}
+        r = await one('agree', unsure); c0 = r['calls'][0] if r['calls'] else {}
+        ok('second opinion: when the device is not sure, Google is asked, and its "that is the card" makes the reading right',
+           r['phase'] == 'right' and r['res'].get('by') == 'google' and len(r['calls']) == 1, (r['phase'], r['res'], len(r['calls'])))
+        ok('second opinion: what is sent is that one short recording, the parent\'s key, and a few look-alike readings with nothing to say which is on the screen',
+           c0.get('key') == 'TEST-KEY' and 'gemini-3.8-flash:generateContent' in c0.get('url', '') and c0.get('mime') == 'audio/wav' and c0.get('wav', '').startswith('UklGR') and 2000 < c0.get('bytes', 0) < 400000
+           and 3 <= len(c0.get('opts', [])) <= 6 and c0['opts'].count(r['want']) == 1 and len(set(c0['opts'])) == len(c0['opts']) and 'screen' not in c0['prompt'] and 'correct' not in c0['prompt'].lower(), {k: v for k, v in c0.items() if k != 'prompt'})
+        r = await one('other', unsure)
+        ok('second opinion: if Google hears another reading the child is not marked wrong: he is only asked once more', r['phase'] == 'again' and r['res']['verdict'] == 'unclear' and len(r['calls']) == 1, (r['phase'], r['res']))
+        r = await one('none', unsure)
+        ok('second opinion: "nothing clear" from Google also only asks once more', r['phase'] == 'again' and len(r['calls']) == 1, (r['phase'], len(r['calls'])))
+        r = await one('agree', None)
+        ok('second opinion: a reading the device is sure of is never sent', r['phase'] == 'right' and not r['calls'] and not r['res'].get('by'), (r['phase'], len(r['calls'])))
+        r = await one('agree', {'verdict': 'wrong', 'why': 'slip', 'slip': {'type': 'vowel', 'at': 1}, 'said': 'بِ'})
+        ok('second opinion: a clear slip heard on the device is not sent either', r['phase'] == 'wrong' and not r['calls'], (r['phase'], len(r['calls'])))
+        r = await one('nothink', unsure)
+        ok('second opinion: a model that refuses the "think briefly" setting is asked again without it', r['phase'] == 'right' and [c['think'] for c in r['calls']] == [True, False], (r['phase'], [c['think'] for c in r['calls']]))
+        r1 = await one('error', unsure); n1 = len(calls)
+        r2 = await pg.evaluate("""async () => { %s await until(() => session.say && session.say.phase === 'again', 4000); await wait(600); await __sayKey(quizAudioKey(session.activeTile.id), 1.2);
+          await until(() => session.sightRevealed || (session.say && session.say.phase === 'right'), 9000);
+          return { revealed: session.sightRevealed, off: Boolean(session.ear2Off), self: !!document.querySelector('[data-action="sight-pass"]'), stats: state.earSecondStats }; }""" % WAIT)
+        ok('second opinion: with no answer from Google twice it stops asking for that lesson, and the card falls back to hearing and checking himself',
+           r1['phase'] == 'again' and r2['revealed'] and r2['off'] and r2['self'] and len(calls) == n1 + 1 and r2['stats'].get('fail', 0) >= 2 and r2['stats'].get('right', 0) >= 2, (r1['phase'], r2, len(calls) - n1))
+        plan['mode'] = 'agree'; plan['want'] = await pg.evaluate("EarCore.spell(getChapter(2).islands[0].tiles[0].e)")
+        r = await pg.evaluate("""async () => { %s exitSession(); Ear.hear = window.__realHear;
+          const t = getChapter(2).islands[0].tiles[0]; const was = earReadyMap.ok[t.id]; delete earReadyMap.ok[t.id]; earReadyMap.no[t.id] = t.e + '|unclear:x';
+          modal = null; screen = 'map'; render(); launchIsland(2, 'i14a_1', 'sight'); await wait(200);
+          const a = { may: earMayRead(t), knows: earKnows(t), first: session.activeTile.id === t.id };
+          let heard = 0; const real = Ear.hear; Ear.hear = async (...x) => { heard++; return real(...x); };
+          await until(() => session.say && session.say.phase === 'listening', 6000); await wait(280); await __sayKey(quizAudioKey(t.id), 1.2); await __settle();
+          const b2 = { phase: session.say && session.say.phase, by: session.say && session.say.res && session.say.res.by, heard };
+          Ear.hear = real; exitSession(); earSetSecond(false); const c = { may: (launchIsland(2, 'i14a_1', 'sight'), earMayRead(t)) }; exitSession();
+          earReadyMap.ok[t.id] = was; delete earReadyMap.no[t.id];
+          screen = 'verifier'; render(); const st = document.querySelector('[data-ear-second-stats]');
+          return { a, b: b2, c, privacy: document.querySelector('[data-ear-privacy]').dataset.earPrivacy, state: document.querySelector('[data-ear-second]').dataset.earSecond }; }""" % WAIT)
+        plan['mode'] = 'agree'
+        ok('second opinion: a card the device has not earned is read aloud only while the second opinion is allowed, and then Google alone may confirm it',
+           r['a'] == {'may': True, 'knows': False, 'first': True} and r['b'] == {'phase': 'right', 'by': 'google', 'heard': 0} and r['c'] == {'may': False}, r)
+        ok('second opinion: turned off again, the card goes back to saying his voice is not sent anywhere', r['privacy'] == 'device' and r['state'] == 'off', r)
+        n_off = len(calls)
+        r = await one('agree', unsure)
+        ok('second opinion: once it is off nothing is sent, whatever the device hears', r['phase'] == 'again' and len(calls) == n_off, (r['phase'], len(calls) - n_off))
+        await pg.evaluate("Ear.hear = window.__realHear; exitSession()")
+        elsewhere = [u for u in reqs2 if not u.startswith(base) and not u.startswith(('data:', 'blob:')) and 'generativelanguage.googleapis.com' not in u]
+        errs2 = [e for e in errs if 'Failed to load resource' not in e]      # the test's own "Google is down" answers
+        ok('second opinion: even when allowed, the page speaks to Google only, and with no script error', not elsewhere and not errs2, (elsewhere[:3], errs2[:3]))
         await ctx.close()
 
         # ---- it stays on, and warms itself before it is needed
