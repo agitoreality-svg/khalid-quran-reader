@@ -270,8 +270,14 @@ async def part_b(p, D):
     else:
         print('NOTE  every chapter is fully voiced, so the "waiting" checks are covered by Part C only')
 
-    fx = await pg.evaluate("({mud: TILES_BY_ID.c15_mud.ar, baaTts: TILES_BY_ID.c7_baa.tts, left: Object.values(TILES_BY_ID).filter(t=>t.fix).length, ik4: TILES_BY_ID.c20_ik4.ar.slice(-2)})")
-    ok('corrections: a card whose new recording is not in yet keeps its old text, so card and voice agree', A.strip_marks(fx['mud']) == 'مدثر' and fx['baaTts'] != 'بَا' and fx['left'] == 0, fx)
+    fx = await pg.evaluate("""({
+      mud: TILES_BY_ID.c15_mud.ar, mudVoiced: !!(EMBEDDED_CLIPS.c15_mud && EMBEDDED_CLIPS.c15_mud.ttsUsed === 'الْمُدَّثِّرُ'),
+      baaTts: TILES_BY_ID.c7_baa.tts, baaVoiced: !!(EMBEDDED_CLIPS.c7_baa && EMBEDDED_CLIPS.c7_baa.ttsUsed === 'بَا'),
+      left: Object.values(TILES_BY_ID).filter(t=>t.fix).length, ik4: TILES_BY_ID.c20_ik4.ar.slice(-2)
+    })""")
+    mud_ok = (A.strip_marks(fx['mud']) == 'ٱلمدثر') if fx['mudVoiced'] else (A.strip_marks(fx['mud']) == 'مدثر')
+    baa_ok = (fx['baaTts'] == 'بَا') if fx['baaVoiced'] else (fx['baaTts'] != 'بَا')
+    ok('corrections: card text agrees with whichever recording (old or new) is in place', mud_ok and baa_ok and fx['left'] == 0, fx)
     SH = '\u0651'
     c15 = [x for x in d['items'] if x['c'] == Q(15)]
     ok('content: double-shaddah lesson holds only words with two shaddahs', c15 and all(x['ar'].count(SH) == 2 for x in c15), [x['ar'] for x in c15 if x['ar'].count(SH) != 2])
@@ -308,11 +314,12 @@ async def part_b(p, D):
     await pg.evaluate("backToKhalid()"); await pg.wait_for_timeout(150)
     # the alphabet page as a chant
     ch = await pg.evaluate("""(async()=>{ const wait = ms => new Promise(r=>setTimeout(r, ms)); const btn = document.querySelector('[data-action="open-chart"]'); const hadBtn = !!btn;
-      openBookChart('chart13'); const cells = [...document.querySelectorAll('.chart-cell')]; const out = { hadBtn, screen, n: cells.length, first: cells[0] && cells[0].textContent.trim(), last: cells[cells.length-1] && cells[cells.length-1].textContent.trim(),
+      openBookChart('chart13'); const cells = [...document.querySelectorAll('.chart-cell')]; const out = { hadBtn, screen, n: cells.length, hasLaa: !!TILES_BY_ID.c1_laa, first: cells[0] && cells[0].textContent.trim(), last: cells[cells.length-1] && cells[cells.length-1].textContent.trim(),
         wide: document.documentElement.scrollWidth - innerWidth, later: chartReady(BOOK_CHARTS.find(c=>c.id==='chart23')) };
       tapChartCell('c1_jeem'); out.tap = chartSpeakingId; playWholeChart(); await wait(250); out.run = [chartRunning, chartSpeakingId];
       await wait(2600); out.moved = chartSpeakingId; playWholeChart(); out.stopped = !chartRunning; backToKhalid(); return out; })()""")
-    ok('charts: the alphabet page opens from the home screen as printed, 29 letters today', ch['hadBtn'] and ch['screen'] == 'chart' and ch['n'] == 29 and ch['first'] == 'ا' and ch['last'] == 'ي' and ch['wide'] <= 0, ch)
+    want_n = 30 if ch['hasLaa'] else 29
+    ok('charts: the alphabet page opens from the home screen as printed', ch['hadBtn'] and ch['screen'] == 'chart' and ch['n'] == want_n and ch['first'] == 'ا' and ch['last'] == 'ي' and ch['wide'] <= 0, ch)
     ok('charts: a tap plays one letter; play-all reads the page in order and can be stopped', ch['tap'] == 'c1_jeem' and ch['run'] == [True, 'c1_alif'] and ch['moved'] not in (None, 'c1_alif') and ch['stopped'], ch)
 
     # ---------------------------------------------------------------- 2. safety
@@ -512,8 +519,8 @@ async def part_b(p, D):
     spread = 20 * math.log10(max(effs) / min(effs))
     ok('audio: clips are leveled to within 3 dB of each other at playback', spread <= 3.0, '%.1f dB' % spread)
     ok('audio: leveling never pushes a clip into clipping', all(v['peak'] <= 0.9 for v in lv.values()))
-    # a grid cell voiced by an older clip plays that clip
-    al = await pg.evaluate("""(async()=>{ const id = Object.keys(CLIP_ALIAS)[0]; if (!id) return null; const a = await decodeKeyToEntry(getCtx(), id), b = await decodeKeyToEntry(getCtx(), CLIP_ALIAS[id]); return [id, a && a.durMs, b && b.durMs]; })()""")
+    # a grid cell voiced by an older clip (not yet replaced by its own recording) plays that older clip
+    al = await pg.evaluate("""(async()=>{ const id = Object.keys(CLIP_ALIAS).find(k => !EMBEDDED_CLIPS[k]); if (!id) return null; const a = await decodeKeyToEntry(getCtx(), id), b = await decodeKeyToEntry(getCtx(), CLIP_ALIAS[id]); return [id, a && a.durMs, b && b.durMs]; })()""")
     ok('audio: a grid cell voiced by an older clip plays that clip', al is None or (al[1] and al[1] == al[2]), al)
     ok('no page errors during the whole run', not errs, errs[:3])
     await b.close()
@@ -553,21 +560,22 @@ async def part_c(p, D):
 
     # audio of each kind of card
     au = await pg.evaluate("""(async()=>{ const ctx = getCtx(), dur = async k => { const e = await decodeKeyToEntry(ctx, k); return e ? e.durMs : null; };
+      const chainWant = async parts => { const ds = await Promise.all(parts.map(dur)); return ds.reduce((a, b) => a + b, 0) + Math.max(0, parts.length - 2) * CHAIN_GAP_MS + CHAIN_WORD_GAP_MS; };
       const one = await dur('c1_baa'), out = { one };
       const word = TILES_BY_ID.p15a_01, wm = getClipMeta(word.id);
-      out.word = { parts: wm.chainOf, d: await dur(word.id), want: 4*one + 2*CHAIN_GAP_MS + CHAIN_WORD_GAP_MS, darj: await dur(word.id + '__darj'), quiz: quizAudioKey(word.id) };
-      const madd = TILES_BY_ID.p24a_02, mm = getClipMeta(madd.id); out.madd = { parts: mm.chainOf, d: await dur(madd.id), want: 2*one + CHAIN_WORD_GAP_MS, quiz: quizAudioKey(madd.id) };
+      out.word = { parts: wm.chainOf, d: await dur(word.id), want: await chainWant(wm.chainOf), darj: await dur(word.id + '__darj'), quiz: quizAudioKey(word.id) };
+      const madd = TILES_BY_ID.p24a_02, mm = getClipMeta(madd.id); out.madd = { parts: mm.chainOf, d: await dur(madd.id), want: await chainWant(mm.chainOf), quiz: quizAudioKey(madd.id) };
       const tan = TILES_BY_ID.p30a_02; out.tan = { parts: getClipMeta(tan.id).chainOf, quiz: quizAudioKey(tan.id) };
       const spelled = TILES_BY_ID.p39b_01, sm = getClipMeta(spelled.id + '__darj'); out.spelled = { own: !!EMBEDDED_CLIPS[spelled.id], slice: sm && sm.sliceOf, d: await dur(spelled.id + '__darj') };
       const line = TILES_BY_ID.p29b_01; out.line = { clip: !!getClipMeta(line.id), darj: !!getClipMeta(line.id + '__darj'), verse: isVerseTile(line) };
-      const deep = TILES_BY_ID.p27b_11; out.deep = { parts: getClipMeta(deep.id).chainOf.length, d: await dur(deep.id) };
+      const deep = TILES_BY_ID.p27b_11, dm = getClipMeta(deep.id); out.deep = { parts: dm.chainOf.length, d: await dur(deep.id), want: await chainWant(dm.chainOf) };
       return out; })()""")
     ok('audio: a word is spelled out with the grid sounds, then said whole after a longer pause', au['word']['parts'] == ['p14a_08', 'p14a_01', 'p14a_02', 'p15a_01__darj'] and abs(au['word']['d'] - au['word']['want']) <= 40 and au['word']['quiz'] == 'p15a_01__darj', au['word'])
     ok('audio: a long-vowel cell says the short sound first, then the long one; quizzes use the long one alone', au['madd']['parts'] == ['p14a_02', 'p24a_02__darj'] and abs(au['madd']['d'] - au['madd']['want']) <= 40 and au['madd']['quiz'] == 'p24a_02__darj', au['madd'])
     ok('audio: a tanween cell is taught as the book does (بَ then بَنْ)', au['tan']['parts'] == ['p14a_02', 'p30a_02__darj'] and au['tan']['quiz'] == 'p30a_02__darj', au['tan'])
     ok('audio: a word with sukoon is one spelled-out recording, and its whole word is cut from the end', au['spelled']['own'] and au['spelled']['slice'] == 'p39b_01' and au['spelled']['d'] > 0, au['spelled'])
     ok('audio: a line has one clear reading', au['line']['clip'] and not au['line']['darj'] and au['line']['verse'], au['line'])
-    ok('audio: a four-piece word chains five clips, long-vowel pieces included', au['deep']['parts'] == 5 and au['deep']['d'] > 4 * au['one'], au['deep'])
+    ok('audio: a four-piece word chains five clips, long-vowel pieces included', au['deep']['parts'] == 5 and abs(au['deep']['d'] - au['deep']['want']) <= 40, au['deep'])
 
     # quiz boards: like against like, no sound-alikes
     q = await pg.evaluate("""(()=>{ CHAPTERS.forEach(c=>state.unlocked[c.id]=true); const bad = [], sizes = {};
