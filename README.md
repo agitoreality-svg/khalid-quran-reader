@@ -74,6 +74,14 @@ A parent can turn on **reading aloud** in the parent console. The child then rea
   wrongly said "wrong", and how many real slips it caught.
 - **Speed.** The model is loaded and has already run once before the first card. The microphone is opened once and
   stays warm; listening needs no button and ends by itself when the child stops.
+- **In the lessons: "read to me".** When a lesson is mastered, and before each day's celebration, the child reads its
+  cards aloud one by one (so far: letters and single sounds; only cards the ear has earned). A small sound says it is
+  his turn. Right: a chime and the next card. A slip: what was heard is shown beside what is written, the card is said
+  for him, and he reads it once more. Not sure twice: the sound is played and he checks himself, as before reading
+  aloud existed. The 🔊 button does the same at any time. For now this is practice: it does not change what counts as
+  mastered. The parent console counts how his readings were marked.
+- **The teacher's two words.** "اِقْرَأْ" (read) at the start of a turn and "مَرَّةً أُخْرَى" (once more) are in the
+  voice job (`say_read`, `say_again`). Until they are recorded the app uses the small sound alone.
 
 What is tested here and what is not: `tests/check_ear.py` checks the arithmetic against a reference, and the whole
 path from microphone to verdict in a browser, with a small stand-in model and a pretend microphone. The real model
@@ -124,7 +132,7 @@ The chapter gate stays closed until the whole chapter is in the app.
 | `audio-job/job.json` | Every clip to make, with its script (written by the build) |
 | `content/mushaf_reference.json` | The verses used as verse cards, in the Madinah mushaf spelling, for the checks |
 | `tests/check_app.py` | 134 automated checks |
-| `tests/check_ear.py` | 77 checks of reading aloud |
+| `tests/check_ear.py` | 93 checks of reading aloud |
 | `ear/` | The listening ear: microphone, sound picture, verdicts, and the engine that runs the model |
 | `tools/ear_script.py` | Writes each card the way the ear should hear it |
 | `tests/playthrough.py` | A bot that plays a full lesson, wrong answers included |

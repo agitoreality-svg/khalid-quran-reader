@@ -275,7 +275,7 @@
    * began, and says "done" after a pause. Used by the page so that no button is needed to stop.
    */
   function makeEndpointer(o) {
-    const opt = Object.assign({ block: 320, startBlocks: 3, endMs: 420, minMs: 160, maxMs: 6000, waitMs: 6000, noise: 0 }, o || {});
+    const opt = Object.assign({ block: 320, startBlocks: 3, endMs: 420, minMs: 90, maxMs: 6000, waitMs: 6000, noise: 0 }, o || {});      // minMs: a brisk single syllable is barely 0.1 s
     const recent = [];                       // the last 0.8 s of levels before speech: the quietest of them is the room
     let floor = opt.noise || 0, started = -1, lastLoud = -1, n = 0, loudRun = 0, peak = 0;
     const blockMs = (opt.block / SR) * 1000;
@@ -332,7 +332,8 @@
       if (c[i + 1] === s) { mark += '\u0651'; i++; }
       const v = c[i + 1];
       if (VOWELS.includes(v)) mark = v + mark; else if (!mark) mark = '\u0652';
-      out += s + mark;
+      // a hamza that opens the word sits on an alif, the way the book writes it
+      out += (s === '\u0621' && !out && VOWELS.includes(v) ? (v === '\u0650' ? '\u0625' : '\u0623') : s) + mark;
     }
     return out;
   }

@@ -888,6 +888,19 @@ def add_meets(chapters):
     return marks, jobs
 
 
+# The teacher's own few words while the child reads aloud. The app plays one only once it has been recorded.
+SAY = {
+    'say_read': dict(ar='اِقْرَأْ', en='Read', why='Said once when it becomes the child\'s turn to read the cards aloud.'),
+    'say_again': dict(ar='مَرَّةً أُخْرَى', en='Once more', why='Said when a reading was not heard clearly and the child should read the card again.'),
+}
+
+
+def say_jobs(chapters):
+    first = next(ch for ch in chapters if ch.get('pg'))
+    return [dict(key=k, script=v['ar'], style='bk_say', page=first['pg'][0], card=None, shows=v['ar'], recipe='single', chapter=first['id'], task='book', why=v['why'])
+            for k, v in SAY.items()]
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # 4c. Reading aloud: what the ear should hear for each card
 # ---------------------------------------------------------------------------------------------------------------
@@ -935,6 +948,9 @@ STYLES = {
     'bk_name': 'A warm, patient Arabic teacher telling a six-year-old boy the name of a reading mark (fatha, kasra, sukoon and so on) for the first time. '
                'Say only the one word in the text, once, slowly and clearly, in classical Arabic, stopping on its last letter the way a teacher names a thing. '
                'No other word, no repetition. Studio clarity, no echo.',
+    'bk_say': 'A warm, patient Arabic teacher speaking to a six-year-old boy whose turn it is to read aloud. '
+              'Say only the words in the text, once, gently and invitingly, in classical Arabic, with every vowel mark sounded. '
+              'No other word, no repetition. Studio clarity, no echo.',
     'bk_line': 'A warm, patient Arabic teacher reading a line from a first reading book (a Qaida) to a six-year-old boy who follows each word with his finger. '
                'Read the line once, slowly and evenly, in fully vowelled classical Arabic, with a very small gap between words. '
                'Sound every vowel inside the line; at the very end of the line stop naturally. Nothing before or after the line. Studio clarity, no echo.',
@@ -1079,7 +1095,7 @@ def main():
     if a.check:
         return 0
     styles = write_index(chapters, B, charts, sessions, marks)
-    write_job(B, chapters, styles, name_jobs + quran.get('voice_fixes', []))
+    write_job(B, chapters, styles, name_jobs + say_jobs(chapters) + quran.get('voice_fixes', []))
     write_lesson_index(chapters, sessions)
     print('written: index.html (LESSON DATA), audio-job/job.json, content/lesson_index.md')
     return 0

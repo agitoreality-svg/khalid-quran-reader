@@ -4,11 +4,15 @@
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext; let ctx = null, dest = null;
   window.__mic = { opened: 0, denied: false };
-  const ensure = () => { if (!ctx) { ctx = new AC(); dest = ctx.createMediaStreamDestination(); const o = ctx.createOscillator(), g = ctx.createGain(); g.gain.value = 0.0005; o.connect(g); g.connect(dest); o.start(); } return ctx; };
+  // every time the microphone is asked for it is a new stream (the app stops the old one when it lets the microphone go)
+  let hum = null;
+  const fresh = () => { dest = ctx.createMediaStreamDestination(); hum.connect(dest); };
+  const ensure = () => { if (!ctx) { ctx = new AC(); const o = ctx.createOscillator(); hum = ctx.createGain(); hum.gain.value = 0.0005; o.connect(hum); o.start(); fresh(); } return ctx; };
   navigator.mediaDevices.getUserMedia = async () => {
     window.__mic.opened++;
     if (window.__mic.denied) { const e = new Error('Permission denied'); e.name = 'NotAllowedError'; throw e; }
     ensure(); if (ctx.state === 'suspended') await ctx.resume();
+    if (dest.stream.getTracks().some(t => t.readyState === 'ended')) fresh();
     return dest.stream;
   };
   window.__sayKey = async (key, rate) => {

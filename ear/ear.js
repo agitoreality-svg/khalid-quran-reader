@@ -225,7 +225,7 @@
       return new Promise(resolve => {
         const o = opts || {};
         const base = written - blockN;                         // the start of the block now filling
-        listener = { resolve, opts: o, base, t0: performance.now(), spoke: false, ep: window.EarCore.makeEndpointer({ endMs: o.endMs || 420, maxMs: o.maxMs || 6000, waitMs: o.waitMs || 7000, minMs: o.minMs || 140, noise: mic.room || 0 }) };
+        listener = { resolve, opts: o, base, t0: performance.now(), spoke: false, ep: window.EarCore.makeEndpointer({ endMs: o.endMs || 420, maxMs: o.maxMs || 6000, waitMs: o.waitMs || 7000, minMs: o.minMs || 90, noise: mic.room || 0 }) };
         if (base < floorAt) floorAt = Math.max(floorAt, 0);
       });
     },

@@ -33,6 +33,7 @@ const g = E.greedy(mk([0, 'ب', 'ب', 0, FA, FA, 0, LA, 0, LA, 0]), 11, 43);
 ok('best path: repeats collapse, a silence keeps two counts apart', g.syms.join('') === 'ب' + FA + LA + LA, g.syms);
 ok('plain form: a long vowel is written once, recitation marks drop, twins merge', E.plain(Array.from('ق' + 'ڇ' + 'ب' + FA + LA + LA + 'ں')).syms.join('') === 'قب' + FA + LA + 'ن');
 ok('spelling back: ب َ ا ا is shown as بَا, a doubled letter gets its shaddah', E.spell('ب' + FA + LA + LA) === 'ب' + FA + 'ا' && E.spell('ع' + FA + 'لل' + FA + 'م' + FA) === 'ع' + FA + 'ل' + FA + 'ّ' + 'م' + FA);
+ok('spelling back: a hamza that opens the word is written on its alif', E.spell('ء' + FA) === 'أ' + FA && E.spell('ء' + 'ِ') === 'إ' + 'ِ' && E.spell('ب' + FA + 'ء' + 'ْ').startsWith('ب'));
 
 // 4. the verdicts
 const BA = { e: 'ب' + FA };
@@ -66,6 +67,8 @@ const quiet = n => new Array(n).fill(0.002), loud = n => new Array(n).fill(0.08)
 r = run([...quiet(20), ...loud(30), ...quiet(40)]);
 ok('endpoint: speech then a pause ends the turn, with where it began and ended', r.state === 'done' && r.start === 20 && r.end === 49, r);
 ok('endpoint: a click is not speech', run([...quiet(20), ...loud(2), ...quiet(60)], { waitMs: 1500 }).state === 'timeout');
+ok('endpoint: a knock (0.06 s) is not speech either', run([...quiet(20), ...loud(3), ...quiet(60)], { waitMs: 1500 }).state === 'timeout');
+ok('endpoint: one brisk syllable (0.12 s) is speech', run([...quiet(20), ...loud(6), ...quiet(40)], { waitMs: 3000 }).state === 'done');
 ok('endpoint: silence gives up after the waiting time', run(quiet(400), { waitMs: 3000 }).state === 'timeout');
 ok('endpoint: a breath inside a word does not end it', run([...quiet(10), ...loud(15), ...quiet(10), ...loud(15), ...quiet(40)]).end === 49);
 ok('endpoint: a steady hum is learned as the room, speech over it still ends', run([...new Array(60).fill(0.02), ...loud(25), ...new Array(40).fill(0.02)]).state === 'done');
