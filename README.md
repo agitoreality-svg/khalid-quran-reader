@@ -33,6 +33,23 @@ How a card is taught:
   letter names ("baa fatha ba"); the book's author asks for sounds only.
 - **A sentence** is read once, slowly, and each word can be tapped.
 
+### Meeting a mark
+
+The cards teach sounds, so they never say what a mark is called. The first time a chapter brings a new mark, the app
+stops once before the lesson: it shows the mark by itself on a pale letter, says its name, and shows what it does
+(ب → بَ). Then the lessons go on, sound first, as before.
+
+- There are eleven of these, one for each chapter that brings something new: fatha, kasra, damma, the three long
+  vowels (madd), the three tanween, sukoon and shaddah.
+- For fatha, kasra and damma the example is spelled out once the way a teacher does it: "baa, fatha, ba".
+- A child who was already past a mark when the intros were added is told its name before the next lesson, and
+  hears the names of the earlier marks first.
+- The button with the mark's name on the chapter's home screen opens it again at any time. Every mark the child has
+  met so far is listed at the bottom; tap one to hear its name.
+- The seven names are short clips in the voice job (`nm_fatha` and so on). Until they are recorded, fatha, kasra
+  and damma are named by older "baa, fatha, ba" clips, and the other intros show the name and play the example.
+- The intros are written in `tools/build_book.py` (`MARKS` and `MEET`).
+
 ## The book's own pages and timetable
 
 - **Revision pages.** The alphabet page (13) and the book's three revision grids (pages 19, 23 and 37) open from the
@@ -76,7 +93,7 @@ The chapter gate stays closed until the whole chapter is in the app.
 | `tools/voice_job.py` | Makes the voice clips and writes them into `index.html` |
 | `audio-job/job.json` | Every clip to make, with its script (written by the build) |
 | `content/mushaf_reference.json` | The verses used as verse cards, in the Madinah mushaf spelling, for the checks |
-| `tests/check_app.py` | 120 automated checks |
+| `tests/check_app.py` | 134 automated checks |
 | `tests/playthrough.py` | A bot that plays a full lesson, wrong answers included |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Lets the app be installed to a home screen and opened with no signal |
 

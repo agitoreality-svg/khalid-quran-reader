@@ -801,6 +801,94 @@ def finish(chapters):
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# 4b. Meeting a mark
+# ---------------------------------------------------------------------------------------------------------------
+# The lessons are sound first: a card never spells "baa, fatha, ba". So the first time a chapter brings a new mark,
+# the app stops once, shows the mark by itself and says its name. After that the lessons go on as before.
+# A mark is drawn on a pale "ghost" letter: the pair is [what is written, the part of it to grey out]. What is left
+# in colour is the mark itself: ['بَ', 'ب'] shows a pale baa with a gold fatha. The long vowels are drawn after a dal,
+# because a dal does not join the next letter: the grey part and the written form then line up exactly.
+# One entry per mark. 'clip' is its name, recorded by the voice job. 'old' is a clip from before the book that says
+# letter, name of the mark and sound in one breath ("baa, fatha, ba"); the app uses it until the name clip is in.
+MARKS = {
+    'fatha':   dict(g=['بَ', 'ب'], ar='فَتْحَة', en='Fatha', clip='nm_fatha', old='c4_ba'),
+    'kasra':   dict(g=['بِ', 'ب'], ar='كَسْرَة', en='Kasra', clip='nm_kasra', old='c4_bi'),
+    'damma':   dict(g=['بُ', 'ب'], ar='ضَمَّة', en='Damma', clip='nm_damma', old='c4_bu'),
+    'madd':    dict(g=['دَا', 'دَ'], ar='مَدّ', en='Madd', clip='nm_madd'),
+    'tanween': dict(g=['ب' + A.FATHATAN, 'ب'], ar='تَنْوِين', en='Tanween', clip='nm_tanween', say='تَنْوِينْ'),
+    'sukoon':  dict(g=['ب' + A.SUKUN, 'ب'], ar='سُكُون', en='Sukoon', clip='nm_sukoon', say='سُكُونْ'),
+    'shaddah': dict(g=['ب' + A.SHADDA, 'ب'], ar='شَدَّة', en='Shaddah', clip='nm_shaddah'),
+}
+# One entry per chapter that brings something new.
+# g: the mark as this chapter writes it, when that differs from the entry above. eq: the boxes shown, right to left, the
+# last one is the result. keys: what each box says when it lights up: a card as (chapter, text, '' for the card's own clip
+# or '__darj' for the bare sound) or a clip key. spell: between the boxes the name of the mark is said, as a teacher
+# spells it out once ("baa, fatha, ba"). line: one sentence for the parent.
+MEET = {
+    'fatha':     dict(mark='fatha', spell=1, eq=['ب', 'بَ'], keys=['c1_baa', ('fatha', 'بَ', '')],
+                      line='A small line above the letter. One short, open sound: “ba”.'),
+    'kasra':     dict(mark='kasra', spell=1, eq=['ب', 'بِ'], keys=['c1_baa', ('kasra', 'بِ', '')],
+                      line='A small line below the letter. One short sound, with a smile: “bi”.'),
+    'damma':     dict(mark='damma', spell=1, eq=['ب', 'بُ'], keys=['c1_baa', ('damma', 'بُ', '')],
+                      line='A small curl above the letter. One short sound, with round lips: “bu”.'),
+    'madd_alif': dict(mark='madd', sub='with alif', eq=['بَ', 'بَا'], keys=[('fatha', 'بَ', ''), ('madd_alif', 'بَا', '__darj')],
+                      line='An alif after a fatha makes the sound long. Hold it for two beats: “ba”, then “baa”.'),
+    'madd_yaa':  dict(mark='madd', g=['دِي', 'دِ'], sub='with yaa', eq=['بِ', 'بِي'], keys=[('kasra', 'بِ', ''), ('madd_yaa', 'بِي', '__darj')],
+                      line='A yaa after a kasra makes the sound long. Hold it for two beats: “bi”, then “bee”.'),
+    'madd_waw':  dict(mark='madd', g=['دُو', 'دُ'], sub='with waw', eq=['بُ', 'بُو'], keys=[('damma', 'بُ', ''), ('madd_waw', 'بُو', '__darj')],
+                      line='A waw after a damma makes the sound long. Hold it for two beats: “bu”, then “boo”.'),
+    'tan_fath':  dict(mark='tanween', sub='two fathas', eq=['بَ', 'بًا'], keys=[('fatha', 'بَ', ''), ('tan_fath', 'بًا', '__darj')],
+                      line='Two fathas. Say the fatha, then close with a quick “n”: “ba”, then “ban”.'),
+    'tan_kasr':  dict(mark='tanween', g=['ب' + A.KASRATAN, 'ب'], sub='two kasras', eq=['بِ', 'بٍ'], keys=[('kasra', 'بِ', ''), ('tan_kasr', 'بٍ', '__darj')],
+                      line='Two kasras. Say the kasra, then close with a quick “n”: “bi”, then “bin”.'),
+    'tan_damm':  dict(mark='tanween', g=['ب' + A.DAMMATAN, 'ب'], sub='two dammas', eq=['بُ', 'بٌ'], keys=[('damma', 'بُ', ''), ('tan_damm', 'بٌ', '__darj')],
+                      line='Two dammas. Say the damma, then close with a quick “n”: “bu”, then “bun”.'),
+    'sukoon':    dict(mark='sukoon', eq=['قُلْ'], keys=[('sukoon', 'قُلْ', '')],
+                      line='A small circle. The letter under it has no vowel, so the sound stops on it: “qul”.'),
+    'shad_fath': dict(mark='shaddah', eq=['عَلَّمَ'], keys=[('shad_fath', 'عَلَّمَ', '__darj')],
+                      line='A small “w” shape. The letter under it is said twice: the voice lands on it, then moves on: “al-la-ma”.'),
+}
+
+
+def add_meets(chapters):
+    """Give each chapter that brings a new mark its intro. Returns the marks for the app and the name clips to record.
+    Call it after finish(): it needs the chapter numbers."""
+    by_key = {ch['key']: ch for ch in chapters if ch.get('key')}
+
+    def card(ch_key, text):
+        text = A.normalise(text)
+        for isl in by_key[ch_key]['islands']:
+            for t in isl['tiles']:
+                if t['ar'] == text:
+                    return t['id']
+        die('meet: chapter "%s" has no card %s' % (ch_key, text))
+    known, first = [], {}
+    for ch in chapters:
+        m = MEET.get(ch.get('key'))
+        if not m:
+            continue
+        if m['mark'] not in known:
+            known.append(m['mark'])
+            first[m['mark']] = ch
+        if len(m['keys']) != len(m['eq']):
+            die('meet: chapter "%s" needs one key for each box' % ch['key'])
+        meet = dict(mark=m['mark'], g=m.get('g', MARKS[m['mark']]['g']), eq=list(m['eq']), keys=[k if isinstance(k, str) else card(k[0], k[1]) + k[2] for k in m['keys']],
+                    line=m['line'], known=list(known))
+        for k in ('sub', 'spell'):
+            if m.get(k):
+                meet[k] = m[k]
+        ch['meet'] = meet
+    missing = [k for k in MEET if k not in by_key or 'meet' not in by_key[k]]
+    if missing:
+        die('meet: no such chapter: %s' % ', '.join(missing))
+    jobs = [dict(key=v['clip'], script=v.get('say', v['ar']), style='bk_name', page=first[k]['pg'][0], card=None, shows=v['ar'], recipe='single',
+                 chapter=first[k]['id'], task='book', why='The name of this mark, said once when the child first meets it.')
+            for k, v in MARKS.items() if k in first]
+    marks = {k: {x: v[x] for x in ('g', 'ar', 'en', 'clip', 'old') if x in v} for k, v in MARKS.items() if k in first}
+    return marks, jobs
+
+
+# ---------------------------------------------------------------------------------------------------------------
 # 5. Write
 # ---------------------------------------------------------------------------------------------------------------
 STYLES = {
@@ -818,6 +906,9 @@ STYLES = {
                 'Say each piece on its own, then stay completely silent for half a second before the next piece. After the last piece and one more silence, '
                 'say the last item smoothly as one word. Sound every vowel mark exactly as written, including final vowels. Never name the letters. '
                 'Studio clarity, no echo.',
+    'bk_name': 'A warm, patient Arabic teacher telling a six-year-old boy the name of a reading mark (fatha, kasra, sukoon and so on) for the first time. '
+               'Say only the one word in the text, once, slowly and clearly, in classical Arabic, stopping on its last letter the way a teacher names a thing. '
+               'No other word, no repetition. Studio clarity, no echo.',
     'bk_line': 'A warm, patient Arabic teacher reading a line from a first reading book (a Qaida) to a six-year-old boy who follows each word with his finger. '
                'Read the line once, slowly and evenly, in fully vowelled classical Arabic, with a very small gap between words. '
                'Sound every vowel inside the line; at the very end of the line stop naturally. Nothing before or after the line. Studio clarity, no echo.',
@@ -828,7 +919,7 @@ def js(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
 
 
-def write_index(chapters, B, charts, sessions):
+def write_index(chapters, B, charts, sessions, marks):
     src = open(INDEX, encoding='utf-8').read()
     if BEGIN not in src or END not in src:
         die('index.html has no LESSON DATA block. It should sit where CHAPTERS is defined.')
@@ -846,6 +937,8 @@ def write_index(chapters, B, charts, sessions):
         '    // The book\'s revision pages, as rows of card ids, and its timetable.',
         '    const BOOK_CHARTS = ' + js(charts) + ';',
         '    const BOOK_SESSIONS = ' + str(sessions) + ';',
+        '    // The reading marks by name. A chapter that brings a new one carries "meet": what its one-time intro shows and plays.',
+        '    const MARKS = ' + js(marks) + ';',
         END])
     src = src[:a] + block + src[b:]
     # voice styles for the parent console's re-record button
@@ -935,6 +1028,7 @@ def main():
     chapters = book + quran_chapters(quran['chapters'])
     charts = build_charts(B, chapters)
     chapters = finish(chapters)
+    marks, name_jobs = add_meets(chapters)
     # report
     cards = sum(len(i['tiles']) for c in chapters[:len(BOOK_CHAPTERS)] for i in c['islands'])
     print('book: %d chapters, %d lessons, %d cards, %d sessions' % (len(book), sum(len(c['islands']) for c in book), cards, sessions))
@@ -942,6 +1036,7 @@ def main():
     for k, v in sorted(B.report.items()):
         print('  %-40s %d' % (k, v))
     print('clips to record: %d (%s)' % (len(B.jobs), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(j['style'] for j in B.jobs).items()))))
+    print('mark intros: %d chapters, %d names to record' % (sum(1 for c in chapters if c.get('meet')), len(name_jobs)))
     print('grid cells voiced today by older clips: %d' % len(B.alias))
     for n in notes:
         print('note: ' + n)
@@ -955,8 +1050,8 @@ def main():
         return 1
     if a.check:
         return 0
-    styles = write_index(chapters, B, charts, sessions)
-    write_job(B, chapters, styles, quran.get('voice_fixes', []))
+    styles = write_index(chapters, B, charts, sessions, marks)
+    write_job(B, chapters, styles, name_jobs + quran.get('voice_fixes', []))
     write_lesson_index(chapters, sessions)
     print('written: index.html (LESSON DATA), audio-job/job.json, content/lesson_index.md')
     return 0

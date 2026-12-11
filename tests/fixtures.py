@@ -28,6 +28,7 @@ def load_app_data(path=INDEX):
         'chains': read_const(src, 'AUDIO_CHAIN_MAP'),
         'carry': read_const(src, 'MASTERY_CARRY'),
         'charts': read_const(src, 'BOOK_CHARTS'),
+        'marks': read_const(src, 'MARKS'),
         'clips': read_const(src, 'EMBEDDED_CLIPS'),
         'slices': read_const(src, 'BOOK_SLICES'),
     }

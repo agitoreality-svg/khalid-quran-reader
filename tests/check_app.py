@@ -86,6 +86,7 @@ def part_a():
     full = built + G.quran_chapters(quran_src['chapters'])
     G.build_charts(B, full)
     full = G.finish(full)
+    built_marks, name_jobs = G.add_meets(full)
     ok('book: index.html holds exactly the lessons that content/baghdadi_book.txt builds', json.dumps(full, ensure_ascii=False, sort_keys=True) == json.dumps(chapters, ensure_ascii=False, sort_keys=True),
        'run python3 tools/build_book.py')
     # an independent read of the master list: page by page, the cards are the printed items, in order
@@ -132,6 +133,23 @@ def part_a():
     ok('audio: every card is voiced today or has its clips in the voice job', not never, never[:6])
     dangling = [k for k, parts in D['chains'].items() if not all(has_source(p, future=True) for p in parts)]
     ok('audio: every slow form built from other clips has all of its parts', not dangling, dangling[:5])
+    # meeting a mark: the one-time intro of each chapter that brings a new mark
+    marks = D['marks']
+    meets = collections.OrderedDict((c['key'], c['meet']) for c in chapters if c.get('meet'))
+    ok('marks: the eleven chapters that bring a new mark each have an intro, in the order of the book',
+       list(meets) == ['fatha', 'kasra', 'damma', 'madd_alif', 'madd_yaa', 'madd_waw', 'tan_fath', 'tan_kasr', 'tan_damm', 'sukoon', 'shad_fath']
+       and meets['shad_fath']['known'] == ['fatha', 'kasra', 'damma', 'madd', 'tanween', 'sukoon', 'shaddah'] and all(m['known'][-1] == m['mark'] for m in meets.values())
+       and marks == built_marks, list(meets))
+    silent = [k for k, m in meets.items() if len(m['keys']) != len(m['eq']) or not all(has_source(x, future=True) for x in m['keys'])]
+    ok('marks: every box of every intro has its sound, in the app or in the voice job', not silent, silent)
+    names = {e['key']: e for e in job['clips'] if e.get('style') == 'bk_name'}
+    ok('marks: the voice job holds the name of each of the seven marks, once, with a style of its own',
+       len(marks) == 7 and set(names) == {m['clip'] for m in marks.values()} and 'bk_name' in job['styles'] and all(e['script'].strip() and e['task'] == 'book' for e in names.values()), sorted(names))
+    olds = {k: m.get('old') for k, m in marks.items() if m.get('old')}
+    ok('marks: until its name is recorded, fatha, kasra and damma are named by the older "baa, fatha, ba" clips',
+       sorted(olds) == ['damma', 'fatha', 'kasra'] and all(v in clips and marks[k]['ar'] in clips[v].get('ttsUsed', '') for k, v in olds.items()) and all(meets[k].get('spell') for k in olds), olds)
+    drawn = [k for k, m in list(marks.items()) + list(meets.items()) if not (len(m['g']) == 2 and m['g'][0].startswith(m['g'][1]) and m['g'][0] != m['g'][1])]
+    ok('marks: each mark is drawn as a written form with its letter greyed out', not drawn, drawn)
     dup_keys = [k for k, n in collections.Counter(e['key'] for e in job['clips']).items() if n > 1]
     ok('audio: the voice job lists each clip once', not dup_keys, dup_keys[:5])
     tails = [e for e in job['clips'] if e.get('recipe') == 'tail']
@@ -322,6 +340,70 @@ async def part_b(p, D):
     ok('charts: the alphabet page opens from the home screen as printed', ch['hadBtn'] and ch['screen'] == 'chart' and ch['n'] == want_n and ch['first'] == 'ا' and ch['last'] == 'ي' and ch['wide'] <= 0, ch)
     ok('charts: a tap plays one letter; play-all reads the page in order and can be stopped', ch['tap'] == 'c1_jeem' and ch['run'] == [True, 'c1_alif'] and ch['moved'] not in (None, 'c1_alif') and ch['stopped'], ch)
 
+    # ---------------------------------------------------------------- 1b. meeting a mark
+    mm = await pg.evaluate("""(async()=>{ const wait = ms => new Promise(r=>setTimeout(r, ms)); const keep = JSON.stringify(state);
+      const put = key => { const ch = CH_BY_KEY[key]; state.passed = {}; state.unlocked = {}; CHAPTERS.forEach(c => { if (c.id < ch.id) state.passed[c.id] = true; if (c.id <= ch.id) state.unlocked[c.id] = true; });
+        state.activeChapterId = ch.id; state.metMarks = {}; modal = null; session = null; screen = 'map'; render(); return ch; };
+      const start = (ch, mode, booster) => startAdaptiveSession(ch.id, booster ? ch.id + '_booster' : ch.islands[0].id, ch.islands[0].tiles, Boolean(booster), mode);
+      const out = {}; let ch = put('fatha');
+      start(ch, 'daily');
+      out.first = { modal: modal && modal.type, session: session !== null, ready: modal && modal.ready, steps: meetSteps(ch, modal.recap).map(s => s.key), recap: modal.recap,
+        locked: document.querySelector('[data-action="meet-go"]').disabled, wide: document.documentElement.scrollWidth - innerWidth,
+        name: document.querySelector('.meet-name .arabic-display').textContent, hero: [...document.querySelectorAll('.meet-hero .arabic-display')].map(e => e.textContent), boxes: [...document.querySelectorAll('.meet-box')].map(e => e.textContent.trim()) };
+      meetGo(); out.early = modal && modal.type;                       // the start button does nothing until the name has been heard
+      for (let n = 0; n < 60 && !(modal && modal.ready); n++) await wait(200);
+      out.heard = { ready: modal && modal.ready, played: modal && modal.played, open: !document.querySelector('[data-action="meet-go"]').disabled };
+      document.querySelector('[data-action="meet-go"]').click();
+      out.after = { modal: modal && modal.type, ch: session && session.chId, step: session && session.stepType, met: Object.keys(state.metMarks) };
+      exitSession(); start(ch, 'daily'); out.second = { modal: modal && modal.type, session: session !== null }; exitSession();
+      // already in kasra and never told about fatha: fatha is named first
+      ch = put('kasra'); start(ch, 'daily');
+      out.kasra = { recap: modal && modal.recap, steps: modal ? meetSteps(ch, modal.recap).map(s => [s.key, s.chip || '']) : null };
+      closeMeet(); out.closed = { modal, session: session !== null, met: Object.keys(state.metMarks) };
+      // not for a lesson opened in 'lesson' mode, not for a booster, not in a chapter already passed, not outside the book's mark chapters
+      start(ch, 'lesson'); out.lesson = modal === null && session !== null; exitSession();
+      start(ch, 'daily', true); out.booster = modal === null && session !== null; exitSession();
+      state.passed[ch.id] = true; start(ch, 'daily'); out.passed = modal === null && session !== null; exitSession(); delete state.passed[ch.id];
+      out.none = [meetDue(1, false, 'daily'), meetDue(LAST_CH_ID, false, 'daily')];
+      // a child who reached the practice chapter after damma before the intros existed gets the damma one, with fatha and kasra named first
+      ch = put('vowels_review'); start(ch, 'daily');
+      out.late = { of: modal && getChapter(modal.chId).key, recap: modal && modal.recap, session: session !== null };
+      for (let n = 0; n < 80 && !(modal && modal.ready); n++) await wait(200);
+      meetGo(); out.lateAfter = { modal: modal && modal.type, ch: session && session.chId, met: Object.keys(state.metMarks) }; exitSession();
+      // the home screen: a button for the mark of this chapter (or the latest one before it), which opens the intro to look at again
+      const label = key => { put(key); const b = document.querySelector('[data-action="meet-mark"]'); return b ? b.getAttribute('aria-label') : null; };
+      out.labels = [label('letters'), label('kasra'), label('vowels_review'), label('madd_yaa'), label('q6')];
+      put('damma'); document.querySelector('[data-action="meet-mark"]').click();
+      out.view = { modal: modal && modal.type, then: modal && modal.then, recap: modal && modal.recap, chips: [...document.querySelectorAll('[data-meet-chip]')].map(e => e.dataset.meetChip) };
+      for (let n = 0; n < 60 && !(modal && modal.ready); n++) await wait(200);
+      document.querySelector('[data-meet-chip="fatha"]').click(); out.chip = [modal.on && modal.on.chip, document.querySelector('[data-meet-chip="fatha"]').classList.contains('is-on')];
+      await wait(150); document.querySelector('[data-meet-box="1"]').click(); out.box = modal.on && modal.on.box;
+      document.querySelector('[data-action="meet-go"]').click(); out.viewClosed = { modal, screen, met: Object.keys(state.metMarks) };
+      Object.keys(state).forEach(k => delete state[k]); Object.assign(state, JSON.parse(keep)); modal = null; session = null; screen = 'map'; saveState(); render();
+      return out; })()""")
+    name_in = 'nm_fatha' in D['clips']
+    want_first = ['nm_fatha', 'c1_baa', 'nm_fatha', 'p14a_02'] if name_in else ['c4_ba']
+    f = mm['first']
+    ok('marks: the first lesson of the fatha chapter stops once to show the mark and say its name',
+       f['modal'] == 'meet' and not f['session'] and f['steps'] == want_first and f['recap'] == [] and f['name'] == 'فَتْحَة' and f['hero'] == ['بَ', 'ب'] and f['boxes'] == ['ب', 'بَ'] and f['wide'] <= 0, f)
+    ok('marks: the lesson cannot be started before the name has been heard, and starts right after',
+       f['locked'] and mm['early'] == 'meet' and mm['heard']['ready'] and mm['heard']['open'] and mm['heard']['played'] == want_first
+       and mm['after'] == {'modal': None, 'ch': chs['fatha']['id'], 'step': 'teach', 'met': ['fatha']}, (f['locked'], mm['early'], mm['heard'], mm['after']))
+    ok('marks: the intro is shown once', mm['second'] == {'modal': None, 'session': True}, mm['second'])
+    ok('marks: a child already past fatha who was never told its name hears it first, then the new mark',
+       mm['kasra']['recap'] == ['fatha'] and mm['kasra']['steps'] and mm['kasra']['steps'][0][1] == 'fatha' and mm['kasra']['steps'][0][0] in ('nm_fatha', 'c4_ba')
+       and mm['closed'] == {'modal': None, 'session': False, 'met': []}, (mm['kasra'], mm['closed']))
+    ok('marks: no intro for a lesson opened by hand in lesson mode, a booster, a passed chapter, the letters or the Quran stage',
+       mm['lesson'] and mm['booster'] and mm['passed'] and mm['none'] == [None, None], (mm['lesson'], mm['booster'], mm['passed'], mm['none']))
+    ok('marks: a child who got past the marks before the intros existed is told their names before the next lesson',
+       mm['late'] == {'of': 'damma', 'recap': ['fatha', 'kasra'], 'session': False}
+       and mm['lateAfter'] == {'modal': None, 'ch': chs['vowels_review']['id'], 'met': ['fatha', 'kasra', 'damma']}, (mm['late'], mm['lateAfter']))
+    ok('marks: the home screen has a button for the mark of the chapter, or the latest one before it',
+       mm['labels'] == [None, 'Meet the mark: Kasra', 'Meet the mark: Damma', 'Meet the mark: Madd', None], mm['labels'])
+    ok('marks: opened from the home screen it can be looked at and tapped, and changes nothing',
+       mm['view']['modal'] == 'meet' and mm['view']['then'] is None and mm['view']['recap'] == [] and mm['view']['chips'] == ['fatha', 'kasra', 'damma']
+       and mm['chip'] == ['fatha', True] and mm['box'] == 1 and mm['viewClosed'] == {'modal': None, 'screen': 'map', 'met': []}, (mm['view'], mm['chip'], mm['box'], mm['viewClosed']))
+
     # ---------------------------------------------------------------- 2. safety
     vp = await pg.evaluate("document.querySelector('meta[name=viewport]').content")
     ok('access: pinch-zoom is allowed', 'user-scalable' not in vp and 'maximum-scale' not in vp)
@@ -434,6 +516,7 @@ async def part_b(p, D):
     ok('seals: every unit of the book, every Quran-stage milestone and graduation award a seal', need <= set(r), sorted(need - set(r)))
 
     # ---------------------------------------------------------------- 4. screens fit
+    meet_bad = []
     for (w, h) in ((320, 568), (375, 667), (390, 844)):
         c2 = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True)
         p2 = await c2.new_page(); await p2.goto(url); await p2.wait_for_timeout(700)
@@ -456,7 +539,15 @@ async def part_b(p, D):
             if m['below'] or m['docH'] > m['vh'] + 1:
                 bad.append((name, m))
         ok('fit: every lesson step fits a %dx%d screen without scrolling' % (w, h), not bad, bad)
+        for key in ('fatha', 'tan_kasr', 'shad_fath'):     # the shortest intro, one with a mark below the line, and the longest
+            await p2.evaluate("exitSession(); showMeet(CH_BY_KEY.%s.id, null)" % key); await p2.wait_for_timeout(350)
+            m = await p2.evaluate("""(()=>{ const r = q => { const e = document.querySelector(q).getBoundingClientRect(); return [Math.round(e.top), Math.round(e.bottom)]; };
+              return { wide: document.documentElement.scrollWidth - innerWidth, vh: innerHeight, sheet: r('.meet-sheet'), go: r('[data-action="meet-go"]'), hero: r('.meet-hero') }; })()""")
+            if m['wide'] > 0 or m['sheet'][0] < 0 or m['sheet'][1] > m['vh'] or m['go'][0] < m['sheet'][0] or m['go'][1] > m['sheet'][1] or m['hero'][0] < m['sheet'][0]:
+                meet_bad.append((w, h, key, m))
+            await p2.evaluate("closeMeet()")
         await c2.close()
+    ok('fit: the mark intro fits the three screen sizes and always keeps its start button in view', not meet_bad, meet_bad[:2])
 
     # ---------------------------------------------------------------- 5. progress from before the book
     r = await pg.evaluate("""(()=>{
@@ -552,6 +643,10 @@ async def part_c(p, D):
     fx = await pg.evaluate("({mud: TILES_BY_ID.c15_mud.ar, muz: TILES_BY_ID.c15_muz.ar, badge: getIslandById('c15_1').badge, baa: [TILES_BY_ID.c7_baa.tts, TILES_BY_ID.c7_baa.darj], ab: [TILES_BY_ID.c10_ab.tts, TILES_BY_ID.c10_ab.darj], segs: TILES_BY_ID.c15_mud.segs.length})")
     ok('corrections: once the new recordings are in, the two words gain their al- and the sound cards stop spelling by letter names',
        A.strip_marks(fx['mud']) == 'ٱلمدثر' and A.strip_marks(fx['muz']) == 'ٱلمزمل' and 'ٱل' in fx['badge'] and fx['baa'][0] == fx['baa'][1] and fx['ab'][0] == fx['ab'][1] and fx['segs'] == 4, fx)
+    mk = await pg.evaluate("({ fatha: meetSteps(CH_BY_KEY.fatha, []).map(s=>s.key), madd: meetSteps(CH_BY_KEY.madd_alif, []).map(s=>s.key), sukoon: meetSteps(CH_BY_KEY.sukoon, ['fatha', 'tanween']).map(s=>s.key), names: Object.keys(MARKS).map(markNameKey) })")
+    ok('all voiced: an intro says the name of the mark by itself, then the example; fatha is spelled out once as "baa, fatha, ba"',
+       mk['fatha'] == ['nm_fatha', 'c1_baa', 'nm_fatha', 'p14a_02'] and mk['madd'] == ['nm_madd', 'p14a_02', 'p24a_02__darj'] and mk['sukoon'] == ['nm_fatha', 'nm_tanween', 'nm_sukoon', 'p39a_15']
+       and mk['names'] == ['nm_fatha', 'nm_kasra', 'nm_damma', 'nm_madd', 'nm_tanween', 'nm_sukoon', 'nm_shaddah'], mk)
     # the path opens chapter by chapter
     r = await pg.evaluate("""(()=>{ const out = []; state.passed = {}; state.unlocked = {1:true}; state.tileMastery = {};
       for (const c of CHAPTERS) { c.islands.flatMap(i=>i.tiles).forEach(t=>{ const m=getMastery(t.id); m.score=1; m.cleanFinalHits=2; syncMasteryHits(m); }); syncChapterProgression(); out.push(!!state.unlocked[Math.min(LAST_CH_ID, c.id+1)]); }

@@ -47,6 +47,9 @@ async def main(path, W, H, budget):
                 seen[key] = dict(s); await (pg.screenshot(path=os.path.join(SHOTS, 'w%d_%s.png' % (W, key.replace('/','_')))) if SHOTS else asyncio.sleep(0))
             if time.time() - last_change > 25:
                 log.append(('STUCK', sig, s.get('btns'))); await (pg.screenshot(path=os.path.join(SHOTS, 'w%d_stuck.png' % W)) if SHOTS else asyncio.sleep(0)); break
+            if s.get('modal') == 'meet':  # the one-time intro of a new mark: hear it out, then start
+                if await pg.evaluate("Boolean(modal && modal.ready)"): await pg.locator('[data-action="meet-go"]').tap(); taps += 1
+                await pg.wait_for_timeout(400); continue
             if s.get('modal'):
                 await pg.evaluate("closeModal()"); await pg.wait_for_timeout(300); continue
             if s.get('screen') != 'lesson' and step is None: break
