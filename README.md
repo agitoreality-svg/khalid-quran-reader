@@ -153,7 +153,7 @@ The chapter gate stays closed until the whole chapter is in the app.
 | `audio-job/job.json` | Every clip to make, with its script (written by the build) |
 | `content/mushaf_reference.json` | The verses used as verse cards, in the Madinah mushaf spelling, for the checks |
 | `tests/check_app.py` | 134 automated checks |
-| `tests/check_ear.py` | 147 checks of reading aloud |
+| `tests/check_ear.py` | 150 checks of reading aloud |
 | `ear/` | The listening ear: microphone, sound picture, verdicts, and the engine that runs the model |
 | `tools/ear_script.py` | Writes each card the way the ear should hear it |
 | `tools/quran_ear.py` | Writes the Quran verses the way the ear should hear them, with `quran-transcript` (run once; needs `pip install quran-transcript`) |

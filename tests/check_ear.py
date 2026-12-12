@@ -393,6 +393,12 @@ async def part_b(D):
           const out = { phase: session.say && session.say.phase, why: session.say && session.say.res && session.say.res.why, seen: seen.length, twice: seen[1] === t.e + t.e };
           Ear.hear = real; exitSession(); return out; }""" % WAIT)
         ok('words: a word sounded out and then said whole, in one breath, is a right reading', r == {'phase': 'right', 'why': 'spelled', 'seen': 2, 'twice': True}, r)
+        r = await pg.evaluate("""async () => { %s const deck = await __wordLesson(); const t = session.activeTile, real = Ear.hear, seen = [];
+          Ear.hear = (a, card, cfg) => { seen.push([a.length, card.e === t.e ? 1 : card.e === t.e + t.e ? 2 : 0]); return real(a, card, cfg); };
+          await wait(280); __sayNoise(700); await until(() => session.say && session.say.phase !== 'listening' && session.say.phase !== 'thinking', 9000);
+          const out = { phase: session.say && session.say.phase, seen }; Ear.hear = real; exitSession(); return out; }""" % WAIT)
+        ok('words: the second look at a reading is given the whole recording, not an empty one',
+           r['phase'] == 'again' and len(r['seen']) == 2 and r['seen'][0][1] == 1 and r['seen'][1][1] == 2 and r['seen'][0][0] > 5000 and r['seen'][1][0] == r['seen'][0][0], r)
         # ---- lines and verses, word by word
         r = await pg.evaluate("""async () => { %s exitSession();
           const all = Object.values(TILES_BY_ID).filter(t => t.eu), book = all.filter(t => t.k === 'v' && !t.ayah);
@@ -487,12 +493,12 @@ async def part_b(D):
         ok('second opinion: with a key on the device the parent can allow it, and the card then says plainly that a reading may be sent to Google',
            r['a'] == {'btn': True, 'state': 'off'} and r['b']['on'] is True and r['b']['state'] == 'on' and 'sent to Google' in r['b']['privacy'], r)
 
-        async def one(mode, device, say=True):
+        async def one(mode, device, noise=False):
             """One reading: what the ear on the device says, what Google says. Returns the phase the card ends in and what was sent."""
             plan['mode'] = mode; n0 = len(calls)
             card = await pg.evaluate("__lesson()"); plan['want'] = card['want']
             await pg.evaluate("d => { window.__realHear = window.__realHear || Ear.hear; Ear.hear = d ? (async () => d) : window.__realHear; }", device)
-            await pg.wait_for_timeout(280); await pg.evaluate("k => __sayKey(quizAudioKey(k), 1.2)", card['id']); await pg.evaluate("__settle()")
+            await pg.wait_for_timeout(280); await pg.evaluate("([k, n]) => n ? __sayNoise(700) : __sayKey(quizAudioKey(k), 1.2)", [card['id'], noise]); await pg.evaluate("__settle()")
             out = await pg.evaluate("({ phase: session.say && session.say.phase, res: session.say && session.say.res, off: Boolean(session.ear2Off) })")
             out['calls'] = calls[n0:]; out['want'] = card['want']
             return out
@@ -503,6 +509,9 @@ async def part_b(D):
         ok('second opinion: what is sent is that one short recording, the parent\'s key, and a few look-alike readings with nothing to say which is on the screen',
            c0.get('key') == 'TEST-KEY' and 'gemini-3.8-flash:generateContent' in c0.get('url', '') and c0.get('mime') == 'audio/wav' and c0.get('wav', '').startswith('UklGR') and 2000 < c0.get('bytes', 0) < 400000
            and 3 <= len(c0.get('opts', [])) <= 6 and c0['opts'].count(r['want']) == 1 and len(set(c0['opts'])) == len(c0['opts']) and 'screen' not in c0['prompt'] and 'correct' not in c0['prompt'].lower(), {k: v for k, v in c0.items() if k != 'prompt'})
+        r = await one('agree', None, noise=True)
+        ok('second opinion: after the device has listened and is not sure, Google still gets the whole recording (0.7 s is about 30 thousand characters)',
+           len(r['calls']) == 1 and r['calls'][0]['bytes'] > 20000 and r['phase'] == 'right' and r['res'].get('by') == 'google', (r['phase'], [c['bytes'] for c in r['calls']]))
         r = await one('other', unsure)
         ok('second opinion: if Google hears another reading the child is not marked wrong: he is only asked once more', r['phase'] == 'again' and r['res']['verdict'] == 'unclear' and len(r['calls']) == 1, (r['phase'], r['res']))
         r = await one('none', unsure)
@@ -557,6 +566,12 @@ async def part_b(D):
         r = await pg.evaluate("""async () => { %s screen = 'verifier'; render(); document.querySelector('[data-action="ear-toggle"]').click(); await wait(100);
           return { on: state.earOn, card: document.getElementById('parent-ear').innerText.includes('Turn on'), mic: Ear.mic.isOpen() }; }""" % WAIT)
         ok('off again: turning it off lets the microphone go and the lessons are as before', r == {'on': False, 'card': True, 'mic': False}, r)
+        r = await pg.evaluate("""async () => { %s state.earOn = true; saveState();
+          const store = await caches.open('alif-ear-model-v1'), keys = await store.keys(), url = keys[0].url;
+          await store.put(url, new Response(new Uint8Array(300000).fill(7), { headers: { 'content-type': 'application/octet-stream' } })); return { kept: keys.length, url: url.split('/').slice(-1)[0] }; }""" % WAIT)
+        await pg.reload(); await pg.wait_for_timeout(500)
+        r2 = await pg.evaluate("""async () => { %s await until(() => window.Ear && (Ear.status === 'ready' || Ear.status === 'error'), 25000); return { status: Ear.status, cached: Ear.model && Ear.model.cached, bytes: Ear.model && Ear.model.bytes }; }""" % WAIT)
+        ok('warm: a kept copy of the model that no longer opens is thrown away and fetched again by itself', r['kept'] == 1 and r2['status'] == 'ready' and r2['cached'] is False and r2['bytes'] > 1000000, (r, r2))
         await ctx.close()
 
         # ---- things that go wrong

@@ -68,7 +68,7 @@
     if (ear.status !== 'ready') return Promise.reject(new Error('the ear is not ready'));
     return new Promise((resolve, reject) => {
       const id = ++seq;
-      const timer = setTimeout(() => { if (waiting.delete(id)) reject(new Error('the ear took too long')); }, 12000);
+      const timer = setTimeout(() => { if (waiting.delete(id)) reject(new Error('the ear took too long')); }, 12000 + Math.round(audio.length / 32));      // a long line is given longer
       waiting.set(id, { resolve, reject, timer });
       worker.postMessage({ type: 'hear', id, audio, card, cfg }, [audio.buffer]);
     });
@@ -167,7 +167,7 @@
       finish({ audio: copy(from, to), reason: 'speech', spokenMs: Math.round(((r.end - r.start + 1) * BLOCK * 1000) / SR), waitedMs: Math.round(performance.now() - L.t0) });
     } else if (r.state === 'timeout') finish({ audio: null, reason: 'silence', waitedMs: Math.round(performance.now() - L.t0) });
   }
-  function finish(result) { const L = listener; listener = null; if (L) L.resolve(result); }
+  function finish(result) { const L = listener; listener = null; if (L) { clearTimeout(L.guard); L.resolve(result); } }
 
   const mic = {
     level: 0, room: 0,
@@ -186,7 +186,8 @@
         try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) { /* older Safari */ }
         const AC = window.AudioContext || window.webkitAudioContext;
         try { micCtx = new AC({ sampleRate: SR, latencyHint: 'interactive' }); } catch (e) { micCtx = new AC(); }
-        if (micCtx.state === 'suspended') { try { await micCtx.resume(); } catch (e) { /* resumed on the next tap */ } }
+        // waking the audio engine can hang on a phone when no finger has touched the page just now: do not wait on it for long
+        if (micCtx.state === 'suspended') { try { await Promise.race([micCtx.resume(), new Promise(r => setTimeout(r, 800))]); } catch (e) { /* woken below */ } }
         resampler = micCtx.sampleRate === SR ? null : makeResampler(micCtx.sampleRate);
         ring = ring || new Float32Array(RING); written = 0; blockSum = 0; blockN = 0; floorAt = 0;
         srcNode = micCtx.createMediaStreamSource(s);
@@ -202,6 +203,13 @@
         }
         srcNode.connect(tapNode); tapNode.connect(sinkNode);
         stream = s; mic.openedAt = performance.now();
+        // The microphone must really be delivering sound before anyone is asked to read. If the audio engine stays asleep,
+        // say so (the lesson then goes on the old way) instead of leaving the child in front of a microphone that hears nothing.
+        for (const t0 = performance.now(); written === 0 && performance.now() - t0 < 3000;) {
+          if (micCtx && micCtx.state === 'suspended') { try { micCtx.resume().catch(() => {}); } catch (e) { /* tried */ } }
+          await new Promise(r => setTimeout(r, 50));
+        }
+        if (written === 0) { mic.close(); const e = new Error('the microphone gave no sound'); e.code = 'silent'; throw e; }
       })();
       const done = () => { opening = null; };
       opening.then(done, done);
@@ -227,6 +235,10 @@
         const base = written - blockN;                         // the start of the block now filling
         listener = { resolve, opts: o, base, t0: performance.now(), spoke: false, ep: window.EarCore.makeEndpointer({ endMs: o.endMs || 420, maxMs: o.maxMs || 6000, waitMs: o.waitMs || 7000, minMs: o.minMs || 90, noise: mic.room || 0 }) };
         if (base < floorAt) floorAt = Math.max(floorAt, 0);
+        // If the phone stops sending sound (a call comes in, the audio engine is taken away), no pause can ever be heard:
+        // give the turn back by the clock instead of waiting for ever.
+        const L = listener;
+        L.guard = setTimeout(() => { if (listener === L) finish({ audio: null, reason: 'silence', waitedMs: Math.round(performance.now() - L.t0) }); }, (o.waitMs || 7000) + (o.maxMs || 6000) + 1500);
       });
     },
     cancel() { if (listener) finish({ audio: null, reason: 'cancelled' }); },

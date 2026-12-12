@@ -15,15 +15,17 @@
 let session = null, modelInfo = null, busy = Promise.resolve();
 const CACHE = 'alif-ear-model-v1';
 
-async function fetchModel(urls) {
+async function fetchModel(urls, fresh) {
   let lastErr = null;
   const store = (typeof caches !== 'undefined') ? await caches.open(CACHE).catch(() => null) : null;
+  if (store && !fresh) for (const url of urls) {       // a copy kept from last time, from any of the addresses: no request at all
+    try {
+      const hit = await store.match(url);
+      if (hit) { const buf = await hit.arrayBuffer(); if (buf.byteLength > 100000) return { url, buf, cached: true }; }
+    } catch (err) { lastErr = err; }
+  }
   for (const url of urls) {
     try {
-      if (store) {
-        const hit = await store.match(url);
-        if (hit) { const buf = await hit.arrayBuffer(); if (buf.byteLength > 100000) return { url, buf, cached: true }; }
-      }
       const res = await fetch(url, { mode: 'cors', credentials: 'omit' });
       if (!res.ok) { lastErr = new Error(url + ' answered ' + res.status); continue; }
       const type = res.headers.get('content-type') || '';
@@ -68,10 +70,17 @@ async function init(msg) {
   ort.env.wasm.numThreads = 1;                       // the page is not cross-origin isolated, so one thread is what there is
   ort.env.wasm.proxy = false;
   ort.env.logLevel = 'error';
-  const got = await fetchModel(msg.models);
+  let got = await fetchModel(msg.models);
   const t1 = performance.now();
-  session = await ort.InferenceSession.create(got.buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
-  if (!session.inputNames.includes('mel')) throw new Error('this file is not the reading model (no "mel" input)');
+  const open = async g => { const s = await ort.InferenceSession.create(g.buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+    if (!s.inputNames.includes('mel')) throw new Error('this file is not the reading model (no "mel" input)'); return s; };
+  try { session = await open(got); }
+  catch (err) {                                      // a kept copy that no longer opens: throw it away and fetch the model again, once
+    if (!got.cached) throw err;
+    try { const store = await caches.open(CACHE); for (const u of msg.models) await store.delete(u); } catch (e) { /* fetched again anyway */ }
+    got = await fetchModel(msg.models, true);
+    session = await open(got);
+  }
   const t2 = performance.now();
   await run(new Float32Array(16000));                // the first run is the slow one: do it now, not when the child speaks
   const warm = await run(new Float32Array(24000));

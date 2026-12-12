@@ -2793,16 +2793,23 @@
           session.say.phase = session.say.tries ? 'again' : 'listening'; paintSay(); E.mic.mark();
           const got = await E.mic.listen({ endMs: sayEndMs(tile), waitMs: 7500, maxMs: sayMaxMs(tile), onLevel: sayLevel });
           if (!live()) return;
-          if (!got.audio) { if (got.reason === 'silence') sayResult({ verdict: 'unclear', why: 'silence' }); return; }
+          if (!got.audio) {
+            if (got.reason === 'silence') sayResult({ verdict: 'unclear', why: 'silence' });
+            else if (got.reason === 'closed') {            // the app was put away while he was reading: take the turn up again when it comes back
+              const back = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', back); if (live()) sightListen(350); };
+              document.addEventListener('visibilitychange', back);
+            }
+            return;
+          }
           session.say.phase = 'thinking'; paintSay();
           let res = { verdict: 'unclear', why: 'unearned' };
           if (earKnows(tile)) {
             const card = earCard(tile);
             try {
-              res = await E.hear(got.audio, card);
+              res = await E.hear(got.audio.slice(), card);          // a copy: the sound itself is handed over to the ear's worker
               // a word sounded out and then said whole, in one breath, is a right reading
               if (res.verdict === 'unclear' && live() && (earKind(tile) === 'w' || earKind(tile) === 'p')) {
-                const twice = await E.hear(got.audio, Object.assign({}, card, { e: card.e + card.e }));
+                const twice = await E.hear(got.audio.slice(), Object.assign({}, card, { e: card.e + card.e }));
                 if (twice.verdict === 'right') res = Object.assign(twice, { why: 'spelled' });
               }
             } catch (err) { res = { verdict: 'unclear', why: 'error' }; }
