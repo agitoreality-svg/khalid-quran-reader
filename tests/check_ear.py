@@ -41,12 +41,36 @@ def part_a():
     cfg_syms = list('ءبتثجحخدذرزسشصضطظعغفقكلمنهوي') + ['ا', 'ۦ', 'ۥ', 'َ', 'ُ', 'ِ', '۪', 'ـ', 'ٲ', 'ڇ', 'ں', '۾', 'ۜ', 'ؙ']
     ok('alphabet: the 42 symbols, in the model\'s own order', ES.SYMBOLS == cfg_syms and len(ES.SYMBOLS) == 42)
     book = [(ch, t) for ch in D['chapters'] if 'oldId' not in ch for isl in (ch.get('allIslands') or ch['islands']) for t in isl['tiles']]
-    without = [t['id'] for ch, t in book if not t.get('e')]
-    ok('cards: every card of the letters and the book says what the ear should hear, but for the four mushaf verses', len(book) >= 1279 and without == ['p52a_01', 'p52a_02', 'p52a_03', 'p52a_04'], without[:8])
-    bad = [t['id'] for ch, t in book if t.get('e') and (any(c not in ES.SYMBOLS for c in t['e']) or len(t['eo']) != len(t['e']) or max(t['eo']) >= len(ES.letters_of(t.get('tts') if ch['key'] == 'letters' else t['ar'])))]
+    every = [(ch, t) for ch in D['chapters'] for isl in (ch.get('allIslands') or ch['islands']) for t in isl['tiles']]
+    without = [t['id'] for ch, t in every if not t.get('e')]
+    ok('cards: every card of the letters, the book and the Quran stage says what the ear should hear', len(book) >= 1279 and len(every) >= 1409 and not without, without[:8])
+    is_verse = lambda t: bool(t.get('surah') and t.get('ayah'))      # noqa: E731
+    text_of = lambda ch, t: t['tts'] if ch.get('key') == 'letters' and t.get('tts') else (t.get('darj') or t['ar']) if 'oldId' in ch else t['ar']      # noqa: E731
+    plain_cards = [(ch, t) for ch, t in every if not is_verse(t)]
+    bad = [t['id'] for ch, t in plain_cards if any(c not in ES.SYMBOLS for c in t['e']) or len(t['eo']) != len(t['e']) or max(t['eo']) >= len(ES.letters_of(text_of(ch, t)))]
     ok('cards: each reading uses only the model\'s symbols and every symbol points at a letter of the card', not bad, bad[:6])
-    stale = [t['id'] for ch, t in book if t.get('e') and ES.ear(t['tts'] if ch['key'] == 'letters' and t.get('tts') else t['ar'])[0] != t['e']]
+    stale = [t['id'] for ch, t in plain_cards if ES.ear(text_of(ch, t))[0] != t['e'] or (t.get('k') == 'v' and ES.ear_units(t['ar'])[1] != t.get('eu'))]
     ok('cards: the readings in the app are the ones tools/ear_script.py writes today', not stale, stale[:6])
+    # lines and verses: word by word
+    units = lambda t: [u if isinstance(u, list) else u['a'] for u in t['eu']]      # noqa: E731
+    covers = lambda t: sum(1 if isinstance(u, list) else u['n'] for u in t['eu'])      # noqa: E731
+    shown = lambda t: len(t['words']) if t.get('words') else len(t['ar'].split())      # noqa: E731
+    lines = [t for ch, t in every if t.get('eu')]
+    book_lines = [t for ch, t in plain_cards if t.get('k') == 'v']
+    ok('lines: every line of the book and every Quran verse is written word by word (%d cards)' % len(lines), len(lines) == 84 and len(book_lines) == 52 and all(t.get('eu') for ch, t in every if is_verse(t) or t.get('k') == 'v'), len(lines))
+    off = [t['id'] for t in lines if covers(t) != shown(t) or ''.join(w[0] for w in units(t)) != t['e'] or any(c not in ES.SYMBOLS for w in units(t) for x in w for c in x) or any(not w or len(set(w)) != len(w) for w in units(t))]
+    ok('lines: the words written for the ear are the words shown on the card, in order, and joined they are the line', not off, off[:6])
+    qe = json.load(open(os.path.join(ROOT, 'content', 'quran_ear.json'), encoding='utf-8'))['verses']
+    verses = [t for ch, t in every if is_verse(t)]
+    ok('verses: the 32 Quran verses carry the readings kept in content/quran_ear.json (written with the model makers\' own tool)',
+       len(verses) == 32 and sorted(qe) == sorted(t['id'] for t in verses) and all(qe[t['id']]['e'] == t['e'] and qe[t['id']]['eu'] == t['eu'] for t in verses), len(verses))
+    f1 = next(t for t in verses if t['id'] == 'c19_f1')
+    ok('verses: a word may be read on, or begun afresh after a pause, or stopped on',
+       f1['eu'][1][0] == 'للَااهِ' and 'ءَللَااهِ' in f1['eu'][1] and f1['e'].startswith('بِسمِللَااهِ') and any(isinstance(u, dict) and u['n'] == 2 for t in verses for u in t['eu']), f1['eu'][1])
+    got = ES.ear_units('فِي الْقُرْآنِ الْكَرِيمِ')[1]
+    ok('lines: a word of a line may be begun afresh, stopped on, or have its long vowel cut short before a joining alif',
+       got == [['فِۦۦ', 'فِ'], ['لقُرءَاانِ', 'ءَلقُرءَاانِ', 'لقُرءَاان', 'ءَلقُرءَاان'], ['لكَرِۦۦمِ', 'ءَلكَرِۦۦمِ', 'لكَرِۦۦم', 'ءَلكَرِۦۦم']]
+       and ES.ear_units('رَأَيْتُ كِتَابًا')[1][1] == ['كِتَاابَن', 'كِتَاابَاا'] and ES.ear_units('فَاطِمَةُ مُجْتَهِدَةٌ')[1][1] == ['مُجتَهِدَتُن', 'مُجتَهِدَه'], got)
     want = {'بَ': 'بَ', 'بًا': 'بَن', 'بَا': 'بَاا', 'بِي': 'بِۦۦ', 'بُو': 'بُۥۥ', 'عَلَّمَ': 'عَللَمَ', 'آ': 'ءَاا', 'قُلْ': 'قُل', 'أَكْلٌ': 'ءَكلُن', 'الدِّهَانُ': 'ءَددِهَاانُ',
             'فَاطِمَةُ': 'فَااطِمَتُ', 'إِلَى': 'ءِلَاا', 'بَوْ': 'بَو', 'أَلِفْ': 'ءَلِف', 'بَاءْ': 'بَااء'}
     got = {k: ES.ear(k)[0] for k in want}
@@ -369,6 +393,59 @@ async def part_b(D):
           const out = { phase: session.say && session.say.phase, why: session.say && session.say.res && session.say.res.why, seen: seen.length, twice: seen[1] === t.e + t.e };
           Ear.hear = real; exitSession(); return out; }""" % WAIT)
         ok('words: a word sounded out and then said whole, in one breath, is a right reading', r == {'phase': 'right', 'why': 'spelled', 'seen': 2, 'twice': True}, r)
+        # ---- lines and verses, word by word
+        r = await pg.evaluate("""async () => { %s exitSession();
+          const all = Object.values(TILES_BY_ID).filter(t => t.eu), book = all.filter(t => t.k === 'v' && !t.ayah);
+          await earVerifyTiles(book);
+          const got = book.filter(earKnows).map(t => t.id), v = TILES_BY_ID.c19_f1, w = TILES_BY_ID.c11_hamd;
+          return { n: all.length, fits: all.filter(sayLineFits).length, kinds: [earKind(v), earKind(w), earKind(TILES_BY_ID.c18_bis)], end: sayEndMs(v), max: sayMaxMs(v), got,
+                   card: !!earCard(v).u && earCard(v).sukoon, sig: earSig(v) !== v.e && earSig(w) === w.e }; }""" % WAIT)
+        ok('lines: every line and verse is laid out word by word on its card, and is given time: a pause of 1.5 s ends the turn',
+           r['n'] == 84 and r['fits'] == 84 and r['kinds'] == ['v', 'w', 'p'] and r['end'] == 1500 and 10000 < r['max'] <= 28000 and r['card'] and r['sig'], {k: v for k, v in r.items() if k != 'got'})
+        ok('lines: the stand-in ear earns at least one line of the book from the teacher\'s own clip, word by word', len(r['got']) >= 1, r['got'])
+        if r['got']:
+            lid = r['got'][0]
+            r = await pg.evaluate("""async (lid) => { %s
+              const t = TILES_BY_ID[lid], ch = getChapter(t.chapterId), isl = ch.islands.find(i => i.tiles.some(x => x.id === lid));
+              for (let c = 1; c <= ch.id; c++) { state.unlocked[c] = true; if (c < ch.id) state.passed[c] = true; }
+              state.activeChapterId = ch.id; state.metMarks = { fatha: true, kasra: true, damma: true, madd: true, tanween: true, sukoon: true, shaddah: true };
+              window.__lineLesson = async () => { modal = null; screen = 'map'; render(); launchIsland(ch.id, isl.id, 'lesson'); await wait(250); if (modal) { modal = null; render(); }
+                session.unlockedCount = session.tiles.length; session.tiles.forEach(x => { const m = getMastery(x.id); m.score = 1; m.cleanFinalHits = 2; m.stage = 3; syncMasteryHits(m); });
+                await until(() => session.tiles.every(x => earKnows(x) || earReadyMap.no[x.id]), 20000); pickNextAdaptiveStep();
+                while (session.stepType === 'sight' && session.activeTile.id !== lid) { const id = session.activeTile.id; await until(() => session.say && session.say.phase === 'listening', 6000);
+                  Ear.mic.cancel(); sayResult({ verdict: 'right' }); await until(() => session.stepType !== 'sight' || session.activeTile.id !== id, 4000); }
+                await until(() => session.say && session.say.phase === 'listening', 8000); };
+              window.__words = f => { Ear.mic.cancel(); const n = sayUnits(session.activeTile).length, w = []; for (let j = 0; j < n; j++) w.push({ v: f(j, n), slip: { type: 'vowel', at: 1 } });
+                sayResult({ verdict: w.every(x => x.v === 'right') ? 'right' : w.some(x => x.v === 'wrong') ? 'wrong' : 'unclear', why: 'part', slip: { type: 'vowel' }, words: w }); };
+              window.__marks = () => Array.from(document.querySelectorAll('.sight-card [data-say-word]')).map(e => e.dataset.sayWord || '-');
+              await __lineLesson(); const n = sayLineWords(t);
+              const a = { step: session.stepType, at: session.activeTile.id, words: __marks().length, n, plain: __marks().every(x => x === '-') };
+              __words((j, k) => j < Math.ceil(k / 2) ? 'right' : 'unheard'); await wait(200);
+              const b2 = { phase: session.say.phase, marks: __marks(), tries: session.say.tries };
+              await wait(600); __words((j, k) => j === k - 1 ? 'wrong' : j >= Math.ceil(k / 2) ? 'right' : 'unheard'); await wait(250);
+              const c = { phase: session.say.phase, marks: __marks(), cap: document.querySelector('[data-say-cap]').innerText, chips: !!document.querySelector('[data-say-heard]') };
+              await until(() => session.say && session.say.phase === 'again', 20000);
+              return { a, b: b2, c, tries: session.say.tries, half: Math.ceil(n / 2) }; }""" % WAIT, lid)
+            half, n = r['half'], r['a']['n']
+            ok('lines: at the end of its lesson a line is read aloud, each word standing on its own on the card', r['a']['step'] == 'sight' and r['a']['at'] == lid and r['a']['words'] == n and n >= 3 and r['a']['plain'], r['a'])
+            ok('lines: a line left half read turns the words he read green and asks once more', r['b']['phase'] == 'again' and r['b']['marks'] == ['right'] * half + ['-'] * (n - half) and r['b']['tries'] == 1, r['b'])
+            ok('lines: on the next reading what was green stays green, and a slip rings its word in gold while the line is said for him',
+               r['c']['phase'] == 'wrong' and r['c']['marks'] == ['right'] * (n - 1) + ['wrong'] and not r['c']['chips'] and 'Listen' in r['c']['cap'], r['c'])
+            await pg.wait_for_timeout(600)
+            await pg.evaluate("k => __sayKey(quizAudioKey(k), 1.0)", lid)
+            ph = await wait_phase(['right', 'wrong', 'off'], 20000); await pg.wait_for_timeout(150)
+            marks = await pg.evaluate("__marks()")
+            ok('lines: because he was getting further he has a third try, and the whole line read rightly (the teacher\'s clip into the microphone) turns every word green',
+               r['tries'] == 2 and ph == 'right' and marks == ['right'] * n, (r['tries'], ph, marks))
+            await pg.wait_for_timeout(1200)
+            r = await pg.evaluate("""async () => { %s const a = { step: session.stepType, mic: Ear.mic.isOpen() };
+              await __lineLesson(); __words(() => 'unheard'); await until(() => session.say && session.say.phase === 'again', 4000); await wait(500); __words(() => 'unheard'); await wait(300);
+              const b2 = { revealed: session.sightRevealed, self: !!document.querySelector('[data-action="sight-pass"]') }; exitSession(); return { a, b: b2 }; }""" % WAIT)
+            ok('lines: the lesson then ends as always; and a line he does not get further with falls back, after two tries, to hearing it and checking himself',
+               r['a'] == {'step': 'mastered', 'mic': False} and r['b'] == {'revealed': True, 'self': True}, r)
+            r = await pg.evaluate("""(lid) => { const t = TILES_BY_ID[lid], was = earKnows(t), keep = t.eu; t.eu = keep.map(u => (Array.isArray(u) ? u.slice(0, 1) : u)); const now = earKnows(t); t.eu = keep; return { was, now, again: earKnows(t) }; }""", lid)
+            ok('lines: if the reading written for a line changes, the ear must earn that line again', r == {'was': True, 'now': False, 'again': True}, r)
+
         r = await pg.evaluate("""(() => { screen = 'verifier'; render(); const e = document.querySelector('[data-ear-second]');
           return { state: e.dataset.earSecond, key: !!document.querySelector('[data-ear-second-key]'), btn: !!document.querySelector('[data-action="ear-second"]'), privacy: document.querySelector('[data-ear-privacy]').dataset.earPrivacy, on: state.earSecond }; })()""")
         ok('second opinion: it is off, and with no Google key on the device it cannot be turned on', r == {'state': 'off', 'key': True, 'btn': False, 'privacy': 'device', 'on': False}, r)
@@ -458,6 +535,10 @@ async def part_b(D):
         ok('second opinion: a card the device has not earned is read aloud only while the second opinion is allowed, and then Google alone may confirm it',
            r['a'] == {'may': True, 'knows': False, 'first': True} and r['b'] == {'phase': 'right', 'by': 'google', 'heard': 0} and r['c'] == {'may': False}, r)
         ok('second opinion: turned off again, the card goes back to saying his voice is not sent anywhere', r['privacy'] == 'device' and r['state'] == 'off', r)
+        r = await pg.evaluate("""(() => { earSetSecond(true); launchIsland(2, 'i14a_1', 'sight'); const line = Object.values(TILES_BY_ID).find(t => t.k === 'v' && !earKnows(t)), sound = getChapter(2).islands[0].tiles.find(t => !earKnows(t)) || null;
+          const was = sound ? null : earReadyMap.ok.p14a_01; if (!sound) delete earReadyMap.ok.p14a_01;
+          const out = { line: earMayRead(line), sound: earMayRead(sound || TILES_BY_ID.p14a_01) }; if (!sound) earReadyMap.ok.p14a_01 = was; exitSession(); earSetSecond(false); return out; })()""")
+        ok('second opinion: a whole line or verse is never sent to Google: a line the device has not earned is simply not read aloud', r == {'line': False, 'sound': True}, r)
         n_off = len(calls)
         r = await one('agree', unsure)
         ok('second opinion: once it is off nothing is sent, whatever the device hears', r['phase'] == 'again' and len(calls) == n_off, (r['phase'], len(calls) - n_off))

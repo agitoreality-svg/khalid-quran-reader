@@ -61,9 +61,14 @@ A parent can turn on **reading aloud** in the parent console. The child then rea
   reading aloud is on. The model itself is fetched once from Hugging Face and kept on the device, or from
   `ear/model/tajweed-v2-int8.onnx` if that file is put next to the app (`ear/NOTICE.md` says how). Without the `ear/`
   folder the app works as before, by tapping.
-- **What a card should sound like.** `tools/ear_script.py` writes every card in the model's script, read the way the
-  book reads it (every vowel sounded, tanween as a vowel and a noon, a long vowel as two counts). The build puts that
-  on each card (`e`).
+- **What a card should sound like.** `tools/ear_script.py` writes every card of the letters, the book and the single
+  words of the Quran stage in the model's script, read the way the book reads it (every vowel sounded, tanween as a
+  vowel and a noon, a long vowel as two counts). The build puts that on each card (`e`). The 32 Quran verses are
+  written by the model makers' own tool, `quran-transcript`: `tools/quran_ear.py` runs it once and keeps the result in
+  `content/quran_ear.json`, so building the app does not need that package.
+- **Lines and verses, word by word.** A line of the book or a Quran verse also carries its words one by one (`eu`),
+  each with the ways it may rightly be read: read on from the word before, begun afresh after a pause, or stopped on.
+  The ear finds where each word was said and judges each on its own stretch of sound.
 - **The ear earns each card.** Before it may judge a card it must hear the teacher's own clip of that card as right.
   A card it has not earned is never judged by ear.
 - **Three answers.** Right; wrong, with the slip named (another vowel, a long sound said short, a look-alike letter…);
@@ -75,11 +80,15 @@ A parent can turn on **reading aloud** in the parent console. The child then rea
 - **Speed.** The model is loaded and has already run once before the first card. The microphone is opened once and
   stays warm; listening needs no button and ends by itself when the child stops.
 - **In the lessons: "read to me".** When a lesson is mastered, and before each day's celebration, the child reads its
-  cards aloud one by one: letters, single sounds, words and two words (only cards the ear has earned). A small sound
-  says it is his turn. Right: a chime and the next card. A slip: what was heard is shown beside what is written, the
-  letter it was on is marked, the card is said for him, and he reads it once more. Not sure twice: the sound is played
-  and he checks himself, as before reading aloud existed. The 🔊 button does the same at any time. A word gets a longer
-  pause than a single sound before the turn ends, and a word sounded out and then said whole in one breath is right.
+  cards aloud one by one: letters, single sounds, words, lines and Quran verses (only cards the ear has earned). A
+  small sound says it is his turn. Right: a chime and the next card. A slip: what was heard is shown beside what is
+  written, the letter it was on is marked, the card is said for him, and he reads it once more. Not sure twice: the
+  sound is played and he checks himself, as before reading aloud existed. The 🔊 button does the same at any time. A
+  word gets a longer pause than a single sound before the turn ends, and a word sounded out and then said whole in one
+  breath is right.
+- **A line or a verse.** Each word is marked as he reads: green for right, gold for a slip. What was green stays green
+  when he reads the line again, so a line read in two halves is a line read. While he is getting further he has a
+  third try. A pause of 1.5 seconds ends the turn.
 - **Practice first, then it counts.** At the start a reading never changes what is mastered. The parent console shows
   the gate proof and advises counting after 20 gate readings with at most 1 in 20 wrongly marked "wrong"; the parent
   decides. When reading counts, a card read wrongly twice goes back for more practice and is read once more at the end
@@ -89,7 +98,7 @@ A parent can turn on **reading aloud** in the parent console. The child then rea
   key on the device. When on, a reading the device is not sure of (or a card it has not earned) is sent as one short
   recording to Gemini (`gemini-3.8-flash`), which is asked which of a few look-alike readings it heard and is not told
   which one is on the screen. It can only confirm a reading as right. It never marks the child wrong. Two failed
-  calls in a lesson stop it for that lesson.
+  calls in a lesson stop it for that lesson. Whole lines and verses are never sent.
 - **The teacher's two words.** "اِقْرَأْ" (read) at the start of a turn and "مَرَّةً أُخْرَى" (once more) are in the
   voice job (`say_read`, `say_again`). Until they are recorded the app uses the small sound alone.
 
@@ -137,15 +146,17 @@ The chapter gate stays closed until the whole chapter is in the app.
 | `index.html` | The app |
 | `content/baghdadi_book.txt` | The book, page by page: the master list the lessons are built from |
 | `content/quran_stage.json` | The Quran stage |
+| `content/quran_ear.json` | The Quran verses in the ear's phonetic script, word by word (written by `tools/quran_ear.py`) |
 | `content/lesson_index.md` | A plain list of every chapter, lesson and card (written by the build) |
 | `tools/build_book.py` | Builds the lessons and the voice job from the two files above |
 | `tools/voice_job.py` | Makes the voice clips and writes them into `index.html` |
 | `audio-job/job.json` | Every clip to make, with its script (written by the build) |
 | `content/mushaf_reference.json` | The verses used as verse cards, in the Madinah mushaf spelling, for the checks |
 | `tests/check_app.py` | 134 automated checks |
-| `tests/check_ear.py` | 118 checks of reading aloud |
+| `tests/check_ear.py` | 147 checks of reading aloud |
 | `ear/` | The listening ear: microphone, sound picture, verdicts, and the engine that runs the model |
 | `tools/ear_script.py` | Writes each card the way the ear should hear it |
+| `tools/quran_ear.py` | Writes the Quran verses the way the ear should hear them, with `quran-transcript` (run once; needs `pip install quran-transcript`) |
 | `tests/playthrough.py` | A bot that plays a full lesson, wrong answers included |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Lets the app be installed to a home screen and opened with no signal |
 

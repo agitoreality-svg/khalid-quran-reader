@@ -61,6 +61,44 @@ r = said([0, 'ب', FA, 0], { e: 'ب' + FA + 'ن', tanween: true });
 ok('verdict: tanween left off is wrong, named "dropn"', r.verdict === 'wrong' && r.slip.type === 'dropn', r);
 ok('verdict: qalqalah after a still letter does not make a right reading wrong', said([0, 'ق', FA, 'د', 'ڇ', 0], { e: 'ق' + FA + 'د', sukoon: true }).verdict === 'right');
 
+// 4b. Quran scripts: every count written out, held noons, bounce marks
+const NH = 'ں', MH = '۾', QQ = 'ڇ';
+ok('one way to write: counts, held noons and bounce marks are folded', E.canon('ض' + FA + LA + LA + LA + LA + LA + LA + 'لل' + KA + LI + LI + LI + LI + 'ن') === 'ض' + FA + LA + LA + 'لل' + KA + LI + LI + 'ن'
+  && E.canon('م' + KA + NH + NH + NH + 'ش' + FA) === 'م' + KA + NH + 'ش' + FA && E.canon('ء' + KA + 'نننن' + FA) === 'ء' + KA + 'نن' + FA && E.canon('ء' + FA + 'ح' + FA + 'د' + QQ) === 'ء' + FA + 'ح' + FA + 'د');
+r = said([0, 'ض', FA, LA, 0, LA, 0, LA, 0, LA, 0, LA, 0, LA, 0, 'ل', 0, 'ل', KA, LI, 0, LI, 0, 'ن', 0], { e: 'ض' + FA + LA + LA + LA + LA + LA + LA + 'لل' + KA + LI + LI + LI + LI + 'ن' });
+ok('verdict: a madd of six counts is right at six counts, and at two', r.verdict === 'right' && said([0, 'ض', FA, LA, 0, LA, 0, 'ل', 0, 'ل', KA, LI, 0, LI, 0, 'ن', 0], { e: 'ض' + FA + LA + LA + LA + LA + LA + LA + 'لل' + KA + LI + LI + LI + LI + 'ن' }).verdict === 'right', r);
+const INNA = { e: 'ء' + KA + 'نننن' + FA, shaddah: true };
+r = said([0, 'ء', KA, 'ن', 0, 'ن', 0, 'ن', 0, 'ن', FA, 0], INNA);
+ok('verdict: a doubled noon is right whether its ghunnah is written as two or as four', r.verdict === 'right' && said([0, 'ء', KA, 'ن', 0, 'ن', FA, 0], INNA).verdict === 'right', r);
+r = said([0, 'ء', KA, 'ن', FA, 0], INNA);
+ok('verdict: a doubled noon said once is still wrong, named "single"', r.verdict === 'wrong' && r.slip.type === 'single', r);
+const MIN = { e: 'م' + KA + NH + NH + NH + 'ش' + FA + 'رر' + KA };
+ok('verdict: a hidden noon is right when held, and when said as a plain noon', said([0, 'م', KA, NH, 0, NH, 0, NH, 'ش', FA, 'ر', 0, 'ر', KA, 0], MIN).verdict === 'right' && said([0, 'م', KA, 'ن', 'ش', FA, 'ر', 0, 'ر', KA, 0], MIN).verdict === 'right');
+ok('verdict: a bounce mark written in the script is welcome and not required', said([0, 'ء', FA, 'ح', FA, 'د', QQ, 0], { e: 'ء' + FA + 'ح' + FA + 'د' + QQ }).verdict === 'right' && said([0, 'ء', FA, 'ح', FA, 'د', 0], { e: 'ء' + FA + 'ح' + FA + 'د' + QQ }).verdict === 'right');
+
+// 4c. a line, word by word
+const sp = (str, gap) => { const out = [0, 0]; Array.from(str).forEach((ch, i, a) => { out.push(ch); if (a[i + 1] === ch || gap) out.push(0); }); return out.concat([0, 0]); };
+const W1 = 'ق' + DA + 'ل', W2 = 'ه' + DA + 'و' + FA, W3c = 'لل' + FA + LA + LA + 'ه' + DA, W3s = 'ء' + FA + 'لل' + FA + LA + LA + 'ه' + DA, W4c = 'ء' + FA + 'ح' + FA + 'د', W4n = 'ء' + FA + 'ح' + FA + 'د' + DA + 'ن';
+const LINE = { e: W1 + W2 + W3c + W4c, u: [[W1], [W2], [W3c, W3s], [W4c, W4n]] };
+const line = (words, card) => { let seq = []; words.forEach(w => { seq = seq.concat(sp(w), [0, 0, 0, 0]); }); return E.judge(mk(seq), seq.length, 43, card || LINE); };
+r = line([W1, W2, W3c, W4c]);
+ok('line: every word read as written is right, word by word', r.verdict === 'right' && r.words.map(w => w.v).join() === 'right,right,right,right', r.words);
+r = line([W1, W2, W3s, W4n]);
+ok('line: a word begun afresh after a pause, or read with its ending sounded, is right too', r.verdict === 'right', r.words);
+r = line([W1, 'ه' + KA + 'و' + FA, W3c, W4c]);
+ok('line: a slip in one word marks that word, and the others stay right', r.verdict === 'wrong' && r.words.map(w => w.v).join() === 'right,wrong,right,right' && r.words[1].slip.type === 'vowel', r.words);
+r = line([W1, W2]);
+ok('line: a line left half read is "not sure": the words read are right, the rest unheard, nothing is wrong', r.verdict === 'unclear' && r.words.map(w => w.v).join() === 'right,right,unheard,unheard', r.words);
+r = line([W3c, W4c]);
+ok('line: the second half read on its own is placed on the right words', r.verdict === 'unclear' && r.words.map(w => w.v).join() === 'unheard,unheard,right,right', r.words);
+r = E.judge(mk([0, 0, 0, 0, 0, 0]), 6, 43, LINE);
+ok('line: silence is "not sure" with every word unheard', r.verdict === 'unclear' && r.why === 'silence' && r.words.every(w => w.v === 'unheard'));
+r = line([W1, 'ه' + DA, W2, W3c, W4c]);
+ok('line: a word begun, then begun again and read rightly, is right', r.verdict === 'right', r.words);
+const MERGED = { e: 'ي' + FA + 'ك' + DA + 'لل' + FA + 'ه' + DA, u: [{ n: 2, a: ['ي' + FA + 'ك' + DA + 'لل' + FA + 'ه' + DA, 'ي' + FA + 'ك' + DA + 'ن' + 'ل' + FA + 'ه' + DA] }, [W4c]] };
+r = line(['ي' + FA + 'ك' + DA + 'ن', 'ل' + FA + 'ه' + DA, W4c], Object.assign({}, MERGED, { e: MERGED.e + W4c }));
+ok('line: two words that run into each other are judged as one unit, read joined or apart', r.verdict === 'right' && r.words[0].n === 2, r.words);
+
 // 5. knowing when he has finished
 const run = (levels, o) => { const ep = E.makeEndpointer(o); let last = null; for (const x of levels) { last = ep.feed(x); if (last.state === 'done' || last.state === 'timeout') break; } return last; };
 const quiet = n => new Array(n).fill(0.002), loud = n => new Array(n).fill(0.08);
@@ -74,5 +112,9 @@ ok('endpoint: a breath inside a word does not end it', run([...quiet(10), ...lou
 ok('endpoint: a steady hum is learned as the room, speech over it still ends', run([...new Array(60).fill(0.02), ...loud(25), ...new Array(40).fill(0.02)]).state === 'done');
 const u = E.lastUtterance(Float32Array.from([...new Array(16000).fill(0), ...Array.from({ length: 8000 }, (_, i) => 0.2 * Math.sin(i * 0.3)), ...new Array(9600).fill(0)]));
 ok('last utterance: found with a little room before and after', u && u.length > 8000 && u.length < 8000 + 4800 + 2400 + 640, u && u.length);
+const tone = n => Array.from({ length: n }, (_, i) => 0.2 * Math.sin(i * 0.3)), hush = n => new Array(n).fill(0);
+const spoken = Float32Array.from([...hush(8000), ...tone(6400), ...hush(14400), ...tone(6400), ...hush(14400), ...tone(6400), ...hush(4800)]);      // three words, 0.9 s apart
+const lastWord = E.lastUtterance(spoken), wholeLine = E.lastUtterance(spoken, 75);
+ok('last utterance: for a line the pauses between its words are kept inside it', lastWord && lastWord.length < 16000 && wholeLine && wholeLine.length > 6400 * 3 + 14400 * 2, [lastWord && lastWord.length, wholeLine && wholeLine.length]);
 
 console.log(failed ? failed + ' FAILED' : 'all ear arithmetic checks passed'); process.exit(failed ? 1 : 0);

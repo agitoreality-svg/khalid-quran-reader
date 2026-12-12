@@ -24,7 +24,9 @@
   const QALQALAH_MARK = 'ڇ', SAKT = 'ۜ';
   // symbols the model may write for the same sound a card writes plainly
   const SAME_AS = { 'ں': 'ن', '۾': 'م', '۪': FATHA, 'ـ': LONG_A, 'ٲ': 'ء', 'ؙ': DAMMA };
-  const ALSO = { 'ن': ['ں'], 'م': ['۾'], [FATHA]: ['۪'], [LONG_A]: ['ـ'], 'ء': ['ٲ'], [DAMMA]: ['ؙ'] };
+  const ALSO = { 'ن': ['ں'], 'م': ['۾'], 'ں': ['ن'], '۾': ['م'], [FATHA]: ['۪'], [LONG_A]: ['ـ'], 'ء': ['ٲ'], [DAMMA]: ['ؙ'] };
+  const SAME_AS_BACK = { 'ن': 'ں', 'م': '۾' };
+  const NASAL = 'نم', HELD_NASAL = 'ں۾';      // a doubled noon or meem is held (ghunnah); ں and ۾ are a noon or meem held without closing
   const VOWELS = FATHA + KASRA + DAMMA, LONGS = LONG_A + LONG_I + LONG_U;
   const LONG_OF = { [FATHA]: LONG_A, [KASRA]: LONG_I, [DAMMA]: LONG_U };
   const QALQALAH = 'قطبجد';
@@ -122,28 +124,72 @@
     for (let i = 0; i < syms.length; i++) {
       let s = syms[i];
       if (s === QALQALAH_MARK || s === SAKT) continue;
+      const held = HELD_NASAL.includes(s);
       s = SAME_AS[s] || s;
       if (LONGS.includes(s) && out.length && out[out.length - 1] === s) continue;
+      if (NASAL.includes(s) && out.length && out[out.length - 1] === s) {
+        if (held || HELD_NASAL.includes(syms[i - 1])) continue;                                   // ں ں ں is one held noon
+        if (out.length > 1 && out[out.length - 2] === s) continue;                                // a doubled noon held for its ghunnah is still a doubled noon
+      }
       out.push(s); src.push(i);
     }
     return { syms: out, src };
+  }
+
+  /**
+   * One way to write a script, so that two spellings of the same reading are never weighed against each other:
+   * a long vowel as two counts, a held noon or meem once, a doubled noon or meem twice, no bounce marks.
+   * (Scripts made by tools/ear_script.py are already written this way; Quran scripts write out every count.)
+   */
+  function canon(script) {
+    const c = Array.from(script), out = [];
+    for (let i = 0; i < c.length; i++) {
+      const s = c[i];
+      if (s === QALQALAH_MARK) continue;
+      let n = 1; while (c[i + n] === s) n++;
+      if (LONGS.includes(s)) { out.push(s, s); i += n - 1; }
+      else if (HELD_NASAL.includes(s)) { out.push(s); i += n - 1; }
+      else if (NASAL.includes(s) && n > 2) { out.push(s, s); i += n - 1; }
+      else out.push(s);
+    }
+    return out.join('');
   }
 
   /** A card's script as places the model may fill: each place is a set of symbols; some places may be skipped. */
   function lattice(script) {
     const places = [];
     const chars = Array.from(script);
+    const run = i => { let n = 1; while (chars[i + n] === chars[i]) n++; return n; };
     for (let i = 0; i < chars.length; i++) {
       const s = chars[i], ids = [ID[s]].concat((ALSO[s] || []).map(x => ID[x]));
-      if (LONGS.includes(s)) {
-        if (i && chars[i - 1] === s) continue;                    // counts after the first are added below
+      if (LONGS.includes(s)) {                                     // a long vowel: at least one count, and up to a little more than is written
+        const n = run(i);
         places.push({ ids, opt: false, sym: s, at: i });
-        for (let c = 0; c < 3; c++) places.push({ ids, opt: true, chain: true, sym: s, at: i }); // held for two, three or four counts
+        for (let c = 0; c < 7; c++) places.push({ ids, opt: true, chain: true, sym: s, at: i });           // held for up to eight counts (the longest madd is six)
+        i += n - 1; continue;
+      }
+      if (HELD_NASAL.includes(s)) {                                // a noon or meem held without closing: once, or held on
+        const n = run(i);
+        places.push({ ids, opt: false, sym: s, at: i });
+        for (let c = 0; c < 5; c++) places.push({ ids: [ID[s]], opt: true, chain: true, sym: s, at: i });
+        i += n - 1; continue;
+      }
+      if (NASAL.includes(s)) {
+        const n = run(i);
+        if (n >= 2) {                                              // a doubled noon or meem: twice, and its ghunnah may be written as more
+          places.push({ ids: [ID[s]], opt: false, sym: s, at: i }); places.push({ ids: [ID[s]], opt: false, sym: s, at: i + 1 });
+          for (let c = 0; c < 4; c++) places.push({ ids: [ID[s]], opt: true, chain: true, sym: s, at: i + 1 });
+          i += n - 1; continue;
+        }
+        places.push({ ids, opt: false, sym: s, at: i });           // a single noon or meem, which may be hidden into the next letter and held
+        const held = ID[SAME_AS_BACK[s]];
+        for (let c = 0; c < 3; c++) places.push({ ids: [held], opt: true, chain: true, sym: s, at: i });
         continue;
       }
+      if (s === QALQALAH_MARK) { places.push({ ids, opt: true, sym: s, at: i }); continue; }      // written in a Quran script: the bounce is welcome, not required
       places.push({ ids, opt: false, sym: s, at: i });
       const next = chars[i + 1];
-      if (QALQALAH.includes(s) && (next === undefined || !VOWELS.includes(next)) && next !== s) places.push({ ids: [ID[QALQALAH_MARK]], opt: true, sym: QALQALAH_MARK, at: i });
+      if (QALQALAH.includes(s) && (next === undefined || !VOWELS.includes(next)) && next !== s && next !== QALQALAH_MARK) places.push({ ids: [ID[QALQALAH_MARK]], opt: true, sym: QALQALAH_MARK, at: i });
     }
     return places;
   }
@@ -245,7 +291,73 @@
    * lp: Float32Array(T * V) of log-probabilities; card: { e: script, tanween, sukoon, shaddah } (flags widen the slips tested).
    * Returns { verdict: 'right' | 'wrong' | 'unclear', why, slip, heard, post, minProb, sure }.
    */
+  /**
+   * A line or a verse, judged word by word. card.u: the line as units, each { n: words it covers, a: [the ways it may be read] }
+   * (a word read on from the one before, or begun afresh after a pause, or stopped on). The model's best path is laid
+   * against the line to find where each unit was said; each unit is then judged on its own stretch of sound.
+   * Returns { verdict, words: [{ v: 'right' | 'wrong' | 'unclear' | 'unheard', n, slip, said }], heard }.
+   */
+  function judgeLine(lp, T, V, card, cfg) {
+    const units = card.u.map(u => (Array.isArray(u) ? { n: 1, a: u } : u));
+    const g = greedy(lp, T, V), H = g.syms.map(x => SAME_AS[x] || x);
+    const ref = [], owner = [];
+    units.forEach((u, j) => { Array.from(u.a[0]).forEach(ch => { if (ch !== QALQALAH_MARK && ch !== SAKT) { ref.push(SAME_AS[ch] || ch); owner.push(j); } }); });
+    const base = { heard: plain(g.syms).syms.join(''), raw: g.syms.join(''), frames: T };
+    const none = v => Object.assign(base, { verdict: 'unclear', why: v, words: units.map(u => ({ v: 'unheard', n: u.n || 1 })) });
+    if (!H.length) return none('silence');
+    // lay what was heard against the line (fewest changes); what is matched tells where each unit was said
+    const R = ref.length, N = H.length, W = N + 1, d = new Int32Array((R + 1) * W);
+    for (let i = 0; i <= R; i++) d[i * W] = i;
+    for (let j = 0; j <= N; j++) d[j] = j;
+    for (let i = 1; i <= R; i++) for (let j = 1; j <= N; j++) {
+      const sub = d[(i - 1) * W + j - 1] + (ref[i - 1] === H[j - 1] ? 0 : 1), del = d[(i - 1) * W + j] + 1, ins = d[i * W + j - 1] + 1;
+      d[i * W + j] = Math.min(sub, del, ins);
+    }
+    // Where the same sound comes twice (a word begun again, a sound shared by two neighbours) there are two fair ways to
+    // lay it: as early as possible, or as late. Both are tried. Sounds that fit no word of the line lie between two
+    // units and could belong to either, so each unit is also tried with and without them. Right in any of these is right.
+    const lens = units.map(() => 0); owner.forEach(u => { lens[u]++; });
+    const mid = (a, b) => Math.ceil((g.frames[a] + g.frames[b] + 1) / 2);
+    const windows = units.map(() => []);
+    [true, false].forEach(early => {
+      const first = new Array(units.length).fill(-1), last = new Array(units.length).fill(-1), hits = new Array(units.length).fill(0);
+      for (let i = R, j = N; i > 0 && j > 0;) {
+        const here = d[i * W + j], same = ref[i - 1] === H[j - 1], diag = here === d[(i - 1) * W + j - 1] + (same ? 0 : 1), skip = here === d[i * W + j - 1] + 1;
+        if (diag && !(early && skip && same)) {
+          if (same) { const u = owner[i - 1]; if (last[u] < 0) last[u] = j - 1; first[u] = j - 1; hits[u]++; }
+          i--; j--;
+        } else if (skip) j--; else i--;
+      }
+      const idx = units.map((u, j) => j).filter(j => hits[j] >= Math.max(1, Math.ceil(lens[j] * 0.4)));
+      idx.forEach((j, k) => {
+        const prev = k ? idx[k - 1] : -1, next = k + 1 < idx.length ? idx[k + 1] : -1;
+        const lefts = prev < 0 ? [0, Math.max(0, g.frames[first[j]] - 2)] : first[j] - last[prev] > 1 ? [mid(last[prev], last[prev] + 1), mid(first[j] - 1, first[j])] : [mid(last[prev], first[j])];
+        const rights = next < 0 ? [T] : first[next] - last[j] > 1 ? [mid(first[next] - 1, first[next]), mid(last[j], last[j] + 1)] : [mid(last[j], first[next])];
+        for (const t0 of lefts) for (const t1 of rights) if (t1 - t0 >= 2 && !windows[j].some(x => x[0] === t0 && x[1] === t1)) windows[j].push([t0, t1]);
+      });
+    });
+    if (!windows.some(x => x.length)) return none('lost');
+    const words = units.map(u => ({ v: 'unheard', n: u.n || 1 }));
+    windows.forEach((list, j) => {
+      if (!list.length) return;
+      const w = words[j], res = []; w.t0 = list[0][0]; w.t1 = list[0][1];
+      for (const [t0, t1] of list) {
+        const sub = lp.subarray(t0 * V, t1 * V);
+        for (const e of units[j].a) { if (res.some(r => r.verdict === 'right')) break; res.push(judge(sub, t1 - t0, V, Object.assign({}, card, { e, u: null }), cfg)); }
+      }
+      const right = res.find(r => r.verdict === 'right'), slips = res.filter(r => r.verdict === 'wrong' && r.slip.type !== 'other').sort((x, y) => y.sure - x.sure);
+      if (right) w.v = 'right';
+      else if (slips.length) { w.v = 'wrong'; w.slip = slips[0].slip; w.said = slips[0].said; }
+      else if (res.length && res.every(r => r.verdict === 'wrong')) { w.v = 'wrong'; w.slip = { type: 'other' }; w.said = res[0].said; }
+      else w.v = 'unclear';
+    });
+    const all = words.every(w => w.v === 'right'), bad = words.find(w => w.v === 'wrong');
+    return Object.assign(base, { verdict: all ? 'right' : bad ? 'wrong' : 'unclear', why: all ? undefined : bad ? 'slip' : 'part', slip: bad ? bad.slip : undefined, words });
+  }
+
   function judge(lp, T, V, card, cfg) {
+    if (card.u && card.u.length) return judgeLine(lp, T, V, card, cfg);
+    if (card.e !== canon(card.e)) card = Object.assign({}, card, { e: canon(card.e) });
     const c = Object.assign({}, DEFAULTS, cfg || {});
     const g = greedy(lp, T, V), heard = plain(g.syms), want = plain(Array.from(card.e));
     let minProb = 1; heard.src.forEach(i => { if (g.probs[i] < minProb) minProb = g.probs[i]; });
@@ -306,16 +418,17 @@
   }
 
   /** The last thing said in a stretch of sound (used at the gate, where the parent taps after the child reads). Null if nothing was. */
-  function lastUtterance(audio) {
+  function lastUtterance(audio, gapBlocks) {
     const B = 320, n = Math.floor(audio.length / B);
     if (n < 6) return null;
     const rms = new Float32Array(n);
     for (let b = 0; b < n; b++) { let s = 0; for (let i = 0; i < B; i++) { const v = audio[b * B + i]; s += v * v; } rms[b] = Math.sqrt(s / B); }
     const sorted = Float32Array.from(rms).sort(), thr = Math.max(0.012, sorted[Math.floor(n * 0.2)] * 3.2);
+    const G = Math.max(12, gapBlocks || 12);           // a longer pause is allowed inside a word sounded out, or a line
     let end = -1, start = -1, gap = 0, loud = 0;
     for (let b = n - 1; b >= 0; b--) {
       if (rms[b] > thr) { if (end < 0) end = b; start = b; gap = 0; loud++; }
-      else if (end >= 0) { gap++; if (gap > 12) { if (loud >= 6) break; end = -1; start = -1; loud = 0; gap = 0; } }
+      else if (end >= 0) { gap++; if (gap > G) { if (loud >= 6) break; end = -1; start = -1; loud = 0; gap = 0; } }
     }
     if (end < 0 || loud < 6) return null;
     return audio.slice(Math.max(0, start * B - 4800), Math.min(audio.length, (end + 1) * B + 2400));
@@ -338,5 +451,5 @@
     return out;
   }
 
-  return { SYMBOLS, ID, SR, LEAD, HOP, N_MELS, logMel, greedy, plain, lattice, score, slips, judge, makeEndpointer, lastUtterance, spell, DEFAULTS, LOOK_ALIKE, VOWELS, LONGS, LONG_OF };
+  return { SYMBOLS, ID, SR, LEAD, HOP, N_MELS, logMel, greedy, plain, lattice, score, slips, canon, judge, judgeLine, makeEndpointer, lastUtterance, spell, DEFAULTS, LOOK_ALIKE, VOWELS, LONGS, LONG_OF };
 });

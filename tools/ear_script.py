@@ -118,6 +118,48 @@ def letters_of(text):
     return res
 
 
+def waqf(word, script):
+    """The word as it is said when the reader stops on it: the last vowel is dropped, tanween of fatha becomes a long
+    alif, other tanween is dropped, and the taa marbuta is a haa."""
+    us = A.units(A.normalise(word))
+    if not us or not script:
+        return script
+    l, m = us[-1]
+    before = us[-2][1] if len(us) > 1 else ''
+    if script.endswith(A.FATHA + 'ن') and (A.FATHATAN in m or (not m and l in 'اى' and A.FATHATAN in before)):
+        if l == 'ة':
+            return script[:-3] + 'ه'
+        return script[:-1] + LONG_A * COUNTS
+    if script.endswith('ن') and (A.DAMMATAN in m or A.KASRATAN in m):
+        script = script[:-2]
+        return script[:-1] + 'ه' if l == 'ة' else script
+    if l == 'ة' and script[-1] in (A.FATHA, A.DAMMA, A.KASRA):
+        return script[:-2] + 'ه'
+    if script[-1] in (A.FATHA, A.DAMMA, A.KASRA):
+        return script[:-1]
+    return script
+
+
+def ear_units(text):
+    """A line, word by word: for each word the ways it may rightly be read. The first is the word read on from the one
+    before it, as in ear(text). The others: the word begun afresh after a pause (its opening alif sounded), the word
+    stopped on, and a long vowel cut short before a joining alif (فِي الْ...). Returns (the whole line, [[ways] per word])."""
+    words = [w for w in A.strip_punct(text.replace('✽', ' ').replace('/', ' ')).split() if w]
+    whole, own = ear(text)
+    word_of = [wi for wi, _, _ in letters_of(text)]
+    units = []
+    for i, w in enumerate(words):
+        joined = ''.join(s for s, o in zip(whole, own) if word_of[o] == i)
+        alone = ear(w)[0]
+        ways = [joined, alone, waqf(w, joined), waqf(w, alone)]
+        if i + 1 < len(words) and joined and joined[-1] in (LONG_A, LONG_I, LONG_U):
+            nxt = A.units(A.normalise(words[i + 1]))
+            if nxt and nxt[0][0] == 'ا' and not nxt[0][1]:
+                ways.append(joined.rstrip(joined[-1]))
+        units.append([x for k, x in enumerate(ways) if x and x not in ways[:k]])
+    return whole, units
+
+
 if __name__ == '__main__':
     for t in sys.argv[1:] or ['بَ', 'بًا', 'بَا', 'بِي', 'بُو', 'عَلَّمَ', 'آ', 'أَبْوَا', 'الدِّهَانُ', 'قُلْ', 'فَاطِمَةُ', 'هُدُوئِهِ', 'إِلَى', 'أَكْلٌ',
                               'الْكِتَابُ وِعَاءٌ', 'فِي الْقُرْآنِ الْكَرِيمِ', 'أَسْمَاءُ اللهِ تَعَالَى', 'يَا أَبَتِ افْعَلْ مَا تُؤْمَرُ', 'ذَلِكَ']:
