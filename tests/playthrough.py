@@ -19,7 +19,7 @@ random.seed(7)
 SNAP = """()=>{ if(typeof session==='undefined'||!session) return {screen, modal: modal?modal.type:null};
  return {screen, modal: modal?modal.type:null, step: session.stepType, phase: session.quizPhase, target: session.activeTile?session.activeTile.id:null, ar: session.activeTile?session.activeTile.ar:null,
   teach: session.teachState, tracePhase: session.tracePhase, readIdx: session.readIdx, sortPhase: session.sortPhase, beads: session.dailyBeads, inter: session.interactions, seq: session.roundSeq,
-  sightRev: session.sightRevealed, decN: session.decodeRevealCount, decAudio: session.decodeAudioPlayed, built: (session.buildChosen||[]).length, unlocked: session.unlockedCount,
+  sightRev: session.sightRevealed, say: session.say ? session.say.phase + session.say.tries + (window.Ear && Ear.mic.isListening() ? 'L' : '') : null, decN: session.decodeRevealCount, decAudio: session.decodeAudioPlayed, built: (session.buildChosen||[]).length, unlocked: session.unlockedCount,
   btns: [...document.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent).map(b=>(b.dataset.action||b.dataset.twinId||b.dataset.tileId||b.dataset.sortHome||b.dataset.dotZone||b.dataset.decodeIdx||b.getAttribute('aria-label')||b.className).toString().slice(0,28)).slice(0,24)}; }"""
 async def main(path, W, H, budget):
     async with async_playwright() as p:
@@ -28,7 +28,19 @@ async def main(path, W, H, budget):
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append('PAGEERR '+str(e)[:240]))
         pg.on('console', lambda m: errs.append('CONSOLE '+m.text[:240]) if m.type == 'error' else None)
-        await pg.goto('file://'+path); await pg.wait_for_timeout(1000)
+        ear = os.environ.get('EAR')  # EAR=1: reading aloud is on (stand-in model, pretend microphone) and the bot reads the cards aloud
+        if ear:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import fixtures
+            await ctx.add_init_script(path=os.path.join(ROOT, 'tests', 'ear', 'fake_mic.js'))
+            await ctx.add_init_script("window.__EAR_MODELS = ['tests/ear/standin.onnx'];")
+            srv, url = fixtures.serve(os.path.dirname(path))
+            await pg.goto(url.rsplit('/', 1)[0] + '/' + os.path.basename(path)); await pg.wait_for_timeout(1000)
+            await pg.evaluate("""async () => { screen = 'verifier'; render(); document.querySelector('[data-action="ear-toggle"]').click();
+              const t = performance.now(); while (!(window.Ear && Ear.status === 'ready') && performance.now() - t < 30000) await new Promise(r => setTimeout(r, 100)); screen = 'map'; render(); }""")
+            if not await pg.evaluate("Boolean(window.Ear && Ear.status === 'ready')"): print('RESULT: PROBLEM (the ear did not start)'); return 1
+        else:
+            await pg.goto('file://'+path); await pg.wait_for_timeout(1000)
         start = os.environ.get('START_JS')  # e.g. START_JS="launchIsland(6,'c6_1','lesson')" to play another lesson
         if start: await pg.evaluate(start)
         else: await pg.locator('[data-action="daily-quest"]').first.tap()
@@ -39,7 +51,7 @@ async def main(path, W, H, budget):
         seen = {}; log = []; t0 = time.time(); last_sig = None; last_change = time.time(); taps = 0; wrongs = 0
         while time.time() - t0 < budget:
             s = await pg.evaluate(SNAP)
-            sig = json.dumps({k: s.get(k) for k in ('step','phase','target','teach','tracePhase','readIdx','sortPhase','beads','inter','sightRev','decN','decAudio','built','modal','screen')})
+            sig = json.dumps({k: s.get(k) for k in ('step','phase','target','teach','tracePhase','readIdx','sortPhase','beads','inter','sightRev','say','decN','decAudio','built','modal','screen')})
             if sig != last_sig: last_sig = sig; last_change = time.time(); log.append((round(time.time()-t0,1), s.get('step'), s.get('phase') or s.get('teach'), s.get('ar')))
             step = s.get('step')
             key = (step or s.get('screen')) + ('/' + str(s.get('modal')) if s.get('modal') else '')
@@ -94,6 +106,16 @@ async def main(path, W, H, budget):
                     else:
                         cta = pg.locator('.pulse-cta:not([disabled])')
                         if await cta.count(): await cta.first.tap(); taps += 1
+                elif step == 'sight' and s.get('say') and not s.get('sightRev'):
+                    if s['say'].endswith('L'):  # the ear is listening: read the card aloud (now and then, another card)
+                        other = await pg.evaluate("session.sightDeck.map(t => t.id).filter(id => id !== session.activeTile.id)")
+                        key = random.choice(other) if other and random.random() < 0.2 else s['target']
+                        if key != s['target']: wrongs += 1
+                        await pg.wait_for_timeout(300); await pg.evaluate("k => __sayKey(quizAudioKey(k), 1.15)", key); taps += 1
+                        for _ in range(240):  # until the ear has answered
+                            if not await pg.evaluate("Boolean(session && session.say && (Ear.mic.isListening() || session.say.phase === 'thinking'))"): break
+                            await pg.wait_for_timeout(50)
+                        log.append((round(time.time()-t0,1), 'read', await pg.evaluate("session && session.say ? session.say.phase : 'next'"), s.get('ar')))
                 elif step == 'sight':
                     if await pg.locator('[data-action="sight-pass"]').count(): await pg.locator('[data-action="sight-pass"]').tap(); taps += 1
                     elif await pg.locator('[data-action="sight-reveal"]').count(): await pg.locator('[data-action="sight-reveal"]').tap(); taps += 1

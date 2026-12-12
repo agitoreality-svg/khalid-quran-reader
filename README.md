@@ -229,6 +229,8 @@ pip install playwright fonttools brotli && playwright install chromium
 python3 tests/check_app.py        # about three minutes
 python3 tests/check_ear.py        # reading aloud, about two minutes (needs node)
 python3 tests/playthrough.py      # about five minutes
+EAR=1 START_JS="(()=>{state.unlocked[2]=true;state.passed[1]=true;state.activeChapterId=2;state.metMarks={fatha:true};launchIsland(2,'i14a_1','lesson')})()" \
+  python3 tests/playthrough.py    # the same bot with reading aloud on: it also reads the cards aloud at the end
 ```
 
 Both exit with an error code if anything fails. `check_app.py` also opens a throw-away copy of the app in which

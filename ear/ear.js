@@ -172,6 +172,7 @@
   const mic = {
     level: 0, room: 0,
     isOpen: () => Boolean(stream),
+    isListening: () => Boolean(listener),
     /** Ask for the microphone and keep it running. Rejects with .code 'denied' | 'nomic' | 'unsupported'. */
     open() {
       clearTimeout(idleTimer);
