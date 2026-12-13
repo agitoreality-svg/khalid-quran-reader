@@ -19,3 +19,4 @@
 #reading .glow{color:#187351;font-size:25px}
 #reading button:focus-visible{outline:3px solid #348dd6}
 @media(max-height:690px){#reading main{padding:10px 15px;gap:9px}#reading section{padding:12px}#reading img{max-height:55px}}
+#reading img{mix-blend-mode:multiply}

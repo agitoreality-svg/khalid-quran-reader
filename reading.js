@@ -26,11 +26,19 @@ function home(){
  msg('parent','I’m Baba · Open remote','alt')+minor('same','Together on one device')+
  minor('solo','Open solo practice')+(localStorage.getItem(pairKey)?minor('reset','Change or disconnect Baba'):''))
 }
+function relayAllowed(store){
+ const flag=store+'.consent'
+ if(localStorage.getItem(flag)==='yes')return true
+ if(!confirm('Allow two-device reading? Encrypted card IDs, progress counts and marks travel through public EMQX and HiveMQ relays. They can see IP addresses and traffic timing. No voice, names or full profiles are sent. This choice stays on this browser until you disconnect. Cancel for one-device reading.'))return false
+ localStorage.setItem(flag,'yes')
+ return true
+}
 function setup(){
  if(localStorage.getItem(pairKey)){
   if(!confirm('Disconnect this remote? Reading progress stays here.'))return home()
-  localStorage.removeItem(pairKey);return home()
+  localStorage.removeItem(pairKey);localStorage.removeItem(pairKey+'.consent');return home()
  }
+ if(!relayAllowed(pairKey))return home()
  role='child'
  pin=Array.from(rand(16),v=>alphabet[v%32]).join('')
  const qr=qrcode(0,'M');qr.addData(location.href.split('#')[0]+'#'+pin);qr.make()
@@ -38,6 +46,7 @@ function setup(){
  connect(pin,true)
 }
 function parent(){
+ if(!relayAllowed(parentKey)){history.replaceState(null,'',location.pathname);return home()}
  role='parent'
  const code=location.hash.slice(1)
  if(code)history.replaceState(null,'',location.pathname)
@@ -127,6 +136,7 @@ function join(secret){
  connect(secret)
 }
 function child(same){
+ if(!same&&!relayAllowed(pairKey))return home()
  modeled=''
  if(state.isTest){alert('Leave the test profile before reading.');return home()}
  const run=()=>{
@@ -290,7 +300,7 @@ function draw(){
   s+=gate?'<b>Chapter check · '+gate+' left</b>':'<div class="dots">'+'●'.repeat(beads)+'○'.repeat(10-beads)+'</div>'
   const size=t.ar.length<5?'min(34vw,145px)':t.ar.length<15?'min(17vw,78px)':t.ar.length<45?'min(10vw,46px)':'min(7vw,34px)'
   s+='<section><small>'+(lesson?'Lesson '+lesson+' · ':'')+({learn:'Listen and repeat',read:'Read aloud',yes:'Beautiful!',echo:'Once more'}[p])+'</small><div dir="rtl" class="arabic-display letter" style="font-size:'+size+'">'+html(t.ar)+'</div>'+
-  (adult&&t.tts&&t.tts!==t.ar?'<small>Expected · '+html(t.tts)+'</small>':'')+'</section>'
+  (role==='parent'&&t.tts&&t.tts!==t.ar?'<small>Expected · '+html(t.tts)+'</small>':'')+'</section>'
   if(p==='read'){
    if(adult)s+=msg('ok','✓  Got it')+msg('miss','↻  Needs practice','alt')+minor('again','Didn’t hear')
    else if(!gate)s+=minor('help','🔊  Help me')
@@ -305,7 +315,7 @@ function action(a){
  if(a==='home')return home()
  if(a==='solo')return leave()
  if(a==='parent')return parent()
- if(a==='forget'){localStorage.removeItem(parentKey);return home()}
+ if(a==='forget'){localStorage.removeItem(parentKey);localStorage.removeItem(parentKey+'.consent');return home()}
  if(a==='same')return child(true)
  if(a==='child'&&localStorage.getItem(pairKey))return child(false)
  if(a==='child'||a==='reset'){leave();openAdultGate('pairRead');return}
