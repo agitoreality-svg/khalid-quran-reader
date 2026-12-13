@@ -23,7 +23,7 @@ SNAP = """()=>{ if(typeof session==='undefined'||!session) return {screen, modal
   btns: [...document.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent).map(b=>(b.dataset.action||b.dataset.twinId||b.dataset.tileId||b.dataset.sortHome||b.dataset.dotZone||b.dataset.decodeIdx||b.getAttribute('aria-label')||b.className).toString().slice(0,28)).slice(0,24)}; }"""
 async def main(path, W, H, budget):
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+        b = await p.chromium.launch(executable_path=os.getenv('CHROME'), args=['--autoplay-policy=no-user-gesture-required'])
         ctx = await b.new_context(viewport={'width':W,'height':H}, device_scale_factor=2, has_touch=True, is_mobile=True)
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append('PAGEERR '+str(e)[:240]))

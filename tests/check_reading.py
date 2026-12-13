@@ -19,7 +19,11 @@ def run(pw):
   p.goto('http://127.0.0.1:%s/read.html'%http.server_port)
   p.wait_for_selector('#reading')
   return p
- def click(p,k):p.locator('#reading [data-do='+k+']').first.click()
+ def click(p,k):
+  p.locator('#reading [data-do='+k+']').first.click()
+  if k=='same':
+   p.evaluate("if(modal?.type==='adult'){modal.input=''+modal.ans;answerAdult()}")
+   p.wait_for_selector('[data-do=start]')
  c=load();p=load()
  click(c,'child');c.evaluate("modal.input=''+modal.ans;answerAdult()")
  code=c.locator('#reading .code').inner_text()
@@ -37,24 +41,36 @@ def run(pw):
  p.wait_for_selector('[data-do=start]')
  assert c.evaluate("JSON.parse(buildBackupText()).profileStore.profiles.khalid.reading.summary.good>=2")
  print('PASS pairing / no score on repeat / duplicate / reconnect / 10 beads / backup')
+ click(c,'home')
+ c.evaluate('''()=>{const r=state.reading
+ Object.assign(r,{cards:{},current:null,run:null,gate:null,round:0,ch:1})
+ for(const k of ['c1_alif','c1_baa','c1_taa','c1_thaa'])Practice.tried(TILES_BY_ID[k],true)
+ saveState();Reading.home()}''')
+ click(c,'child');click(p,'short')
+ p.wait_for_selector('[data-do=ok]:enabled')
+ assert c.evaluate('state.reading.run.quick.length===5')
+ for _ in range(5):click(p,'ok')
+ p.wait_for_selector('[data-do=start]')
+ assert c.evaluate('state.reading.round===5&&state.reading.ch===1&&state.practice.history.at(-1).fresh&&state.reading.summary.good===5')
+ print('PASS two-device Solo handoff with four letters and a new order')
  click(c,'home');click(c,'same')
  c.evaluate("""()=>{const r=state.reading;r.ch=12;r.cards={};r.run=null;
  window.playChime=()=>{};window.playClip=(k,cb)=>cb?.()
  const wait=window.setTimeout;window.setTimeout=(f,t)=>wait(f,Math.min(15,t))}""")
- click(c,'start');click(c,'allow');click(c,'modeled')
+ click(c,'start');c.wait_for_selector('[data-do=ok]')
  click(c,'home')
  for ch in range(1,35):
   click(c,'same')
   c.evaluate("""ch=>{let r=state.reading;Object.assign(r,{ch,run:null,gate:null,current:null,human:{[ch]:true},cards:{}})
   for(const t of getChapter(ch).allIslands.flatMap(i=>i.tiles))r.cards[t.id]={score:1,cleanFinalHits:2,introduced:true}}""",ch)
   click(c,'start')
-  assert c.evaluate("state.reading.gate?.queue.length")
+  assert c.evaluate("state.reading.gate?.queue.length"),(ch,errors,c.evaluate("[state.reading.ch,state.reading.current,state.reading.run]"))
   c.evaluate("""async()=>{for(let i=0;i<400&&state.reading.gate;i++){
     document.querySelector('[data-do=ok]')?.click();await new Promise(r=>setTimeout(r,15))
   }}""")
-  assert c.evaluate("state.reading.gates.at(-1).pass && !state.reading.gate")
+  assert c.evaluate("state.reading.gates.at(-1).pass && !state.reading.gate"), (ch,errors)
   click(c,'home')
- print('PASS all 34 chapter gates and manual teaching')
+ print('PASS all 34 chapter gates with real lesson data')
  assert not errors,errors
 try:
  with sync_playwright() as pw:run(pw)

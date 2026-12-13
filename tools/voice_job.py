@@ -21,7 +21,7 @@ What it does for each clip in audio-job/job.json
   2. Trims silence, levels the clip, and saves it as a small mono MP3.
   3. Listens to it with Gemini and compares what was heard with the script. A single sound is checked by asking
      which of several look-alike sounds was said. A clip that fails is made again, up to --tries times.
-  4. Writes the clip into EMBEDDED_CLIPS in index.html. Lessons appear in the app by themselves once all their clips exist.
+  4. Writes the clip into the app audio files. Lessons appear in the app by themselves once all their clips exist.
   For a word recorded as "piece ... piece ... whole word" it also finds where the whole word starts and writes that into
   BOOK_SLICES, so the app can play the word alone. If the pauses cannot be found it records the whole word separately.
 
@@ -324,19 +324,16 @@ def listen(mp3, entry, key, model):
         heard, note = txt[0].strip(), (txt[1].strip() if len(txt) > 1 else '')
     except Exception as e:
         return None, '', 'listening check could not run: %s' % str(e)[:120]
-    want, got = skeleton(script), skeleton(heard)
-    if entry.get('recipe') == 'tail':
-        last = skeleton(script.split(PAUSE)[-1])
-        return (bool(got) and got.endswith(last)), heard, note
-    if not got:
-        return False, heard, note
-    if got == want:
-        return True, heard, note
-    if style in ('bk_line', 'quran') and edits(got, want) <= max(2, len(want) // 12):
-        return True, heard, note + ' (one small spelling difference in what was heard)'
-    if want.endswith('ن') and got == want[:-1]:
-        return False, heard, 'the final "n" of the tanween was not heard'
-    return False, heard, note
+    # A matching final word cannot clear a wrong breakdown. Never discard vowels.
+    import unicodedata
+    def canonical(line):
+        line = unicodedata.normalize('NFC', line.replace(PAUSE, ' '))
+        return re.sub(r'[\sـ،.؟!؛:]+', '', line)
+    if note.strip().upper().strip('.') != 'OK':
+        return None, heard, note or 'review required'
+    if not heard or canonical(heard) != canonical(script):
+        return False, heard, 'check each syllable, vowel and final sound'
+    return True, heard, note
 
 
 # ------------------------------------------------------------------------------------------------ index.html
@@ -348,10 +345,8 @@ def read_line(lines, name):
 def write_index(path, lines, ci, clips, si, slices):
     lines[ci] = '    const EMBEDDED_CLIPS = ' + json.dumps(clips, ensure_ascii=False, separators=(',', ':')) + ';'
     lines[si] = '    const BOOK_SLICES = ' + json.dumps(slices, ensure_ascii=False, separators=(',', ':')) + ';'
-    tmp = path + '.tmp'
-    with open(tmp, 'w', encoding='utf-8') as f:
-        f.write('\n'.join(lines))
-    os.replace(tmp, path)
+    import lesson_audio
+    lesson_audio.write(path, lines, ci, clips)
 
 
 def app_data(lines):
@@ -457,7 +452,8 @@ def main():
     a = ap.parse_args()
 
     job = json.load(open(JOBFILE, encoding='utf-8'))
-    lines = open(a.index, encoding='utf-8').read().split('\n')
+    import lesson_audio
+    lines = lesson_audio.read(a.index).split('\n')
     ci, clips = read_line(lines, 'EMBEDDED_CLIPS')
     si, slices = read_line(lines, 'BOOK_SLICES')
     if a.status:

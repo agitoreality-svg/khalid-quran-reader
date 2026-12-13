@@ -7,6 +7,9 @@ their clips, `voiced_copy` makes a throw-away copy of the app in which every cli
 import functools, http.server, json, os, re, shutil, socketserver, tempfile, threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import lesson_audio
 INDEX = os.path.join(ROOT, 'index.html')
 JOB = os.path.join(ROOT, 'audio-job', 'job.json')
 
@@ -20,7 +23,7 @@ def read_const(src, name):
 
 
 def load_app_data(path=INDEX):
-    src = open(path, encoding='utf-8').read()
+    src = lesson_audio.read(path)
     return {
         'src': src,
         'chapters': read_const(src, 'CHAPTERS'),
@@ -37,12 +40,12 @@ def load_app_data(path=INDEX):
 def voiced_copy(dst_dir=None):
     """Writes a copy of the app in which every clip of the voice job exists. Returns the path of its index.html."""
     dst_dir = dst_dir or tempfile.mkdtemp(prefix='alif-voiced-')
-    for name in ('manifest.webmanifest', 'sw.js'):
+    for name in (*lesson_audio.NAMES, 'manifest.webmanifest', 'sw.js', 'practice.js','reading.js','read.html','reading.webmanifest','mqtt.min.js','qr.js','reading.css'):
         if os.path.exists(os.path.join(ROOT, name)):
             shutil.copy(os.path.join(ROOT, name), dst_dir)
     if os.path.isdir(os.path.join(ROOT, 'icons')) and not os.path.isdir(os.path.join(dst_dir, 'icons')):
         shutil.copytree(os.path.join(ROOT, 'icons'), os.path.join(dst_dir, 'icons'))
-    src = open(INDEX, encoding='utf-8').read()
+    src = lesson_audio.read(INDEX)
     lines = src.split('\n')
     ci = [n for n, l in enumerate(lines) if l.lstrip().startswith('const EMBEDDED_CLIPS = ')][0]
     si = [n for n, l in enumerate(lines) if l.lstrip().startswith('const BOOK_SLICES = ')][0]

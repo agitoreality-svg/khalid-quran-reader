@@ -7,9 +7,9 @@ const box=document.createElement('div')
 box.id='reading';document.body.append(box)
 const html=escHtml, rand=n=>crypto.getRandomValues(new Uint8Array(n)),
  hex=a=>Array.from(a,x=>x.toString(16).padStart(2,'0')).join(''),
- id=()=>hex(rand(12)), tab=id(), pairKey='alif.reader.'+profileStore.activeId,
+ id=()=>hex(rand(12)), tab=id(), pairKey=()=>'alif.reader.'+profileStore.activeId,
  parentKey='alif.baba.v1', alphabet='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',
- tile=k=>printed[k]||UNSEEN_TRANSFER_BANK.find(t=>t.id===k),
+ tile=k=>printed[k]||Practice.extra(k),
  msg=(a,b,c='')=>'<button data-do="'+a+'" class="'+c+'">'+b+'</button>',
  minor=(a,b)=>msg(a,b,'minor'), art='<div><img src="'+ART.lantern+'" alt=""></div>',
  shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])
@@ -19,12 +19,16 @@ function paint(s){box.hidden=false;box.innerHTML='<main>'+s+'</main>';box.scroll
 function leave(){disconnect();clearTimeout(timer);stopSpeech();release?.();release=null;local=false;role='';screenData=null;box.hidden=true;render()}
 function home(){
  leave()
+ if(state.isTest)return
+ if(screen==='verifier'){lockBabaMode();backToKhalid()}
  const r=state.reading
+ const retained=Object.values(Practice.memory().oral).filter(m=>m.retained).length
+ const ready=Practice.readingList(getChapter(r?.ch||1)).length
  paint(art+'<h2>Read with Baba</h2><small>Alif to Ayah · '+html(state.profileName||'Khalid')+'</small>'+
- '<section><b>Reading aloud · Chapter '+(r?.ch||1)+'</b><p>'+(r?Object.values(r.cards).filter(done).length:0)+' cards mastered</p></section>'+
- msg('child',localStorage.getItem(pairKey)?'Read with Baba':'Pair this child’s device')+
+ '<section><b>Reading aloud · Chapter '+(r?.ch||1)+'</b><p>'+retained+' retained on separate days</p>'+(ready?'<small>'+ready+' Solo items ready to hear</small>':'')+'</section>'+
+ msg('child',localStorage.getItem(pairKey())?'Read with Baba':'Pair this child’s device')+
  msg('parent','I’m Baba · Open remote','alt')+minor('same','Together on one device')+
- minor('solo','Open solo practice')+(localStorage.getItem(pairKey)?minor('reset','Change or disconnect Baba'):''))
+ minor('solo','Open solo practice')+(localStorage.getItem(pairKey())?minor('reset','Change or disconnect Baba'):''))
 }
 function relayAllowed(store){
  const flag=store+'.consent'
@@ -34,14 +38,14 @@ function relayAllowed(store){
  return true
 }
 function setup(){
- if(localStorage.getItem(pairKey)){
+ if(localStorage.getItem(pairKey())){
   if(!confirm('Disconnect this remote? Reading progress stays here.'))return home()
-  localStorage.removeItem(pairKey);localStorage.removeItem(pairKey+'.consent');return home()
+  localStorage.removeItem(pairKey());localStorage.removeItem(pairKey()+'.consent');return home()
  }
- if(!relayAllowed(pairKey))return home()
+ if(!relayAllowed(pairKey()))return home()
  role='child'
  pin=Array.from(rand(16),v=>alphabet[v%32]).join('')
- const qr=qrcode(0,'M');qr.addData(location.href.split('#')[0]+'#'+pin);qr.make()
+ const qr=qrcode(0,'M');qr.addData(new URL('read.html',location.href).href+'#'+pin);qr.make()
  paint('<h2>Pair Baba’s phone</h2><div>'+qr.createSvgTag(4,4)+'</div><p class="code">'+pin.match(/..../g).join(' ')+'</p><small>Scan with Baba’s camera or read these four groups over the phone. Private for 5 minutes.</small><div id="confirm">Waiting for Baba…</div>'+minor('home','Cancel'))
  connect(pin,true)
 }
@@ -59,7 +63,8 @@ function parent(){
 // Pairing exchanges a fresh persistent key, never used as a topic or stored in a backup.
 const enc=new TextEncoder(),dec=new TextDecoder()
 function disconnect(){
- generation++;clients.forEach(c=>c.end(true));clients=[];key=null;peer='';pending=null;last=0;seen=seq=expires=0;remote='';locked=false
+ // Sequence numbers stay monotonic across trips home while the other phone stays open.
+ generation++;clients.forEach(c=>c.end(true));clients=[];key=null;peer='';pending=null;last=0;seen=expires=0;remote='';locked=false
 }
 async function connect(secret,pairing=false){
  disconnect()
@@ -136,16 +141,17 @@ function join(secret){
  connect(secret)
 }
 function child(same){
- if(!same&&!relayAllowed(pairKey))return home()
+ if(!same&&!relayAllowed(pairKey()))return home()
  modeled=''
  if(state.isTest){alert('Leave the test profile before reading.');return home()}
  const run=()=>{
   const current=JSON.parse(localStorage.getItem(PROFILES_KEY)||'{}').profiles?.[profileStore.activeId]
   if(current?.reading)state.reading=current.reading
+  if(current?.practice)state.practice=current.practice
   role='child';local=same;rec=state.reading||={v:1,ch:1,cards:{},gates:[],passed:{},round:0,days:0,unseenShown:{}}
   paused=false;quiet=false
   show('ready')
-  if(!same)connect(localStorage.getItem(pairKey))
+  if(!same)connect(localStorage.getItem(pairKey()))
  }
  if(navigator.locks)navigator.locks.request('alif-child',{ifAvailable:true},lock=>{
   if(!lock){alert('Close the other reading tab first.');return home()}
@@ -161,9 +167,25 @@ function save(){
 const done=m=>m.score>=.95&&m.cleanFinalHits>=2
 function card(k){return rec.cards[k]||={score:0,cleanFinalHits:0,mistakes:0,last:-10}}
 const all=ch=>ch.islands.flatMap(i=>i.tiles)
+// A check is learner-owned and resumable like a lesson. Do not overwrite a paused lesson.
+function shortCheck(){
+ if(rec.gate||rec.current||rec.run)return
+ const keys=Practice.readingList(getChapter(rec.ch))
+ if(!keys.length)return
+ const order=rec.ch===1&&keys.length>=2?Practice.fresh(1,1,keys):[]
+ const complete=getChapter(rec.ch).allIslands.every(i=>i.tiles.every(t=>rec.cards[t.id]?.introduced))
+ const fresh=complete&&rec.ch>1?Practice.fresh(rec.ch,1):order
+ const queue=shuffle(keys).concat(fresh.map(t=>t.id))
+ rec.run={day:todayIso(),warm:[],miss:{},good:[],beads:0,quick:queue,n:queue.length}
+ next()
+}
 function begin(){
- if(!rec.run||rec.run.day!==todayIso()){
-  const warm=shuffle(Object.keys(rec.cards).filter(k=>rec.cards[k].tried&&rec.cards[k].day!==todayIso())).sort((a,b)=>card(b).tried-card(a).tried).slice(0,4)
+ if(!rec.run||(!rec.run.quick&&!rec.gate&&!rec.current&&rec.run.day!==todayIso())){
+  const history=Practice.memory().oral
+  const due=Object.keys(history).filter(k=>printed[k]?.chapterId<=rec.ch&&history[k].due<=Practice.day())
+    .sort((a,b)=>history[a].due-history[b].due)
+  const previous=shuffle(Object.keys(rec.cards).filter(k=>printed[k]?.chapterId<=rec.ch&&card(k).tried&&card(k).day!==todayIso()))
+  const warm=Array.from(new Set([...due,...previous])).slice(0,4)
   rec.run={day:todayIso(),warm,miss:{},good:[],beads:0}
  }
  next()
@@ -173,7 +195,7 @@ function gate(ch){
  const original=ch.islands,waiting=ch.waiting
  const prior=state,oldModal=modal,oldSave=saveState,oldRender=render
  try{
-  state={...prior,tileMastery:structuredClone(rec.cards),pairEma:{},unseenShown:rec.unseenShown,earOn:false}
+  state={...prior,samplingOral:true,tileMastery:structuredClone(rec.cards),pairEma:{},unseenShown:rec.unseenShown,earOn:false}
   saveState=()=>{};render=()=>{}
   ch.islands=ch.allIslands;ch.waiting=0
   openCheckpoint(ch.id)
@@ -183,6 +205,7 @@ function gate(ch){
 function next(){
  const ch=getChapter(rec.ch),r=rec.run
  if(rec.current&&tile(rec.current))return present(rec.current)
+ if(r.quick)return r.quick.length?present(r.quick[0]):finish('Listening check complete')
  if(r.beads>=10&&!rec.gate)return finish('Great work!')
  if(rec.gate)return present(rec.gate.queue[0])
  if(r.warm.length)return present(r.warm.shift())
@@ -214,29 +237,57 @@ function next(){
  if(!pick)return finish('Good practice!')
  present(pick)
 }
-function present(k){modeled='';rec.current=k;show('read',k);if(!quiet)playChime('soft')}
+function present(k){
+ if(!tile(k))return finish('Let’s try a new card')
+ if(rec.current!==k)rec.echo=modeled===k
+ modeled='';rec.current=k;Practice.expose(tile(k));show('read',k)
+ if(!quiet)playChime('soft')
+}
 function teach(ids){
- const k=ids.shift();card(k).introduced=true;modeled=k;show('learn',k)
+ const k=ids.shift();card(k).introduced=true;modeled=k;Practice.expose(tile(k));show('learn',k)
  const ticket=token
  const after=()=>{if(token!==ticket)return;timer=setTimeout(()=>{if(ticket===token)ids.length?teach(ids):next()},900)}
  if(quiet||!clipSourceExists(k))continueModel=after;else playClip(k,after)
 }
 function mark(ok,help=false){
- const k=rec.current,r=rec.run,g=rec.gate,m=g?null:card(k)
+ const k=rec.current,r=rec.run,g=rec.gate,m=g||!printed[k]?null:card(k)
  rec.current=null;rec.last=k;rec.round++
+ const special=!printed[k]
+ const echo=ok&&!!rec.echo
+ rec.echo=false
+ Practice.adult(tile(k),ok,g?'reading gate':r.quick?'quick check':'reading',help||echo,special,rec.ch)
+ if(r.quick)r.quick.shift()
  if(g){
   g.queue.shift();if(!ok)g.bad.push(k)
   if(!g.queue.length){
-   const pass=g.bad.length<=1&&g.bad.every(x=>printed[x])
+   const ch=getChapter(rec.ch),pass=g.bad.length===0
    rec.gates.push({at:rec.round,ch:rec.ch,day:todayIso(),n:g.n,right:g.n-g.bad.length,pass})
    if(pass){rec.passed[rec.ch]=true;if(nextChapterId(rec.ch))rec.ch++}
-   else for(const x of g.bad)if(printed[x])Object.assign(card(x),{score:.2,cleanFinalHits:0})
+   else {
+    const missed=g.bad.filter(x=>!printed[x])
+    const targets=[...g.bad.filter(x=>printed[x]),...(missed.length?Practice.repairFor(getChapter(rec.ch),missed):[])]
+    for(const x of targets)Object.assign(card(x),{score:.2,cleanFinalHits:0})
+    rec.revisit={chapter:rec.ch,missed,targets}
+   }
+   if(pass){
+    rec.revisit=null
+    if(Practice.memory().recheck[ch.id]){
+      delete Practice.memory().recheck[ch.id];delete state.boosters[ch.id]
+      state.passed[ch.id]=true
+    }
+   }
    rec.gate=null
    return finish(pass?'Chapter passed!':'Let’s practice again')
   }
+ }else if(special){
+  if(ok){r.beads++;r.good.push(k)}
+  else r.miss[k]=1
  }else{
+  if(r.quick)m.introduced=true
   m.last=rec.round;m.day=todayIso();m.tried=Date.now()
-  if(ok){
+  if(echo){
+   r.beads++
+  }else if(ok){
    m.score=Math.min(1,+(m.score+.22).toFixed(2));m.cleanFinalHits=Math.min(2,m.cleanFinalHits+1)
    r.beads++;if(!r.good.includes(k))r.good.push(k)
   }else{
@@ -249,12 +300,12 @@ function mark(ok,help=false){
  const ticket=token
  const after=()=>{if(token===ticket)timer=setTimeout(()=>{if(token===ticket)next()},ok?650:2050)}
  if(ok){if(!quiet)playChime('star');after()}
- else if(quiet||!clipSourceExists(quizAudioKey(k)))continueModel=after
+ else if(special||quiet||!clipSourceExists(quizAudioKey(k)))continueModel=after
  else playClip(quizAudioKey(k),after)
 }
 function finish(title){
  const r=rec.run
- rec.summary={title,good:r.good.length,gate:rec.gates.at(-1)?.at===rec.round?rec.gates.at(-1):null,again:Object.keys(r.miss).filter(k=>!done(card(k))).slice(0,6)}
+ rec.summary={title,good:r.good.length,gate:rec.gates.at(-1)?.at===rec.round?rec.gates.at(-1):null,again:Object.keys(r.miss).filter(k=>!printed[k]||!done(card(k))).slice(0,6)}
  rec.sessions=(rec.sessions||0)+1;rec.run=null;rec.last=null
  show('end');if(!quiet)playChime('win')
 }
@@ -262,12 +313,15 @@ function show(p,k){
  continueModel=null;
  phase=p;token=id();rec.turn=token
  const ch=getChapter(rec.ch)
- screenData={token,p,k,ch:rec.ch,lesson:ch.allIslands.findIndex(i=>i.tiles.some(t=>t.id===k))+1,
+ screenData={token,p,k,ch:rec.ch,quick:rec.run?.quick?.length||0,
+  offered:!rec.current&&!rec.run&&!rec.gate?Practice.readingList(ch).length:0,
+  retained:Object.values(Practice.memory().oral).filter(m=>m.retained).length,lesson:ch.allIslands.findIndex(i=>i.tiles.some(t=>t.id===k))+1,
   beads:rec.run?.beads||0,gate:rec.gate?.queue.length,summary:p==='end'?rec.summary:null,quiet,mastered:Object.values(rec.cards).filter(done).length}
  save();draw();pulse()
 }
 function control(a){
  if(!alive()||locked)return
+ if(a==='short'&&['ready','end'].includes(phase))return shortCheck()
  if(a==='allow'&&phase==='permission'){(rec.human||={})[rec.ch]=true;next();return}
  if(a==='modeled'&&continueModel&&['echo','learn'].includes(phase)){
   const run=continueModel;continueModel=null;run();return
@@ -290,22 +344,24 @@ function draw(){
  if(p==='permission'){
   s+='<h2>Learn with Baba</h2>'+(adult?'<p>Some teacher clips in this chapter are missing. Will you read those examples aloud?</p>'+msg('allow','I’ll teach those cards'):'<p>Waiting for Baba…</p>')
  }else if(['ready','pause'].includes(p)){
-  s+=art+'<h2>'+(p==='pause'?'Reading paused':'Read with Baba')+'</h2><small>'+html(getChapter(ch).enTitle||'')+' · '+screenData.mastered+' mastered</small>'
+  s+=art+'<h2>'+(p==='pause'?'Reading paused':'Read with Baba')+'</h2><small>'+html(getChapter(ch).enTitle||'')+' · '+screenData.retained+' retained</small>'
+  if(adult&&screenData.offered)s+=msg('short','Hear Solo practice','alt')
   s+=adult?msg('start',p==='pause'?'Continue':'Start reading')+minor('quiet',screenData.quiet?'Teacher sound off · Enable':'Teacher sound on · Mute'):'<p>Baba will start the lesson.</p>'
  }else if(p==='end'){
   s+=art+'<h2>'+html(summary.title)+'</h2>'
   if(adult)s+='<section>'+(summary.gate?summary.gate.right+' of '+summary.gate.n+' correct':summary.good+' read independently')+(summary.again.length?'<p>Revisit</p><div class="arabic-display" dir="rtl">'+summary.again.map(x=>html(tile(x).ar)).join(' · ')+'</div>':'')+'</section>'+msg('start','Keep reading')+minor('end','Finish')
   else s+='<p>أَحْسَنْتَ</p>'
  }else{
-  s+=gate?'<b>Chapter check · '+gate+' left</b>':'<div class="dots">'+'●'.repeat(beads)+'○'.repeat(10-beads)+'</div>'
+  s+=screenData.quick?'<b>Listening check · '+screenData.quick+' left</b>':gate?'<b>Chapter check · '+gate+' left</b>':'<div class="dots">'+'●'.repeat(beads)+'○'.repeat(10-beads)+'</div>'
   const size=t.ar.length<5?'min(34vw,145px)':t.ar.length<15?'min(17vw,78px)':t.ar.length<45?'min(10vw,46px)':'min(7vw,34px)'
   s+='<section><small>'+(lesson?'Lesson '+lesson+' · ':'')+({learn:'Listen and repeat',read:'Read aloud',yes:'Beautiful!',echo:'Once more'}[p])+'</small><div dir="rtl" class="arabic-display letter" style="font-size:'+size+'">'+html(t.ar)+'</div>'+
   (role==='parent'&&t.tts&&t.tts!==t.ar?'<small>Expected · '+html(t.tts)+'</small>':'')+'</section>'
+  if(adult&&!printed[k])s+='<small>'+html(t.tip||'Listen to the whole word.')+'</small>'
   if(p==='read'){
    if(adult)s+=msg('ok','✓  Got it')+msg('miss','↻  Needs practice','alt')+minor('again','Didn’t hear')
    else if(!gate)s+=minor('help','🔊  Help me')
   }else s+='<p class="glow">'+(p==='yes'?'✦':'♪')+'</p>'
-  if(adult&&['learn','echo'].includes(p)&&(screenData.quiet||!clipSourceExists(p==='learn'?k:quizAudioKey(k))))s+=msg('modeled','I read it · Continue')
+  if(adult&&['learn','echo'].includes(p)&&(!printed[k]||screenData.quiet||!clipSourceExists(p==='learn'?k:quizAudioKey(k))))s+=msg('modeled','I read it · Continue')
   s+=minor('pause','Pause')
  }
  paint(s)
@@ -316,8 +372,8 @@ function action(a){
  if(a==='solo')return leave()
  if(a==='parent')return parent()
  if(a==='forget'){localStorage.removeItem(parentKey);localStorage.removeItem(parentKey+'.consent');return home()}
- if(a==='same')return child(true)
- if(a==='child'&&localStorage.getItem(pairKey))return child(false)
+ if(a==='same'){leave();openAdultGate('readTogether');return}
+ if(a==='child'&&localStorage.getItem(pairKey()))return child(false)
  if(a==='child'||a==='reset'){leave();openAdultGate('pairRead');return}
  if(a==='pair'){
   const code=box.querySelector('input').value.toUpperCase().replace(/[-\s]/g,'')
@@ -326,7 +382,7 @@ function action(a){
   return connect(code,true)
  }
  if(a==='approve'&&!remote&&alive()){
-  remote=hex(rand(32));localStorage.setItem(pairKey,remote)
+  remote=hex(rand(32));localStorage.setItem(pairKey(),remote)
   paint('<h2>Pairing…</h2>');pulse()
   timer=setTimeout(()=>child(false),3600);return
  }
@@ -343,6 +399,9 @@ box.onclick=e=>{
 }
 window.addEventListener('pagehide',()=>{disconnect();release?.()})
 window.addEventListener('pageshow',e=>{if(e.persisted)home()})
-if(location.hash)parent();else home()
-return {home,setup}
+if(new URLSearchParams(location.search).has('read')){
+ document.querySelector('[rel="manifest"]').href='reading.webmanifest'
+ if(location.hash)parent();else home()
+}else box.hidden=true
+return {home,setup,together:()=>child(true)}
 })()

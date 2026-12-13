@@ -181,7 +181,7 @@ def part_a():
             verse_cards += 1
             if where not in ref or mushaf(t['ar']) != mushaf(ref[where]):
                 verse_bad.append((t['id'], where))
-    ok('quran: all %d verse cards match the Madinah mushaf text, letter for letter and mark for mark' % verse_cards, verse_cards == 32 and not verse_bad, verse_bad[:5])
+    ok('quran: all %d verse cards match the Madinah mushaf text, after documented normalization' % verse_cards, verse_cards == 32 and not verse_bad, verse_bad[:5])
     c7 = {t['id']: t['ar'] for _, _, t in tiles if t['id'] in ('c7_baa', 'c7_bii', 'c7_buu')}
     ok('quran: the standing vowels are written as the Madinah mushaf writes them', c7 == {'c7_baa': 'بَ\u0670', 'c7_bii': 'بِ\u06e6', 'c7_buu': 'بُ\u06e5'}, c7)
     fixes = [e for e in job['clips'] if e.get('task') == 'fix']
@@ -231,7 +231,7 @@ FIT = """()=>{const vh=innerHeight; const bs=[...document.querySelectorAll('.les
 # ====================================================================================================== Part B
 async def part_b(p, D):
     srv, url = F.serve(ROOT)
-    b = await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+    b = await p.chromium.launch(executable_path=os.getenv('CHROME'), args=['--autoplay-policy=no-user-gesture-required'])
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
     pg = await ctx.new_page()
     errs = []
@@ -317,7 +317,7 @@ async def part_b(p, D):
         bands.setdefault((u['minCh'], u['maxCh']), []).append(u['id'])
     ok('unseen bank: every band has at least five words', all(len(v) >= 5 for v in bands.values()), {k: len(v) for k, v in bands.items()})
     r = await pg.evaluate("[%d,%d,%d,%d].map(c => getUnseenTransferWordsForChapter(c).length)" % (Q(6), Q(12), chs['fatha']['id'], Q(3)))
-    ok('unseen bank: used at Quran-stage gates, not at book gates', r == [3, 3, 0, 0], r)
+    ok('unseen bank: uses new book exercises and preserves Quran bands', r == [3, 3, 2, 0], r)
 
     # letter shapes chart
     await pg.locator('button[aria-label="Letter shapes chart"]').first.tap(); await pg.wait_for_timeout(300)
@@ -493,12 +493,12 @@ async def part_b(p, D):
     ok('chapter gate: cannot be completed while unseen words are unmarked', dis and o['stage'] == 'eval' and not o['passed'])
     dis, o, s2 = await run_gate(g6, "i===0?'flag':'pass'")
     ok('chapter gate: one missed unseen word blocks the pass', o['stage'] == 'booster' and not o['passed'])
-    ok('chapter gate: a repeat gate brings in new unseen words', len(set(s1) & set(s2)) <= 1 and len(s2) == 3, [s1, s2])
+    ok('chapter gate: a repeat gate brings in new unseen words', set(s1).isdisjoint(s2) and len(s2) > 0, [s1, s2])
     dis, o, _ = await run_gate(g6, "'pass'")
     ok('chapter gate: all read correctly passes and opens the next chapter', o['stage'] == 'ceremony' and o['passed'] and o['next'])
     dis, o, _ = await run_gate(g6, "'pass'", 3)
     ok('chapter gate: three flagged cards still fail', o['stage'] == 'booster')
-    dis, o, _ = await run_gate(1, None)
+    dis, o, _ = await run_gate(1, "'pass'")
     ok('chapter gate: the letters gate passes and opens the first vowel chapter of the book', o['stage'] == 'ceremony' and o['passed'] and o['next'])
     log = await pg.evaluate("(state.gateLog || []).map(g => [g.ch, g.n, g.read, g.ok, g.at.length])")
     ok('reading record: every finished gate is written down with its date and mark', [x[3] for x in log] == [False, True, False, True] and log[1][1] == log[1][2] and log[0][2] == log[0][1] - 1 and log[3][0] == 1 and all(x[4] == 10 for x in log), log)
@@ -625,7 +625,7 @@ async def part_c(p, D):
     tmp = tempfile.mkdtemp(prefix='alif-voiced-')
     F.voiced_copy(tmp)
     srv, url = F.serve(tmp)
-    b = await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+    b = await p.chromium.launch(executable_path=os.getenv('CHROME'), args=['--autoplay-policy=no-user-gesture-required'])
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
     pg = await ctx.new_page()
     errs = []
@@ -698,6 +698,8 @@ async def part_c(p, D):
         backToKhalid(); }
       return out; })()""")
     ok('book: every chapter draws its home path and its book page, none wider than the screen', not walk['bad'], walk['bad'][:5])
+    # This layout sweep opens later lessons directly. Use the existing adult test profile.
+    await pg.evaluate("state.isTest=true")
     lessons = [('fatha', 'i14a_1', 'grid cells'), ('fatha', 'i15a_1', 'words'), ('vowels_review', 'i22a_1', 'two-word sentences'), ('madd_alif', 'i24a_1', 'long-vowel cells'), ('madd_waw', 'i29b_1', 'lines'),
                ('tan_fath', 'i30a_1', 'tanween cells'), ('sukoon', 'i38a_1', 'sukoon cells'), ('sukoon', 'i39b_1', 'sukoon words'), ('madd_leen', 'i41a_1', 'long and soft words'),
                ('sukoon_review', 'i43a_1', 'passage lines'), ('shad_fath', 'i45a_1', 'shaddah cells'), ('shad_kasr', 'i48b_1', 'sun-letter words'), ('shad_final', 'i50b_1', 'shaddah with tanween'), ('shad_final', 'i52a_1', 'closing verses')]
@@ -735,11 +737,12 @@ async def part_c(p, D):
       const state1 = session.teachState, heard = session.heardCard; exitSession(); return { tw: t.tw, state1, heard, dur: meta.durMs }; })()""")
     ok('book: after the slow form of a word the card moves on to the check, with no second play', r['tw'] == 1 and r['heard'] and r['state1'] == 'twin_check', r)
 
-    # gates of long chapters stay short; book gates have no unseen Quran words
+    await pg.evaluate("state.isTest=false")
+    # Book gates have a short protected application section.
     g = await pg.evaluate("""(()=>{ const out = {}; for (const key of ['fatha','madd_leen','shad_final','vowels_review','sukoon_review']) { const c = CH_BY_KEY[key]; openCheckpoint(c.id); out[key] = modal ? [modal.tiles.length, modal.unseenTiles.length, new Set(modal.tiles.map(t=>t.islandId)).size] : null; closeModal(); }
       return out; })()""")
-    ok('gate: a long book chapter is tested on at most 14 cards spread over its lessons, with no unseen Quran words', all(v and 8 <= v[0] <= 14 and v[1] == 0 and v[2] >= 6 for v in g.values()), g)
-    r = await pg.evaluate("""(()=>{ const c = CH_BY_KEY.fatha; openCheckpoint(c.id); modal.tiles.forEach(t=>markCp(t.id,'pass')); submitCheckpoint(); const o = [modal.stage, !!state.passed[c.id], !!state.unlocked[c.id+1]]; closeModal(); delete state.passed[c.id]; saveState(); return o; })()""")
+    ok('gate: a long book chapter is tested on at most 14 cards spread over its lessons, with two fresh applications', all(v and 8 <= v[0] <= 14 and v[1] == 2 and v[2] >= 6 for v in g.values()), g)
+    r = await pg.evaluate("""(()=>{ const c = CH_BY_KEY.fatha; openCheckpoint(c.id); modal.tiles.forEach(t=>markCp(t.id,'pass')); modal.unseenTiles.forEach(t=>markUnseenCp(t.id,'pass')); submitCheckpoint(); const o = [modal.stage, !!state.passed[c.id], !!state.unlocked[c.id+1]]; closeModal(); delete state.passed[c.id]; saveState(); return o; })()""")
     ok('gate: passing a book chapter opens the next book chapter', r == ['ceremony', True, True], r)
     pl = await pg.evaluate("PLACEMENT_ANCHORS.map(a=>[a.chId, !!TILES_BY_ID[a.tileId]])")
     ok('placement: the quick check has a voiced card for each stretch of the path', len(pl) == 10 and all(x[1] for x in pl) and [x[0] for x in pl] == sorted(x[0] for x in pl), pl)

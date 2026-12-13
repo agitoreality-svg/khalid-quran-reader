@@ -20,3 +20,41 @@
 #reading button:focus-visible{outline:3px solid #348dd6}
 @media(max-height:690px){#reading main{padding:10px 15px;gap:9px}#reading section{padding:12px}#reading img{max-height:55px}}
 #reading img{mix-blend-mode:multiply}
+/* Independent reading and print-first Solo practice */
+#reading[hidden]{display:none!important}
+.baba-link,.reading-prompt button,.practice-report button,.practice-report select{font:700 15px/1.3 system-ui;cursor:pointer;touch-action:manipulation}
+.baba-link{display:flex;align-items:center;justify-content:center;gap:10px;direction:ltr;width:100%;min-height:44px;color:#115c43;background:#eff6ec;border:1px solid #c9e2cf;border-radius:16px}
+.baba-link span:first-child{color:#a86d0c;font-size:22px}
+.reading-prompt{width:min(100%,480px);display:flex;flex-direction:column;align-items:center;gap:14px;direction:ltr;text-align:center;font:600 19px/1.4 system-ui;color:#124f39}
+.pr-tag{font:800 12px/1.4 system-ui;letter-spacing:1.2px;text-transform:uppercase;color:#856017}
+.reading-prompt strong{font-size:22px}
+.reading-prompt .sight-card{margin:0;width:100%;min-height:min(30svh,230px);max-height:45svh;overflow:auto;padding:14px 12px;display:flex;align-items:safe center;justify-content:center;box-sizing:border-box}
+.reading-prompt .arabic-display{color:#142922;line-height:1.92;overflow-wrap:anywhere;white-space:pre-wrap;font-weight:500}
+.reading-prompt button,.pr-playing{display:flex;align-items:center;justify-content:center;gap:8px;min-height:55px;border:0;border-radius:18px;padding:12px 22px;background:#126342;color:white;box-shadow:0 4px #063f29;font-size:17px}
+.reading-prompt button svg{width:28px;height:28px}
+.compare-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.compare-actions button:first-child{background:#ffdf95;box-shadow:0 4px #c29637;color:#57380c}
+.reading-prompt button:active{transform:translateY(3px);box-shadow:none}
+.reading-prompt .pr-replay,.pr-playing{background:transparent;color:#21543d;box-shadow:none;min-height:42px;font-size:15px}
+.pr-playing i{width:5px;height:22px;border-radius:5px;background:#c58b28;animation:hear-pulse .6s alternate infinite}
+.pr-playing i:nth-child(2){animation-delay:-.3s}
+@keyframes hear-pulse{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.pr-playing i{animation:none}}
+.practice-win{color:#165a3a;text-align:center;font-size:18px}
+.practice-report{direction:ltr;text-align:left;padding:18px;border:1px solid #e0d7bd;background:#fffef9;border-radius:20px;font:500 15px/1.55 system-ui;color:#143d2e;min-width:0}
+.practice-report h3{margin:6px 0 14px}
+.practice-report details{margin-top:12px}
+.practice-report summary{font-weight:700;cursor:pointer;padding:10px 0}
+.pr-grid{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pr-grid div{padding:10px;border-radius:14px;background:#eff5ea;font-size:13px}
+.pr-grid strong{font-size:18px;display:block}
+.practice-report button,.practice-report select,.paper-check{min-height:44px}
+.paper-check{display:flex;align-items:center;gap:8px}
+.paper-check input{width:21px;height:21px;accent-color:#125738}
+.paper-buttons,.review-scroll>div{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+.review-scroll{max-height:50vh;overflow:auto}
+.review-scroll>div{border-top:1px solid #dccda4}
+.review-scroll b,.review-scroll small{display:block;width:100%;overflow-wrap:anywhere}
+.review-scroll b{font-size:26px}
+.practice-report button:disabled{opacity:.45}
+@media(max-height:660px){.reading-prompt{gap:6px}.reading-prompt .sight-card{min-height:21svh;max-height:35svh}.reading-prompt .arabic-display{line-height:1.6}.reading-prompt .pr-replay{padding:5px}}

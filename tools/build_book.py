@@ -643,9 +643,19 @@ def build_book_chapters(B, old_letters):
                 islands.append({'id': 'i%s_%d' % (b['tag'][1:], gi), 'tiles': tiles, '_row': r})
         # titles, badges, book page, and which of the book's sessions each lesson belongs to
         for k, isl in enumerate(islands):
-            isl['pg'] = b['page']
+            # Long passages retain IDs from the opening page, even across page breaks.
+            def page_for(tile):
+                key = tile['id'].split('_')[0]
+                if key == 'p35b' and tile['id'] != 'p35b_01': return 36
+                if key == 'p43a' and k >= 4: return 44
+                if key == 'p51a' and k >= 3: return 52
+                return b['page']
+            for tile in isl['tiles']:
+                tile['pg'] = page_for(tile)
+            isl['pg'] = isl['tiles'][0]['pg']
+            ch['pages'].extend(t['pg'] for t in isl['tiles'] if t['pg'] not in ch['pages'])
             isl['ses'] = first_session + (k * b['sessions']) // max(1, len(islands)) if b['sessions'] else max(1, session_no)
-            isl.setdefault('title', '%s · p. %d%s' % (b['en'], b['page'], ('' if len(islands) == 1 else ' · part %d of %d' % (k + 1, len(islands)))))
+            isl.setdefault('title', '%s · p. %d%s' % (b['en'], isl['pg'], ('' if len(islands) == 1 else ' · part %d of %d' % (k + 1, len(islands)))))
             first = isl['tiles'][0]
             if b['kind'] == 'cells':
                 badge = ' '.join(x['ar'] for x in isl['tiles'])
@@ -781,7 +791,8 @@ def build_charts(B, chapters):
                 if missing:
                     die('review page %d: no grid cell for %s' % (b['page'], ' '.join(missing)))
                 id_rows.append(ids)
-            charts.append({'id': 'chart%d' % b['page'], 'ch': ch['key'], 'pg': b['page'], 'ar': b['ar'], 'en': b['en'], 'rows': id_rows})
+            # Two written hamzas share the same sound on p. 37. Keep the audio link.
+            charts.append({'display': {'0-0': 'أً'} if b['page'] == 37 else {}, 'id': 'chart%d' % b['page'], 'ch': ch['key'], 'pg': b['page'], 'ar': b['ar'], 'en': b['en'], 'rows': id_rows})
     return charts
 
 

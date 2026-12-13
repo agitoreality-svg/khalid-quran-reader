@@ -1,13 +1,8 @@
 # Voice job
 
-This page is for whoever makes the voice clips, a person or an AI. Follow it top to bottom. You do not need to ask
-anything, and you do not need to read or change any code.
+All lesson cards currently have audio. The two unused prompts for the disabled microphone workflow remain optional. The edited whole words p50a_12 and p50a_15 intentionally differ from the proposed slow scripts. An unfiltered recording run may replace them. Check [the review record](../content/review.md) and use `--dry-run` before replacing any recording.
 
-**The goal:** every card of the book gets its voice clip, written into `index.html`. The app shows a lesson as soon
-as all of its clips exist, so when this job is done the whole book is live.
-
-**The one rule:** only `tools/voice_job.py` writes clips. Do not edit lesson data, code or layout, and never paste a
-clip into `index.html` by hand.
+Only `tools/voice_job.py` should write the embedded audio. Use `--only` for a specific repair. Keep the previous recording available until a qualified teacher has reviewed both the slow and quiz versions.
 
 ## 1. What you need
 
@@ -47,9 +42,9 @@ What the tool does for each clip:
 
 1. Asks Gemini TTS, voice **Charon**, to say the script from `audio-job/job.json`.
 2. Trims silence, levels the clip, and saves it as a small mono MP3 (32 kbps, 24 kHz).
-3. **Listens to the clip with Gemini and compares it with the script.** A single sound is checked by asking which of
+3. The transcript check requires an OK verdict and the full normalized script including vowels. An unchecked result needs teacher review. The tool **listens to the clip with Gemini and compares it with the script.** A single sound is checked by asking which of
    several look-alike sounds was said (بَ or بِ or بَا, سَ or صَ). A clip that fails is made again, three times at most.
-4. Writes the clip into `index.html`.
+4. Writes the clip into the lesson audio bundle and updates the slice map in `index.html`.
 
 A word of the sukoon and shaddah chapters is recorded as "piece … piece … whole word". The tool finds where the
 whole word starts and lets the app play it alone. If it cannot find the pauses, it records the whole word separately.
@@ -94,14 +89,7 @@ the recorded clip is `ID__darj`).
 
 ## 7. Check and publish
 
-```
-pip install playwright fonttools brotli && playwright install chromium
-python3 tests/check_app.py
-```
-
-It must end with `0 failed`. Then commit `index.html` and push to `main`.
-If you cannot push, hand over **one zip** with `index.html`, `audio-job/report.json` and the last 60 lines of the
-check output.
+Run `python3 tools/review_register.py` and the release checks in the [project guide](../README.md). Verify the new audio on a phone, update the service worker cache version and publish the bundle together.
 
 ## If something goes wrong
 
@@ -111,7 +99,7 @@ check output.
 | Every clip fails with an HTTP error after a Google API change | The two calls are the functions `tts_interactions` and `tts_generate_content` near the top of `tools/voice_job.py`, about 15 lines each. Bring the request and the place the audio is read from in line with Google's current speech-generation page. Change nothing else. |
 | `HTTP 429` (too many requests) | The tool already waits and retries. If it still fails, run with `--jobs 1`. |
 | The listening check rejects clips that sound right to you | Run those keys with `--only ... --force --no-listen`, then listen to each one yourself. |
-| You want to try the pipeline without a key | `python3 tools/voice_job.py --mock --page 15 --index /tmp/copy.html` on a copy of `index.html`. It writes test tones. Never commit a file made with `--mock`. |
+| You want to try the pipeline without a key | `python3 tools/voice_job.py --mock --page 15 --index /tmp/copy.html` in a test directory containing copies of `index.html` and all three `lesson-audio-*.js` files. It writes test tones. Never commit a file made with `--mock`. |
 
 ## What is in the job
 
@@ -135,11 +123,3 @@ Each entry has `key` (where the clip is stored), `script` (what the voice says),
 
 Grid cells that were voiced before the move to this book play their older clip until this job replaces it.
 Older clips are lower quality (8 to 13 kbps), so the job records every cell fresh.
-
-## Prompt to hand to an AI
-
-> Repo: `agitoreality-svg/khalid-quran-reader`, branch `main`.
-> Read `audio-job/README.md` and do exactly what it says, steps 1 to 7. The Gemini API key is in the environment as
-> `GEMINI_API_KEY`. Change only what `tools/voice_job.py` writes. When `python3 tests/check_app.py` ends with
-> `0 failed`, commit and push `index.html` to `main`. If you cannot push, give me one zip with `index.html`,
-> `audio-job/report.json` and the last 60 lines of the check output. Tell me which keys, if any, are still in `failed`.
