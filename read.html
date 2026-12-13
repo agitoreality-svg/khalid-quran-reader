@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read with Baba · Alif to Ayah</title>
+<body style="background:#fff8e8;color:#164c38;text-align:center;font:18px system-ui;padding:20vh 15px">
+<h2>✦ Read with Baba</h2><p>Opening your lessons…</p>
+<script>
+(async()=>{
+ try{
+  let html=await (await fetch('index.html')).text()
+  if(!html.includes('function pickNextAdaptiveStep'))throw Error()
+  html=html.replace('manifest.webmanifest','reading.webmanifest').replace('VOICE_INPUT_ENABLED: true','VOICE_INPUT_ENABLED: false')
+   .replace('if (state.earOn) setTimeout','if (false) setTimeout')
+   .replace('${renderParentEar()}','')
+   .replace('function earGateOpen() {','function earGateOpen() { return;')
+   .replace('function runAdultAction(next) {',"function runAdultAction(next) { if(next==='pairRead'){lockBabaMode(); Reading.setup();return}")
+   .replace('<button class="daily-play-btn"', '<button class="btn-gold" style="width:100%;min-height:48px" onclick="Reading.home()">✦ Read with Baba</button><button class="daily-play-btn"')
+   .replace('</head>','<link rel="stylesheet" href="reading.css"></head>')
+   .replace('</body>','<script defer src="mqtt.min.js"><\/script><script defer src="qr.js"><\/script><script defer src="reading.js"><\/script></body>')
+  document.open();document.write(html);document.close()
+ }catch{document.querySelector('p').innerHTML='Connect to the internet and <a href="read.html">try again</a>.'}
+})()
+</script></body></html>

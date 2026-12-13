@@ -1,0 +1,21 @@
+#reading{position:fixed;inset:0;overflow:auto;z-index:99999;background:radial-gradient(ellipse at 50% 12%,#fffef5,#fbf4de 74%,#efe6cb);color:#133f30;text-align:center;direction:ltr;font:600 16px/1.45 system-ui,sans-serif;overscroll-behavior:contain}
+#reading main{max-width:480px;min-height:100%;margin:auto;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px 18px}
+#reading h2,#reading p{margin:0}
+#reading header{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}
+#reading section{border-radius:28px;background:#fffef9;border:1px solid #eadbb4;box-shadow:0 6px 0 #eadfbf;padding:22px 14px;margin-bottom:5px}
+#reading button,#reading input{width:100%;font:700 17px system-ui;min-height:54px;border-radius:18px;color:white;background:#116046;border:0;box-shadow:0 4px 0 #0a412e;padding:10px;touch-action:manipulation;cursor:pointer}
+#reading button:active{transform:translateY(3px);box-shadow:none}
+#reading button.alt{background:#ffdc8b;color:#633814;box-shadow:0 4px 0 #d7a149}
+#reading button.minor{background:none;box-shadow:none;color:#476458;font-size:14px;min-height:40px;width:auto}
+#reading button:disabled{opacity:.45}
+#reading input{background:white;color:#143f30;border:1px solid #b3cbbe;box-shadow:none;text-align:center;letter-spacing:1px}
+#reading .letter{display:block;color:#1c2926;line-height:1.85;white-space:normal;overflow-wrap:anywhere;padding:8px 0 20px}
+#reading small{display:block;color:#50695e;font-size:14px}
+#reading .dots{font-size:clamp(15px,5vw,22px);letter-spacing:4px;color:#ba7920}
+#reading .row{display:flex;gap:10px;justify-content:center;align-items:center}
+#reading img{max-height:90px;max-width:130px}
+#reading svg{width:155px;height:155px}
+#reading .code{font:700 21px monospace;letter-spacing:1px}
+#reading .glow{color:#187351;font-size:25px}
+#reading button:focus-visible{outline:3px solid #348dd6}
+@media(max-height:690px){#reading main{padding:10px 15px;gap:9px}#reading section{padding:12px}#reading img{max-height:55px}}
