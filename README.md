@@ -12,11 +12,15 @@ The course starts with Arabic letters, follows the green **Qaida Baghdadiyya** t
 4. Select **Hear Solo practice** for a short check when offered. **Start reading** runs the full oral course. Give the child time to read before helping. Choose **Got it** for an independent first response, **Needs practice** for a slip or help, or **Didn’t hear** to repeat without scoring.
 5. Tap **Baba** on the child’s home screen for reading counts, review needs, backups and the teacher listening list. Lock the console before returning the phone.
 
+### Recovering a stuck connection
+
+Keep the same browser on the child's phone so the reading record stays available. Close duplicate lesson tabs. Open [the updated child link](https://agitoreality-svg.github.io/khalid-quran-reader/join.html) and [the new-code remote](https://agitoreality-svg.github.io/khalid-quran-reader/join.html?baba) on the respective phones. Choose **Get a new code** if the learner already has a pairing. Approve only matching characters. The old pairing stays until the new remote acknowledges the offer. If a network blocks both paths, try mobile data or **Together on one device**.
+
 ### Two phones
 
 On the learner’s phone choose **Pair this child’s device**. On the adult’s phone open [Read with Baba](https://agitoreality-svg.github.io/khalid-quran-reader/read.html) and choose **I’m Baba · Open remote**. Enter the code, check the matching characters and approve the pairing on the child’s phone. Keep both browsers in front. Use a separate voice call if you are apart. The app sends no voice. After pairing, use **Read with Baba** on the child’s screen and open the remote on yours.
 
-Each browser asks permission to use public EMQX and HiveMQ relays for the encrypted session. The relays can see network addresses and timing. Card identifiers, marks and session status travel between the devices. The learner’s browser owns the profile. Keep pairing codes private. A lost connection suspends marking until the devices reconnect.
+Each browser asks permission to use public EMQX and HiveMQ relays and an HTTPS backup through ntfy.sh for the encrypted session. The app requests no caching and no Firebase forwarding on the backup. These shared services can have outages or rate limits. The relays can see network addresses and timing. Card identifiers, marks and session status travel between the devices. The learner’s browser owns the profile. Keep pairing codes private. A lost connection suspends marking until the devices reconnect.
 
 ## Course map
 
@@ -63,6 +67,7 @@ npm install --no-save --package-lock=false aedes@0.51.3 ws
 python3 tests/check_app.py
 python3 tests/check_solo.py
 python3 tests/check_reading.py
+python3 tests/check_pairing.py
 python3 tests/playthrough.py
 ```
 

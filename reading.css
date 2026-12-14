@@ -58,3 +58,15 @@
 .review-scroll b{font-size:26px}
 .practice-report button:disabled{opacity:.45}
 @media(max-height:660px){.reading-prompt{gap:6px}.reading-prompt .sight-card{min-height:21svh;max-height:35svh}.reading-prompt .arabic-display{line-height:1.6}.reading-prompt .pr-replay{padding:5px}}
+
+#reading #link-status{font-size:14px;color:#285c46;line-height:1.4}
+#reading #link-fix:not([hidden]){display:grid;gap:5px}
+#reading #confirm:empty{display:none}
+#reading #confirm button{width:100%}
+#reading [data-do=approve]{background:#075836}
+#reading #code{font-family:monospace;min-width:0;box-sizing:border-box;font-size:clamp(14px,4vw,18px);text-transform:uppercase;direction:ltr}
+#reading main{box-sizing:border-box;overflow-wrap:anywhere}
+#reading .code{margin:0 auto;direction:ltr;font-size:clamp(15px,4.8vw,22px);letter-spacing:.04em}
+#reading svg{max-width:100%;height:auto}
+#reading #link-fix small{font-size:13px}
+@media(max-height:680px){#reading main{gap:9px;padding:12px 16px}#reading svg{width:128px}#reading img{max-height:60px}}

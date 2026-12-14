@@ -16,9 +16,10 @@ const html=escHtml, rand=n=>crypto.getRandomValues(new Uint8Array(n)),
 let continueModel,modeled='',role='', local=false, screenData, rec, token='', phase='', timer, last=0, pending, remote='', pin='', expires=0,
  key,topic,clients=[],generation=0,seq=0,seen=0,peer='',release,paused=false,quiet=false,locked=false
 function paint(s){box.hidden=false;box.innerHTML='<main>'+s+'</main>';box.scrollTop=0}
-function leave(){disconnect();clearTimeout(timer);stopSpeech();release?.();release=null;local=false;role='';screenData=null;box.hidden=true;render()}
+function leave(){useWeb=staged=false;disconnect();clearTimeout(timer);stopSpeech();release?.();release=null;local=false;role='';screenData=null;box.hidden=true;render()}
 function home(){
  leave()
+ if(location.hash)history.replaceState(null,'',location.pathname+'?read')
  if(state.isTest)return
  if(screen==='verifier'){lockBabaMode();backToKhalid()}
  const r=state.reading
@@ -28,103 +29,213 @@ function home(){
  '<section><b>Reading aloud · Chapter '+(r?.ch||1)+'</b><p>'+retained+' retained on separate days</p>'+(ready?'<small>'+ready+' Solo items ready to hear</small>':'')+'</section>'+
  msg('child',localStorage.getItem(pairKey())?'Read with Baba':'Pair this child’s device')+
  msg('parent','I’m Baba · Open remote','alt')+minor('same','Together on one device')+
- minor('solo','Open solo practice')+(localStorage.getItem(pairKey())?minor('reset','Change or disconnect Baba'):''))
+ minor('solo','Open solo practice')+(localStorage.getItem(pairKey())?minor('renew','Get a new code')+minor('reset','Disconnect Baba'):''))
 }
 function relayAllowed(store){
  const flag=store+'.consent'
- if(localStorage.getItem(flag)==='yes')return true
- if(!confirm('Allow two-device reading? Encrypted card IDs, progress counts and marks travel through public EMQX and HiveMQ relays. They can see IP addresses and traffic timing. No voice, names or full profiles are sent. This choice stays on this browser until you disconnect. Cancel for one-device reading.'))return false
- localStorage.setItem(flag,'yes')
+ if(localStorage.getItem(flag)==='v2')return true
+ if(!confirm('Allow two-device reading? Encrypted card IDs, progress counts and marks travel through public EMQX and HiveMQ relays, with ntfy.sh as an HTTPS backup. They can see IP addresses and traffic timing. No voice, names or full profiles are sent. This choice stays on this browser until you disconnect. Cancel for one-device reading.'))return false
+ localStorage.setItem(flag,'v2')
  return true
 }
-function setup(){
- if(localStorage.getItem(pairKey())){
+function setup(fresh=false){
+ fresh=fresh||newPair;newPair=false
+ if(!fresh&&localStorage.getItem(pairKey())){
   if(!confirm('Disconnect this remote? Reading progress stays here.'))return home()
   localStorage.removeItem(pairKey());localStorage.removeItem(pairKey()+'.consent');return home()
  }
  if(!relayAllowed(pairKey()))return home()
  role='child'
  pin=Array.from(rand(16),v=>alphabet[v%32]).join('')
- const qr=qrcode(0,'M');qr.addData(new URL('read.html',location.href).href+'#'+pin);qr.make()
- paint('<h2>Pair Baba’s phone</h2><div>'+qr.createSvgTag(4,4)+'</div><p class="code">'+pin.match(/..../g).join(' ')+'</p><small>Scan with Baba’s camera or read these four groups over the phone. Private for 5 minutes.</small><div id="confirm">Waiting for Baba…</div>'+minor('home','Cancel'))
+ const qr=qrcode(0,'M');qr.addData(new URL('join.html',location.href).href+'#'+pin);qr.make()
+ paint('<h2>Pair Baba’s phone</h2><div>'+qr.createSvgTag(4,4)+'</div><p class="code">'+pin.match(/..../g).join(' ')+'</p><small>Scan with Baba’s camera or read these four groups over the phone. </small><div id="confirm"></div>'+recovery()+minor('home','Cancel'))
  connect(pin,true)
 }
-function parent(){
- if(!relayAllowed(parentKey)){history.replaceState(null,'',location.pathname);return home()}
+function parent(manual=false){
+ disconnect();staged=false;screenData=null
+ if(!relayAllowed(parentKey)){history.replaceState(null,'',location.pathname+'?read');return home()}
  role='parent'
  const code=location.hash.slice(1)
- if(code)history.replaceState(null,'',location.pathname)
+ if(code)history.replaceState(null,'',location.pathname+'?read')
  const saved=localStorage.getItem(parentKey)
- if(!code&&saved)return join(saved)
- paint(art+'<h2>Baba’s remote</h2><small>Enter the four groups shown on the child’s screen.</small><input id="code" placeholder="XXXX XXXX XXXX XXXX" autocomplete="off" maxlength="22">'+msg('pair','Connect')+minor('home','Back'))
+ if(!code&&saved&&!manual)return join(saved)
+ paint(art+'<h2>Baba’s remote</h2><small>Enter the four groups shown on the child’s screen.</small><input id="code" placeholder="XXXX XXXX XXXX XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Pairing code" maxlength="160">'+msg('pair','Connect')+(saved?minor('saved','Use saved connection')+minor('forget','Forget saved connection'):'')+minor('home','Back'))
+ box.querySelector('#code').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();action('pair')}}
  if(code){box.querySelector('input').value=code;action('pair')}
 }
-// Encrypted topic, independent IV per message. Repeated snapshots tolerate packet loss.
-// Pairing exchanges a fresh persistent key, never used as a topic or stored in a backup.
+// Only the two users can read these packets. The relays receive ciphertext.
 const enc=new TextEncoder(),dec=new TextDecoder()
+let newPair=false
+let bridge=null, started=0, activeSecret='', approved='', lastFast=0, useWeb=false,
+    pairReply='', handoff=0, retryAt=0, refused=false, webTimer=0, staged=false
+const now=()=>performance.now()
 function disconnect(){
- // Sequence numbers stay monotonic across trips home while the other phone stays open.
- generation++;clients.forEach(c=>c.end(true));clients=[];key=null;peer='';pending=null;last=0;seen=expires=0;remote='';locked=false
+ generation++
+ clearTimeout(webTimer);clearTimeout(handoff);handoff=0
+ const old=clients;clients=[]
+ if(bridge){bridge.stream.close();bridge=null}
+ old.forEach(c=>{try{c.end(true)}catch{}})
+ key=null;peer='';pending=null;last=0;seen=expires=0;remote='';locked=false
+ started=lastFast=0;approved=pairReply=activeSecret='';refused=false;retryAt=0
+}
+function status(){
+ const el=box.querySelector('#link-status')
+ if(!el||local||!started)return
+ const age=now()-started
+ const live=alive(),connected=clients.some(c=>c.readyForCards)||bridge?.up
+ const note=!navigator.onLine?'Offline. Reconnect this phone to the internet.':
+  refused&&!live?'Connection unavailable. Try mobile data or another Wi-Fi network.':
+  !connected?age>9500?'No connection yet. Try mobile data or another Wi-Fi network.':'Checking the connection…':
+  live?expires?(remote||pairReply?'Both phones found · finishing…':'Both phones found'):'Connected':
+  expires?role==='parent'?'Online · check for Allow Baba on the child’s screen.':'Online · waiting for Baba to enter the code.':
+  'Online · open the other phone and keep both screens awake.'
+ el.textContent=note+(expires?' · '+Math.ceil(Math.max(0,expires-now())/1000)+'s':'')
+ const fix=box.querySelector('#link-fix')
+ if(fix)fix.hidden=age<9000||live
+}
+function recovery(){
+ return '<small id="link-status" role="status">Checking the connection…</small><div id="link-fix" hidden>'+
+  '<small>Still waiting? Check that both screens show the same new pairing. Close extra lesson tabs.</small>'+
+  minor('retry','Try connection again')+(role==='parent'?minor('manual','Enter a new code'):minor('renew','Get a new code'))+
+  minor('same','Together on one device')+'</div>'
+}
+function webStart(g,t,k){
+ if(g!==generation||!key||bridge||!window.EventSource)return
+ // Use standard HTTPS only if both direct relay paths have failed to find the other phone.
+ const url='https://ntfy.sh/aa'+t.split('/')[1].slice(0,48)
+ const stream=new EventSource(url+'/sse')
+ const w=bridge={url,stream,up:false,sent:0,signature:null}
+ stream.onopen=()=>{
+  if(g!==generation||w.up)return
+  w.up=true;w.signature=null;status();pulse()
+ }
+ stream.onerror=()=>{if(g===generation){w.up=false;status()}}
+ stream.onmessage=e=>{
+  if(g!==generation||e.data.length>22000)return
+  try{
+   const item=JSON.parse(e.data)
+   if(item.event==='message'&&typeof item.message==='string')unpack(g,k,item.message,true)
+  }catch{}
+ }
+}
+async function unpack(g,k,data,web){
+ if(g!==generation||data.length>16000)return
+ let m
+ try{
+  const bytes=Uint8Array.from(atob(data.toString()),x=>x.charCodeAt(0))
+  m=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},k,bytes.slice(12))))
+ }catch{return}
+ if(g!==generation||m.role!==(role==='parent'?'child':'parent')||m.to&&m.to!==tab||!m.tab||!Number.isSafeInteger(m.seq))return
+ if(!!expires!==!!m.pair||expires&&now()>=expires||approved&&approved!==m.tab)return
+ if(!web)lastFast=now()
+ if(peer!==m.tab){
+  if(peer&&now()-last<5000)return
+  peer=m.tab;seen=0
+ }
+ if(m.seq<=seen)return
+ seen=m.seq
+ const lost=!alive()
+ if(web)useWeb=true
+ last=now()
+ receive(m,lost)
+ status()
 }
 async function connect(secret,pairing=false){
  disconnect()
+ activeSecret=secret;started=now()
  const g=generation
- if(pairing)expires=Date.now()+300000
- const hash=async x=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(x+secret)))
- const k=await crypto.subtle.importKey('raw',await hash('read-key-v1'), 'AES-GCM',false,['encrypt','decrypt'])
- const t='alif1/'+hex(await hash('read-topic-v1'))
- if(g!==generation)return
- key=k;topic=t
- const urls=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']
- for(const url of urls){
-  const c=mqtt.connect(url,{clientId:'ar'+hex(rand(9)),connectTimeout:8500,reconnectPeriod:4500,queueQoSZero:false,keepalive:20})
-  clients.push(c);c.on('error',()=>{})
-  c.on('connect',()=>c.subscribe(t,()=>pulse()))
-  c.on('message',async(_,data)=>{
-   if(g!==generation||data.length>16000)return
+ if(pairing)expires=now()+300000
+ status()
+ try{
+  const hash=async x=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(x+secret)))
+  const k=await crypto.subtle.importKey('raw',await hash('read-key-v1'),'AES-GCM',false,['encrypt','decrypt'])
+  const t='alif1/'+hex(await hash('read-topic-v1'))
+  if(g!==generation)return
+  key=k;topic=t
+  const urls=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']
+  for(const url of urls){
    try{
-    const bytes=Uint8Array.from(atob(data.toString()),x=>x.charCodeAt(0))
-    const m=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},k,bytes.slice(12))))
-    if(g!==generation||m.role===role||m.to&&m.to!==tab||Math.abs(Date.now()-m.at)>90000)return
-    if(peer!==m.tab){if(peer&&Date.now()-last<5500)return;peer=m.tab;seen=0}
-    if(m.seq<=seen)return
-    seen=m.seq
-    const lost=!alive();last=Date.now()
-    receive(m,lost)
-   }catch(e){if(e instanceof TypeError)console.warn(e)}
-  })
+    const c=mqtt.connect(url,{clientId:'ar'+hex(rand(9)),connectTimeout:7000,reconnectPeriod:3900,queueQoSZero:false,keepalive:20,resubscribe:false})
+    clients.push(c)
+    const down=()=>{c.readyForCards=false;if(g===generation)status()}
+    c.on('error',down);c.on('close',down)
+    c.on('connect',()=>c.subscribe(t,(err,grants)=>{
+     if(g!==generation||err||grants?.[0]?.qos===128)return
+     c.readyForCards=true;status();pulse()
+    }))
+    c.on('message',(_,data)=>unpack(g,k,data,false))
+   }catch{}
+  }
+  webTimer=setTimeout(()=>{if(!alive()||useWeb)webStart(g,t,k)},useWeb?0:3800)
+ }catch{
+  if(g===generation){disconnect();paint('<h2>Open in your browser</h2><p>Use this lesson in Chrome or Safari over HTTPS for a private connection.</p>'+minor('home','Back'))}
  }
 }
 async function send(payload){
- if(!key||!clients.some(c=>c.connected))return
- const g=generation,iv=rand(12), raw=enc.encode(JSON.stringify({...payload,role,tab,at:Date.now(),seq:++seq}))
+ if(!key)return
+ const w=bridge, at=now(), f=clients.filter(c=>c.connected&&c.readyForCards)
+ const signature=JSON.stringify(payload)
+ // Deliver changed prompts immediately. On HTTPS, repeat only unacknowledged actions
+ // or an infrequent keep-alive. Suppress background traffic when MQTT is healthy.
+ const repeat=payload.cmd||payload.offer?4600:!last?6500:20000
+ const viaWeb=w?.up&&at>retryAt&&(!lastFast||at-lastFast>5500)&&
+   (signature!==w.signature||at-w.sent>repeat)
+ if(!f.length&&!viaWeb)return
+ if(viaWeb){w.signature=signature;w.sent=at}
+ const g=generation,iv=rand(12),raw=enc.encode(JSON.stringify({...payload,role,tab,at:Date.now(),seq:++seq}))
  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,raw)
  if(g!==generation)return
  const packet=btoa(String.fromCharCode(...iv,...new Uint8Array(data)))
- clients.forEach(c=>{if(c.connected)c.publish(topic,packet)})
+ f.forEach(c=>{if(c.connected)c.publish(topic,packet)})
+ if(viaWeb)try{
+  const res=await fetch(w.url,{method:'POST',headers:{'X-Cache':'no','X-Firebase':'no'},body:packet,referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store'})
+  if(!res.ok&&g===generation){refused=true;retryAt=now()+(res.status===429?30000:4000);w.signature=null;status()}
+ }catch{if(g===generation){refused=true;retryAt=now()+4000;w.signature=null;status()}}
 }
-const alive=()=>local||Date.now()-last<6000
+const alive=()=>local||!!last&&now()-last<(useWeb&&(!lastFast||now()-lastFast>5500)?48000:8000)
 function pulse(){
  if(!key)return
  if(expires){
-  if(Date.now()>expires){disconnect();paint('<h2>Code expired</h2>'+msg('home','Start again'));return}
-  send({pair:true,offer:role==='child'?remote:'',to:remote?peer:''})
+  if(now()>expires){
+   disconnect();paint('<h2>Code expired</h2>'+msg(role==='child'?'renew':'manual',role==='child'?'Get a new code':'Enter a new code')+minor('home','Home'));return
+  }
+  send({pair:true,offer:role==='child'?remote:'',accepted:!!pairReply,to:approved})
  }else if(role==='child')send({data:screenData,to:peer})
  else send({cmd:pending,to:peer})
 }
 function receive(m,lost){
  if(expires){
-  if(!m.pair)return
   if(role==='child'){
-   if(!remote&&box.querySelector('#confirm').dataset.peer!==m.tab){const el=box.querySelector('#confirm');el.dataset.peer=m.tab;el.innerHTML=msg('approve','Allow Baba · '+m.tab.slice(-4))}
-  }else if(m.offer){
-   localStorage.setItem(parentKey,m.offer);join(m.offer)
+   if(remote&&m.accepted&&m.tab===approved){
+    // Commit the new pairing only when the remote has received its key.
+    localStorage.setItem(pairKey(),remote)
+    clearTimeout(handoff)
+    disconnect();child(false);return
+   }
+   const el=box.querySelector('#confirm')
+   if(!remote&&el&&el.dataset.peer!==m.tab){
+    el.dataset.peer=m.tab
+    el.innerHTML=msg('approve','Allow Baba · '+html(m.tab.slice(-4).toUpperCase()))
+    el.scrollIntoView({block:'nearest'})
+   }
+  }else if(/^[0-9a-f]{64}$/.test(m.offer)&&!pairReply){
+   approved=m.tab;pairReply=m.offer
+   pulse()
+   const g=generation
+   // Retransmit if an approval packet was lost. The peer ignores duplicate commands.
+   setTimeout(()=>{if(g===generation&&pairReply){if(bridge)bridge.signature=null;pulse()}},950)
+   handoff=setTimeout(()=>{
+    if(g!==generation)return
+    staged=true
+    join(pairReply)
+   },useWeb?2400:1700)
   }
+  if(lost)pulse()
   return
  }
- if(m.pair)return
  if(role==='parent'){
   if(!m.data)return
+  if(staged){localStorage.setItem(parentKey,activeSecret);staged=false}
   if(pending&&pending.token!==m.data.token)pending=null
   if(lost||screenData?.token!==m.data.token){screenData=m.data;draw()}
  }else{
@@ -133,27 +244,33 @@ function receive(m,lost){
  }
 }
 setInterval(()=>{
+ if(!key)return
+ if(!alive()&&now()-started>4000&&!bridge)webStart(generation,topic,key)
  pulse()
  if(!local&&role&&!expires&&last&&!alive()&&!box.querySelector('#lost')){pending=null;draw()}
-},1300)
+ status()
+},1250)
 function join(secret){
- paint('<h2>Connecting…</h2><small>Open Read with Baba on both phones. Keep the app in front.</small>'+minor('home','Back')+(role==='parent'?minor('forget','Pair another device'):''))
+ paint('<h2>Connecting…</h2><small>Keep Read with Baba open on both phones.</small>'+recovery()+minor('manual','Enter a new code')+minor('home','Back'))
  connect(secret)
 }
+
 function child(same){
  if(!same&&!relayAllowed(pairKey()))return home()
  modeled=''
  if(state.isTest){alert('Leave the test profile before reading.');return home()}
+ const generationAtRequest=generation
  const run=()=>{
   const current=JSON.parse(localStorage.getItem(PROFILES_KEY)||'{}').profiles?.[profileStore.activeId]
   if(current?.reading)state.reading=current.reading
   if(current?.practice)state.practice=current.practice
   role='child';local=same;rec=state.reading||={v:1,ch:1,cards:{},gates:[],passed:{},round:0,days:0,unseenShown:{}}
   paused=false;quiet=false
-  show('ready')
   if(!same)connect(localStorage.getItem(pairKey()))
+  show('ready')
  }
  if(navigator.locks)navigator.locks.request('alif-child',{ifAvailable:true},lock=>{
+  if(generationAtRequest!==generation)return
   if(!lock){alert('Close the other reading tab first.');return home()}
   run();return new Promise(r=>release=r)
  })
@@ -339,7 +456,7 @@ function draw(){
  if(!screenData)return
  const {p,k,ch,lesson,beads,gate,summary}=screenData,t=k&&tile(k),adult=local||role==='parent'
  const top='<header>'+minor('home','‹ Home')+'<span>'+(local?'Together':alive()?'● Connected':'Connecting…')+'</span> Chapter '+ch+'</header>'
- if(!alive())return paint(top+art+'<h2 id="lost">'+(last?'Reconnecting…':'Waiting for Baba…')+'</h2><small>Keep both screens open. No marks will count until you reconnect.</small>'+minor('home','Back'))
+ if(!alive())return paint(top+art+'<h2 id="lost">'+(last?'Reconnecting…':'Waiting for Baba…')+'</h2><small>Keep both screens open. Marking resumes when both are connected.</small>'+recovery()+minor('home','Back'))
  let s=top
  if(p==='permission'){
   s+='<h2>Learn with Baba</h2>'+(adult?'<p>Some teacher clips in this chapter are missing. Will you read those examples aloud?</p>'+msg('allow','I’ll teach those cards'):'<p>Waiting for Baba…</p>')
@@ -371,20 +488,41 @@ function action(a){
  if(a==='home')return home()
  if(a==='solo')return leave()
  if(a==='parent')return parent()
+ if(a==='saved')return join(localStorage.getItem(parentKey))
+ if(a==='manual')return parent(true)
+ if(a==='renew'){leave();newPair=true;openAdultGate('pairRead');return}
+ if(a==='retry'){
+  if(expires){
+   if(remote||pairReply)return role==='parent'?parent(true):setup(true)
+   if(bridge)bridge.signature=null
+   wake();return connect(activeSecret,true)
+  }
+  if(role==='parent')return join(activeSecret)
+  const secret=activeSecret
+  disconnect();draw();return connect(secret)
+ }
  if(a==='forget'){localStorage.removeItem(parentKey);localStorage.removeItem(parentKey+'.consent');return home()}
  if(a==='same'){leave();openAdultGate('readTogether');return}
  if(a==='child'&&localStorage.getItem(pairKey()))return child(false)
- if(a==='child'||a==='reset'){leave();openAdultGate('pairRead');return}
+ if(a==='child'||a==='reset'){newPair=false;leave();openAdultGate('pairRead');return}
  if(a==='pair'){
-  const code=box.querySelector('input').value.toUpperCase().replace(/[-\s]/g,'')
+  const code=box.querySelector('input').value.split('#').pop().toUpperCase().replace(/[-\s\u200b-\u200f]/g,'')
   if(code.length!==16||[...code].some(c=>!alphabet.includes(c)))return alert('Check the four groups.')
-  paint('<h2>Confirm on the child’s device</h2><p class="code">'+tab.slice(-4)+'</p><small>Only approve if the numbers and letters match.</small>'+minor('home','Cancel'))
+  paint('<h2>Confirm on the child’s device</h2><p class="code">'+tab.slice(-4).toUpperCase()+'</p><small>Tap Allow Baba on the child’s phone only if these characters match.</small>'+recovery()+minor('home','Cancel'))
   return connect(code,true)
  }
+ if(a==='approve'&&!alive()){
+  const el=box.querySelector('#confirm')
+  if(el){el.dataset.peer='';el.textContent='Waiting for Baba to reconnect…'}
+  wake();return
+ }
  if(a==='approve'&&!remote&&alive()){
-  remote=hex(rand(32));localStorage.setItem(pairKey(),remote)
-  paint('<h2>Pairing…</h2>');pulse()
-  timer=setTimeout(()=>child(false),3600);return
+  if(!peer||box.querySelector('#confirm')?.dataset.peer!==peer)return
+  approved=peer;remote=hex(rand(32))
+  paint('<h2>Pairing…</h2>'+recovery()+minor('home','Cancel'));pulse()
+  handoff=setTimeout(()=>{if(remote&&expires){
+   paint('<h2>Waiting for confirmation</h2><p>Use the updated Read with Baba link on both devices. No progress has changed.</p>'+msg('renew','Get a new code')+minor('home','Back'))
+  }},16000);return
  }
  if(role==='parent'){
   if(pending||!alive())return
@@ -397,11 +535,23 @@ box.onclick=e=>{
  if(role!=='parent'&&!['parent','pair'].includes(b.dataset.do))getCtx()
  action(b.dataset.do)
 }
-window.addEventListener('pagehide',()=>{disconnect();release?.()})
+window.addEventListener('pagehide',()=>{clearTimeout(timer);disconnect();release?.();release=null})
+function wake(){
+ if(!key||local||document.hidden)return
+ clients.forEach(c=>{if(!c.connected&&!c.disconnecting)try{c.reconnect()}catch{}})
+ if(bridge)bridge.signature=null
+ pulse();status()
+}
+window.addEventListener('online',wake)
+document.addEventListener('visibilitychange',wake)
 window.addEventListener('pageshow',e=>{if(e.persisted)home()})
 if(new URLSearchParams(location.search).has('read')){
  document.querySelector('[rel="manifest"]').href='reading.webmanifest'
- if(location.hash)parent();else home()
+ if(location.hash||new URLSearchParams(location.search).has('baba')){
+  if(localStorage.getItem(parentKey+'.consent')!=='v2'){
+   paint(art+'<h2>Connect to the child’s phone</h2><p>Check that both phones are ready before you connect.</p>'+msg('manual','Open Baba’s remote')+minor('home','Back'))
+  }else parent(true)
+ }else home()
 }else box.hidden=true
 return {home,setup,together:()=>child(true)}
 })()

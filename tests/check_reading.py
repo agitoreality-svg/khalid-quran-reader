@@ -12,6 +12,7 @@ def run(pw):
  errors=[]
  def load():
   p=b.new_page(viewport={'width':360,'height':740},service_workers='block')
+  p.route('https://ntfy.sh/**',lambda route:route.abort())
   p.on('dialog',lambda d:d.accept())
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.route('**/reading.js',lambda route:route.fulfill(content_type='application/javascript',body=Path('reading.js').read_text().replace("['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']","['ws://127.0.0.1:9091']")))
