@@ -298,13 +298,22 @@ function shortCheck(){
  next()
 }
 function begin(){
+ // A completed check starts the new material immediately. Keep scheduled warmups for the next session.
+ const advance=!rec.run&&rec.summary?.gate?.pass&&rec.summary.gate.ch+1===rec.ch&&rec.summary.gate.at===rec.round
+ if(rec.gate){
+  // The saved queue is authoritative, including after a reload during feedback.
+  rec.run||={day:todayIso(),warm:[],miss:{},good:[],beads:0}
+  if(!rec.gate.queue.length)return endCheck(rec.gate)
+  rec.current=rec.gate.queue[0]
+  return next()
+ }
  if(!rec.run||(!rec.run.quick&&!rec.gate&&!rec.current&&rec.run.day!==todayIso())){
   const history=Practice.memory().oral
   const due=Object.keys(history).filter(k=>printed[k]?.chapterId<=rec.ch&&history[k].due<=Practice.day())
     .sort((a,b)=>history[a].due-history[b].due)
   const previous=shuffle(Object.keys(rec.cards).filter(k=>printed[k]?.chapterId<=rec.ch&&card(k).tried&&card(k).day!==todayIso()))
   const warm=Array.from(new Set([...due,...previous])).slice(0,4)
-  rec.run={day:todayIso(),warm,miss:{},good:[],beads:0}
+  rec.run={day:todayIso(),warm:advance?[]:warm,miss:{},good:[],beads:0}
  }
  next()
 }
@@ -329,7 +338,7 @@ function next(){
  if(r.warm.length)return present(r.warm.shift())
  const island=ch.allIslands.find(i=>i.tiles.some(t=>!done(card(t.id))))
  if(ch.waiting&&!rec.human?.[rec.ch]&&(!island||!ch.islands.includes(island)))return show('permission')
- const older=Object.keys(rec.cards).filter(k=>card(k).tried&&card(k).last<=rec.round-1&&(!island||!island.tiles.some(t=>t.id===k))&&!(r.miss[k]>=2))
+ const older=Object.keys(rec.cards).filter(k=>card(k).tried&&(card(k).last??-10)<=rec.round-1&&(!island||!island.tiles.some(t=>t.id===k))&&!(r.miss[k]>=2))
  const review=shuffle(older).sort((a,b)=>Number(done(card(a)))-Number(done(card(b)))||card(a).last-card(b).last)
  if(!island){
   if(rec.passed[ch.id]){
@@ -349,9 +358,9 @@ function next(){
  const weak=group.filter(k=>!done(card(k))&&!(r.miss[k]>=2))
  if(!weak.length)return finish('Good practice!')
  if(rec.round&&rec.round%4===0&&review.length&&!weak.some(k=>card(k).score<.35))return present(review[0])
- const ready=shuffle(weak).filter(k=>k!==rec.last&&card(k).last<=rec.round-1)
+ const ready=shuffle(weak).filter(k=>k!==rec.last&&(card(k).last??-10)<=rec.round-1)
  const pick=ready.filter(k=>k!==modeled).sort((a,b)=>card(a).score-card(b).score||card(a).last-card(b).last)[0]||
-  shuffle(group).find(k=>k!==modeled&&k!==rec.last&&!(r.miss[k]>=2)&&card(k).last<=rec.round-1)||review[0]||ready[0]
+  shuffle(group).find(k=>k!==modeled&&k!==rec.last&&!(r.miss[k]>=2)&&(card(k).last??-10)<=rec.round-1)||review[0]||ready[0]
  if(!pick)return finish('Good practice!')
  present(pick)
 }
@@ -359,13 +368,44 @@ function present(k){
  if(!tile(k))return finish('Let’s try a new card')
  if(rec.current!==k)rec.echo=modeled===k
  modeled='';rec.current=k;Practice.expose(tile(k));show('read',k)
- if(!quiet)playChime('soft')
+ sound('soft')
 }
 function teach(ids){
  const k=ids.shift();card(k).introduced=true;modeled=k;Practice.expose(tile(k));show('learn',k)
  const ticket=token
  const after=()=>{if(token!==ticket)return;timer=setTimeout(()=>{if(ticket===token)ids.length?teach(ids):next()},900)}
- if(quiet||!clipSourceExists(k))continueModel=after;else playClip(k,after)
+ if(quiet||!clipSourceExists(k))continueModel=after
+ else try{playClip(k,after)}catch{quiet=true;continueModel=after;showManual()}
+
+}
+function showManual(){
+ screenData.quiet=true;draw();pulse()
+}
+function endCheck(g){
+ const ch=getChapter(rec.ch),pass=g.bad.length===0
+ const missed=g.bad.filter(k=>!printed[k])
+ const pairs=missed.filter(k=>tile(k)?.order)
+ const repairs=pairs.flatMap(k=>k.split('_').slice(1).map(n=>all(ch)[Number(n)]?.id).filter(Boolean))
+ const words=missed.filter(k=>!pairs.includes(k))
+ const targets=[...new Set([...g.bad.filter(k=>printed[k]),...repairs,...(words.length?Practice.repairFor(ch,words):[])])]
+ rec.gates.push({at:rec.round,ch:rec.ch,day:todayIso(),n:g.n,right:g.n-g.bad.length,pass})
+ rec.gate=null;rec.current=null
+ if(pass){
+  rec.passed[ch.id]=true
+  rec.ch=nextChapterId(ch.id)||ch.id
+  rec.revisit=null
+  if(Practice.memory().recheck[ch.id]){
+   delete Practice.memory().recheck[ch.id];delete state.boosters[ch.id]
+   state.passed[ch.id]=true
+  }
+ }else{
+  for(const x of targets)Object.assign(card(x),{score:.2,cleanFinalHits:0,last:rec.round-1})
+  rec.revisit={chapter:ch.id,missed,targets}
+ }
+ return finish(pass?'Chapter passed!':'Let’s practice again')
+}
+function sound(kind){
+ if(!quiet)try{playChime(kind)}catch{}
 }
 function mark(ok,help=false){
  const k=rec.current,r=rec.run,g=rec.gate,m=g||!printed[k]?null:card(k)
@@ -377,25 +417,16 @@ function mark(ok,help=false){
  if(r.quick)r.quick.shift()
  if(g){
   g.queue.shift();if(!ok)g.bad.push(k)
-  if(!g.queue.length){
-   const ch=getChapter(rec.ch),pass=g.bad.length===0
-   rec.gates.push({at:rec.round,ch:rec.ch,day:todayIso(),n:g.n,right:g.n-g.bad.length,pass})
-   if(pass){rec.passed[rec.ch]=true;if(nextChapterId(rec.ch))rec.ch++}
-   else {
-    const missed=g.bad.filter(x=>!printed[x])
-    const targets=[...g.bad.filter(x=>printed[x]),...(missed.length?Practice.repairFor(getChapter(rec.ch),missed):[])]
-    for(const x of targets)Object.assign(card(x),{score:.2,cleanFinalHits:0})
-    rec.revisit={chapter:rec.ch,missed,targets}
+  if(!g.queue.length)return endCheck(g)
+  // Two-letter prompts have no model recording. Commit the next prompt directly.
+  if(special&&ok){
+   next()
+   if(local&&phase==='read'){
+    const buttons=box.querySelectorAll('[data-do=ok],[data-do=miss]')
+    buttons.forEach(b=>b.disabled=true)
+    setTimeout(()=>buttons.forEach(b=>b.disabled=false),360)
    }
-   if(pass){
-    rec.revisit=null
-    if(Practice.memory().recheck[ch.id]){
-      delete Practice.memory().recheck[ch.id];delete state.boosters[ch.id]
-      state.passed[ch.id]=true
-    }
-   }
-   rec.gate=null
-   return finish(pass?'Chapter passed!':'Let’s practice again')
+   return
   }
  }else if(special){
   if(ok){r.beads++;r.good.push(k)}
@@ -417,15 +448,16 @@ function mark(ok,help=false){
  show(ok?'yes':'echo',k)
  const ticket=token
  const after=()=>{if(token===ticket)timer=setTimeout(()=>{if(token===ticket)next()},ok?650:2050)}
- if(ok){if(!quiet)playChime('star');after()}
- else if(special||quiet||!clipSourceExists(quizAudioKey(k)))continueModel=after
- else playClip(quizAudioKey(k),after)
+ if(ok){after();sound('star')}
+ else if(special)continueModel=()=>{if(ticket===token)next()}
+ else if(quiet||!clipSourceExists(quizAudioKey(k)))continueModel=after
+ else try{playClip(quizAudioKey(k),after)}catch{quiet=true;continueModel=after;showManual()}
 }
 function finish(title){
  const r=rec.run
- rec.summary={title,good:r.good.length,gate:rec.gates.at(-1)?.at===rec.round?rec.gates.at(-1):null,again:Object.keys(r.miss).filter(k=>!printed[k]||!done(card(k))).slice(0,6)}
+ rec.summary={title,good:r.good.length,gate:rec.gates.at(-1)?.at===rec.round?rec.gates.at(-1):null,again:(rec.revisit?.targets||Object.keys(r.miss)).filter(k=>!printed[k]||!done(card(k))).slice(0,6)}
  rec.sessions=(rec.sessions||0)+1;rec.run=null;rec.last=null
- show('end');if(!quiet)playChime('win')
+ show('end');sound('win')
 }
 function show(p,k){
  continueModel=null;
@@ -468,7 +500,7 @@ function draw(){
   s+=adult?msg('start',p==='pause'?'Continue':'Start reading')+minor('quiet',screenData.quiet?'Teacher sound off · Enable':'Teacher sound on · Mute'):'<p>Baba will start the lesson.</p>'
  }else if(p==='end'){
   s+=art+'<h2>'+html(summary.title)+'</h2>'
-  if(adult)s+='<section>'+(summary.gate?summary.gate.right+' of '+summary.gate.n+' correct':summary.good+' read independently')+(summary.again.length?'<p>Revisit</p><div class="arabic-display" dir="rtl">'+summary.again.map(x=>html(tile(x).ar)).join(' · ')+'</div>':'')+'</section>'+msg('start','Keep reading')+minor('end','Finish')
+  if(adult)s+='<section>'+(summary.gate?summary.gate.right+' of '+summary.gate.n+' correct':summary.good+' read independently')+(summary.again.length?'<p>Revisit</p><div class="arabic-display" dir="rtl">'+summary.again.map(x=>html(tile(x).ar)).join(' · ')+'</div>':'')+'</section>'+msg('start',summary.gate?.pass&&summary.gate.ch<ch?'Start Chapter '+ch+' · '+html(getChapter(ch).enTitle):summary.gate&&!summary.gate.pass?'Practice missed cards':'Keep reading')+minor('end','Finish')
   else s+='<p>أَحْسَنْتَ</p>'
   if(local)s+='<small id="local-save" role="status">Saved on this device · '+rec.round+' reading turns</small>'+minor('backup','Save backup file')
  }else{
@@ -476,6 +508,7 @@ function draw(){
   const size=t.ar.length<5?'min(34vw,145px)':t.ar.length<15?'min(17vw,78px)':t.ar.length<45?'min(10vw,46px)':'min(7vw,34px)'
   s+='<section><small>'+(lesson?'Lesson '+lesson+' · ':'')+({learn:'Listen and repeat',read:'Read aloud',yes:'Beautiful!',echo:'Once more'}[p])+'</small><div dir="rtl" class="arabic-display letter" style="font-size:'+size+'">'+html(t.ar)+'</div>'+
   (role==='parent'&&t.tts&&t.tts!==t.ar?'<small>Expected · '+html(t.tts)+'</small>':'')+'</section>'
+  if(adult&&t.order&&gate&&p==='read')s+='<b>'+(gate===1?'Last pair':'Letter pair · '+gate+' left')+'</b>'
   if(adult&&!printed[k])s+='<small>'+html(t.tip||'Listen to the whole word.')+'</small>'
   if(p==='read'){
    if(adult)s+=msg('ok','✓  Got it')+msg('miss','↻  Needs practice','alt')+minor('again','Didn’t hear')
@@ -541,7 +574,8 @@ function action(a){
 box.onclick=e=>{
  const b=e.target.closest('button')
  if(!b||b.disabled)return
- if(role!=='parent'&&!['parent','pair'].includes(b.dataset.do))getCtx()
+ // FaceTime may interrupt the audio session. Marking never requires a working audio device.
+ if(role!=='parent'&&!['parent','pair'].includes(b.dataset.do))try{getCtx()}catch{}
  action(b.dataset.do)
 }
 window.addEventListener('pagehide',()=>{clearTimeout(timer);disconnect();release?.();release=null})

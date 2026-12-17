@@ -179,7 +179,7 @@ const ProgressSafe=(()=>{
     if(el)el.textContent=label()
   }
   function panel(){
-    return '<section class="verifier-card safe-tools" id="parent-backup"><div class="safe-line"><h2>Progress &amp; recovery</h2><span>On this device · v6</span></div>'+
+    return '<section class="verifier-card safe-tools" id="parent-backup"><div class="safe-line"><h2>Progress &amp; recovery</h2><span>On this device · v7</span></div>'+
       '<div class="safe-stats"><div><b>Solo · Ch '+Number(state.activeChapterId)+'</b>'+soloCount(state)+' cards practiced</div><div><b>Read with Baba</b>'+(state.reading?.round||0)+' turns · Ch '+(state.reading?.ch||1)+'</div></div>'+
       '<p id="safe-time">'+escHtml(label())+'</p><p>Each browser keeps its own progress. Save a file to Files or iCloud Drive on each device in case its data is cleared.</p>'+
       '<button type="button" class="btn-primary" onclick="downloadBackupFile()">Save backup file</button>'+
