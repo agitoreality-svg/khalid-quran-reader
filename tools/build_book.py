@@ -676,7 +676,7 @@ def build_book_chapters(B, old_letters):
 
 def letters_islands(B, b, old):
     """Chapter 1 keeps the lessons and ids it already has (a child's progress stays), in the book's order,
-    and gains the book's لا, which is read "laa"."""
+    and names both letters in the joined لا. Sound drills use their own clips."""
     printed = [x for row in b['rows'] for x in row.split()]
     islands = json.loads(json.dumps(old['islands']))
     have = [t['ar'] for i in islands for t in i['tiles']]
@@ -685,9 +685,9 @@ def letters_islands(B, b, old):
         die('chapter 1 letters are not in the book order:\n  app:  %s\n  book: %s' % (' '.join(have), ' '.join(want)))
     last = islands[-1]['tiles']
     at = [t['ar'] for t in last].index('ه') + 1
-    laa = {'id': 'c1_laa', 'ar': 'لا', 'tr': 'Laam-Alif (read "laa")', 'tts': 'لَا', 'c': 'ink', 'd': ['c1_laam', 'c1_alif', 'c1_kaaf'], 'cue': '', 'sc': 'letter', 'opt': 1, '_page': b['page']}
+    laa = {'id': 'c1_laa', 'ar': 'لا', 'tr': 'Lām Alif', 'tts': 'لَامْ أَلِفْ', 'c': 'ink', 'd': ['c1_laam', 'c1_alif', 'c1_kaaf'], 'cue': '', 'sc': 'letter', 'opt': 1, '_page': b['page']}
     last.insert(at, laa)
-    B.jobs.append(dict(key='c1_laa', script='لَا', style='bk_sound', page=b['page'], card='c1_laa', shows='لا', recipe='single'))
+    B.jobs.append(dict(key='c1_laa', script='لَامْ <short pause> أَلِفْ', style='bk_names', page=b['page'], card='c1_laa', shows='لا', recipe='single'))
     for isl in islands:
         for t in isl['tiles']:
             t['_page'] = b['page']
@@ -956,6 +956,8 @@ def add_ear(chapters):
 # 5. Write
 # ---------------------------------------------------------------------------------------------------------------
 STYLES = {
+    'bk_names': 'An Arabic alphabet teacher. Name the two letters separately in order, once each, with a brief pause between them. '
+                'Say the full names Lām and Alif. Keep the final meem in Lām audible.',
     'bk_sound': 'A warm, patient Arabic teacher recording the sounds of a first reading book (a Qaida) for a six-year-old boy. '
                 'Say only the one sound in the text, once, clearly, in classical Arabic with the correct point of articulation. '
                 'A short vowel is one short beat and is never stretched. A long vowel is held for two beats. A final noon with sukoon must be heard. '

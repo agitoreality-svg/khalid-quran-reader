@@ -1,9 +1,8 @@
-// Install the matching app and reading code as one unit. Existing tabs keep their
-// own version until they close. No profiles, pairing secrets or marks in this cache.
-const CACHE = 'alif-to-ayah-pair-5'
+// Install the app and its teaching audio together. Refresh on the next navigation. No profiles, pairing secrets or marks in this cache.
+const CACHE = 'alif-to-ayah-family-6'
 const SHELL = ['./index.html','./read.html','./manifest.webmanifest','./reading.webmanifest',
   './lesson-audio-1.js','./lesson-audio-2.js','./lesson-audio-3.js',
-  './join.html','./practice.js','./reading.js','./reading.css','./qr.js','./mqtt.min.js','./icons/icon-192.png','./icons/icon-512.png']
+  './join.html','./level.js','./progress.js','./practice.js','./reading.js','./reading.css','./qr.js','./mqtt.min.js','./icons/icon-192.png','./icons/icon-512.png']
 const urls = new Set(SHELL.map(path=>new URL(path,self.registration.scope).href))
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE)

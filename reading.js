@@ -261,6 +261,7 @@ function child(same){
  if(state.isTest){alert('Leave the test profile before reading.');return home()}
  const generationAtRequest=generation
  const run=()=>{
+  if(!saveState())return
   const current=JSON.parse(localStorage.getItem(PROFILES_KEY)||'{}').profiles?.[profileStore.activeId]
   if(current?.reading)state.reading=current.reading
   if(current?.practice)state.practice=current.practice
@@ -277,9 +278,9 @@ function child(same){
  else run()
 }
 function save(){
- saveState()
- try{if(JSON.parse(localStorage.getItem(PROFILES_KEY)).profiles[profileStore.activeId].reading.turn!==rec.turn)throw Error()}
- catch{locked=true;clearTimeout(timer);paint('<h2>Storage full</h2><p>Free some space and reopen this lesson.</p>');throw Error('Save failed')}
+ if(saveState())return true
+ locked=true;clearTimeout(timer);stopSpeech()
+ return false
 }
 const done=m=>m.score>=.95&&m.cleanFinalHits>=2
 function card(k){return rec.cards[k]||={score:0,cleanFinalHits:0,mistakes:0,last:-10}}
@@ -434,7 +435,8 @@ function show(p,k){
   offered:!rec.current&&!rec.run&&!rec.gate?Practice.readingList(ch).length:0,
   retained:Object.values(Practice.memory().oral).filter(m=>m.retained).length,lesson:ch.allIslands.findIndex(i=>i.tiles.some(t=>t.id===k))+1,
   beads:rec.run?.beads||0,gate:rec.gate?.queue.length,summary:p==='end'?rec.summary:null,quiet,mastered:Object.values(rec.cards).filter(done).length}
- save();draw();pulse()
+ if(!save()){token='';return}
+ draw();pulse()
 }
 function control(a){
  if(!alive()||locked)return
@@ -468,6 +470,7 @@ function draw(){
   s+=art+'<h2>'+html(summary.title)+'</h2>'
   if(adult)s+='<section>'+(summary.gate?summary.gate.right+' of '+summary.gate.n+' correct':summary.good+' read independently')+(summary.again.length?'<p>Revisit</p><div class="arabic-display" dir="rtl">'+summary.again.map(x=>html(tile(x).ar)).join(' · ')+'</div>':'')+'</section>'+msg('start','Keep reading')+minor('end','Finish')
   else s+='<p>أَحْسَنْتَ</p>'
+  if(local)s+='<small id="local-save" role="status">Saved on this device · '+rec.round+' reading turns</small>'+minor('backup','Save backup file')
  }else{
   s+=screenData.quick?'<b>Listening check · '+screenData.quick+' left</b>':gate?'<b>Chapter check · '+gate+' left</b>':'<div class="dots">'+'●'.repeat(beads)+'○'.repeat(10-beads)+'</div>'
   const size=t.ar.length<5?'min(34vw,145px)':t.ar.length<15?'min(17vw,78px)':t.ar.length<45?'min(10vw,46px)':'min(7vw,34px)'
@@ -485,6 +488,12 @@ function draw(){
  if(pending)box.querySelectorAll('button:not([data-do=home])').forEach(b=>b.disabled=true)
 }
 function action(a){
+ if(a==='backup'&&local&&phase==='end'){
+  const label=box.querySelector('#local-save')
+  try{ProgressSafe.download();noteBackupMade();label.textContent='Check Files or Downloads for your backup.'}
+  catch{label.textContent='Try Copy backup in the Baba console.'}
+  return
+ }
  if(a==='home')return home()
  if(a==='solo')return leave()
  if(a==='parent')return parent()

@@ -12,6 +12,16 @@ The course starts with Arabic letters, follows the green **Qaida Baghdadiyya** t
 4. Select **Hear Solo practice** for a short check when offered. **Start reading** runs the full oral course. Give the child time to read before helping. Choose **Got it** for an independent first response, **Needs practice** for a slip or help, or **Didn’t hear** to repeat without scoring.
 5. Tap **Baba** on the child’s home screen for reading counts, review needs, backups and the teacher listening list. Lock the console before returning the phone.
 
+### Family update · v6
+
+The alphabet card لا models the two names, Lām and Alif. The later long-vowel exercise retains the sound lā. Existing card identifiers and saved scores are unchanged. To refresh an older installation, close previous lesson tabs, then use [the shared-screen launcher](https://agitoreality-svg.github.io/khalid-quran-reader/family.html?read) or [the Solo launcher](https://agitoreality-svg.github.io/khalid-quran-reader/family.html) in the same browser. For an installed home-screen app, reopen that installation online.
+
+- **Protect both records.** On each device use **Baba → Progress & recovery → Save backup file**. Keep the files separately in Files or a private drive. A shared-screen lesson also offers a backup at the end. Confirm the file exists. Backups contain learning records for every regular profile on that device. They exclude pairing and voice keys.
+- **Recover an existing record.** Preview **Recovery copies** or **Restore file**. Keeping both adds new profiles. Replacing changes every profile on this device and saves a local undo copy first. The latest local copy and rotating weekday snapshots use browser storage. Erasing site data can remove them. There is no cloud sync between devices.
+- **Estimate a starting point.** If no backup is available, choose **Baba → Solo level check → Find a starting lesson**. Listen without modeling the answer, or let the learner match recordings with print. The check samples each letter family, then advances through the book. It follows a miss with a different example and stops after two misses in a skill band. Matching alone stops at the Al-Fatihah practice chapter at the latest. A grown-up can accept the suggestion or cancel. Starting later opens lessons for practice. It confers no oral credit, stars, chapter passes or graduation. Outstanding reviews still apply. Within the selected chapter, unfinished earlier lessons return before its check.
+
+See the [release review prompt](TEACHING-REVIEW.md).
+
 ### Recovering a stuck connection
 
 Keep the same browser on the child's phone so the reading record stays available. Close duplicate lesson tabs. Open [the updated child link](https://agitoreality-svg.github.io/khalid-quran-reader/join.html) and [the new-code remote](https://agitoreality-svg.github.io/khalid-quran-reader/join.html?baba) on the respective phones. Choose **Get a new code** if the learner already has a pairing. Approve only matching characters. The old pairing stays until the new remote acknowledges the offer. If a network blocks both paths, try mobile data or **Together on one device**.
@@ -66,6 +76,7 @@ playwright install chromium
 npm install --no-save --package-lock=false aedes@0.51.3 ws
 python3 tests/check_app.py
 python3 tests/check_solo.py
+python3 tests/check_family.py
 python3 tests/check_reading.py
 python3 tests/check_pairing.py
 python3 tests/playthrough.py

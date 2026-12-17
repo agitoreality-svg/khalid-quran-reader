@@ -37,8 +37,8 @@ const Practice = (() => {
     if(state.isTest) return true
     if(!state.unlocked[ch.id]) return false
     if(Object.keys(memory().recheck).some(n=>Number(n)<ch.id)&&!isIslandMastered(isl))return false
-    const first=ch.islands.findIndex(i=>!isIslandMastered(i))
-    return isIslandMastered(isl)||first<0||ch.islands.indexOf(isl)<=first
+    const first=LevelCheck.nextIndex(ch)
+    return isIslandMastered(isl)||first<0||ch.islands.indexOf(isl)<=Math.max(first,LevelCheck.floor(ch))
   }
   const fold=s=>s.normalize('NFC').replace(/[ـۖ-ۭ،.;:!?؟]/g,'').replace(/[ٱ]/g,'ا').replace(/\s+/g,' ').trim()
   function expose(t) {
@@ -373,5 +373,5 @@ const Practice = (() => {
   function sound(k){
     return wholeOnly.has(k)&&EMBEDDED_CLIPS[k]?.verdict==='REVIEW'&&getClipMeta(k+'__darj')?k+'__darj':k
   }
-  return {mix,day,coverage,sound,allowed,memory,match,tried,expose,warmup,readingList,reviews,fresh,extra,adult,fail,checkAgain,finalDeck,beforeReveal,speak,tip,report,audio,paper,paperCount,paperAction}
+  return {mix,day,coverage,sound,allowed,memory,match,tried,expose,warmup,readingList,reviews,fresh,extra,adult,repairFor,fail,checkAgain,finalDeck,beforeReveal,speak,tip,report,audio,paper,paperCount,paperAction}
 })()

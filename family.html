@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Opening Alif to Ayah</title>
+<style>
+body{display:grid;min-height:92dvh;place-items:center;text-align:center;color:#123f30;background:#fff9ed;font:17px/1.5 system-ui}
+main{max-width:340px;padding:24px}a{display:block;padding:12px 20px;background:#0b6145;color:white;border-radius:16px;text-decoration:none;font-weight:bold}
+</style>
+<main><h2>Alif to Ayah</h2><p id="message">Opening your lesson…</p><a href="index.html" id="go">Open now</a></main>
+<script>
+// An uncached entry for devices that already have an offline copy of an older release.
+// No profile writes. The existing worker keeps serving its complete lesson until the new one activates.
+(async()=>{
+ const target='index.html'+(new URLSearchParams(location.search).has('read')?'?read':'')
+ document.getElementById('go').href=target
+ const go=()=>location.replace(target)
+ if(!navigator.serviceWorker?.controller)return go()
+ try{
+  const reg=await navigator.serviceWorker.getRegistration()
+  if(!reg)return go()
+  const text=document.getElementById('message')
+  text.textContent='Checking for updated lessons and audio…'
+  const change=new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))
+  if(!reg.installing&&!reg.waiting)await reg.update()
+  if(reg.installing||reg.waiting){
+   text.textContent='Updating your offline lessons. Keep this page open.'
+   await Promise.race([change,new Promise(resolve=>setTimeout(resolve,45000))])
+  }
+ }catch{}
+ go()
+})()
+</script>
+</html>
