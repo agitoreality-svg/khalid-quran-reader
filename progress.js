@@ -13,7 +13,7 @@ const ProgressSafe=(()=>{
       if(!/^[a-zA-Z0-9_\-]+$/.test(id)||id in Object.prototype||!record(p)||!record(p.tileMastery))return false
       if(external&&(p.isTest||id==='baba_test'))return false
       if(p.schemaVersion>8||p.activeChapterId!=null&&(!Number.isInteger(p.activeChapterId)||p.activeChapterId<1||p.activeChapterId>LAST_CH_ID))return false
-      for(const prop of ['unlocked','passed','boosters','islandUnlock','islandLessonDone','pairEma','earnedBadges','verified','customScripts','metMarks','telemetry','handoff']){
+      for(const prop of ['unlocked','passed','boosters','islandUnlock','islandLessonDone','pairEma','earnedBadges','metMarks','telemetry','handoff']){
         if(p[prop]!=null&&!record(p[prop]))return false
       }
       if(Object.values(p.tileMastery).some(v=>!record(v)))return false
@@ -27,7 +27,7 @@ const ProgressSafe=(()=>{
       if(r?.run?.quick!=null&&!Array.isArray(r.run.quick))return false
       if(m!=null&&(!record(m)||!['cards','oral','seen','recheck'].every(k=>record(m[k]))||!Array.isArray(m.history)||!Array.isArray(m.paper)))return false
       if(m&&[m.cards,m.oral,m.recheck].some(obj=>Object.values(obj).some(v=>!record(v))))return false
-      if(!['unseenShown','earTally','earHear','earSecondStats','earSlips'].every(k=>p[k]==null||record(p[k])))return false
+      if(p.unseenShown!=null&&!record(p.unseenShown))return false
       if(p.unseenShown&&Object.values(p.unseenShown).some(items=>!Array.isArray(items)))return false
     }
     return true

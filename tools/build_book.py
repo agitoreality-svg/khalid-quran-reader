@@ -25,7 +25,7 @@ import arabic as A
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOK = os.path.join(ROOT, 'content', 'baghdadi_book.txt')
 QURAN = os.path.join(ROOT, 'content', 'quran_stage.json')
-QURAN_EAR = os.path.join(ROOT, 'content', 'quran_ear.json')
+VOICE_STYLES = os.path.join(ROOT, 'content', 'voice_styles.json')
 LEGACY = os.path.join(ROOT, 'content', 'legacy_sounds.json')
 QTEXT = os.path.join(ROOT, 'content', 'quran_verses.json')
 INDEX = os.path.join(ROOT, 'index.html')
@@ -900,58 +900,6 @@ def add_meets(chapters):
     return marks, jobs
 
 
-# The teacher's own few words while the child reads aloud. The app plays one only once it has been recorded.
-SAY = {
-    'say_read': dict(ar='اِقْرَأْ', en='Read', why='Said once when it becomes the child\'s turn to read the cards aloud.'),
-    'say_again': dict(ar='مَرَّةً أُخْرَى', en='Once more', why='Said when a reading was not heard clearly and the child should read the card again.'),
-}
-
-
-def say_jobs(chapters):
-    first = next(ch for ch in chapters if ch.get('pg'))
-    return [dict(key=k, script=v['ar'], style='bk_say', page=first['pg'][0], card=None, shows=v['ar'], recipe='single', chapter=first['id'], task='book', why=v['why'])
-            for k, v in SAY.items()]
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# 4c. Reading aloud: what the ear should hear for each card
-# ---------------------------------------------------------------------------------------------------------------
-def add_ear(chapters):
-    """Write on every card what the listening ear should hear when it is read right. 'e' is the reading in the ear's
-    phonetic script. 'eo' says which letter of the card each symbol belongs to (letters, sounds and words: a slip is
-    shown on its letter). 'eu' is a line or verse word by word, each word with the ways it may rightly be read (a
-    slip is shown on its word). A card without 'e' is never judged by ear. Returns how many cards got one.
-
-    Letters, the book and the single words of the Quran stage are written by tools/ear_script.py, read the way the
-    book reads them. Quran verses come from content/quran_ear.json, written once by tools/quran_ear.py in the script
-    the ear's model was trained on."""
-    import ear_script
-    verses = json.load(open(QURAN_EAR, encoding='utf-8'))['verses'] if os.path.exists(QURAN_EAR) else {}
-    n = 0
-    for ch in chapters:
-        for isl in ch['islands']:
-            for t in isl['tiles']:
-                if t.get('surah') and t.get('ayah'):
-                    v = verses.get(t['id'])
-                    if v:
-                        t['e'], t['eu'] = v['e'], v['eu']
-                        n += 1
-                    continue
-                # a letter is read by its name (the card's 'tts'); a Quran-stage word as it is said on its own; the rest as written
-                text = t['tts'] if ch.get('key') == 'letters' and t.get('tts') else (t.get('darj') or t['ar']) if 'oldId' in ch else t['ar']
-                try:
-                    e, own = ear_script.ear(text)
-                except ValueError:
-                    continue
-                if not e:
-                    continue
-                t['e'], t['eo'] = e, own
-                if t.get('k') == 'v':
-                    t['eu'] = ear_script.ear_units(text)[1]
-                n += 1
-    return n
-
-
 # ---------------------------------------------------------------------------------------------------------------
 # 5. Write
 # ---------------------------------------------------------------------------------------------------------------
@@ -975,9 +923,6 @@ STYLES = {
     'bk_name': 'A warm, patient Arabic teacher telling a six-year-old boy the name of a reading mark (fatha, kasra, sukoon and so on) for the first time. '
                'Say only the one word in the text, once, slowly and clearly, in classical Arabic, stopping on its last letter the way a teacher names a thing. '
                'No other word, no repetition. Studio clarity, no echo.',
-    'bk_say': 'A warm, patient Arabic teacher speaking to a six-year-old boy whose turn it is to read aloud. '
-              'Say only the words in the text, once, gently and invitingly, in classical Arabic, with every vowel mark sounded. '
-              'No other word, no repetition. Studio clarity, no echo.',
     'bk_line': 'A warm, patient Arabic teacher reading a line from a first reading book (a Qaida) to a six-year-old boy who follows each word with his finger. '
                'Read the line once, slowly and evenly, in fully vowelled classical Arabic, with a very small gap between words. '
                'Sound every vowel inside the line; at the very end of the line stop naturally. Nothing before or after the line. Studio clarity, no echo.',
@@ -1010,13 +955,9 @@ def write_index(chapters, B, charts, sessions, marks):
         '    const MARKS = ' + js(marks) + ';',
         END])
     src = src[:a] + block + src[b:]
-    # voice styles for the parent console's re-record button
-    lines = src.split('\n')
-    si = [n for n, l in enumerate(lines) if l.lstrip().startswith('const TTS_STYLES = ')][0]
-    styles = json.loads(lines[si].strip()[len('const TTS_STYLES = '):].rstrip(';'))
+    styles = json.load(open(VOICE_STYLES, encoding='utf-8'))
     styles.update(STYLES)
-    lines[si] = '    const TTS_STYLES = ' + js(styles) + ';'
-    open(INDEX, 'w', encoding='utf-8').write('\n'.join(lines))
+    open(INDEX, 'w', encoding='utf-8').write(src)
     return styles
 
 
@@ -1098,7 +1039,6 @@ def main():
     charts = build_charts(B, chapters)
     chapters = finish(chapters)
     marks, name_jobs = add_meets(chapters)
-    heard = add_ear(chapters)
     # report
     cards = sum(len(i['tiles']) for c in chapters[:len(BOOK_CHAPTERS)] for i in c['islands'])
     print('book: %d chapters, %d lessons, %d cards, %d sessions' % (len(book), sum(len(c['islands']) for c in book), cards, sessions))
@@ -1107,7 +1047,6 @@ def main():
         print('  %-40s %d' % (k, v))
     print('clips to record: %d (%s)' % (len(B.jobs), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(j['style'] for j in B.jobs).items()))))
     print('mark intros: %d chapters, %d names to record' % (sum(1 for c in chapters if c.get('meet')), len(name_jobs)))
-    print('reading aloud: %d cards carry what the ear should hear' % heard)
     print('grid cells voiced today by older clips: %d' % len(B.alias))
     for n in notes:
         print('note: ' + n)
@@ -1122,7 +1061,7 @@ def main():
     if a.check:
         return 0
     styles = write_index(chapters, B, charts, sessions, marks)
-    write_job(B, chapters, styles, name_jobs + say_jobs(chapters) + quran.get('voice_fixes', []))
+    write_job(B, chapters, styles, name_jobs + quran.get('voice_fixes', []))
     write_lesson_index(chapters, sessions)
     print('written: index.html (LESSON DATA), audio-job/job.json, content/lesson_index.md')
     return 0

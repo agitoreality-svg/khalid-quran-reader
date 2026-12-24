@@ -8,23 +8,19 @@ The course starts with Arabic letters, follows the green **Qaida Baghdadiyya** t
 
 1. Open Solo on the child’s usual phone and browser. Tap the large green play button. For a new reader the first set is ا ب ت ث.
 2. Listen and repeat a new sound. When an item comes back on its own, let the child try it aloud before tapping **Hear it**. Replay or try again whenever useful.
-3. When you can listen, choose **Read with Baba**. For one screen choose **Together on one device** and answer the grown-up question. For two phones follow the pairing steps below.
+3. When you can listen, choose **Read with Baba**. Tap **Start with Baba** and answer the grown-up question. Over FaceTime, share this screen: one phone runs the app and Baba marks on it.
 4. Select **Hear Solo practice** for a short check when offered. **Start reading** runs the full oral course. Give the child time to read before helping. Choose **Got it** for an independent first response, **Needs practice** for a slip or help, or **Didn’t hear** to repeat without scoring.
-5. Tap **Baba** on the child’s home screen for reading counts, review needs, backups and the teacher listening list. Lock the console before returning the phone.
+5. Tap **Baba** on the child’s home screen for reading counts, review needs and backups. Lock the console before returning the phone.
 
 ### Family update · v6
 
 The alphabet card لا models the two names, Lām and Alif. The later long-vowel exercise retains the sound lā. Existing card identifiers and saved scores are unchanged. To refresh an older installation, close previous lesson tabs, then use [the shared-screen launcher](https://agitoreality-svg.github.io/khalid-quran-reader/family.html?read) or [the Solo launcher](https://agitoreality-svg.github.io/khalid-quran-reader/family.html) in the same browser. For an installed home-screen app, reopen that installation online.
 
-- **Protect both records.** On each device use **Baba → Progress & recovery → Save backup file**. Keep the files separately in Files or a private drive. A shared-screen lesson also offers a backup at the end. Confirm the file exists. Backups contain learning records for every regular profile on that device. They exclude pairing and voice keys.
+- **Protect both records.** On each device use **Baba → Progress & recovery → Save backup file**. Keep the files separately in Files or a private drive. A shared-screen lesson also offers a backup at the end. Confirm the file exists. Backups contain learning records for every regular profile on that device. They never hold the sync code.
 - **Recover an existing record.** Preview **Recovery copies** or **Restore file**. Keeping both adds new profiles. Replacing changes every profile on this device and saves a local undo copy first. The latest local copy and rotating weekday snapshots use browser storage. Erasing site data can remove them. For one record on several phones see **Phones in sync**.
 - **Estimate a starting point.** If no backup is available, choose **Baba → Solo level check → Find a starting lesson**. Listen without modeling the answer, or let the learner match recordings with print. The check samples each letter family, then advances through the book. It follows a miss with a different example and stops after two misses in a skill band. Matching alone stops at the Al-Fatihah practice chapter at the latest. A grown-up can accept the suggestion or cancel. Starting later opens lessons for practice. It confers no oral credit, stars, chapter passes or graduation. Outstanding reviews still apply. Within the selected chapter, unfinished earlier lessons return before its check.
 
 See the [release review prompt](TEACHING-REVIEW.md).
-
-### Recovering a stuck connection
-
-Keep the same browser on the child's phone so the reading record stays available. Close duplicate lesson tabs. Open [the updated child link](https://agitoreality-svg.github.io/khalid-quran-reader/join.html) and [the new-code remote](https://agitoreality-svg.github.io/khalid-quran-reader/join.html?baba) on the respective phones. Choose **Get a new code** if the learner already has a pairing. Approve only matching characters. The old pairing stays until the new remote acknowledges the offer. If a network blocks both paths, try mobile data or **Together on one device**.
 
 ### FaceTime and Solo on one path
 
@@ -44,15 +40,6 @@ Setup: create a Firebase project, create a Firestore database (production mode),
 A line at the top of the home screen always says where things stand; tap it to set up. On the first phone tap **Start with this phone**, then **Copy link**. On the other open the link, or tap **Set up** and paste it. Both phones say when they are linked. An iPhone home-screen app keeps its data apart from Safari, so use the code there.
 
 The 26-character code (130 random bits) gives both the address of the pages and the key, and never leaves the phones. Whoever has the code can read and change the record. The rules allow no listing of families. Google sees encrypted data, its size, times and network addresses. No voice is stored. The code is not in backup files: with every phone lost, restore a backup file.
-
-### Two phones, live pairing (set aside)
-
-Add `?read&pair` to the address to bring these buttons back.
-
-
-On the learner’s phone choose **Pair this child’s device**. On the adult’s phone open [Read with Baba](https://agitoreality-svg.github.io/khalid-quran-reader/read.html) and choose **I’m Baba · Open remote**. Enter the code, check the matching characters and approve the pairing on the child’s phone. Keep both browsers in front. Use a separate voice call if you are apart. The app sends no voice. After pairing, use **Read with Baba** on the child’s screen and open the remote on yours.
-
-Each browser asks permission to use public EMQX and HiveMQ relays and an HTTPS backup through ntfy.sh for the encrypted session. The app requests no caching and no Firebase forwarding on the backup. These shared services can have outages or rate limits. The relays can see network addresses and timing. Card identifiers, marks and session status travel between the devices. The learner’s browser owns the profile. Keep pairing codes private. A lost connection suspends marking until the devices reconnect.
 
 ## Course map
 
@@ -79,30 +66,29 @@ Synthetic models and automatic comparisons have limits. Review [the listening pr
 
 ## Installation and data
 
-Serve the repository root over HTTPS or use `python3 -m http.server 8000` locally. Keep all app scripts, styles, icons and manifests together. On a phone open the site and add it to the home screen. After the first successful online installation, Solo and shared-screen reading work offline. Two-device sessions require internet. Close old tabs and reopen after an update.
+Serve the repository root over HTTPS or use `python3 -m http.server 8000` locally. Keep all app scripts, styles, icons and manifests together. On a phone open the site and add it to the home screen. After the first successful online installation, Solo and shared-screen reading work offline. Only **Phones in sync** uses the internet. Close old tabs and reopen after an update.
 
-Progress lives in the browser. Use the parent backup before clearing storage or changing browsers or phones. The optional adult re-recording tool uses an API key for external generation. Child speech recognition is disabled, including for profiles that enabled it in a previous release. The archived engine in `ear/` stays dormant.
+Progress lives in the browser. Use the parent backup before clearing storage or changing browsers or phones. The app never uses the microphone.
 
 ## Maintenance
 
 - Edit `content/baghdadi_book.txt` and `content/quran_stage.json` at the source. Preserve card IDs. Use `python3 tools/build_book.py --check` for validation and `python3 tools/build_book.py` to regenerate the lesson data, index and audio job.
 - Use `python3 tools/voice_job.py --status` for availability. See [recording instructions](audio-job/README.md) before changing audio. Regenerate the review registers with `python3 tools/review_register.py` and review the changed entries.
-- `practice.js` schedules practice, tracks exposure and adult evidence, and handles paper checks. `reading.js` manages parent-led reading and pairing. `index.html` contains the Solo UI, lessons and font. The three `lesson-audio-*.js` files contain the recordings. `read.html` opens the same app in reading mode.
+- `practice.js` schedules practice, tracks exposure and adult evidence, and handles paper checks. `reading.js` manages parent-led reading. `index.html` contains the Solo UI, lessons and font. The three `lesson-audio-*.js` files contain the recordings. `read.html` opens the same app in reading mode.
 - Bump the cache version in `sw.js` when updating the app shell or lesson bundle. Publish the whole repository through GitHub Pages from the root of main.
+
+Removed on 24 December 2026, all recoverable from commit `20b414a`: listening by speech recognition, live pairing of two phones, the QR code, and the voice studio in Baba's page.
 
 ### Release checks
 
 ```sh
 pip install playwright fonttools brotli
 playwright install chromium
-npm install --no-save --package-lock=false aedes@0.51.3 ws
 python3 tests/check_app.py
 python3 tests/check_solo.py
 python3 tests/check_sync.py     # the handoff and two phones in sync; Firestore is played by the test
 python3 tests/check_family.py
-python3 tests/check_reading.py
-python3 tests/check_pairing.py
 python3 tests/playthrough.py
 ```
 
-Use `CHROME` for an alternate Chromium executable. The general suite includes a fixture for testing layout. The Solo release check decodes the actual audio, verifies all quiz paths, simulates lesson progression and calendar days, and checks repairs, offline use and paper marks. The two-browser test uses a local relay. The playthrough intentionally makes mistakes during a full first lesson. These tests establish software behavior. A teacher and learner must assess pronunciation and educational outcomes.
+Use `CHROME` for an alternate Chromium executable. The general suite includes a fixture for testing layout. The Solo release check decodes the actual audio, verifies all quiz paths, simulates lesson progression and calendar days, and checks repairs, offline use and paper marks. The playthrough intentionally makes mistakes during a full first lesson. These tests establish software behavior. A teacher and learner must assess pronunciation and educational outcomes.

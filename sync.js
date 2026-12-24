@@ -363,9 +363,8 @@ const Sync=(()=>{
   if(!link.at)return head('Link your phones','Step 1 of 2')+status+said+buttons
   if((link.phones||1)<2)return head('Link your phones','Step 2 of 2')+'<p class="sync-done">✓ This phone is saved in the cloud</p>'+said+'<h3>Now '+name+'’s phone</h3>'+how+share+
    '<p id="sync-waiting" role="status">Waiting for the other phone… Keep this page open and it will tell you.</p>'+buttons
-  const qr=qrcode(0,'M');qr.addData(address());qr.make()
   return head('Phones linked',name)+status+said+'<p>Nothing more to do. Each lesson and Solo practice is shared by itself.</p>'+
-   '<details><summary>Add another phone</summary>'+how+'<p>Anyone with the code can see this record.</p><div id="sync-qr">'+qr.createSvgTag(4,4)+'</div>'+share+'</details>'+buttons
+   '<details><summary>Add another phone</summary>'+how+'<p>Anyone with the code can see this record.</p>'+share+'</details>'+buttons
  }
  function now(){say('Syncing…');cycle()}
  // A restored file is older news. Date its cards by their own history so it cannot undo the other phone.

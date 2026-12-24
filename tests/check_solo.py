@@ -19,23 +19,16 @@ def run(pw, url):
     p.set_default_timeout(12000)
     p.goto(url)
     ev = p.evaluate
-    assert ev("typeof Practice === 'object' && !state.earOn && !FEATURE_FLAGS.VOICE_INPUT_ENABLED")
+    assert ev("typeof Practice === 'object' && !/getUserMedia|SpeechRecognition/.test(document.documentElement.innerHTML)")
     assert ev("document.querySelector('[data-action=baba-home]')!==null")
     assert ev("CHAPTERS.every(chapterComplete) && Object.keys(TILES_BY_ID).length===1409")
     assert ev("CHAPTERS.flatMap(ch=>ch.islands).length===321")
     assert ev("""()=>{
-      localStorage.setItem('alif.reader.khalid','oldPair')
       profileStore.profiles.alt=makeEmptyChildState('Alt','✦','Baba')
-      switchChildProfile('alt');Reading.home()
-      const ok=!document.querySelector('#reading [data-do=reset]')
-      document.querySelector('#reading [data-do=solo]').click()
-      switchChildProfile('khalid');Reading.home()
-      const paired=!!document.querySelector('#reading [data-do=reset]')
-      document.querySelector('#reading [data-do=solo]').click()
-      localStorage.removeItem('alif.reader.khalid')
-      return ok&&paired
+      switchChildProfile('alt');const alt=state.profileName;switchChildProfile('khalid')
+      return alt==='Alt'&&state.profileName!=='Alt'
     }""")
-    print("PASS switched profiles keep their own pairing")
+    print("PASS profiles switch and stay apart")
     # Check real container data and every derived playback path.
     duration = ev("""async()=>{
       const ctx=getCtx(), results={},bad=[]

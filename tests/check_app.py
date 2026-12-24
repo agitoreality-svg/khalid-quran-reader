@@ -87,7 +87,6 @@ def part_a():
     G.build_charts(B, full)
     full = G.finish(full)
     built_marks, name_jobs = G.add_meets(full)
-    G.add_ear(full)
     ok('book: index.html holds exactly the lessons that content/baghdadi_book.txt builds', json.dumps(full, ensure_ascii=False, sort_keys=True) == json.dumps(chapters, ensure_ascii=False, sort_keys=True),
        'run python3 tools/build_book.py')
     # an independent read of the master list: page by page, the cards are the printed items, in order
@@ -458,13 +457,6 @@ async def part_b(p, D):
     await pg.evaluate("state.activeChapterId=CH_SURAHS.id; state.unlocked[CH_SURAHS.id]=true; render()"); await pg.wait_for_timeout(150)
     ok('gate: the graduation exam opens through the grown-up check', await pg.evaluate("document.getElementById('root').innerHTML.includes(\"openAdultGate('graduation')\") && !document.getElementById('root').innerHTML.includes('onclick=\"openGraduationExam()\"')"))
     await pg.evaluate("delete state.unlocked[CH_SURAHS.id]; state.activeChapterId=1; render()")
-    # voice key lives apart from profiles
-    await pg.evaluate("updateRerecordKey('TEST-KEY-1234567890', false)")
-    k = await pg.evaluate("({inStore: JSON.stringify(profileStore).includes('TEST-KEY'), inLs: localStorage.getItem('noor_illuminator_profiles_v7').includes('TEST-KEY'), sep: localStorage.getItem('alif_google_tts_key'), backup: buildBackupText().includes('TEST-KEY')})")
-    ok('key: the Google voice key is stored apart from child profiles', (not k['inStore']) and (not k['inLs']) and k['sep'] == 'TEST-KEY-1234567890')
-    ok('key: the key is never inside a backup', not k['backup'])
-    await pg.evaluate("updateRerecordKey('', false)")
-
     # ---------------------------------------------------------------- 3. learning rules
     r = await pg.evaluate("""(()=>{const iso=o=>{const d=new Date(); d.setDate(d.getDate()-o); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
       const keep=state.habitDays, out=[]; for (const set of [[10,11,12,13,14,15,16],[0,1,3,6,7,9],[0,1,2,3,4,5,6,7,8]]) { state.habitDays=set.map(iso); out.push(getLitCrescentsCount()); } state.habitDays=keep; return out})()""")
@@ -574,9 +566,9 @@ async def part_b(p, D):
     await gate_through(pg, 'verifier')
     txt = await pg.evaluate("document.querySelector('#parent-summary').innerText")
     ok('parent console: opens with a summary of where the child stands', 'Chapters passed' in txt and 'Next:' in txt)
-    rec = await pg.evaluate("document.querySelector('#parent-record').innerText")
-    ok('parent console: shows the book session reached and the reading record', 'Book session' in txt and '/ 70' in txt and 'Book lessons done' in txt and '/ 10' in rec, (txt[:200], rec[:200]))
-    ok('parent console: the long audio list is folded away', await pg.evaluate("!document.querySelector('details.audio-tools').open"))
+    rec = await pg.evaluate("document.querySelector('#parent-record').textContent")
+    ok('parent console: keeps the record of chapter checks', '/ 10' in rec, (txt[:200], rec[:200]))
+    ok('parent console: the chapter tools are folded away', await pg.evaluate("!document.querySelector('#parent-tools details').open"))
     ok('parent console: no leftover pilot label', 'Worldwide Pilot' not in await pg.evaluate("document.body.innerText"))
     r = await pg.evaluate("""(()=>{getMastery('c1_alif').score=0.77; state.dailyQuestsDone=41; saveState(); const text=buildBackupText();
       getMastery('c1_alif').score=0.11; state.dailyQuestsDone=0; saveState();

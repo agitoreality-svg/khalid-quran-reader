@@ -305,32 +305,12 @@ const Practice = (() => {
       const status=c.ready?'Retained and applied':c.transfer?'New example read':'Practice'
       return '<p><strong>'+ch.id+' · '+escHtml(ch.enTitle)+'</strong><br>'+c.complete+' of '+c.total+' lessons retained · '+status+'</p>'
     }).join('')
-    const checked=Object.values(EMBEDDED_CLIPS).filter(c=>c.verdict==='REVIEW'||c.verdict==='UNCHECKED').length
     return '<section class="practice-report"><div class="pr-tag">Reading aloud · Last 14 days</div>'+
       '<h3>What did '+escHtml(state.profileName)+' read?</h3><div class="pr-grid">'+
       [['First reads',rate(recent)],['New examples',rate(recent.filter(h=>h.fresh))],['On a later day',rate(recent.filter(h=>h.delayed))],['Solo review due',due]].map(([label,n])=>'<div><strong>'+n+'</strong>'+label+'</div>').join('')+
       '</div><p>'+a.filter(m=>m.retained).length+' items read independently on separate days. Solo stars measure matching and practice.</p>'+
       '<button class="btn-primary" onclick="Reading.home()">Read with Baba'+(todo?' · '+todo+' ready':'')+'</button>'+
-      '<details><summary>Reading by chapter</summary><p>Each lesson needs a correct read on two different days. For letters, check every letter. A new example and a passed adult check show application. Familiar surahs lead to a separate paper check.</p>'+progress+'</details>'+
-      '<details><summary>Teacher listening list · '+checked+' clips</summary><p>Check the slow sounds and quiz audio. The list includes edited and unchecked clips and automated warnings. Save your decision on this device.</p>'+
-      '<div class="review-scroll">'+Object.entries(EMBEDDED_CLIPS).filter(([,c])=>['REVIEW','UNCHECKED'].includes(c.verdict)).sort(([a],[b])=>a.localeCompare(b)).map(([k,c])=>{
-        const target=TILES_BY_ID[k.split('__')[0]], safe=escHtml(k)
-        const status=p.audio?.[k]
-        return '<div><b class="arabic-display" dir="rtl">'+escHtml(target?.ar||c.ttsUsed)+'</b><small>'+safe+'</small><button class="btn-sec" onclick="playClip(\''+safe+'\',null,1,true)">Listen</button>'+
-        (getClipMeta(k+'__darj')?'<button class="btn-sec" onclick="playClip(\''+safe+'__darj\')">Quiz</button>':'')+
-        '<select aria-label="Review '+safe+'" onchange="Practice.audio(this,\''+safe+'\')">'+['Pending','Approved','Redo'].map(v=>'<option '+(v===status?.value&&status.stamp===stamp(c,k)?'selected':'')+'>'+v+'</option>').join('')+'</select></div>'
-      }).join('')+'</div></details></section>'
-  }
-  function stamp(c,key) {
-    let x=0
-    const contents=c.mp3Base64+'|'+c.ttsUsed+'|'+(TILES_BY_ID[key.split('__')[0]]?.ar||'')
-    for(let i=0;i<contents.length;i++) x=(Math.imul(31,x)+contents.charCodeAt(i))|0
-    return x
-  }
-  function audio(select,k) {
-    const p=memory()
-    ;(p.audio||={})[k]={value:select.value,stamp:stamp(EMBEDDED_CLIPS[k],k),day:todayIso()}
-    saveState()
+      '<details><summary>Reading by chapter</summary><p>Each lesson needs a correct read on two different days. For letters, check every letter. A new example and a passed adult check show application. Familiar surahs lead to a separate paper check.</p>'+progress+'</details>'+'</section>'
   }
   // References only. The child uses paper and the adult confirms a suitable start and stop.
   const selections=['96:1–5','90:1–4','91:1–5','95:1–3','100:1–5','101:1–5','99:1–5','87:1–5','88:1–7','93:1–5','94:1–4','97:1–3','89:1–5','86:1–4','82:1–5','84:1–5','85:1–3','92:1–4','78:1–5','79:1–5']
@@ -378,5 +358,5 @@ const Practice = (() => {
   function sound(k){
     return wholeOnly.has(k)&&EMBEDDED_CLIPS[k]?.verdict==='REVIEW'&&getClipMeta(k+'__darj')?k+'__darj':k
   }
-  return {mix,day,coverage,sound,allowed,memory,match,tried,expose,warmup,readingList,reviews,fresh,extra,adult,repairFor,fail,checkAgain,finalDeck,beforeReveal,speak,tip,report,audio,paper,paperCount,paperAction}
+  return {mix,day,coverage,sound,allowed,memory,match,tried,expose,warmup,readingList,reviews,fresh,extra,adult,repairFor,fail,checkAgain,finalDeck,beforeReveal,speak,tip,report,paper,paperCount,paperAction}
 })()

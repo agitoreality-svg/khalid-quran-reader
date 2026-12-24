@@ -152,7 +152,7 @@ def run(pw,url):
     ev("closeModal();delete state.practice.recheck[2];saveState()")
     print('PASS assisted vs matching evidence, slip confirmation, all skill bands, adult approval, outstanding review cap')
 
-    ev("localStorage.setItem('alif.reader.khalid','pair-code-test');setTtsKey('secret-key-test')")
+    ev("localStorage.setItem('alif.reader.khalid','pair-code-test');localStorage.setItem('alif_google_tts_key','secret-key-test')")
     with p.expect_download() as d:
         p.locator('#parent-backup .btn-primary').click()
     file=d.value.path()

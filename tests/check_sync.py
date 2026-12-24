@@ -94,7 +94,7 @@ def run(pw, url, cloud):
     ok('with no cloud project the app is as before: no sync panel, nothing sent', ev("!Sync.on&&Sync.panel()===''"))
     ok('Solo alone is unchanged: no reading record, no limit, no From Baba cards', ev("!Handoff.inUse()&&Handoff.limit()===LAST_CH_ID&&!Handoff.deck().length&&Handoff.panel()===''"))
     ev("Reading.home()")
-    ok('phone pairing is set aside: the reading screen has one start button and no sync line without a project', ev("[...document.querySelectorAll('#reading button')].map(b=>b.dataset.do).join()") == 'same,solo')
+    ok('the reading screen has one start button and no sync line without a project', ev("[...document.querySelectorAll('#reading button')].map(b=>b.dataset.do).join()") == 'same,solo')
     together(p); ev(READ, {'n': 40, 'miss': ['c1_thaa']})
     r = ev("({round:state.reading.round,done:Object.entries(state.reading.cards).filter(([,c])=>c.score>=.95&&c.cleanFinalHits>=2).map(x=>x[0]),thaa:state.reading.cards.c1_thaa})")
     ok('a lesson read to Baba leaves cards learned and one missed', len(r['done']) >= 3 and r['thaa']['mistakes'] >= 1, r)
@@ -190,7 +190,8 @@ def run(pw, url, cloud):
     PLAN['status'] = 0
     for _ in range(3):
         for x in (kid, baba): x.evaluate("Sync.now()"); x.wait_for_timeout(500)
-    same = "JSON.stringify([Object.entries(state.reading.cards).sort(),Object.entries(state.practice.oral).sort(),Object.entries(state.practice.cards).sort(),Object.entries(state.tileMastery).filter(([,m])=>m.score).map(([k,m])=>[k,m.score,m.cleanFinalHits]).sort(),state.reading.round,state.reading.ch,state.practice.history.length])"
+    # a card that was shown but never read has an empty entry on one phone only; there is nothing in it to sync
+    same = "JSON.stringify([Object.entries(state.reading.cards).filter(([,c])=>c.last>=0||c.introduced||c.score||c.mistakes).sort(),Object.entries(state.practice.oral).sort(),Object.entries(state.practice.cards).sort(),Object.entries(state.tileMastery).filter(([,m])=>m.score).map(([k,m])=>[k,m.score,m.cleanFinalHits]).sort(),state.reading.round,state.reading.ch,state.practice.history.length])"
     ok('two phones that both worked offline end up with the same record, with both changes in it', kid.evaluate(same) == baba.evaluate(same) and kid.evaluate("state.reading.cards.c1_raa.score===.22") and baba.evaluate("getMastery('c1_daal').score===.5"), (kid.evaluate(same)[:400], baba.evaluate(same)[:400]))
     puts = len([1 for x in LOG if x[0] == 'PUT'])
     for x in (kid, baba, kid, baba): x.evaluate("Sync.now()"); x.wait_for_timeout(350)
