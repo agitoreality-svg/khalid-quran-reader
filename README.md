@@ -41,7 +41,7 @@ Optional, off until `cloud.js` names a Firebase project. Each phone saves on its
 
 Setup: create a Firebase project, create a Firestore database (production mode), publish `firestore.rules`, put the project ID in `cloud.js`, and raise the cache number in `sw.js`. No sign-in or billing is used.
 
-On the first phone: **Baba → Keep phones in sync → Start with this phone**. On the other: open the link, or paste the code in **Baba**. An iPhone home-screen app keeps its data apart from Safari, so use the code there.
+A line at the top of the home screen always says where things stand; tap it to set up. On the first phone tap **Start with this phone**, then **Copy link**. On the other open the link, or tap **Set up** and paste it. Both phones say when they are linked. An iPhone home-screen app keeps its data apart from Safari, so use the code there.
 
 The 26-character code (130 random bits) gives both the address of the pages and the key, and never leaves the phones. Whoever has the code can read and change the record. The rules allow no listing of families. Google sees encrypted data, its size, times and network addresses. No voice is stored. The code is not in backup files: with every phone lost, restore a backup file.
 

@@ -188,7 +188,11 @@ const Sync=(()=>{
   return e?.newer?'Update the app on this phone to keep syncing':e?.status===403?'The database refused. Check its rules':e?.status===404?'The database was not found':
    e?.status===429?'Daily limit reached. It will catch up tomorrow':'Offline. It will catch up by itself'
  }
- function say(text){note=text;document.querySelectorAll('[data-sync-note]').forEach(el=>{el.textContent=label()})}
+ function say(text){
+  note=text
+  document.querySelectorAll('[data-sync-note]').forEach(el=>{el.textContent=label()})
+  document.querySelectorAll('[data-sync-badge]').forEach(el=>{el.dataset.syncBadge=standing()[0];el.innerHTML=inside()})
+ }
  function label(){
   if(!linked())return ''
   if(note)return note
@@ -225,8 +229,10 @@ const Sync=(()=>{
     if(!same())return
     me.n=n;me.sent=mark
    }
+   const before=me.phones||0
    me.at=Date.now();me.phones=new Set([...list.map(x=>x.phone),me.phone]).size
    store();say('')
+   if(me.phones>1&&before<2){toast('Both phones are linked and in sync');if(screen==='verifier'&&!modal)render()}
   }catch(e){if(same())say(explain(e))}
   finally{
    running=false;settle()
@@ -248,7 +254,7 @@ const Sync=(()=>{
   let changed=false
   for(const x of mine){changed=safely(x.p)||changed;link.seen[x.phone]=x.n}
   store()
-  if(changed){saveState();Handoff.apply();render();Reading.refresh()}
+  if(changed){saveState();Handoff.apply();render();Reading.refresh();toast('Updated with the latest from the other phone')}
  }
  function touch(wait=5000){if(!timer&&linked())timer=setTimeout(cycle,wait)}
  function wake(){if(linked()&&!document.hidden){stale=true;cycle()}}
@@ -290,7 +296,7 @@ const Sync=(()=>{
   load()
   link={code:found.code,phone:random(12),seen:{}}
   for(const x of found.rows){safely(x.p);link.seen[x.phone]=x.n}
-  store();found=null;modal=null;saveState();Handoff.apply();message='Both records are now one.';render()
+  store();found=null;modal=null;saveState();Handoff.apply();message='✓ Both records are now one.';render()
   cycle().then(()=>{if(screen==='verifier')render()})
  }
  async function stop(){
@@ -302,7 +308,7 @@ const Sync=(()=>{
   render()
  }
  async function copy(){
-  try{await navigator.clipboard.writeText(address());message='Link copied. Send it only to the other phone.'}catch{message='Copy the code below instead.'}
+  try{await navigator.clipboard.writeText(address());message='✓ Link copied. Now send it to the other phone.'}catch{message='Copy the code below instead.'}
   render()
  }
  function side(p){return 'With Baba: Chapter '+(Number(p.ch)||1)+', '+(Number(p.round)||0)+' turns · Solo: '+(Number(p.solo)||0)+' cards'}
@@ -314,20 +320,52 @@ const Sync=(()=>{
    '<p>Nothing is lost. Both are kept, and a safety copy is saved first.</p><button class="btn-primary" id="sync-combine" onclick="Sync.combine()">Combine them</button>')+
    '<button class="btn-sec" onclick="closeModal()">'+(modal.problem?'Close':'Cancel')+'</button></div></div>'
  }
+ // One line on the home screens that always says where things stand. Tapping it opens the setup.
+ function standing(){
+  if(!load())return ['off','Phones are not linked yet','Set up']
+  if(note&&note!=='Syncing…')return ['warn',note,'Open']
+  if(!link.at)return ['wait','Connecting…','']
+  if((link.phones||1)<2)return ['half','Step 1 of 2 done. Link the other phone','Next']
+  return ['on',label().replace('In sync','Phones in sync'),'']
+ }
+ const inside=()=>{const [kind,text,go]=standing();return '<span>'+({on:'✓',half:'✓',off:'○',wait:'…',warn:'!'})[kind]+'</span><b>'+escHtml(text)+'</b>'+(go?'<em>'+go+' ›</em>':'')}
+ function badge(){
+  if(!project()||state.isTest)return ''
+  return '<button type="button" class="sync-badge" data-sync-badge="'+standing()[0]+'" onclick="Sync.setup()">'+inside()+'</button>'
+ }
+ function setup(){if(!project()||state.isTest)return;Reading.close();openAdultGate('syncSetup')}
+ function reveal(){openBabaConsole();document.getElementById('sync-panel')?.scrollIntoView({block:'start'})}
+ function toast(text){
+  document.getElementById('sync-toast')?.remove()
+  const el=document.createElement('div');el.id='sync-toast';el.setAttribute('role','status');el.textContent='✓ '+text
+  document.body.append(el);setTimeout(()=>el.remove(),6000)
+ }
+ const mine=()=>side({ch:state.reading?.ch,round:state.reading?.round,solo:ProgressSafe.count(state)})
+ const ready=()=>!load()||(link.phones||1)<2
  function panel(){
   if(!project()||state.isTest)return ''
-  const said=message?'<p role="status" id="sync-message">'+escHtml(message)+'</p>':''
-  const name=escHtml(state.profileName)
   if(told!==message){told=message;const m=message;if(m)setTimeout(()=>{if(message===m)message=told=''},12000)}
-  if(!load())return '<section class="verifier-card safe-tools" id="sync-panel"><h2>Keep phones in sync</h2><p>One record for '+name+' on your phone and his. Lessons still work offline.</p>'+said+
-   '<button class="btn-primary" id="sync-start" onclick="Sync.start()">Start with this phone</button>'+
-   '<details'+(said?' open':'')+'><summary>I have a code from the other phone</summary><input id="sync-code" aria-label="Sync code" placeholder="Paste the link or code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">'+
-   '<button class="btn-sec" id="sync-join" onclick="Sync.find(document.getElementById(\'sync-code\').value)">Find progress</button></details></section>'
+  const said=message?'<p role="status" id="sync-message">'+escHtml(message)+'</p>':'',name=escHtml(state.profileName)
+  const head=(title,tag)=>'<section class="verifier-card safe-tools" id="sync-panel"><div class="safe-line"><h2>'+title+'</h2><span>'+tag+'</span></div>'
+  const paste='<input id="sync-code" aria-label="Sync code" placeholder="Paste the link or code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">'+
+   '<button class="btn-sec" id="sync-join" onclick="Sync.find(document.getElementById(\'sync-code\').value)">Find progress</button>'
+  if(!load()){
+   const has=ProgressSafe.meaningful(state)
+   return head('Link your phones','Not linked')+said+
+    (has?'<p><b>On this phone</b><br>'+mine()+'</p><p>Is this the phone you teach '+name+' from? Start here.</p><button class="btn-primary" id="sync-start" onclick="Sync.start()">Start with this phone</button>'+
+     '<details'+(said?' open':'')+'><summary>I have a code from the other phone</summary>'+paste+'</details>'
+    :'<p id="sync-empty"><b>This copy of the app has no progress in it.</b><br>If you expected to see lessons here, open the app the way you usually do: the same icon or the same browser.</p><p>If this is the second phone, paste the code from the first one.</p>'+paste)+'</section>'
+  }
+  const status='<p class="sync-status" data-sync-badge="'+standing()[0]+'">'+inside()+'</p>'
+  const buttons='<div class="safe-line"><button class="btn-sec" onclick="Sync.now()">Check now</button><button class="btn-sec" onclick="Sync.stop()">Stop on this phone</button></div></section>'
+  const share='<p id="sync-shown">'+grouped(link.code)+'</p><button class="btn-primary" id="sync-copy" onclick="Sync.copy()">Copy link</button>'
+  const how='<p>Send the link only to '+name+'’s phone and open it there. If he uses a home-screen icon, open the app from the icon, tap <b>Set up</b>, and paste the link.</p>'
+  if(!link.at)return head('Link your phones','Step 1 of 2')+status+said+buttons
+  if((link.phones||1)<2)return head('Link your phones','Step 2 of 2')+'<p class="sync-done">✓ This phone is saved in the cloud</p>'+said+'<h3>Now '+name+'’s phone</h3>'+how+share+
+   '<p id="sync-waiting" role="status">Waiting for the other phone… Keep this page open and it will tell you.</p>'+buttons
   const qr=qrcode(0,'M');qr.addData(address());qr.make()
-  return '<section class="verifier-card safe-tools" id="sync-panel"><div class="safe-line"><h2>Phones in sync</h2><span>'+name+'</span></div><p data-sync-note role="status">'+escHtml(label())+'</p>'+said+
-   '<details><summary>Add another phone</summary><p>Send the link to that phone and open it. If the app is on its home screen, open it there instead, go to Baba, and paste the code. Anyone with the code can see this record, so share it only with family.</p>'+
-   '<div id="sync-qr">'+qr.createSvgTag(4,4)+'</div><p id="sync-shown">'+grouped(link.code)+'</p><button class="btn-sec" onclick="Sync.copy()">Copy link</button></details>'+
-   '<div class="safe-line"><button class="btn-sec" onclick="Sync.now()">Sync now</button><button class="btn-sec" onclick="Sync.stop()">Stop on this phone</button></div></section>'
+  return head('Phones linked',name)+status+said+'<p>Nothing more to do. Each lesson and Solo practice is shared by itself.</p>'+
+   '<details><summary>Add another phone</summary>'+how+'<p>Anyone with the code can see this record.</p><div id="sync-qr">'+qr.createSvgTag(4,4)+'</div>'+share+'</details>'+buttons
  }
  function now(){say('Syncing…');cycle()}
  // A restored file is older news. Date its cards by their own history so it cannot undo the other phone.
@@ -348,8 +386,10 @@ const Sync=(()=>{
   document.addEventListener('visibilitychange',()=>{document.hidden?linked()&&cycle():wake()})
   window.addEventListener('online',wake)
   setInterval(()=>{if(!document.hidden)cycle()},60000)
+  // While Baba waits on the setup page, look often, so the good news shows at once.
+  setInterval(()=>{if(!document.hidden&&screen==='verifier'&&linked()&&link.at&&link.phones<2)cycle()},4000)
   wake()
  }
  const offered=()=>{const c=join;join=null;openBabaConsole();if(c)find(c)}
- return {quiet,touch,fresh,boot,offered,panel,menu,start,find,combine,stop,copy,now,restored,label,absorb,flush:()=>linked()&&cycle(),get on(){return linked()}}
+ return {badge,setup,reveal,ready,quiet,touch,fresh,boot,offered,panel,menu,start,find,combine,stop,copy,now,restored,label,absorb,flush:()=>linked()&&cycle(),get on(){return linked()}}
 })()

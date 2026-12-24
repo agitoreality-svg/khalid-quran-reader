@@ -5073,6 +5073,7 @@
             <button class="mode-pill-btn is-subtle" onclick="openAdultGate('verifier')" aria-label="Parent Console">🛡️ ${parentLabel}</button>
           </header>
 
+          ${Sync.badge()}
           <main class="journey-container">
             <nav class="chapter-strip" aria-label="Chapters">
               ${CHAPTERS.map(c => {
@@ -5781,8 +5782,9 @@
 
           <main class="verifier-wrap">
             <div class="whisper" style="font-size:12.5px">You are in ${parentLabel} mode for 15 minutes. Open any of ${childName}’s screens and use the <strong>${parentLabel} console</strong> button at the bottom to come back here. <strong>Test all chapters</strong> opens every lesson on a practice profile that never touches ${childName}’s progress. Tap <strong>Lock</strong> before handing the phone back.</div>
+            ${!state.isTest && Sync.ready() ? Sync.panel() : ''}
             ${state.isTest ? '' : LevelCheck.panel()}
-            ${state.isTest ? '' : Handoff.panel() + Sync.panel() + ProgressSafe.panel()}
+            ${state.isTest ? '' : (Sync.ready() ? '' : Sync.panel()) + Handoff.panel() + ProgressSafe.panel()}
             <div class="verifier-card" id="parent-summary">
               <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">
                 <h2 style="margin:0;font-size:19px;font-weight:900">Where ${childName} stands</h2>
@@ -6403,6 +6405,7 @@
         const raw=pendingImport; pendingImport=null; openBabaConsole(); offerRestore(raw); return;
       }
       if (next === 'syncJoin') { Sync.offered(); return; }
+      if (next === 'syncSetup') { Sync.reveal(); return; }
       if (next === 'level') { LevelCheck.open(); return; }
       if (next === 'reviewLevel') { LevelCheck.review(); return; }
       if (next === 'readTogether') { lockBabaMode(); Reading.together(); return; }

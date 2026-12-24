@@ -33,7 +33,7 @@ function home(){
  (pairing?msg('child',localStorage.getItem(pairKey())?'Read with Baba':'Pair this child’s device')+
  msg('parent','I’m Baba · Open remote','alt')+minor('same','Together on one device'):msg('same','Start with Baba'))+
  minor('solo','Open solo practice')+(localStorage.getItem(pairKey())?(pairing?minor('renew','Get a new code'):'')+minor('reset','Disconnect Baba'):'')+
- (Sync.on?'<small data-sync-note>'+html(Sync.label())+'</small>':''))
+ Sync.badge())
  atHome=true
 }
 function relayAllowed(store){
@@ -602,5 +602,5 @@ if(new URLSearchParams(location.search).has('read')){
   }else parent(true)
  }else home()
 }else box.hidden=true
-return {home,setup,together:()=>child(true),refresh:()=>{if(atHome)home()},get busy(){return role!==''}}
+return {home,setup,close:leave,together:()=>child(true),refresh:()=>{if(atHome)home()},get busy(){return role!==''}}
 })()
