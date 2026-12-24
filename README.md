@@ -41,6 +41,26 @@ A line at the top of the home screen always says where things stand; tap it to s
 
 The 26-character code (130 random bits) gives both the address of the pages and the key, and never leaves the phones. Whoever has the code can read and change the record. The rules allow no listing of families. Google sees encrypted data, its size, times and network addresses. No voice is stored. The code is not in backup files: with every phone lost, restore a backup file.
 
+## Memorizing
+
+Opening the app asks **Reading** or **Memorizing**. Memorizing is its own page (`memorize.html`) with its own record on the phone (`alif.hifz.v1`). It never touches the reading record, and it is not part of phone sync yet.
+
+A lesson: listen, read while looking (5 times or until ready), cover, recite twice from memory, next ayah the same way, join 1–2, join 1–3, then the whole lesson once more. A slip in a join repairs only the ayah that slipped. The next day starts with the last lesson from memory. The phone never passes a lesson: Baba marks it as heard on his page.
+
+| File | What it does |
+|---|---|
+| `memorize/lesson.js` | The method. No screen, no sound. `node tests/check_lesson.mjs` |
+| `memorize/judge.js` | Decides what was said, word by word: Tilawa's rulings plus our own comparison of the sounds it heard. Doubt means "say it again", never "wrong" |
+| `memorize/ear.js`, `memorize/ear-worker.js` | Microphone and the listener. The worker is built from `tools/memorize/worker.js` |
+| `memorize/quran.json` | Tanzil's Uthmani text, all 77,433 words, built by `tools/memorize/build.mjs` |
+| `memorize/v6/` | Tilawa v6 model files (MIT), kept here so the app depends on no other site. Downloaded once, when listening is set up |
+
+Rebuild after changing `judge.js`, `worker.js` or the model: `npm i --no-save @tilawa/core@3.0.0 onnxruntime-web@1.30.0 esbuild && node tools/memorize/build.mjs`.
+
+Measured on 98 ayahs by an adult reciter: 1 of 435 clean words questioned; caught 85 of 85 unfinished ayahs, 84 of 85 dropped words, 79 of 85 swapped words, 34 of 34 skipped ayahs, 17 of 22 wrong harakat. Tilawa has not been evaluated on children's voices. The reciter's audio streams from everyayah.com and needs the internet.
+
+`RECITATIONS=/folder python3 tests/check_memorize.py` plays recordings into the microphone and takes a whole lesson by voice.
+
 ## Course map
 
 | Chapters | Material | Printed pages |

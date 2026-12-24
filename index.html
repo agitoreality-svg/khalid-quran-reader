@@ -919,6 +919,22 @@
 </head>
 <body>
   <div id="root"></div>
+  <!-- The front door: Reading (this page) or Memorizing (memorize.html). It is skipped when a link already says where to go. -->
+  <section id="door" style="position:fixed;inset:0;z-index:1000001;background:#faf6ee;display:grid;align-content:center;justify-items:center;gap:16px;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));text-align:center;font-family:ui-rounded,-apple-system,system-ui,sans-serif;color:#0b3b24;overflow:auto" aria-label="Choose Reading or Memorizing">
+    <strong style="font-size:30px;font-weight:800">Alif to Ayah</strong>
+    <button type="button" id="door-reading" style="width:100%;max-width:420px;min-height:178px;border:0;border-radius:28px;background:#115a38;color:#fff;font:inherit;padding:18px;cursor:pointer;touch-action:manipulation">
+      <span aria-hidden="true" dir="rtl" style="display:block;font:46px/1.9 AmiriQuranEmbedded,serif;color:#f6d57a">ا ب ت</span><b style="font-size:27px">Reading</b><span style="display:block;font-size:17px;margin-top:4px">Learn to read Arabic</span></button>
+    <a id="door-memorizing" href="memorize.html" style="box-sizing:border-box;width:100%;max-width:420px;min-height:178px;border-radius:28px;background:#fdf0cf;border:2px solid #dfa81b;color:#3d2c00;text-decoration:none;padding:16px;touch-action:manipulation">
+      <span aria-hidden="true" style="display:flex;justify-content:center;gap:9px;height:77px;align-items:center" dir="rtl"><i style="width:62px;height:34px;border-radius:10px;background:#dfbd6a"></i><i style="width:38px;height:34px;border-radius:10px;background:#dfbd6a"></i><i style="width:80px;height:34px;border-radius:10px;background:#dfbd6a"></i></span><b style="font-size:27px">Memorizing</b><span style="display:block;font-size:17px;margin-top:4px">Learn the Quran by heart</span></a>
+  </section>
+  <script>
+    (() => {
+      const door = document.getElementById('door'); let told = !!(location.search || location.hash)
+      try { told = told || sessionStorage.getItem('alif.door') === 'reading' } catch {}
+      const reading = () => { door.remove(); try { sessionStorage.setItem('alif.door', 'reading') } catch {} }
+      if (told) reading(); else document.getElementById('door-reading').onclick = reading
+    })()
+  </script>
   <section id="launch-cover" style="position:fixed;inset:0;z-index:1000000;background:#fff8e9;display:grid;place-items:center;text-align:center;color:#084c37;padding:28px" role="status">
     <div>
       <div aria-hidden="true" style="font:64px AmiriQuranEmbedded,serif;color:#a56b12" dir="rtl">ا ب ت ث</div>

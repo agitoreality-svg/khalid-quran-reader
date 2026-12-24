@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Alif to Ayah">
+  <meta name="theme-color" content="#faf6ee">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="memorize/style.css">
+  <title>Memorizing · Alif to Ayah</title>
+</head>
+<body>
+  <main id="app"><p class="wait">Opening…</p></main>
+  <div id="note" role="status" aria-live="polite"></div>
+  <noscript>This page needs JavaScript.</noscript>
+  <script type="module" src="memorize/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}))
+  </script>
+</body>
+</html>

@@ -22,7 +22,7 @@ def run(pw,url):
     errors=[]
     def page(context=None,width=390,height=844,read=False):
         context=context or b.new_context(viewport={'width':width,'height':height},has_touch=True,is_mobile=True,service_workers='block')
-        p=context.new_page()
+        context.add_init_script("try{sessionStorage.setItem('alif.door','reading')}catch{}"); p=context.new_page()
         p.set_default_timeout(6500)
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.goto(url+('?read' if read else ''))

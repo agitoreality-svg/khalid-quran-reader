@@ -13,7 +13,7 @@ os.chdir(ROOT)
 def run(pw, url):
     b = pw.chromium.launch(executable_path=os.getenv("CHROME"), args=["--autoplay-policy=no-user-gesture-required"])
     c = b.new_context(viewport={"width":360,"height":740}, has_touch=True, is_mobile=True)
-    p = c.new_page()
+    c.add_init_script("try{sessionStorage.setItem('alif.door','reading')}catch{}"); p = c.new_page()
     errors = []
     p.on("pageerror", lambda err: errors.append(str(err)))
     p.set_default_timeout(12000)

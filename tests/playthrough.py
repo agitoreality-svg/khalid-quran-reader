@@ -25,7 +25,7 @@ async def main(path, W, H, budget):
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.getenv('CHROME'), args=['--autoplay-policy=no-user-gesture-required'])
         ctx = await b.new_context(viewport={'width':W,'height':H}, device_scale_factor=2, has_touch=True, is_mobile=True)
-        pg = await ctx.new_page(); errs = []
+        await ctx.add_init_script("try{sessionStorage.setItem('alif.door','reading')}catch{}"); pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append('PAGEERR '+str(e)[:240]))
         pg.on('console', lambda m: errs.append('CONSOLE '+m.text[:240]) if m.type == 'error' else None)
         await pg.goto('file://'+path); await pg.wait_for_timeout(1000)

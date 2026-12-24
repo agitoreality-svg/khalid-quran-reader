@@ -232,7 +232,7 @@ async def part_b(p, D):
     srv, url = F.serve(ROOT)
     b = await p.chromium.launch(executable_path=os.getenv('CHROME'), args=['--autoplay-policy=no-user-gesture-required'])
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
-    pg = await ctx.new_page()
+    await ctx.add_init_script("try{sessionStorage.setItem('alif.door','reading')}catch{}"); pg = await ctx.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.on('console', lambda m: errs.append(m.text[:200]) if m.type == 'error' else None)
@@ -512,7 +512,7 @@ async def part_b(p, D):
     meet_bad = []
     for (w, h) in ((320, 568), (375, 667), (390, 844)):
         c2 = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True)
-        p2 = await c2.new_page(); await p2.goto(url); await p2.wait_for_timeout(700)
+        await c2.add_init_script("try{sessionStorage.setItem('alif.door','reading')}catch{}"); p2 = await c2.new_page(); await p2.goto(url); await p2.wait_for_timeout(700)
         await p2.evaluate(MUTE_GUIDES)
         bad = []
         await p2.evaluate("startDailyQuest()"); await p2.wait_for_timeout(2300)
@@ -619,7 +619,7 @@ async def part_c(p, D):
     srv, url = F.serve(tmp)
     b = await p.chromium.launch(executable_path=os.getenv('CHROME'), args=['--autoplay-policy=no-user-gesture-required'])
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
-    pg = await ctx.new_page()
+    await ctx.add_init_script("try{sessionStorage.setItem('alif.door','reading')}catch{}"); pg = await ctx.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.on('console', lambda m: errs.append(m.text[:200]) if m.type == 'error' else None)

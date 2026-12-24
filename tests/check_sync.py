@@ -80,7 +80,7 @@ def run(pw, url, cloud):
         c = b.new_context(viewport={'width': width, 'height': height}, has_touch=True, is_mobile=True, service_workers='block')
         if sync: c.add_init_script("window.CLOUD_PROJECT='test-family';window.CLOUD_URL=%s" % json.dumps(cloud))
         else: c.add_init_script("window.CLOUD_PROJECT=''")
-        p = c.new_page(); p.set_default_timeout(9000)
+        c.add_init_script("try{sessionStorage.setItem('alif.door','reading')}catch{}"); p = c.new_page(); p.set_default_timeout(9000)
         p.on('pageerror', lambda e: errors.append(str(e))); p.on('dialog', lambda d: d.accept())
         p.on('request', lambda r: None if r.url.startswith((url.rsplit('/', 1)[0], cloud, 'data:', 'blob:')) else outside.append(r.url))
         p.goto(url + path); p.evaluate(QUIET); return p
