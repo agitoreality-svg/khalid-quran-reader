@@ -17,7 +17,7 @@ def run(pw):
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.route('**/reading.js',lambda route:route.fulfill(content_type='application/javascript',body=Path('reading.js').read_text().replace("['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']","['ws://127.0.0.1:9091']")))
   p.set_default_timeout(15000)
-  p.goto('http://127.0.0.1:%s/read.html'%http.server_port)
+  p.goto('http://127.0.0.1:%s/index.html?read&pair'%http.server_port)
   p.wait_for_selector('#reading')
   return p
  def click(p,k):

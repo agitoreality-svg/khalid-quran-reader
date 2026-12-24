@@ -13,10 +13,13 @@ const html=escHtml, rand=n=>crypto.getRandomValues(new Uint8Array(n)),
  msg=(a,b,c='')=>'<button data-do="'+a+'" class="'+c+'">'+b+'</button>',
  minor=(a,b)=>msg(a,b,'minor'), art='<div><img src="'+ART.lantern+'" alt=""></div>',
  shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])
+// Two-phone pairing is set aside. ?pair in the address brings its buttons back.
+const pairing=new URLSearchParams(location.search).has('pair')
+let atHome=false
 let continueModel,modeled='',role='', local=false, screenData, rec, token='', phase='', timer, last=0, pending, remote='', pin='', expires=0,
  key,topic,clients=[],generation=0,seq=0,seen=0,peer='',release,paused=false,quiet=false,locked=false
 function paint(s){box.hidden=false;box.innerHTML='<main>'+s+'</main>';box.scrollTop=0}
-function leave(){useWeb=staged=false;disconnect();clearTimeout(timer);stopSpeech();release?.();release=null;local=false;role='';screenData=null;box.hidden=true;render()}
+function leave(){useWeb=staged=false;disconnect();clearTimeout(timer);stopSpeech();release?.();release=null;local=false;role='';atHome=false;screenData=null;box.hidden=true;Handoff.apply();render();Sync.absorb()}
 function home(){
  leave()
  if(location.hash)history.replaceState(null,'',location.pathname+'?read')
@@ -27,9 +30,11 @@ function home(){
  const ready=Practice.readingList(getChapter(r?.ch||1)).length
  paint(art+'<h2>Read with Baba</h2><small>Alif to Ayah · '+html(state.profileName||'Khalid')+'</small>'+
  '<section><b>Reading aloud · Chapter '+(r?.ch||1)+'</b><p>'+retained+' retained on separate days</p>'+(ready?'<small>'+ready+' Solo items ready to hear</small>':'')+'</section>'+
- msg('child',localStorage.getItem(pairKey())?'Read with Baba':'Pair this child’s device')+
- msg('parent','I’m Baba · Open remote','alt')+minor('same','Together on one device')+
- minor('solo','Open solo practice')+(localStorage.getItem(pairKey())?minor('renew','Get a new code')+minor('reset','Disconnect Baba'):''))
+ (pairing?msg('child',localStorage.getItem(pairKey())?'Read with Baba':'Pair this child’s device')+
+ msg('parent','I’m Baba · Open remote','alt')+minor('same','Together on one device'):msg('same','Start with Baba'))+
+ minor('solo','Open solo practice')+(localStorage.getItem(pairKey())?(pairing?minor('renew','Get a new code'):'')+minor('reset','Disconnect Baba'):'')+
+ (Sync.on?'<small data-sync-note>'+html(Sync.label())+'</small>':''))
+ atHome=true
 }
 function relayAllowed(store){
  const flag=store+'.consent'
@@ -457,7 +462,7 @@ function finish(title){
  const r=rec.run
  rec.summary={title,good:r.good.length,gate:rec.gates.at(-1)?.at===rec.round?rec.gates.at(-1):null,again:(rec.revisit?.targets||Object.keys(r.miss)).filter(k=>!printed[k]||!done(card(k))).slice(0,6)}
  rec.sessions=(rec.sessions||0)+1;rec.run=null;rec.last=null
- show('end');sound('win')
+ show('end');sound('win');Sync.flush()
 }
 function show(p,k){
  continueModel=null;
@@ -496,13 +501,14 @@ function draw(){
   s+='<h2>Learn with Baba</h2>'+(adult?'<p>Some teacher clips in this chapter are missing. Will you read those examples aloud?</p>'+msg('allow','I’ll teach those cards'):'<p>Waiting for Baba…</p>')
  }else if(['ready','pause'].includes(p)){
   s+=art+'<h2>'+(p==='pause'?'Reading paused':'Read with Baba')+'</h2><small>'+html(getChapter(ch).enTitle||'')+' · '+screenData.retained+' retained</small>'
+  if(adult&&local)s+=Handoff.brief()
   if(adult&&screenData.offered)s+=msg('short','Hear Solo practice','alt')
   s+=adult?msg('start',p==='pause'?'Continue':'Start reading')+minor('quiet',screenData.quiet?'Teacher sound off · Enable':'Teacher sound on · Mute'):'<p>Baba will start the lesson.</p>'
  }else if(p==='end'){
   s+=art+'<h2>'+html(summary.title)+'</h2>'
   if(adult)s+='<section>'+(summary.gate?summary.gate.right+' of '+summary.gate.n+' correct':summary.good+' read independently')+(summary.again.length?'<p>Revisit</p><div class="arabic-display" dir="rtl">'+summary.again.map(x=>html(tile(x).ar)).join(' · ')+'</div>':'')+'</section>'+msg('start',summary.gate?.pass&&summary.gate.ch<ch?'Start Chapter '+ch+' · '+html(getChapter(ch).enTitle):summary.gate&&!summary.gate.pass?'Practice missed cards':'Keep reading')+minor('end','Finish')
   else s+='<p>أَحْسَنْتَ</p>'
-  if(local)s+='<small id="local-save" role="status">Saved on this device · '+rec.round+' reading turns</small>'+minor('backup','Save backup file')
+  if(local)s+='<small id="local-save" role="status">Saved on this device · '+rec.round+' reading turns</small>'+(Sync.on?'<small data-sync-note>'+html(Sync.label())+'</small>':'')+minor('backup','Save backup file')
  }else{
   s+=screenData.quick?'<b>Listening check · '+screenData.quick+' left</b>':gate?'<b>Chapter check · '+gate+' left</b>':'<div class="dots">'+'●'.repeat(beads)+'○'.repeat(10-beads)+'</div>'
   const size=t.ar.length<5?'min(34vw,145px)':t.ar.length<15?'min(17vw,78px)':t.ar.length<45?'min(10vw,46px)':'min(7vw,34px)'
@@ -596,5 +602,5 @@ if(new URLSearchParams(location.search).has('read')){
   }else parent(true)
  }else home()
 }else box.hidden=true
-return {home,setup,together:()=>child(true)}
+return {home,setup,together:()=>child(true),refresh:()=>{if(atHome)home()},get busy(){return role!==''}}
 })()

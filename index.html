@@ -1000,6 +1000,9 @@
   <link rel="stylesheet" href="reading.css">
   <script src="progress.js"></script>
   <script src="level.js"></script>
+  <script src="cloud.js"></script>
+  <script src="handoff.js"></script>
+  <script src="sync.js"></script>
   <script src="lesson-audio-1.js"></script>
   <script src="lesson-audio-2.js"></script>
   <script src="lesson-audio-3.js"></script>
@@ -1678,7 +1681,9 @@
     let state = profileStore.profiles[profileStore.activeId];
     function saveState() {
       profileStore.profiles[profileStore.activeId] = state;
-      return ProgressSafe.write();
+      const saved = ProgressSafe.write();
+      if (saved) Sync.touch();
+      return saved;
     }
     saveState();
 
@@ -1747,6 +1752,7 @@
       Object.keys(ps.profiles).forEach(id => { ps.profiles[id] = migrateChildState(ps.profiles[id]); ps.profiles[id].rerecordKey = ''; });
       if (!Object.hasOwn(ps.profiles,ps.activeId)) ps.activeId = Object.keys(ps.profiles)[0];
       clearSessionTimers(); stopSpeech();
+      Sync.restored();
       const previous=profileStore; profileStore = ps; state = profileStore.profiles[profileStore.activeId];
       session = null; modal = null;
       if(!saveState()){profileStore=previous;state=previous.profiles[previous.activeId];render();return}
@@ -3008,7 +3014,7 @@
         const nextId = nextChapterId(c.id);
         if (!nextId || !chapterComplete(c) || Object.keys(Practice.memory().recheck).some(n=>Number(n)<=c.id)) return;   // a chapter still waiting for voice clips does not open the next one
         const doneAll = c.islands.every(i => isIslandMastered(i)) && !(state.boosters?.[c.id]?.length);
-        if ((doneAll || state.passed?.[c.id]) && !state.unlocked[nextId]) {
+        if ((doneAll || state.passed?.[c.id]) && !state.unlocked[nextId] && nextId <= Handoff.limit()) {
           state.unlocked[nextId] = true;
           changed = true;
         }
@@ -3036,6 +3042,7 @@
       if (nextId) {
         const nextCh = getChapter(nextId);
         if (!nextCh.islands.length) return { kind: 'waiting', chId: ch.id };
+        if (nextId > Handoff.limit()) return { kind: 'baba', chId: ch.id };      // Baba opens the next chapter
         state.unlocked[nextCh.id] = true;
         const firstNextIsl = nextCh.islands[LevelCheck.nextIndex(nextCh)] || nextCh.islands[0];
         return { kind: 'next_chapter', chId: nextCh.id, island: firstNextIsl };
@@ -3165,6 +3172,8 @@
 
     function startDailyQuest() {
       playChime('star');
+      if (Sync.fresh(startDailyQuest)) return;
+      Sync.absorb();
       const rec = getNextRecommendedTarget();
       if (rec.kind === 'booster' && rec.tiles.length) {
         startAdaptiveSession(rec.chId, rec.chId + '_booster', rec.tiles, true, 'daily');
@@ -3177,6 +3186,8 @@
         startAdaptiveSession(rec.chId, rec.island.id, rec.island.tiles, false, 'daily');
       } else if (rec.kind === 'recheck') {
         Practice.checkAgain(rec.chId);
+      } else if (rec.kind === 'baba') {
+        Handoff.review(rec.chId);
       } else if (rec.kind === 'waiting') {
         openWaitingRoom(rec.chId);
       } else {
@@ -3189,6 +3200,7 @@
       playChime('star');
       const curChId = session ? session.chId : state.activeChapterId;
       const rec = getNextRecommendedTarget(curChId);
+      if (rec.kind === 'baba') { exitSession(); return; }
       if (rec.kind === 'booster' && rec.tiles.length) {
         startAdaptiveSession(rec.chId, rec.chId + '_booster', rec.tiles, true, 'daily');
       } else if (rec.kind === 'island') {
@@ -5034,7 +5046,7 @@
         const nextCh = nextChapterId(ch.id) ? getChapter(nextChapterId(ch.id)) : null;
         const nothingNew = (allShownDone && !chapterComplete(ch)) || (gateReady && nextCh && !nextCh.islands.length) || (!ch.islands.length);
         const earlierRecheck=Object.keys(Practice.memory().recheck).some(n=>Number(n)<ch.id);
-        const dailyLabel = earlierRecheck ? 'مُرَاجَعَة' : gateReady && Practice.memory().recheck[ch.id] ? '🔑 مَعَ بَابَا' : nothingNew ? 'مُرَاجَعَةُ الْيَوْمِ'
+        const dailyLabel = earlierRecheck ? 'مُرَاجَعَة' : gateReady && Practice.memory().recheck[ch.id] ? '🔑 مَعَ بَابَا' : nothingNew || (gateReady && nextCh && nextCh.id > Handoff.limit()) ? 'مُرَاجَعَةُ الْيَوْمِ'
           : gateReady ? (nextCh ? ('الدَّرْسُ ' + nextCh.arNum + ' · ' + nextCh.arTitle) : 'الْمُصْحَفُ الذَّهَبِيُّ') : 'ابْدَأْ رِحْلَةَ الْيَوْمِ';
         const pageTag = ch.pg ? ('ص ' + arNum(ch.pg[0]) + (ch.pg[1] !== ch.pg[0] ? '–' + arNum(ch.pg[1]) : '')) : '';
         const nextIdx = LevelCheck.nextIndex(ch);
@@ -5570,7 +5582,7 @@
           const size=long?'clamp(23px,6.4vw,34px)':phrase.length>11?'clamp(32px,9vw,53px)':phrase.length>3?'clamp(48px,13vw,76px)':'clamp(88px,24vw,134px)';
           html+=`
             <div class="reading-prompt">
-              <div class="pr-tag">${session.warmResume?'Remember':'Your turn'} · ${session.sightIdx+1} of ${session.sightDeck.length}</div>
+              <div class="pr-tag">${session.warmResume?(session.fromBaba?'From Baba':'Remember'):'Your turn'} · ${session.sightIdx+1} of ${session.sightDeck.length}</div>
               <strong>${ready?'Listen and compare':label}</strong>
               <div class="sight-card pure-ink ${long?'is-verse-card':''} ${ready?'is-revealed':''}">
                 <div class="arabic-display" dir="rtl" lang="ar" style="font-size:${size}">${escHtml(phrase)}</div>
@@ -5704,7 +5716,7 @@
         // --- ISLAND MASTERY CELEBRATION (WITH DIRECT 1-TAP ADVANCE TO NEXT ISLAND / NEXT CHAPTER!) ---
         else if (session.stepType === 'mastered') {
           const nextRec = getNextRecommendedTarget(session.chId);
-          const nextLabel = nextRec.kind === 'recheck' ? '🔑 مَعَ بَابَا' : nextRec.kind === 'booster' ? 'مُرَاجَعَة' : nextRec.kind === 'island' ? (nextRec.island.badge || 'التَّالِي')
+          const nextLabel = nextRec.kind === 'recheck' || nextRec.kind === 'baba' ? '🔑 مَعَ بَابَا' : nextRec.kind === 'booster' ? 'مُرَاجَعَة' : nextRec.kind === 'island' ? (nextRec.island.badge || 'التَّالِي')
             : nextRec.kind === 'next_chapter' ? ('الدَّرْسُ ' + getChapter(nextRec.chId).arNum)
             : 'الْمُصْحَفُ';
           const chNowDone = nextRec.kind === 'next_chapter' || nextRec.kind === 'mushaf_done';
@@ -5770,7 +5782,7 @@
           <main class="verifier-wrap">
             <div class="whisper" style="font-size:12.5px">You are in ${parentLabel} mode for 15 minutes. Open any of ${childName}’s screens and use the <strong>${parentLabel} console</strong> button at the bottom to come back here. <strong>Test all chapters</strong> opens every lesson on a practice profile that never touches ${childName}’s progress. Tap <strong>Lock</strong> before handing the phone back.</div>
             ${state.isTest ? '' : LevelCheck.panel()}
-            ${state.isTest ? '' : ProgressSafe.panel()}
+            ${state.isTest ? '' : Handoff.panel() + Sync.panel() + ProgressSafe.panel()}
             <div class="verifier-card" id="parent-summary">
               <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">
                 <h2 style="margin:0;font-size:19px;font-weight:900">Where ${childName} stands</h2>
@@ -5913,6 +5925,7 @@
       }
 
       if (modal?.type === 'recovery') html+=ProgressSafe.menu();
+      if (modal?.type === 'sync_join') html+=Sync.menu();
       // ==================== MODALS: RESTORE BACKUP ====================
       if (modal?.type === 'restore_confirm') {
         html += `<div class="modal-bg"><div class="sheet" style="max-width:440px">
@@ -6389,6 +6402,7 @@
       if(next==='importBackup'&&pendingImport!==null){
         const raw=pendingImport; pendingImport=null; openBabaConsole(); offerRestore(raw); return;
       }
+      if (next === 'syncJoin') { Sync.offered(); return; }
       if (next === 'level') { LevelCheck.open(); return; }
       if (next === 'reviewLevel') { LevelCheck.review(); return; }
       if (next === 'readTogether') { lockBabaMode(); Reading.together(); return; }
@@ -6607,5 +6621,6 @@
   <script src="mqtt.min.js"></script>
   <script src="qr.js"></script>
   <script src="reading.js"></script>
+  <script>Handoff.apply();render();Sync.boot()</script>
 </body>
 </html>

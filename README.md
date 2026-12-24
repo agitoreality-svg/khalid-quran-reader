@@ -17,7 +17,7 @@ The course starts with Arabic letters, follows the green **Qaida Baghdadiyya** t
 The alphabet card لا models the two names, Lām and Alif. The later long-vowel exercise retains the sound lā. Existing card identifiers and saved scores are unchanged. To refresh an older installation, close previous lesson tabs, then use [the shared-screen launcher](https://agitoreality-svg.github.io/khalid-quran-reader/family.html?read) or [the Solo launcher](https://agitoreality-svg.github.io/khalid-quran-reader/family.html) in the same browser. For an installed home-screen app, reopen that installation online.
 
 - **Protect both records.** On each device use **Baba → Progress & recovery → Save backup file**. Keep the files separately in Files or a private drive. A shared-screen lesson also offers a backup at the end. Confirm the file exists. Backups contain learning records for every regular profile on that device. They exclude pairing and voice keys.
-- **Recover an existing record.** Preview **Recovery copies** or **Restore file**. Keeping both adds new profiles. Replacing changes every profile on this device and saves a local undo copy first. The latest local copy and rotating weekday snapshots use browser storage. Erasing site data can remove them. There is no cloud sync between devices.
+- **Recover an existing record.** Preview **Recovery copies** or **Restore file**. Keeping both adds new profiles. Replacing changes every profile on this device and saves a local undo copy first. The latest local copy and rotating weekday snapshots use browser storage. Erasing site data can remove them. For one record on several phones see **Phones in sync**.
 - **Estimate a starting point.** If no backup is available, choose **Baba → Solo level check → Find a starting lesson**. Listen without modeling the answer, or let the learner match recordings with print. The check samples each letter family, then advances through the book. It follows a miss with a different example and stops after two misses in a skill band. Matching alone stops at the Al-Fatihah practice chapter at the latest. A grown-up can accept the suggestion or cancel. Starting later opens lessons for practice. It confers no oral credit, stars, chapter passes or graduation. Outstanding reviews still apply. Within the selected chapter, unfinished earlier lessons return before its check.
 
 See the [release review prompt](TEACHING-REVIEW.md).
@@ -26,7 +26,29 @@ See the [release review prompt](TEACHING-REVIEW.md).
 
 Keep the same browser on the child's phone so the reading record stays available. Close duplicate lesson tabs. Open [the updated child link](https://agitoreality-svg.github.io/khalid-quran-reader/join.html) and [the new-code remote](https://agitoreality-svg.github.io/khalid-quran-reader/join.html?baba) on the respective phones. Choose **Get a new code** if the learner already has a pairing. Approve only matching characters. The old pairing stays until the new remote acknowledges the offer. If a network blocks both paths, try mobile data or **Together on one device**.
 
-### Two phones
+### FaceTime and Solo on one path
+
+Reading to Baba is the stronger evidence, so it moves Solo. `handoff.js` does this whenever a reading ends.
+
+- A card read well to Baba (the same standard Read with Baba uses to move on) is done in Solo. A later Solo miss stands.
+- Solo opens in the lesson Baba stopped in, with a short **From Baba** set first: cards missed with him, then that day's cards.
+- Solo does not open a new chapter before Baba does. It reviews. **Baba → FaceTime and Solo → Let Solo go ahead of me** changes that.
+- Nothing in Solo changes the reading record. Before a lesson Baba sees what was practiced in Solo and what was hard.
+
+### Phones in sync
+
+Optional, off until `cloud.js` names a Firebase project. Each phone saves on itself first, then puts an encrypted copy of its record on its own page in the family's Firestore. Phones read each other's pages and combine them card by card, newest mark first. Lessons work offline and catch up later. News from another phone waits until no lesson is open.
+
+Setup: create a Firebase project, create a Firestore database (production mode), publish `firestore.rules`, put the project ID in `cloud.js`, and raise the cache number in `sw.js`. No sign-in or billing is used.
+
+On the first phone: **Baba → Keep phones in sync → Start with this phone**. On the other: open the link, or paste the code in **Baba**. An iPhone home-screen app keeps its data apart from Safari, so use the code there.
+
+The 26-character code (130 random bits) gives both the address of the pages and the key, and never leaves the phones. Whoever has the code can read and change the record. The rules allow no listing of families. Google sees encrypted data, its size, times and network addresses. No voice is stored. The code is not in backup files: with every phone lost, restore a backup file.
+
+### Two phones, live pairing (set aside)
+
+Add `?read&pair` to the address to bring these buttons back.
+
 
 On the learner’s phone choose **Pair this child’s device**. On the adult’s phone open [Read with Baba](https://agitoreality-svg.github.io/khalid-quran-reader/read.html) and choose **I’m Baba · Open remote**. Enter the code, check the matching characters and approve the pairing on the child’s phone. Keep both browsers in front. Use a separate voice call if you are apart. The app sends no voice. After pairing, use **Read with Baba** on the child’s screen and open the remote on yours.
 
@@ -76,6 +98,7 @@ playwright install chromium
 npm install --no-save --package-lock=false aedes@0.51.3 ws
 python3 tests/check_app.py
 python3 tests/check_solo.py
+python3 tests/check_sync.py     # the handoff and two phones in sync; Firestore is played by the test
 python3 tests/check_family.py
 python3 tests/check_reading.py
 python3 tests/check_pairing.py

@@ -13,7 +13,8 @@ main{max-width:340px;padding:24px}a{display:block;padding:12px 20px;background:#
 // An uncached entry for devices that already have an offline copy of an older release.
 // No profile writes. The existing worker keeps serving its complete lesson until the new one activates.
 (async()=>{
- const target='index.html'+(new URLSearchParams(location.search).has('read')?'?read':'')
+ const code=new URLSearchParams(location.search).has('sync')?location.hash.slice(1):''
+ const target='index.html'+(new URLSearchParams(location.search).has('read')?'?read':'')+(code?'#sync='+code:'')
  document.getElementById('go').href=target
  const go=()=>location.replace(target)
  if(!navigator.serviceWorker?.controller)return go()

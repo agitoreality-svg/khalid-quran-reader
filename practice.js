@@ -36,6 +36,7 @@ const Practice = (() => {
   function allowed(ch,isl) {
     if(state.isTest) return true
     if(!state.unlocked[ch.id]) return false
+    if(ch.id>Handoff.limit()) return isIslandMastered(isl)
     if(Object.keys(memory().recheck).some(n=>Number(n)<ch.id)&&!isIslandMastered(isl))return false
     const first=LevelCheck.nextIndex(ch)
     return isIslandMastered(isl)||first<0||ch.islands.indexOf(isl)<=Math.max(first,LevelCheck.floor(ch))
@@ -64,6 +65,7 @@ const Practice = (() => {
     if(state.isTest)return
     expose(t)
     const m=card(t.id)
+    m.solo=Date.now()
     if(!ok){schedule(m,false);m.repair=true}
     else {m.recognized=day();m.repair=false}
   }
@@ -71,7 +73,8 @@ const Practice = (() => {
     if(state.isTest)return
     expose(t)
     const m=card(t.id)
-    m.attempts++; m.ask=true
+    m.attempts++; m.ask=true; m.solo=Date.now()
+    Handoff.shown(t.id)
     schedule(m,ok)
     if(!ok)m.repair=true
   }
@@ -83,6 +86,8 @@ const Practice = (() => {
   }
   function warmup() {
     if(!session.isDailyQuest||session.isBooster||state.isTest)return []
+    const heard=Handoff.deck()
+    if(heard.length){session.fromBaba=true;return heard}
     const due=reviews(session.chId).slice(0,3)
     return due.length ? due : mix(session.tiles.filter(t=>getMastery(t.id).score>=.5&&memory().cards[t.id]?.last!==day())).slice(0,2)
   }

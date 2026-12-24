@@ -13,7 +13,7 @@ const ProgressSafe=(()=>{
       if(!/^[a-zA-Z0-9_\-]+$/.test(id)||id in Object.prototype||!record(p)||!record(p.tileMastery))return false
       if(external&&(p.isTest||id==='baba_test'))return false
       if(p.schemaVersion>8||p.activeChapterId!=null&&(!Number.isInteger(p.activeChapterId)||p.activeChapterId<1||p.activeChapterId>LAST_CH_ID))return false
-      for(const prop of ['unlocked','passed','boosters','islandUnlock','islandLessonDone','pairEma','earnedBadges','verified','customScripts','metMarks','telemetry']){
+      for(const prop of ['unlocked','passed','boosters','islandUnlock','islandLessonDone','pairEma','earnedBadges','verified','customScripts','metMarks','telemetry','handoff']){
         if(p[prop]!=null&&!record(p[prop]))return false
       }
       if(Object.values(p.tileMastery).some(v=>!record(v)))return false
@@ -179,9 +179,9 @@ const ProgressSafe=(()=>{
     if(el)el.textContent=label()
   }
   function panel(){
-    return '<section class="verifier-card safe-tools" id="parent-backup"><div class="safe-line"><h2>Progress &amp; recovery</h2><span>On this device · v7</span></div>'+
+    return '<section class="verifier-card safe-tools" id="parent-backup"><div class="safe-line"><h2>Progress &amp; recovery</h2><span>On this device · v8</span></div>'+
       '<div class="safe-stats"><div><b>Solo · Ch '+Number(state.activeChapterId)+'</b>'+soloCount(state)+' cards practiced</div><div><b>Read with Baba</b>'+(state.reading?.round||0)+' turns · Ch '+(state.reading?.ch||1)+'</div></div>'+
-      '<p id="safe-time">'+escHtml(label())+'</p><p>Each browser keeps its own progress. Save a file to Files or iCloud Drive on each device in case its data is cleared.</p>'+
+      '<p id="safe-time">'+escHtml(label())+'</p><p>'+(Sync.on?'Phones in sync keep one record. A file is still the safest copy.':'Each browser keeps its own progress. Save a file to Files or iCloud Drive on each device in case its data is cleared.')+'</p>'+
       '<button type="button" class="btn-primary" onclick="downloadBackupFile()">Save backup file</button>'+
       '<p id="backup-status" role="status">'+escHtml(backupMsg||'Last export · '+getLastBackupLabel())+'</p>'+
       '<div class="safe-line"><button class="btn-sec" onclick="ProgressSafe.list()">Recovery copies</button>'+
@@ -193,7 +193,7 @@ const ProgressSafe=(()=>{
     if(!babaActive()||state.isTest)return
     const task=modal={type:'recovery',loading:true};render()
     const rows=[]
-    for(const [k,title] of [[PRE_RESTORE_KEY,'Before last restore'],['alif_before_placement','Before placement']]){
+    for(const [k,title] of [[PRE_RESTORE_KEY,'Before last restore'],['alif_before_handoff','Before FaceTime and Solo were joined'],['alif_before_placement','Before placement']]){
       try{
         const ps=JSON.parse(localStorage.getItem(k))
         if(usable(ps))rows.push({title,text:wrap(ps)})
@@ -246,6 +246,6 @@ const ProgressSafe=(()=>{
   document.addEventListener('click',e=>{
     if(e.target.id==='paste-open'&&babaActive()){modal={type:'restore_paste',text:''};render()}
   })
-  return {initial,usable,damaged,snapshot,describe,meaningful,wrap,write,beforeChange,download,panel,list,menu,preview,keepBoth,boot,
+  return {count:soloCount,initial,usable,damaged,snapshot,describe,meaningful,wrap,write,beforeChange,download,panel,list,menu,preview,keepBoth,boot,
     get hasCopy(){return !!latest},get problem(){return blocked}}
 })()
