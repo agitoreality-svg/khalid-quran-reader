@@ -13,7 +13,7 @@ const html=escHtml, rand=n=>crypto.getRandomValues(new Uint8Array(n)),
  minor=(a,b)=>msg(a,b,'minor'), art='<div><img src="'+ART.lantern+'" alt=""></div>',
  shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])
 let atHome=false,continueModel,modeled='',role='',screenData,rec,token='',phase='',timer,release,opening=0,quiet=false,locked=false
-function paint(s){box.hidden=false;box.innerHTML='<main>'+s+'</main>';box.scrollTop=0}
+function paint(s){box.hidden=false;box.innerHTML='<main>'+Account.voice(s)+'</main>';box.scrollTop=0}
 function leave(){opening++;locked=false;clearTimeout(timer);stopSpeech();release?.();release=null;role='';atHome=false;screenData=null;box.hidden=true;Handoff.apply();render();Sync.absorb()}
 function home(){
  leave()

@@ -1,13 +1,14 @@
 import {words, cut, start, step, answer, path, where, dayOf, owed} from './lesson.js'
 import {ear, mic, chime, reciter} from './ear.js'
-import {open, db, me, save as keep, add, backup, restore} from './store.js'
+import {open, db, me, save as keep, add, seat, usable, backup, restore} from './store.js'
+import {share, merge, empty} from './share.js'
 
 const app = document.getElementById('app'), note = document.getElementById('note')
 const html = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c])
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])
-let Q, first, screen = 'home', V = null, baba = 0, noteTimer
-const save = () => { if (!keep()) toast('This phone could not save. Free some space, then try again.') }
-function toast(t) { note.textContent = t; note.className = 'on'; clearTimeout(noteTimer); noteTimer = setTimeout(() => { note.className = '' }, 4200) }
+let Q, first, screen = 'home', V = null, kid = null, noteTimer
+const save = () => { share.soon(); if (!keep()) toast('This phone could not save. Free some space, then try again.') }
+function toast(t) { note.textContent = t.replace(/\bBaba\b/g, () => Account.parent()); note.className = 'on'; clearTimeout(noteTimer); noteTimer = setTimeout(() => { note.className = '' }, 4200) }
 const name = s => Q[s-1].en, text = (s, a) => words(Q[s-1].text[a-1])
 const span = units => { const a = units[0][0], b = units.at(-1)[0]; return a === b ? 'ayah ' + a : 'ayahs ' + a + ' to ' + b }
 const isPart = (s, u) => u[1] > 1 || u[2] < text(s, u[0]).length
@@ -40,28 +41,26 @@ function advance(l, next) {
 // ---------------------------------------------------------------- screens
 function render() {
   document.body.dataset.screen = screen
-  if (!me()) return app.innerHTML = welcome()
-  app.innerHTML = {home, lesson, done, baba: parent, pin}[screen]()
+  app.innerHTML = Account.voice(me() ? {home, lesson, done, baba: parent, pin}[screen]() : welcome())
   if (screen === 'lesson') paint()
 }
 function options(s) { return Q.map((x, i) => `<option value="${i+1}" ${i+1 === s ? 'selected' : ''}>${i+1}. ${html(x.en)}</option>`).join('') }
-const welcome = () => `<section class="welcome"><p class="mark" dir="rtl">ٱقْرَأْ</p><h1>Memorizing</h1>
+const welcome = () => `<section class="welcome"><p class="mark" dir="rtl">ٱقْرَأْ</p><h1>Salām, ${html(kid.name)}</h1>
   <p>Learn the Quran by heart, one ayah at a time. The phone listens as you recite.</p>
-  <form id="hello"><label>Who is memorizing?<input name="who" required maxlength="24" autocomplete="off" placeholder="Name"></label>
-  <label>Start from which surah?<select name="s">${options(114)}</select></label>
+  <form id="hello"><label>Start from which surah?<select name="s">${options(114)}</select></label>
   <label>Start at ayah<input name="a" type="number" inputmode="numeric" min="1" value="1"></label>
-  <button class="main">Begin</button></form><a class="quiet" href="index.html?reading">Go to Reading</a></section>`
+  <button class="main">Begin</button></form><a class="quiet" href="index.html?who">Back</a></section>`
 
 function home() {
   const l = me(), t = today(), all = l.portions, by = new Map()
   all.forEach(p => { if (!by.has(p.s)) by.set(p.s, []); by.get(p.s).push(p) })
   const ayahs = new Set(all.flatMap(p => p.units.map(u => p.s + ':' + u[0]))).size, heard = all.filter(p => p.baba?.ok).length
-  return `<header class="top"><a class="chip" href="index.html?reading">Reading</a><b>Memorizing</b>${button('baba', 'Baba', 'chip')}</header>
+  return `<header class="top"><a class="chip" href="index.html?who">Switch</a><b>Memorizing</b>${button('baba', 'Baba', 'chip')}</header>
   <h1 class="hi">Salām, ${html(l.name)}</h1>
   <section class="today ${t.calm ? 'calm' : ''}"><p>${t.line}</p><h2>${html(t.title)}</h2>
     ${t.n || t.p ? `<p class="taste" dir="rtl" lang="ar">${html(peek(t.n || t.p, t.do !== 'new'))}</p>` : ''}
     ${t.do ? button(t.do, t.go, t.calm ? '' : 'main') : ''}</section>
-  ${listening()}
+  ${listening()}${share.h ? `<p class="sum" id="cloud">${share.note || 'Connecting…'}</p>` : ''}
   ${all.length ? `<section class="mine"><h3>By heart</h3><p class="sum">${ayahs} ${ayahs === 1 ? 'ayah' : 'ayahs'}${heard ? ' · ' + heard + ' of ' + all.length + ' lessons heard by Baba' : ''}</p>
     ${[...by].map(([s, ps]) => `<div class="surah"><b>${html(name(s))}</b><span>${ps.map(p => button('open', chipText(p), p.baba?.ok ? 'gold' : p.baba ? 'sent' : '', `data-id="${p.id}" aria-label="Recite ${html(label(p))}"`)).join('')}</span></div>`).join('')}
     <p class="key"><i class="gold"></i>Baba heard it <i></i>Waiting for Baba</p></section>` : ''}`
@@ -246,8 +245,8 @@ let lock = null
 async function awake() { try { lock = await navigator.wakeLock?.request('screen') } catch {} }
 
 // ---------------------------------------------------------------- Baba
-const pin = () => `<header class="top">${button('home', 'Back', 'chip')}<b>Baba</b><span></span></header><section class="welcome"><h1>${db().pin ? 'Enter your 4 numbers' : 'Choose 4 numbers'}</h1><p>${db().pin ? 'This page is for Baba.' : 'They keep this page yours.'}</p>
-  <form id="pin"><label>4 numbers<input name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" type="password"></label><button class="main">Open</button></form>${db().pin ? button('forgot', 'I forgot them', 'link') : ''}</section>`
+const pin = () => `<header class="top">${button('home', 'Back', 'chip')}<b>Baba</b><span></span></header><section class="welcome"><h1>Baba’s page</h1>
+  <form id="pin"><label>Family code<input name="code" type="password" autocomplete="off" maxlength="12" required></label><label class="tick"><input type="checkbox" name="own">This is my phone. Don’t ask again here.</label><button class="main">Open</button></form></section>`
 function parent() {
   const l = me(), p = l.plan, wait = l.portions.filter(x => !x.baba), row = x => {
     const word = k => { const [a, w] = k.split('.').map(Number); return text(x.s, a)[w-1] }
@@ -257,7 +256,7 @@ function parent() {
       <details><summary>Show the ayahs</summary><p class="read" dir="rtl" lang="ar">${x.units.map(u => html(text(x.s, u[0]).slice(u[1]-1, u[2]).join(' ')) + (u[2] === text(x.s, u[0]).length ? ' \u06dd' + ar(u[0]) : '')).join(' ')}</p></details>
       <div class="two">${x.baba?.ok ? `<span class="ok">You heard it ${when(x.baba.day)}</span>` : button('heard', 'I heard it. Correct', 'main', `data-id="${x.id}"`)}${x.baba && !x.baba.ok ? '<span class="ok">Sent back</span>' : button('back', 'Send back', '', `data-id="${x.id}"`)}</div></article>` }
   const heardOnes = l.portions.filter(x => x.baba)
-  return `<header class="top">${button('home', 'Back', 'chip')}<b>Baba</b><span></span></header>
+  return `<header class="top">${button('home', 'Back', 'chip')}<b>Baba</b><a class="chip" href="index.html?family">Family</a></header>
   <section class="card"><h3>Listen to ${html(l.name)}</h3>${wait.length ? `<p>Have these recited to you. The phone helps with practice. You decide if it is right.</p>${wait.slice(-8).reverse().map(row).join('')}` : '<p>Nothing is waiting for you.</p>'}</section>
   <section class="card"><h3>The plan</h3>
     <label>Next surah<select data-set="s">${p.s ? '' : '<option selected>Choose</option>'}${options(p.s)}</select></label>
@@ -267,8 +266,7 @@ function parent() {
     <label>After this surah<select data-set="back"><option value="1" ${p.back ? 'selected' : ''}>Go toward Al-Baqarah</option><option value="0" ${p.back ? '' : 'selected'}>Go toward An-Nas</option></select></label>
     <label>Question a wrong haraka<select data-set="vowels"><option value="1" ${p.vowels ? 'selected' : ''}>Yes</option><option value="0" ${p.vowels ? '' : 'selected'}>No</option></select></label></section>
   ${heardOnes.length ? `<section class="card"><details><summary>Lessons you have marked (${heardOnes.length})</summary>${heardOnes.slice().reverse().map(row).join('')}</details></section>` : ''}
-  <section class="card"><h3>Keep the progress safe</h3><p>It lives on this phone only. Save a copy after a few lessons.</p><div class="two">${button('backup', 'Save a copy')}${button('pick', 'Restore a copy')}</div><input type="file" id="file" accept=".json,application/json" hidden>
-    ${db().learners.length > 1 ? `<label>Who is memorizing<select data-set="who">${db().learners.map(x => `<option value="${x.id}" ${x.id === l.id ? 'selected' : ''}>${html(x.name)}</option>`).join('')}</select></label>` : ''}${button('another', 'Add another child', 'link')}</section>
+  <section class="card"><h3>Keep the progress safe</h3><p>${share.h ? 'Every phone with your family code has it. A saved copy is a second safety.' : 'It lives on this phone only. Save a copy after a few lessons.'}</p><div class="two">${button('backup', 'Save a copy')}${button('pick', 'Restore a copy')}</div><input type="file" id="file" accept=".json,application/json" hidden></section>
   <p class="credit">Text: Tanzil Project. Voice: Sheikh Mahmoud Khalil al-Husary. Listening: Tilawa v6, Hafs. It is made for adult voices, so expect some misses with a child.</p>`
 }
 const when = d => { const n = Math.round((new Date(dayOf()) - new Date(d)) / 864e5); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago' }
@@ -299,16 +297,14 @@ const acts = {
   right() { V.L.disputed ||= {}; V.words.forEach((w, i) => { if (V.marks[i] && V.marks[i] !== 'ok') { const k = w.a + '.' + w.w; V.L.disputed[k] = (V.L.disputed[k] || 0) + 1 } }); good() },
   marked() { if (V.marks.some(m => m === 'missed')) { V.result = 'slipped'; acts.next() } else good() },
   async tell() { const t = report(); try { if (navigator.share) await navigator.share({text: t}); else { await navigator.clipboard.writeText(t); toast('Copied. Paste it to Baba.') } } catch {} },
-  baba() { screen = Date.now() < baba ? 'baba' : 'pin'; render() },
-  forgot() { const a = 13 + Math.floor(Math.random()*7), b = 12 + Math.floor(Math.random()*7), x = window.prompt(`For the grown-up: what is ${a} × ${b}?`); if (+x === a*b) { db().pin = ''; save(); render() } else if (x !== null) toast('That isn’t it.') },
+  baba() { if (!Account.get()) return toast('Make a family account first. Go back to the front page.'); screen = Account.unlocked() ? 'baba' : 'pin'; render() },
   heard(b) { find(b).baba = {ok: true, day: dayOf()}; save(); render() }, back(b) { find(b).baba = {ok: false, day: dayOf()}; save(); render(); toast('It will come up first next time.') },
   async backup() {
     const f = new File([backup()], 'memorizing-' + dayOf() + '.json', {type: 'application/json'})
     try { if (navigator.canShare?.({files: [f]})) return await navigator.share({files: [f]}) } catch (e) { if (e.name === 'AbortError') return }
     const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000)
   },
-  pick() { document.getElementById('file').click() },
-  another() { const who = window.prompt('Name'); if (who?.trim()) { add(who.trim().slice(0, 24)); save(); render() } }
+  pick() { document.getElementById('file').click() }
 }
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-do]')
@@ -319,26 +315,22 @@ app.addEventListener('click', e => {
 app.addEventListener('submit', e => {
   e.preventDefault(); const d = new FormData(e.target)
   if (e.target.id === 'hello') {
-    const s = +d.get('s'), a = Math.max(1, Math.min(Q[s-1].text.length, +d.get('a') || 1)), who = d.get('who').trim()
-    if (!who) return
-    add(who, {s, at: {ayah: a, word: 1}}); save(); screen = 'home'; render()
+    const s = +d.get('s'), a = Math.max(1, Math.min(Q[s-1].text.length, +d.get('a') || 1))
+    add(kid.id, kid.name, {s, at: {ayah: a, word: 1}}); save(); screen = 'home'; render()
   } else {
-    const n = d.get('pin')
-    if (!/^\d{4}$/.test(n)) return
-    if (db().pin && db().pin !== n) { e.target.reset(); return toast('Those aren’t the right numbers.') }
-    db().pin = n; save(); baba = Date.now() + 15*6e4; screen = 'baba'; render()
+    if (!Account.unlock(d.get('code'), !!d.get('own'))) { e.target.reset(); return toast('That isn’t the family code.') }
+    screen = 'baba'; render()
   }
 })
 app.addEventListener('change', async e => {
-  if (e.target.id === 'file') { const f = e.target.files[0]; if (!f) return; const why = restore(await f.text()); toast(why || 'Restored.'); if (!why) render(); return }
+  if (e.target.id === 'file') { const f = e.target.files[0]; if (!f) return; const why = restore(await f.text()); toast(why || 'Restored.'); if (!why) { seat(kid); save(); render() } return }
   const k = e.target.dataset.set, v = e.target.value
   if (!k) return
   const p = me().plan
-  if (k === 'who') db().active = v
-  else if (k === 's') { p.s = +v || 0; p.at = {ayah: 1, word: 1} }
+  if (k === 's') { p.s = +v || 0; p.at = {ayah: 1, word: 1} }
   else if (k === 'a') p.at = {ayah: +v, word: 1}
   else p[k] = k === 'back' || k === 'vowels' ? v === '1' : +v
-  save(); if (['who', 's', 'a'].includes(k)) render()
+  save(); if (['s', 'a'].includes(k)) render()
 })
 document.addEventListener('visibilitychange', () => {
   if (screen !== 'lesson') return
@@ -353,6 +345,23 @@ window.Memorize = {get V() { return V }, get screen() { return screen }, ear, mi
     Q = (await r.json()).surahs; let n = 0; first = Q.map(s => { const at = n; n += s.text.length; return at })
     if (Q.length !== 114 || n !== 6236) throw 0
   } catch { app.innerHTML = '<p class="wait">The Quran text didn’t load. Check your connection.</p><button class="main" onclick="location.reload()">Try again</button>'; return }
-  open(); render()
+  open()
+  const q = new URLSearchParams(location.search), want = q.get('kid') || Account.chosen()?.id, member = Account.kids().find(k => k.id === want && k.does !== 'read')
+  const old = !Account.get() && db().learners.find(l => l.id === want)
+  if (!member && !old) return location.replace('index.html')
+  kid = member || old; seat(kid)
+  if (member) {
+    Account.choose(kid.id)
+    const link = share.start({code: kid.sync, get: me, idle: () => screen !== 'lesson', told: () => { const c = document.getElementById('cloud'); if (c) c.textContent = share.note },
+      took: page => {
+        const l = me(), next = l ? structuredClone(l) : empty(kid.id, kid.name)
+        if (!merge(next, page) && l || !usable(next)) return             // nothing new, or a page that would leave a damaged record
+        if (l) db().learners[db().learners.indexOf(l)] = next; else db().learners.push(next)
+        keep(); if (['home', 'baba'].includes(screen) && !app.contains(document.activeElement?.closest?.('select'))) render()
+      }})
+    if (!me()) await Promise.race([link, new Promise(r => setTimeout(r, 6000))])      // a new phone: look for the child's record first
+  }
+  if (q.has('parent') && me() && Account.unlocked()) screen = 'baba'
+  render()
   if (remembered()) ear.load()
 })()

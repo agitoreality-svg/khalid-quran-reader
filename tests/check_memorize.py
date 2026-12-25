@@ -25,7 +25,7 @@ MIC = """(()=>{ let c,d; window.quietMic=false
 DAY = """(()=>{ const D=Date, off=+(localStorage.getItem('test.off')||0)*864e5; if(off) { const N=class extends D{constructor(...a){a.length?super(...a):super(D.now()+off)} static now(){return D.now()+off}}; window.Date=N } })()"""
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
-    c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True, device_scale_factor=2); c.add_init_script(MIC); c.add_init_script(DAY)
+    c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True, device_scale_factor=2); c.add_init_script("window.CLOUD_PROJECT=''"); c.add_init_script(MIC); c.add_init_script(DAY)
     asked = []; c.route('**/*', lambda r: (asked.append(r.request.url), r.abort())[1] if '127.0.0.1' not in r.request.url and r.request.url.startswith('http') else r.fallback())
     p = c.new_page(); errs = []; p.on('pageerror', lambda e: errs.append(str(e)))
     p.set_default_timeout(12000)
@@ -33,16 +33,12 @@ with sync_playwright() as pw:
     st = lambda: p.evaluate("Memorize.V && Memorize.V.state")
     def until(js, ms=40000): p.wait_for_function(js, timeout=ms)
     do = lambda a: p.click(f'[data-do={a}]')
-    # the door
-    p.goto(U + 'index.html'); p.wait_for_timeout(1500); shot('door')
-    ok('opening the app asks: Reading or Memorizing', p.locator('#door-reading').is_visible() and p.locator('#door-memorizing').is_visible())
-    p.click('#door-reading'); p.wait_for_timeout(300); ok('Reading opens the app as it was', p.locator('#door').count() == 0 and p.evaluate("typeof Practice==='object' && document.getElementById('root').children.length>0"))
-    p.reload(); p.wait_for_timeout(800); ok('a refresh does not ask again', p.locator('#door').count() == 0)
-    p.evaluate("sessionStorage.clear()"); p.goto(U + 'index.html?read'); p.wait_for_timeout(800); ok('Read with Baba links go straight in', p.locator('#door').count() == 0)
+    # one family with one child who memorizes
+    FAM = {'v': 1, 'code': 'TESTFAM2', 'parent': 'Baba', 't': 1, 'made': [], 'kids': [{'id': 'kq', 'name': 'Test <b>', 'does': 'quran', 'sync': 'A'*26, 't': 1}]}
+    p.goto(U + 'read.html'); p.evaluate("a=>localStorage.setItem('alif.account.v1',JSON.stringify(a))", FAM); p.goto(U + 'index.html?who'); p.wait_for_selector('[data-door=kid]'); shot('door')
     before = p.evaluate("JSON.stringify(Object.entries(localStorage).filter(([k])=>!k.startsWith('alif.hifz')).sort())")
-    p.evaluate("sessionStorage.clear()"); p.goto(U + 'index.html'); p.click('#door-memorizing'); p.wait_for_selector('#hello')
-    # first run
-    p.fill('[name=who]', 'Test <b>'); p.select_option('[name=s]', '105'); p.click('text=Begin'); p.wait_for_selector('.today'); shot('home')
+    p.click('[data-door=kid]'); p.wait_for_selector('#hello')
+    p.select_option('[name=s]', '105'); p.click('text=Begin'); p.wait_for_selector('.today'); shot('home')
     ok('the first lesson is the surah that was chosen', 'Al-Fil, ayahs 1 to 3' in p.inner_text('.today') and p.locator('.hi b').count() == 0)
     # by tapping
     do('new'); ok('she starts by looking, with five readings to do', p.locator('.page.look').count() == 1 and p.locator('.pips i').count() == 5 and p.locator('.w.cover').count() == 0)
@@ -68,7 +64,7 @@ with sync_playwright() as pw:
     p.evaluate("localStorage.setItem('test.off','1')"); p.reload(); p.wait_for_selector('.today'); ok('the next day starts with the last lesson, from memory', 'last lesson from memory' in p.inner_text('.today'))
     do('check'); ok('it is covered from the start', p.locator('.w.cover').count() == 16); ok('it ends', tap_through()); ok('then the new lesson opens', p.locator('[data-do=new]').count() == 1); do('home')
     # Baba
-    do('baba'); p.fill('[name=pin]', '2468'); p.click('text=Open'); p.wait_for_selector('.card'); shot('baba')
+    do('baba'); p.fill('[name=code]', '1111'); p.click('text=Open'); ok('a wrong code does not open Baba’s page', p.locator('.card').count() == 0); p.fill('[name=code]', 'testfam2'); p.click('text=Open'); p.wait_for_selector('.card'); shot('baba')
     ok('Baba sees the lesson and the word she slipped on', 'Al-Fil, ayahs 1 to 3' in p.inner_text('.card') and p.inner_text('.card .ws') == p.evaluate("fetch('memorize/quran.json').then(r=>r.json()).then(q=>q.surahs[104].text[0].split(' ')[4])"))
     p.locator('[data-do=back]').first.click(); do('home') if p.locator('.today').count() == 0 else None
     ok('sent back: it is the first thing she sees', 'asked to hear this one again' in p.inner_text('.today')); do('again'); tap_through(); do('home') if p.locator('[data-do=home]').count() else None
@@ -76,13 +72,13 @@ with sync_playwright() as pw:
     p.select_option('[data-set=ayahs]', '2'); p.select_option('[data-set=s]', '2'); p.select_option('[data-set=a]', '255'); do('home')
     ok('a long ayah becomes parts', 'Al-Baqarah, ayah' in p.inner_text('.today'), p.inner_text('.today')); do('new'); ok('she sees only the first part', p.locator('.w').count() == 7); do('leave')
     # backup
-    good = p.evaluate("import('/memorize/store.js').then(m=>{const t=m.backup(),a=JSON.stringify(m.db().learners);const r=m.restore(t);return [r,JSON.stringify(m.db().learners)===a,m.db().pin,/2468/.test(t),m.restore('{}')!=='',m.restore(t.replace('\"v\":1','\"v\":9'))!=='']})")
-    ok('a backup restores exactly, never holds the 4 numbers, and rejects wrong files', good == ['', True, '2468', False, True, True], good)
+    good = p.evaluate("import('/memorize/store.js').then(m=>{const t=m.backup(),a=JSON.stringify(m.db().learners);const r=m.restore(t);const same=x=>JSON.stringify(JSON.parse(x).map(({marks,...l})=>l));return [r,same(JSON.stringify(m.db().learners))===same(a),/TESTFAM2/.test(t),m.restore('{}')!=='',m.restore(t.replace('\"v\":1','\"v\":9'))!=='']})")
+    ok('a backup restores exactly, never holds the family code, and rejects wrong files', good == ['', True, False, True, True], good)
     p.evaluate("localStorage.setItem('alif.hifz.v1','{broken')"); p.reload(); p.wait_for_selector('.today'); ok('a damaged record falls back to the safe copy', len(p.evaluate("Memorize.me().portions")) >= 1)
     ok('the reading half is untouched', p.evaluate("JSON.stringify(Object.entries(localStorage).filter(([k])=>!k.startsWith('alif.hifz')&&k!=='test.off').sort())") == before)
     # no microphone
     if REC:
-        p.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('alif.hifz')||k==='test.off').forEach(k=>localStorage.removeItem(k))"); p.reload(); p.fill('[name=who]', 'V'); p.select_option('[name=s]', '105'); p.click('text=Begin')
+        p.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('alif.hifz')||k==='test.off').forEach(k=>localStorage.removeItem(k))"); p.reload(); p.wait_for_selector('#hello'); p.select_option('[name=s]', '105'); p.click('text=Begin')
         do('ear'); until("Memorize.ear.state==='ready'", 90000); ok('listening sets up from the app’s own files', True); do('new')
         p.evaluate("window.noMic=true"); do('listen'); p.wait_for_timeout(300); ok('no microphone permission: it says so and carries on by tapping', 'Allow it in Settings' in p.inner_text('#msg') and p.locator('[data-do=read]').count() == 1); p.evaluate("window.noMic=false"); do('mode')
         def say(files, settle="!['listening','thinking'].includes(Memorize.V?.state)"):

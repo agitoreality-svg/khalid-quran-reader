@@ -59,7 +59,8 @@ progress { width: 100%; height: 10px; accent-color: var(--green); }
 .done, .welcome { margin: auto 0; display: grid; gap: 14px; text-align: center; } .done h1, .welcome h1 { font-size: 30px; line-height: 1.15; }
 .mark { font: 44px/1.9 var(--quran); color: var(--goldink); } .quietly { color: var(--soft); }
 form { display: grid; gap: 14px; text-align: left; margin-top: 8px; } label { display: grid; gap: 6px; font-weight: 700; }
-select, input { width: 100%; min-height: 50px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--leaf); padding: 8px 14px; font-size: 17px; font-weight: 500; }
+label.tick { display: flex; align-items: center; gap: 10px; } .tick input { width: 24px; min-height: 24px; flex: none; accent-color: var(--green); }
+select, input:not([type=checkbox]) { width: 100%; min-height: 50px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--leaf); padding: 8px 14px; font-size: 17px; font-weight: 500; }
 .card { background: var(--leaf); border: 1.5px solid var(--line); border-radius: 22px; padding: 18px; display: grid; gap: 14px; }
 .card article { border-top: 1.5px solid var(--line); padding-top: 14px; display: grid; gap: 8px; } .card article p { color: var(--soft); font-size: 15px; } .care { color: var(--amber) !important; }
 .ws { font: 21px/1.9 var(--quran); color: var(--ink); } .read { font: 25px/2.2 var(--quran); color: var(--ink) !important; text-align: center; }

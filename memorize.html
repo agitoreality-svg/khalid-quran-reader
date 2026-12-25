@@ -16,6 +16,9 @@
   <main id="app"><p class="wait">Opening…</p></main>
   <div id="note" role="status" aria-live="polite"></div>
   <noscript>This page needs JavaScript.</noscript>
+  <script src="cloud.js"></script>
+  <script src="vault.js"></script>
+  <script src="account.js"></script>
   <script type="module" src="memorize/app.js"></script>
   <script>
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}))

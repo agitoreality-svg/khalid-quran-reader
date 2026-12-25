@@ -2,11 +2,7 @@
 // Each phone saves on itself first, then puts an encrypted copy of what it knows on its own page in the cloud.
 // Only that phone writes that page. Phones read each other's pages and combine them card by card: the newest mark wins.
 const Sync=(()=>{
- const alphabet='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',SIZE=26,VERSION=1
- const enc=new TextEncoder(),dec=new TextDecoder()
- const project=()=>window.CLOUD_PROJECT||''
- const root=()=>'projects/'+project()+'/databases/(default)/documents'
- const base=()=>(window.CLOUD_URL||'https://firestore.googleapis.com/v1')+'/'+root()
+ const {LETTERS:alphabet,project,random,keys,pages}=Vault,SIZE=26,VERSION=1
  const slot=id=>'alif.sync.'+id
  let link=null,owner='',timer=0,running=false,again=false,stale=true,waiters=[],note='',join=null,found=null,message='',told=0
 
@@ -19,14 +15,8 @@ const Sync=(()=>{
  }
  function store(){try{localStorage.setItem(slot(owner),JSON.stringify(link))}catch{note='No room to remember the sync on this phone'}}
  const linked=()=>!!project()&&!state.isTest&&!!load()
- const random=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>alphabet[v%32]).join('')
  const clean=s=>String(s||'').split('#').pop().replace(/^sync=/i,'').toUpperCase().replace(/[^0-9A-Z]/g,'')
  const valid=s=>s.length===SIZE&&[...s].every(c=>alphabet.includes(c))
- async function keys(code){
-  const digest=s=>crypto.subtle.digest('SHA-256',enc.encode(s+code))
-  const family=Array.from(new Uint8Array(await digest('alif page ')),x=>x.toString(16).padStart(2,'0')).join('')
-  return {family,key:await crypto.subtle.importKey('raw',await digest('alif key '),'AES-GCM',false,['encrypt','decrypt'])}
- }
 
  // ---- what is shared, as small independent entries
  const DAY=86400000
@@ -142,45 +132,11 @@ const Sync=(()=>{
   return changed
  }
 
- // ---- encryption
- const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)}
- const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
- const through=async(bytes,stream)=>new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer())
- async function seal(key,text){
-  const small=typeof CompressionStream==='function',iv=crypto.getRandomValues(new Uint8Array(12))
-  const plain=small?await through(enc.encode(text),new CompressionStream('gzip')):enc.encode(text)
-  const cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain))
-  const out=new Uint8Array(13+cipher.length);out[0]=small?1:0;out.set(iv,1);out.set(cipher,13)
-  return b64(out)
- }
- async function open(key,body){
-  const raw=unb64(body)
-  const plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.subarray(1,13)},key,raw.subarray(13)))
-  return JSON.parse(dec.decode(raw[0]?await through(plain,new DecompressionStream('gzip')):plain))
- }
-
- // ---- Firestore, over plain web requests
- async function ask(url,options){
-  const stop=new AbortController(),t=setTimeout(()=>stop.abort(),15000)
-  try{
-   const res=await fetch(url,{...options,signal:stop.signal,cache:'no-store',referrerPolicy:'no-referrer'})
-   if(!res.ok){const e=new Error('cloud '+res.status);e.status=res.status;throw e}
-   return await res.json()
-  }finally{clearTimeout(t)}
- }
- async function pages(family){
-  const got=await ask(base()+'/f/'+family+'/p?pageSize=20&mask.fieldPaths=n')
-  return (got.documents||[]).map(d=>({phone:d.name.split('/').pop(),n:Number(d.fields?.n?.integerValue||0)}))
- }
  async function page(family,key,phone){
-  const got=await ask(base()+'/f/'+family+'/p/'+phone)
-  const p=await open(key,got.fields.body.stringValue)
+  const p=await Vault.page(family,key,phone)
   if(p.v>VERSION){const e=new Error('newer');e.newer=true;throw e}
   return p
  }
- // The text type is what Google's own library uses for this call. It avoids an extra permission request.
- const commit=writes=>ask(base()+':commit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({writes})})
- const nameOf=(family,phone)=>root()+'/f/'+family+'/p/'+phone
 
  // ---- the round trip
  const idle=()=>!session&&!modal&&!Reading.busy&&screen==='map'
@@ -223,16 +179,15 @@ const Sync=(()=>{
    const body=pack(),mark=digest(JSON.stringify(body))
    const own=list.find(x=>x.phone===me.phone)
    if(mark!==me.sent||!own){
-    const n=Math.max(me.n||0,own?.n||0)+1,sealed=await seal(key,JSON.stringify(body))
-    if(sealed.length>900000){const e=new Error('large');throw e}
-    await commit([{update:{name:nameOf(family,me.phone),fields:{v:{integerValue:'1'},n:{integerValue:String(n)},body:{stringValue:sealed}}}}])
+    const n=Math.max(me.n||0,own?.n||0)+1
+    await Vault.put(family,key,me.phone,n,body)
     if(!same())return
     me.n=n;me.sent=mark
    }
    const before=me.phones||0
    me.at=Date.now();me.phones=new Set([...list.map(x=>x.phone),me.phone]).size
    store();say('')
-   if(me.phones>1&&before<2){toast('Both phones are linked and in sync');if(screen==='verifier'&&!modal)render()}
+   if(me.phones>1&&before<2&&!Account.get()){toast('Both phones are linked and in sync');if(screen==='verifier'&&!modal)render()}
   }catch(e){if(same())say(explain(e))}
   finally{
    running=false;settle()
@@ -303,7 +258,7 @@ const Sync=(()=>{
   if(!babaActive()||!load()||!confirm('Stop syncing on this phone? Its progress stays here. Its cloud copy is deleted.'))return
   const me=link,at=owner
   localStorage.removeItem(slot(at));link=null
-  try{const {family}=await keys(me.code);await commit([{delete:nameOf(family,me.phone)}]);message='Sync is off on this phone.'}
+  try{const {family}=await keys(me.code);await Vault.remove(family,me.phone);message='Sync is off on this phone.'}
   catch{message='Sync is off on this phone. The cloud copy could not be deleted while offline.'}
   render()
  }
@@ -325,14 +280,24 @@ const Sync=(()=>{
   if(!load())return ['off','Phones are not linked yet','Set up']
   if(note&&note!=='Syncing…')return ['warn',note,'Open']
   if(!link.at)return ['wait','Connecting…','']
+  if(Account.get())return ['on','Saved · '+label().replace('In sync · ',''),'']
   if((link.phones||1)<2)return ['half','Step 1 of 2 done. Link the other phone','Next']
   return ['on',label().replace('In sync','Phones in sync'),'']
  }
  const inside=()=>{const [kind,text,go]=standing();return '<span>'+({on:'✓',half:'✓',off:'○',wait:'…',warn:'!'})[kind]+'</span><b>'+escHtml(text)+'</b>'+(go?'<em>'+go+' ›</em>':'')}
  function badge(){
   if(!project()||state.isTest)return ''
+  if(Account.get()&&linked())return '<p class="sync-badge" data-sync-badge="'+standing()[0]+'">'+inside()+'</p>'
   return '<button type="button" class="sync-badge" data-sync-badge="'+standing()[0]+'" onclick="Sync.setup()">'+inside()+'</button>'
  }
+ // The family account gives each child's record its code. A phone that was linked before keeps its place.
+ function adopt(id,code){
+  let had=null;try{had=JSON.parse(localStorage.getItem(slot(id))||'null')}catch{}
+  if(had?.code===code||!valid(code))return
+  if(ProgressSafe.meaningful(profileStore.profiles[id])&&!ProgressSafe.beforeChange(PRE_RESTORE_KEY))return
+  localStorage.setItem(slot(id),JSON.stringify({code,phone:random(12),seen:{}}));owner=''
+ }
+ const codeOf=id=>{try{return JSON.parse(localStorage.getItem(slot(id))||'null')?.code||''}catch{return ''}}
  function setup(){if(!project()||state.isTest)return;Reading.close();openAdultGate('syncSetup')}
  function reveal(){openBabaConsole();document.getElementById('sync-panel')?.scrollIntoView({block:'start'})}
  function toast(text){
@@ -349,6 +314,7 @@ const Sync=(()=>{
   const head=(title,tag)=>'<section class="verifier-card safe-tools" id="sync-panel"><div class="safe-line"><h2>'+title+'</h2><span>'+tag+'</span></div>'
   const paste='<input id="sync-code" aria-label="Sync code" placeholder="Paste the link or code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">'+
    '<button class="btn-sec" id="sync-join" onclick="Sync.find(document.getElementById(\'sync-code\').value)">Find progress</button>'
+  if(Account.get())return head('Progress in the cloud',name)+'<p class="sync-status" data-sync-badge="'+standing()[0]+'">'+inside()+'</p><p>Every phone with your family code keeps '+name+'’s progress up to date.</p><div class="safe-line"><button class="btn-sec" onclick="Sync.now()">Check now</button></div></section>'
   if(!load()){
    const has=ProgressSafe.meaningful(state)
    return head('Link your phones','Not linked')+said+
@@ -390,5 +356,5 @@ const Sync=(()=>{
   wake()
  }
  const offered=()=>{const c=join;join=null;openBabaConsole();if(c)find(c)}
- return {badge,setup,reveal,ready,quiet,touch,fresh,boot,offered,panel,menu,start,find,combine,stop,copy,now,restored,label,absorb,flush:()=>linked()&&cycle(),get on(){return linked()}}
+ return {adopt,codeOf,wake,badge,setup,reveal,ready,quiet,touch,fresh,boot,offered,panel,menu,start,find,combine,stop,copy,now,restored,label,absorb,flush:()=>linked()&&cycle(),get on(){return linked()}}
 })()

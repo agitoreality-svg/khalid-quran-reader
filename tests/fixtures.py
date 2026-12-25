@@ -40,7 +40,7 @@ def load_app_data(path=INDEX):
 def voiced_copy(dst_dir=None):
     """Writes a copy of the app in which every clip of the voice job exists. Returns the path of its index.html."""
     dst_dir = dst_dir or tempfile.mkdtemp(prefix='alif-voiced-')
-    for name in (*lesson_audio.NAMES, 'manifest.webmanifest', 'sw.js', 'level.js','progress.js','practice.js','reading.js','handoff.js','sync.js','cloud.js','read.html','family.html','reading.webmanifest','reading.css'):
+    for name in (*lesson_audio.NAMES, 'manifest.webmanifest', 'sw.js', 'level.js','progress.js','practice.js','reading.js','handoff.js','sync.js','cloud.js','vault.js','account.js','door.js','read.html','family.html','reading.webmanifest','reading.css'):
         if os.path.exists(os.path.join(ROOT, name)):
             shutil.copy(os.path.join(ROOT, name), dst_dir)
     if os.path.isdir(os.path.join(ROOT, 'icons')) and not os.path.isdir(os.path.join(dst_dir, 'icons')):

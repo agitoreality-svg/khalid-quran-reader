@@ -10,6 +10,7 @@ try:
   browser=pw.chromium.launch(executable_path=os.getenv("CHROME"))
   for passed in (True,False):
    page=browser.new_page(service_workers="block",viewport={"width":375,"height":667},has_touch=True,is_mobile=True)
+   page.add_init_script("try{sessionStorage.setItem('alif.door','reading')}catch{}")
    page.set_default_timeout(5000)
    errors=[]
    page.on("pageerror",lambda e:errors.append(str(e)))

@@ -41,9 +41,20 @@ A line at the top of the home screen always says where things stand; tap it to s
 
 The 26-character code (130 random bits) gives both the address of the pages and the key, and never leaves the phones. Whoever has the code can read and change the record. The rules allow no listing of families. Google sees encrypted data, its size, times and network addresses. No voice is stored. The code is not in backup files: with every phone lost, restore a backup file.
 
+## Families
+
+One family has one code of 8 letters and numbers. There is no email or password. A parent makes the account, or makes one for another family from **Parent's page → Other families** and sends them the code.
+
+- The code opens the family on any phone, and opens the parent page. "This is my phone" stops it asking again there.
+- The front page shows the children. Each goes to Reading, Memorizing, or a choice of both.
+- The account holds each child's sync code, so progress follows the child with nothing to link by hand.
+- A phone with progress from before accounts can carry on without one. Signing in joins that progress to the child of the same name, after a safety copy.
+
+`account.js` is the account, `door.js` the front page and family page, `vault.js` the encryption and Firestore calls. The account page in the cloud is encrypted with a key made from the code, so names and codes cannot be read there. Anyone who has the code has the family, so treat it like a key. Check with `python3 tests/check_accounts.py`.
+
 ## Memorizing
 
-Opening the app asks **Reading** or **Memorizing**. Memorizing is its own page (`memorize.html`) with its own record on the phone (`alif.hifz.v1`). It never touches the reading record, and it is not part of phone sync yet.
+Memorizing is its own page (`memorize.html`) with its own record on the phone (`alif.hifz.v1`). It never touches the reading record. `memorize/share.js` keeps it the same on every phone of the family.
 
 A lesson: listen, read while looking (5 times or until ready), cover, recite twice from memory, next ayah the same way, join 1–2, join 1–3, then the whole lesson once more. A slip in a join repairs only the ayah that slipped. The next day starts with the last lesson from memory. The phone never passes a lesson: Baba marks it as heard on his page.
 
