@@ -19,6 +19,7 @@ const Door=(()=>{
    (Account.kids().length?'':'<p>No children yet. Add them on the parent page.</p>')+b('parent',esc(Account.parent())+'’s page','d-plain'),
   both:()=>'<h1>'+esc(Account.chosen()?.name)+'</h1>'+b('read','<b>Reading</b><span>Learn to read Arabic</span>','d-big')+b('quran','<b>Memorizing</b><span>Learn the Quran by heart</span>','d-big gold')+b('who','Back','d-plain'),
   start:()=>'<h1>Alif to Ayah</h1>'+here().map(k=>b('old','<b>'+esc(k.name)+'</b><span>Carry on · '+WHAT[k.does==='both'?'read':k.does]+'</span>','d-big '+(k.does==='quran'?'gold':''),'data-id="'+esc(k.id)+'" data-does="'+k.does+'"')).join('')+
+   (here().some(k=>k.does!=='read')?'':b('try','<b>Memorizing</b><span>Learn the Quran by heart. No code needed</span>','d-big gold'))+
    '<form data-form="signin"><label>Family code<input name="code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12" placeholder="XXXX-XXXX" required></label>'+says()+'<button class="d-go"'+(working?' disabled':'')+'>'+(working?'Opening…':'Open my family')+'</button></form>'+b('make','Make a family account','d-plain'),
   make:()=>'<h1>'+(form.other?'Account for another family':'Your family')+'</h1><form data-form="make"><label>Parent’s name<input name="parent" maxlength="24" autocomplete="off" required placeholder="Baba, Mama, Hooyo…" value="'+esc(form.parent)+'"></label>'+
    '<fieldset><legend>Children</legend>'+form.kids.map(line).join('')+b('more','+ Add a child','d-small')+'</fieldset>'+says()+'<button class="d-go"'+(working?' disabled':'')+'>'+(working?'Making it…':'Make the account')+'</button></form>'+b(form.other?'parent':'home','Cancel','d-plain'),
@@ -77,6 +78,7 @@ const Door=(()=>{
   kid(e){const k=Account.kids().find(x=>x.id===e.dataset.id);if(!k)return;Account.choose(k.id);k.does==='read'?read(k.id):k.does==='quran'?quran(k.id):draw('both')},
   read(){read(Account.chosen().id)},quran(){quran(Account.chosen().id)},
   old(e){const id=e.dataset.id;if(e.dataset.does==='quran')return location.href='memorize.html?kid='+encodeURIComponent(id);try{sessionStorage.setItem('alif.door','reading')}catch{} switchChildProfile(id);shut()},
+  try(){location.href='memorize.html?try'},
   make(){loaded(()=>{const k=here();form={parent:k.length?'Baba':'',kids:k.length?k:[{}]};draw('make')})},
   other(){form={other:true,parent:'',kids:[{}]};draw('make')},
   more(){hold();form.kids.push({});draw();box.querySelectorAll('[name=kid]')[form.kids.length-1].focus()},

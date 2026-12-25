@@ -2,11 +2,12 @@ import {words, cut, start, step, answer, path, where, dayOf, owed} from './lesso
 import {ear, mic, chime, reciter} from './ear.js'
 import {open, db, me, save as keep, add, seat, usable, backup, restore} from './store.js'
 import {share, merge, empty} from './share.js'
+import * as R from './review.js'
 
 const app = document.getElementById('app'), note = document.getElementById('note')
 const html = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c])
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])
-let Q, first, screen = 'home', V = null, kid = null, noteTimer
+let Q, first, screen = 'home', V = null, kid = null, at = 0, seek = '', noteTimer
 const save = () => { share.soon(); if (!keep()) toast('This phone could not save. Free some space, then try again.') }
 function toast(t) { note.textContent = t.replace(/\bBaba\b/g, () => Account.parent()); note.className = 'on'; clearTimeout(noteTimer); noteTimer = setTimeout(() => { note.className = '' }, 4200) }
 const name = s => Q[s-1].en, text = (s, a) => words(Q[s-1].text[a-1])
@@ -41,13 +42,13 @@ function advance(l, next) {
 // ---------------------------------------------------------------- screens
 function render() {
   document.body.dataset.screen = screen
-  app.innerHTML = Account.voice(me() ? {home, lesson, done, baba: parent, pin}[screen]() : welcome())
+  app.innerHTML = Account.voice(me() ? {home, lesson, done, baba: parent, pin, pick: picker, surah, result}[screen]() : welcome())
   if (screen === 'lesson') paint()
 }
 function options(s) { return Q.map((x, i) => `<option value="${i+1}" ${i+1 === s ? 'selected' : ''}>${i+1}. ${html(x.en)}</option>`).join('') }
-const welcome = () => `<section class="welcome"><p class="mark" dir="rtl">ٱقْرَأْ</p><h1>Salām, ${html(kid.name)}</h1>
+const welcome = () => `<section class="welcome"><p class="mark" dir="rtl">ٱقْرَأْ</p><h1>${kid.guest ? 'Memorizing' : 'Salām, ' + html(kid.name)}</h1>
   <p>Learn the Quran by heart, one ayah at a time. The phone listens as you recite.</p>
-  <form id="hello"><label>Start from which surah?<select name="s">${options(114)}</select></label>
+  <form id="hello">${kid.guest ? '<label>Your name<input name="who" required maxlength="24" autocomplete="off"></label>' : ''}<label>Start from which surah?<select name="s">${options(114)}</select></label>
   <label>Start at ayah<input name="a" type="number" inputmode="numeric" min="1" value="1"></label>
   <button class="main">Begin</button></form><a class="quiet" href="index.html?who">Back</a></section>`
 
@@ -61,6 +62,7 @@ function home() {
     ${t.n || t.p ? `<p class="taste" dir="rtl" lang="ar">${html(peek(t.n || t.p, t.do !== 'new'))}</p>` : ''}
     ${t.do ? button(t.do, t.go, t.calm ? '' : 'main') : ''}</section>
   ${listening()}${share.h ? `<p class="sum" id="cloud">${share.note || 'Connecting…'}</p>` : ''}
+  ${reviewCard(l)}
   ${all.length ? `<section class="mine"><h3>By heart</h3><p class="sum">${ayahs} ${ayahs === 1 ? 'ayah' : 'ayahs'}${heard ? ' · ' + heard + ' of ' + all.length + ' lessons heard by Baba' : ''}</p>
     ${[...by].map(([s, ps]) => `<div class="surah"><b>${html(name(s))}</b><span>${ps.map(p => button('open', chipText(p), p.baba?.ok ? 'gold' : p.baba ? 'sent' : '', `data-id="${p.id}" aria-label="Recite ${html(label(p))}"`)).join('')}</span></div>`).join('')}
     <p class="key"><i class="gold"></i>Baba heard it <i></i>Waiting for Baba</p></section>` : ''}`
@@ -83,6 +85,84 @@ ear.onchange(() => {
   }
 })
 
+// ---------------------------------------------------------------- review: any surah, from memory
+const row = (l, s) => { const t = R.status(l, s, Q); return `<button class="row ${t.key}" data-do="see" data-s="${s}"><b>${s}. ${html(name(s))}</b><span dir="rtl" lang="ar">${html(Q[s-1].ar)}</span><small>${t.text}</small></button>` }
+function reviewCard(l) {
+  const list = R.due(l, Q)
+  return `<section class="mine"><h3>Review</h3>${list.length ? list.slice(0, 3).map(s => row(l, s)).join('') + (list.length > 3 ? `<p class="sum">${list.length - 3} more due</p>` : '') : '<p class="sum">Pick any surah and recite it from memory. The words you miss are remembered.</p>'}
+    <div class="two">${button('pickup', 'Pick a surah')}${button('surprise', 'Surprise me')}</div></section>`
+}
+function picker() {
+  return `<header class="top">${button('home', 'Back', 'chip')}<b>Pick a surah</b>${button('surprise', 'Surprise me', 'chip')}</header>
+  <input id="seek" type="search" placeholder="Name or number" aria-label="Find a surah" autocomplete="off" value="${html(seek)}"><div class="list" id="list">${rows()}</div>`
+}
+const flat = x => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9\u0621-\u064a]/g, '')
+function rows() {
+  const l = me(), q = flat(seek), all = Q.map((_, i) => i+1).filter(s => !q || String(s) === q || flat(Q[s-1].en).includes(q) || flat(Q[s-1].ar).includes(q))
+  const known = all.filter(s => R.status(l, s, Q).key), rest = all.filter(s => !known.includes(s)).sort((a, b) => b - a)
+  return (known.length ? '<h3>Yours</h3>' + known.map(s => row(l, s)).join('') : '') + (rest.length ? (known.length ? '<h3>All surahs</h3>' : '') + rest.map(s => row(l, s)).join('') : '') || '<p class="sum">No surah by that name.</p>'
+}
+/** The words of a surah as a page. Marked words are circled, as a teacher would in her mushaf. */
+function pageOf(s, units, marks, act = '') {
+  return `<section class="page" dir="rtl" lang="ar"><p class="ink small">${units.map(([a, f, t]) => { const lost = marks[a + '.0']
+    return `<span class="${lost ? 'lost' : ''}">` + text(s, a).slice(f-1, t).map((w, i) => { const k = a + '.' + (f+i), m = marks[k]; return `<span class="w ${m ? 'mark ' + (m.ok ? 'healing' : m.kind || m) : ''}" ${m && act ? `data-do="${act}" data-k="${k}" role="button" tabindex="0"` : ''}><span>${html(w)}</span></span>` }).join(' ') + `</span> <span class="end ${lost ? 'mark' : ''}" ${lost && act ? `data-do="${act}" data-k="${a}.0" role="button" tabindex="0"` : ''}>\u06dd${ar(a)}</span>` }).join(' ')}</p></section>`
+}
+const wholeOf = s => R.ayahs(Q[s-1].text, 1, Q[s-1].text.length)
+function surah() {
+  const l = me(), r = R.of(l, at), t = R.status(l, at, Q), last = r?.tries.at(-1), weak = r ? Object.entries(r.marks) : [], n = Q[at-1].text.length
+  return `<header class="top">${button('pickup', 'Back', 'chip')}<b>${html(name(at))}</b><span></span></header>
+  <section class="today"><p>${n} ayahs${t.text ? ' · ' + t.text : ''}</p><h2 dir="rtl" lang="ar">${html(Q[at-1].ar)}</h2>${button('test', 'Recite it from memory', 'main')}${n > 3 && R.anywhere(Q[at-1].text) ? button('mid', 'Start me anywhere') : ''}</section>
+  ${last ? `<p class="sum">Last time, ${when(last.day)}: ${last.clean} of ${last.n} ayahs without a mistake</p>` : ''}
+  ${weak.length ? `<section class="card"><h3>${weak.length === 1 ? 'One word' : weak.length + ' words'} to strengthen</h3><p>A mark goes away after you get it right on three more days.</p>${button('fixold', 'Practise these', 'main')}</section>` : ''}
+  <details class="card peek"><summary>Look at the page</summary>${pageOf(at, wholeOf(at), r?.marks || {})}</details>`
+}
+function beginTest(s, from) {
+  const texts = Q[s-1].text, given = from > 1 ? 3 : 0, units = R.ayahs(texts, from, texts.length, given)
+  play({id: 'review', s, units}, R.test(units, given))
+}
+function play(p, L) {
+  at = p.s; V = {p, L, n: p.units.length, tap: ear.state !== 'ready', tapWaiting: ear.state === 'loading', parts: L.queue.length}
+  if (ear.state === 'off' && remembered()) { ear.load(); V.tapWaiting = true }
+  screen = 'lesson'; awake(); go()
+}
+/** One part of the test is over. Whatever was wrong is kept, then the next part goes on by itself. */
+function heardPart(states) {
+  const G = V.L.got, by = new Map(); V.words.forEach((w, i) => { if (!by.has(w.a)) by.set(w.a, []); by.get(w.a).push(i) })
+  for (const [a, list] of by) {
+    const firm = list.filter(i => ['wrong', 'missed'].includes(states[i]))
+    if (firm.length >= 3 && firm.length > list.length * .6 || firm.length === list.length) { G[a + '.0'] = 'missed'; continue }     // the whole ayah was lost, not single words
+    for (const i of list) { const x = states[i], k = a + '.' + V.words[i].w; if (V.hinted.has(i)) G[k] = 'hint'; else if (x && x !== 'ok') G[k] = x === 'haraka' ? 'again' : x }
+  }
+  V.marks = states; V.state = 'good'; V.open = new Set(V.words.map((_, i) => i)); const more = V.L.queue.length > 1; V.msg = more ? 'Go on.' : 'Finished.'; paint()
+  later(more ? 700 : 900, () => { answer(V.L, V.n, 'done'); go(more) })
+}
+function finishTest() {
+  const l = me(), {p, L} = V, whole = p.units[0][0] === 1
+  V.old = l.reviews?.[p.s] || null; close(); settle(); screen = 'result'; render(); scrollTo(0, 0)
+}
+/** Writes the result. Runs again when she says a word was right. */
+function settle() {
+  const l = me(), {p, L} = V, day = dayOf()
+  l.reviews ||= {}; l.reviews[p.s] = R.record(V.old, p.s, p.units, L.got, p.units[0][0] === 1 && !L.given)
+  if (!l.days.includes(day)) l.days = [...l.days, day].slice(-400)
+  save()
+}
+const KIND = {wrong: 'A different word', missed: 'Left out', hint: 'You used a hint', again: 'I wasn’t sure I heard this'}
+function result() {
+  const {p, L} = V, g = R.grade(p.units, L.got), doubt = Object.values(L.got).filter(x => x === 'again').length, r = R.of(me(), p.s), k = V.look, m = k && L.got[k]
+  const [a, w] = k ? k.split('.').map(Number) : []
+  return `<header class="top">${button('leave', 'Close', 'chip')}<b>${html(name(p.s))}</b><span></span></header>
+  <section class="score ${g.result}"><h1>${{pass: 'Passed', almost: 'Almost', more: 'Not yet'}[g.result]}</h1><p>${g.result === 'pass' ? (g.n === 1 ? 'Not one mistake.' : `All ${g.n} ayahs, not one mistake.`) : `${g.clean} of ${g.n} ayahs without a mistake`}</p>
+    <div class="beads" aria-hidden="true">${p.units.map(u => `<i class="${g.bad.includes(u[0]) ? 'no' : ''}"></i>`).join('')}</div></section>
+  <p class="sum">${g.slips || doubt ? 'Tap a marked word to see what happened.' : ''} ${r.due ? 'It comes back ' + (R.plus(dayOf(), 1) === r.due ? 'tomorrow.' : 'in ' + Math.round((new Date(r.due) - new Date(dayOf()))/864e5) + ' days.') : ''}</p>
+  ${pageOf(p.s, p.units, L.got, 'word')}
+  <footer class="foot">${m ? `<div class="tell"><b dir="rtl" lang="ar">${w ? html(text(p.s, a)[w-1]) : '\u06dd' + ar(a)}</b><span>${w ? KIND[m] : 'This ayah was lost'}${V.old?.marks?.[k] ? ` · ${V.old.marks[k].n + 1} times now` : ''}</span></div>` : ''}<div class="dock">${m ? button('sayah', V.sounding ? 'Stop' : 'Hear the ayah', 'side') + button('wasright', 'I said it right', 'main') : g.slips ? button('fixnew', g.bad.length === 1 ? 'Fix this ayah' : `Fix these ${g.bad.length} ayahs`, 'main') + button('leave', 'Later', 'link') : button('leave', 'Done', 'main')}</div></footer>`
+}
+/** Practises the weak ayahs of one surah. */
+function fix(s, list) {
+  const units = wholeOf(s); play({id: 'review', s, units}, R.spots(list.map(a => a-1)))
+}
+
 // ---------------------------------------------------------------- a lesson
 function begin(p, kind, old = null) {
   const l = me()
@@ -94,23 +174,26 @@ function begin(p, kind, old = null) {
 const remembered = () => { try { return localStorage.getItem('alif.hifz.ear') === '1' } catch { return false } }
 function go(auto = false) {
   const s = V.step = step(V.L, V.n)
-  if (!s) return finish()
+  if (!s) return V.L.kind === 'test' ? finishTest() : finish()
   if (!V.tapWaiting && ear.state === 'ready' && !V.byHand) V.tap = false
   V.words = []
   for (let u = s.from; u <= s.to; u++) { const [a, f, t] = V.p.units[u]; for (let w = f; w <= t; w++) V.words.push({a, w, u, t: text(V.p.s, a)[w-1], last: w === text(V.p.s, a).length}) }
-  V.open = new Set(); V.marks = []; V.hints = 0; V.msg = ''; V.state = 'idle'; V.nudge = false
+  const weak = V.L.kind === 'spots' && R.of(me(), V.p.s)?.marks
+  V.soft = new Set(weak ? V.words.map((w, i) => weak[w.a + '.' + w.w] ? i : -1) : [])
+  V.open = new Set(); V.hinted = new Set(); V.marks = []; V.hints = 0; V.msg = ''; V.state = 'idle'; V.nudge = false
   V.key = s.mode + s.from + '-' + s.to + s.why
   render(); scrollTo(0, 0)
   if (auto && !V.tap && mic.open) listen()
 }
 function lesson() {
   const s = V.step, rail = V.L.kind === 'new' && !V.L.fix ? railLine() : ''
-  const whole = s.mode === 'look' ? s.why === 'fix' ? 'Look at this one again' : 'Read it while looking' : s.why === 'whole' ? 'The whole lesson from memory' : s.why === 'join' ? 'Join them, from memory' : s.why === 'check' ? 'From memory' : 'Now from memory'
+  const whole = s.mode === 'look' ? s.why === 'fix' ? 'Look at this one again' : 'Read it while looking' : s.why === 'whole' ? 'The whole lesson from memory' : s.why === 'join' ? 'Join them, from memory' : s.why === 'check' ? 'From memory' : s.why === 'test' ? (V.parts > 1 ? `Part ${V.parts - V.L.queue.length + 1} of ${V.parts}` : 'From memory') : s.why === 'link' ? 'Join it to the one before' : 'Now from memory'
+  const pre = V.L.given && s.from === 0 ? text(V.p.s, V.p.units[0][0]).slice(0, V.L.given).join(' ') : ''
   const bism = V.p.units[s.from][0] === 1 && V.p.units[s.from][1] === 1 && ![1, 9].includes(V.p.s)
   return `<header class="top">${button('leave', 'Close', 'chip')}<b>${html(name(V.p.s))}</b>${button('mode', V.tap ? 'Listen to me' : 'Tap instead', 'chip', V.tapWaiting ? 'disabled' : '')}</header>
   ${rail}<div class="ask"><h1>${whole}</h1>${s.need > 1 ? `<div class="pips" role="img" aria-label="${s.have} of ${s.need} done">${Array.from({length: s.need}, (_, i) => `<i class="${i < s.have ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>
   <section class="page ${s.mode} n${V.words.length > 60 ? 4 : V.words.length > 28 ? 3 : V.words.length > 12 ? 2 : 1}" dir="rtl" lang="ar">${bism ? `<p class="bism">${html(Q[0].text[0])}</p>` : ''}
-  <p class="ink">${V.words.map((w, i) => `<span class="w" data-w="${i}" data-a="${w.a}"><span>${html(w.t)}</span></span>${w.last ? `<span class="end">\u06dd${ar(w.a)}</span>` : i === V.words.length - 1 || V.words[i+1].u !== w.u ? '<span class="cutmark" aria-hidden="true">·</span>' : ''}`).join(' ')}</p></section>
+  <p class="ink">${pre ? `<span class="given">${html(pre)}</span> ` : ''}${V.words.map((w, i) => `<span class="w" data-w="${i}" data-a="${w.a}"><span>${html(w.t)}</span></span>${w.last ? `<span class="end">\u06dd${ar(w.a)}</span>` : i === V.words.length - 1 || V.words[i+1].u !== w.u ? '<span class="cutmark" aria-hidden="true">·</span>' : ''}`).join(' ')}</p></section>
   <footer class="foot"><p class="msg" id="msg" role="status"></p><div class="dock" id="dock"></div></footer>`
 }
 function railLine() {
@@ -122,7 +205,7 @@ function paint() {
   const s = V.step, cover = s.mode === 'recall' && !['verdict', 'mark'].includes(V.state)
   app.querySelectorAll('.w').forEach(el => {
     const i = +el.dataset.w, m = V.marks[i]
-    el.className = 'w' + (cover && !V.open.has(i) ? ' cover' : '') + (m && m !== 'ok' ? ' ' + m : '') + (s.mode === 'look' && V.state === 'listening' && V.open.has(i) ? ' said' : '') + (V.state === 'playing' && V.playing === +el.dataset.a ? ' playing' : '')
+    el.className = 'w' + (cover && !V.open.has(i) ? ' cover' : '') + (m && m !== 'ok' ? ' ' + m : '') + (V.soft.has(i) && s.mode === 'look' ? ' again' : '') + (s.mode === 'look' && V.state === 'listening' && V.open.has(i) ? ' said' : '') + (V.state === 'playing' && V.playing === +el.dataset.a ? ' playing' : '')
   })
   document.getElementById('msg').textContent = V.msg
   if (V.state === 'listening' && V.open.size) follow()
@@ -141,7 +224,9 @@ function dock() {
   if (st === 'good') return ''
   if (st === 'playing') return button('hear', 'Stop', 'main')
   if (st === 'listening') return (look ? '' : button('hint', 'Hint', 'side' + (V.nudge ? ' nudge' : ''))) + `<button data-do="stop" class="main live" id="live"><i></i>Listening. Tap when done</button>` + (look && s.why === 'new' ? button('ready', 'I’m ready to cover it', 'link') : '')
+  if (st === 'verdict' && s.why === 'test') return button('next', 'Try again', 'main') + (V.nothing ? '' : button('count', 'I don’t remember it', 'link'))
   if (st === 'verdict') return hear + button('next', V.result === 'slipped' ? 'Look, then try again' : 'Try again', 'main') + (V.nothing ? '' : button('right', 'I said it right', 'link'))
+  if (st === 'mark' && s.why === 'test') return button('marked', V.marks.some(m => m === 'missed') ? 'Go on' : 'All correct', 'main')
   if (st === 'mark') return button('marked', V.marks.some(m => m === 'missed') ? 'Look, then try again' : 'All correct', 'main')
   if (look) {
     if (V.tap) return hear + button('read', 'I read it', 'main') + (s.why === 'new' ? button('ready', 'I’m ready to cover it', 'link') : '')
@@ -159,7 +244,7 @@ async function listen() {
     render(); V.msg = e.name === 'NotAllowedError' ? 'The microphone is off for this app. Allow it in Settings, or keep going by tapping.' : 'No microphone was found. Keep going by tapping.'; paint(); return
   }
   if (V !== mine || screen !== 'lesson') return
-  V.state = 'listening'; V.open = new Set(); V.marks = []; V.hints = 0; V.msg = ''; V.nudge = false
+  V.state = 'listening'; V.open = new Set(); V.hinted = new Set(); V.marks = []; V.hints = 0; V.msg = ''; V.nudge = false
   ear.begin(V.words.map(w => [V.p.s, w.a, w.w]), me().plan.vowels, heard)
   mic.level = x => document.getElementById('live')?.style.setProperty('--level', x.toFixed(2))
   paint()
@@ -179,6 +264,10 @@ function verdict(m) {
   V.marks = m.words
   if (none) { V.marks = []; V.result = 'unsure'; V.nothing = true; V.state = 'verdict'; V.msg = 'I couldn’t hear you. Hold the phone a little closer.'; if (s.mode === 'look') V.state = 'idle'; return paint() }
   V.nothing = false
+  if (s.why === 'test') {
+    if (bad.length < m.words.length * .85 || m.words.length < 4) return heardPart(m.words)
+    V.marks = []; V.result = 'unsure'; V.count = m.words; V.state = 'verdict'; V.msg = 'That didn’t sound like this part.'; return paint()
+  }
   if (s.mode === 'look') {
     if (bad.length > m.words.length * .4) { V.state = 'idle'; V.marks = []; V.msg = 'I didn’t catch that reading. Read it once more.'; return paint() }
     V.state = 'good'; V.msg = bad.length ? 'Good. Take care with the marked word.' : 'Good.'; V.marks = m.words.map(x => x === 'ok' ? x : 'again'); paint()
@@ -224,6 +313,7 @@ async function hear() {
 const number = (s, a) => first[s-1] + a
 function finish() {
   const l = me(), {p, L} = V, day = dayOf(), was = Object.keys(L.slips).length
+  if (L.kind === 'spots') { save(); close(); screen = 'done'; V = {p, L, was}; return render() }
   if (L.kind === 'new') { l.portions.push({id: p.id, s: p.s, units: p.units, made: day, tries: L.tries, slips: L.slips, disputed: L.disputed || {}, checks: [], baba: null}); advance(l, p.next) }
   else {
     const q = l.portions.find(x => x.id === p.id)
@@ -236,6 +326,7 @@ function finish() {
 }
 function done() {
   const isNew = V.L.kind === 'new', t = today()
+  if (V.L.kind === 'spots') return `<section class="done"><p class="mark" dir="rtl">مَا شَاءَ ٱللَّه</p><h1>Fixed for today</h1><p>${html(name(V.p.s))}</p><p class="quietly">The marks stay until you get them right on three more days.</p>${button('retest', 'Recite the whole surah now', 'main')}${button('home', 'Done', 'link')}</section>`
   return `<section class="done"><p class="mark" dir="rtl">مَا شَاءَ ٱللَّه</p><h1>${isNew ? 'You know it by heart' : 'Still by heart'}</h1><p>${html(label(V.p))}</p>
   <p class="quietly">${isNew ? 'Recite it to Baba, and in your prayers today. Tomorrow it comes first, before anything new.' : V.was ? 'You repaired the words you slipped on.' : 'Not one slip.'}</p>
   ${isNew ? button('tell', 'Tell Baba', 'main') + button('home', 'Done', 'link') : t.do === 'new' && !t.calm || t.do === 'check' ? button(t.do, t.do === 'new' ? 'Start the new lesson' : 'Recite the next one', 'main') + button('home', 'Later', 'link') : button('home', 'Done', 'main')}</section>`
@@ -258,6 +349,8 @@ function parent() {
   const heardOnes = l.portions.filter(x => x.baba)
   return `<header class="top">${button('home', 'Back', 'chip')}<b>Baba</b><a class="chip" href="index.html?family">Family</a></header>
   <section class="card"><h3>Listen to ${html(l.name)}</h3>${wait.length ? `<p>Have these recited to you. The phone helps with practice. You decide if it is right.</p>${wait.slice(-8).reverse().map(row).join('')}` : '<p>Nothing is waiting for you.</p>'}</section>
+  ${Object.keys(l.reviews || {}).length ? `<section class="card"><h3>Reviews</h3>${Object.values(l.reviews).filter(r => r.tries.length).sort((a, b) => a.tries.at(-1).day < b.tries.at(-1).day ? 1 : -1).slice(0, 8).map(r => { const x = r.tries.at(-1), w = Object.entries(r.marks).sort((a, b) => b[1].n - a[1].n).slice(0, 8)
+    return `<article><h4>${html(name(r.s))}</h4><p>${{pass: 'Passed', almost: 'Almost', more: 'Not yet'}[x.result]} ${when(x.day)} · ${x.clean} of ${x.n} ayahs without a mistake${x.whole ? '' : ' · from the middle'}</p>${w.length ? `<p>Listen for <span class="ws" dir="rtl" lang="ar">${w.map(([k]) => { const [a, i] = k.split('.').map(Number); return i ? html(text(r.s, a)[i-1]) : '\u06dd' + ar(a) }).join('، ')}</span></p>` : ''}</article>` }).join('')}</section>` : ''}
   <section class="card"><h3>The plan</h3>
     <label>Next surah<select data-set="s">${p.s ? '' : '<option selected>Choose</option>'}${options(p.s)}</select></label>
     <label>Next ayah<select data-set="a">${p.s ? Q[p.s-1].text.map((_, i) => `<option ${i+1 === p.at.ayah ? 'selected' : ''}>${i+1}</option>`).join('') : ''}</select></label>
@@ -292,10 +385,25 @@ const acts = {
     V.first = true; hear()
   },
   read() { take('read'); go() }, ready() { ear.drop(); take('ready'); go() },
-  hint() { const i = V.words.findIndex((_, i) => !V.open.has(i)); if (i >= 0) { V.open.add(i); V.hints++; V.nudge = false; paint() } },
+  pickup() { seek = ''; screen = 'pick'; render(); scrollTo(0, 0) },
+  surprise() { at = R.surprise(me(), Q, at); screen = 'surah'; render(); scrollTo(0, 0) },
+  see(b) { at = +b.dataset.s; screen = 'surah'; render(); scrollTo(0, 0) },
+  test() { beginTest(at, 1) }, mid() { beginTest(at, R.anywhere(Q[at-1].text)) }, retest() { beginTest(V.p.s, 1) },
+  count() { heardPart(V.count) },
+  word(b) { reciter.stop(); V.look = V.look === b.dataset.k ? '' : b.dataset.k; render() },
+  wasright() { delete V.L.got[V.look]; V.look = ''; settle(); render() },
+  async sayah() {
+    if (V.sounding) { reciter.stop(); return }
+    const a = +V.look.split('.')[0], mine = V; V.sounding = true; render()
+    try { await reciter.play([[V.p.s, a, number(V.p.s, a)]]) } catch { toast('The Sheikh’s voice needs the internet.') }
+    if (V === mine) { V.sounding = false; if (screen === 'result') render() }
+  },
+  fixnew() { fix(V.p.s, R.grade(V.p.units, V.L.got).bad) },
+  fixold() { fix(at, [...new Set(Object.keys(R.of(me(), at).marks).map(k => +k.split('.')[0]))].sort((a, b) => a-b)) },
+  hint() { const i = V.words.findIndex((_, i) => !V.open.has(i)); if (i >= 0) { V.open.add(i); V.hinted.add(i); V.hints++; V.nudge = false; paint() } },
   next() { const again = V.result === 'unsure'; take(V.result); go(); if (again && !V.tap && mic.open) listen() },
   right() { V.L.disputed ||= {}; V.words.forEach((w, i) => { if (V.marks[i] && V.marks[i] !== 'ok') { const k = w.a + '.' + w.w; V.L.disputed[k] = (V.L.disputed[k] || 0) + 1 } }); good() },
-  marked() { if (V.marks.some(m => m === 'missed')) { V.result = 'slipped'; acts.next() } else good() },
+  marked() { if (V.step.why === 'test') return heardPart(V.words.map((_, i) => V.marks[i] || 'ok')); if (V.marks.some(m => m === 'missed')) { V.result = 'slipped'; acts.next() } else good() },
   async tell() { const t = report(); try { if (navigator.share) await navigator.share({text: t}); else { await navigator.clipboard.writeText(t); toast('Copied. Paste it to Baba.') } } catch {} },
   baba() { if (!Account.get()) return toast('Make a family account first. Go back to the front page.'); screen = Account.unlocked() ? 'baba' : 'pin'; render() },
   heard(b) { find(b).baba = {ok: true, day: dayOf()}; save(); render() }, back(b) { find(b).baba = {ok: false, day: dayOf()}; save(); render(); toast('It will come up first next time.') },
@@ -312,11 +420,13 @@ app.addEventListener('click', e => {
   const w = e.target.closest('.w')
   if (w && V?.state === 'mark') { const i = +w.dataset.w; V.marks[i] = V.marks[i] === 'missed' ? 'ok' : 'missed'; paint() }
 })
+app.addEventListener('input', e => { if (e.target.id === 'seek') { seek = e.target.value; document.getElementById('list').innerHTML = Account.voice(rows()) } })
 app.addEventListener('submit', e => {
   e.preventDefault(); const d = new FormData(e.target)
   if (e.target.id === 'hello') {
     const s = +d.get('s'), a = Math.max(1, Math.min(Q[s-1].text.length, +d.get('a') || 1))
-    add(kid.id, kid.name, {s, at: {ayah: a, word: 1}}); save(); screen = 'home'; render()
+    if (kid.guest) { kid = {id: kid.id, name: Account.tidy(d.get('who')) || 'Me'}; history.replaceState(null, '', 'memorize.html?kid=' + kid.id) }
+    add(kid.id, kid.name, {s, at: {ayah: a, word: 1}}).seated = !!Account.get(); save(); screen = 'home'; render()
   } else {
     if (!Account.unlock(d.get('code'), !!d.get('own'))) { e.target.reset(); return toast('That isn’t the family code.') }
     screen = 'baba'; render()
@@ -348,8 +458,9 @@ window.Memorize = {get V() { return V }, get screen() { return screen }, ear, mi
   open()
   const q = new URLSearchParams(location.search), want = q.get('kid') || Account.chosen()?.id, member = Account.kids().find(k => k.id === want && k.does !== 'read')
   const old = !Account.get() && db().learners.find(l => l.id === want)
-  if (!member && !old) return location.replace('index.html')
-  kid = member || old; seat(kid)
+  const guest = !Account.get() && q.has('try') && {id: Math.random().toString(36).slice(2, 10), name: '', guest: true}      // trying it without a family code
+  if (!member && !old && !guest) return location.replace('index.html')
+  kid = member || old || guest; if (!guest) seat(kid, !!member)
   if (member) {
     Account.choose(kid.id)
     const link = share.start({code: kid.sync, get: me, idle: () => screen !== 'lesson', told: () => { const c = document.getElementById('cloud'); if (c) c.textContent = share.note },

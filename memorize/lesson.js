@@ -37,6 +37,7 @@ export function start(portion, reads = 5, kind = 'new') {
 }
 /** What to do now: {mode: 'look'|'recall', from, to, need, have, why} with from..to unit numbers. */
 export function step(L, n) {
+  if (L.queue) return L.queue[0] ? {...L.queue[0], need: 1, have: 0} : null            // a review: its steps are already laid out
   if (L.phase === 'done') return null
   if (L.fix) {
     const u = L.fix.units[0]
@@ -59,6 +60,12 @@ const next = L => { L.unit++; return 'look' }
 export function answer(L, n, how, badUnits = []) {
   const s = step(L, n)
   if (!s || how === 'unsure') return L                       // not heard clearly: ask again, nothing lost
+  if (L.queue) {
+    if (s.mode === 'recall') L.tries++
+    if (s.mode === 'look' || s.why === 'test' || how === 'clean') L.queue.shift()
+    else if (how === 'slipped') L.queue.unshift({mode: 'look', from: s.to, to: s.to, why: 'fix'})
+    return L
+  }
   if (s.mode === 'look') {
     if (L.fix) {
       L.fix.look = how === 'ready' ? 0 : L.fix.look - 1

@@ -25,10 +25,10 @@ export function save() {
   } catch { return false }
 }
 /** Puts one child in front. A record made before accounts is joined to the child of the same name. */
-export function seat(kid) {
+export function seat(kid, joined = true) {
   let l = data.learners.find(x => x.id === kid.id)
   if (!l && (l = data.learners.find(x => !x.seated && x.name.trim().toLowerCase() === kid.name.toLowerCase()))) l.id = kid.id
-  if (l) { l.name = kid.name; l.seated = true }
+  if (l) { l.name = kid.name; l.seated = joined }
   data.active = kid.id; return l
 }
 export const usable = l => good({v: 1, learners: [l]})

@@ -1,9 +1,9 @@
 // Install the app and its teaching audio together. Refresh on the next navigation. No profiles or marks in this cache.
 // The listening model for Memorizing (memorize/v6) is not here: it is large, and ear-worker.js keeps its own copy once she asks for it.
-const CACHE = 'alif-to-ayah-reading-14'
+const CACHE = 'alif-to-ayah-reading-15'
 const SHELL = ['./index.html','./read.html','./manifest.webmanifest','./reading.webmanifest',
   './lesson-audio-1.js','./lesson-audio-2.js','./lesson-audio-3.js',
-  './memorize.html','./memorize/app.js','./memorize/lesson.js','./memorize/store.js','./memorize/share.js','./memorize/ear.js','./memorize/ear-worker.js','./memorize/style.css','./memorize/amiri-quran.woff2','./memorize/quran.json',
+  './memorize.html','./memorize/app.js','./memorize/lesson.js','./memorize/store.js','./memorize/share.js','./memorize/review.js','./memorize/ear.js','./memorize/ear-worker.js','./memorize/style.css','./memorize/amiri-quran.woff2','./memorize/quran.json',
   './level.js','./cloud.js','./update.js','./vault.js','./account.js','./door.js','./handoff.js','./sync.js','./progress.js','./practice.js','./reading.js','./reading.css','./icons/icon-192.png','./icons/icon-512.png']
 // The large files, by fingerprint. One that has not changed is taken from the copy already on the phone, so an update is small and quick.
 const SAME = {
