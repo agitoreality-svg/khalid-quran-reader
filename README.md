@@ -41,6 +41,10 @@ A line at the top of the home screen always says where things stand; tap it to s
 
 The 26-character code (130 random bits) gives both the address of the pages and the key, and never leaves the phones. Whoever has the code can read and change the record. The rules allow no listing of families. Google sees encrypted data, its size, times and network addresses. No voice is stored. The code is not in backup files: with every phone lost, restore a backup file.
 
+## Updates
+
+The app opens from the copy on the phone, then `sw.js` fetches a new version in the background and `update.js` says so. The page refreshes by itself when no lesson is open. Large files that did not change are reused, so an update is a few megabytes. For each release raise the number in `sw.js` and `update.js`, and refresh the fingerprints in `sw.js` if a large file changed. `python3 tests/check_update.py` checks all of it, including upgrades from older versions.
+
 ## Families
 
 One family has one code of 8 letters and numbers. There is no email or password. A parent makes the account, or makes one for another family from **Parent's page → Other families** and sends them the code.

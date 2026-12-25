@@ -31,7 +31,7 @@ const Door=(()=>{
    b('add','+ Add a child','d-plain')+
    '<div class="d-card"><div><b>Family code</b><span class="d-code">'+Account.show(a.code)+'</span></div>'+b('sharemine','Send','d-small')+'</div>'+(a.dirty?'<p class="d-note">Not in the cloud yet. Other phones can use the code once this phone is online.</p>':'')+says()+
    '<details><summary>Other families</summary>'+(a.made||[]).map(m=>'<div class="d-card"><div><b>'+esc(m.parent)+'</b><span class="d-code">'+Account.show(m.code)+'</span></div>'+b('sharemade','Send','d-small','data-code="'+esc(m.code)+'"')+'</div>').join('')+b('other','Make an account for another family','d-small')+'</details>'+
-   '<details><summary>This phone</summary>'+(a.own?b('ask-again','Ask for the code on this phone','d-small'):'')+b('leave','Take this family off this phone','d-small')+'</details>'+b('who','Done','d-go')},
+   '<details><summary>This phone</summary><p>App version '+Update.VERSION+'</p>'+b('update','Check for a new version','d-small')+(a.own?b('ask-again','Ask for the code on this phone','d-small'):'')+b('leave','Take this family off this phone','d-small')+'</details>'+b('who','Done','d-go')},
   edit:()=>'<h1>'+(form.id?'Edit '+esc(form.name):'Add a child')+'</h1><form data-form="edit">'+line(form)+says()+'<button class="d-go">Save</button></form>'+(form.id?b('gone','Remove from the family','d-plain'):'')+b('parent','Cancel','d-plain')
  }
  function draw(v=view){
@@ -85,6 +85,7 @@ const Door=(()=>{
   gone(){if(!confirm('Remove '+form.name+' from the family? Progress already on a phone is not erased.'))return;const id=form.id;Account.change(a=>{const k=a.kids.find(x=>x.id===id);k.gone=true;k.t=Date.now()});draw('parent')},
   see(e){const id=e.dataset.id;e.dataset.to==='quran'?quran(id,true):read(id,()=>openAdultGate('verifier'))},
   'ask-again'(){Account.keep({...Account.get(),own:false});draw('who')},
+  async update(){const found=await Update.check();if(!found){note='You have the latest version.';draw()}},
   leave(){if(!confirm('Take this family off this phone? Progress stays in the cloud, and the code brings it back.'))return;Account.leave();draw('start')}
  }
  const tap=e=>{const t=e.target.closest('[data-door]');if(t){note='';taps[t.dataset.door](t)}}
@@ -133,5 +134,5 @@ const Door=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()})
   loaded(()=>{if(view==='start'&&!working&&!box.querySelector('input').value)draw()})      // now that earlier progress is known
  }
- return {boot,open,gate,shut,get shown(){return view}}
+ return {boot,open,gate,shut,get shown(){return view},get typing(){return working||['make','edit','ask','made'].includes(view)||!!box?.querySelector('[name=code]')?.value}}
 })()

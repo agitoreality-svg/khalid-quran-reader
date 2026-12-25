@@ -921,6 +921,7 @@
   <div id="root"></div>
   <link rel="stylesheet" href="reading.css">
   <!-- The front page. It shows at once, while the lessons load behind it. -->
+  <script src="update.js"></script>
   <script src="cloud.js"></script>
   <script src="vault.js"></script>
   <script src="account.js"></script>
@@ -5754,12 +5755,6 @@
     render();
 
     ProgressSafe.boot();
-    // Panel fix 26: offline support. Registers sw.js when the app is served from a web address.
-    try {
-      if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-        window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
-      }
-    } catch {}
   </script>
   <script src="reading.js"></script>
   <script>Handoff.apply();render();Sync.boot()</script>
