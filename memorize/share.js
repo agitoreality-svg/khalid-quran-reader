@@ -6,12 +6,14 @@ function pieces(l) {
   const o = {plan: l.plan, lesson: l.lesson || null}
   for (const {baba, ...p} of l.portions) { o['p.' + p.id] = p; o['b.' + p.id] = baba || null }
   for (const s in l.reviews || {}) o['r.' + s] = l.reviews[s]
+  for (const s in l.places || {}) o['s.' + s] = l.places[s]
   return o
 }
 function put(l, k, v) {
   if (k === 'plan') l.plan = v
   else if (k === 'lesson') l.lesson = v
   else if (k[0] === 'r' && k[1] === '.') (l.reviews ||= {})[k.slice(2)] = v
+  else if (k[0] === 's' && k[1] === '.') (l.places ||= {})[k.slice(2)] = v
   else if (k[1] === '.') {
     const at = l.portions.findIndex(p => p.id === k.slice(2)), old = l.portions[at]
     if (k[0] === 'p') at < 0 ? l.portions.push({...v, baba: null}) : l.portions[at] = {...v, baba: old.baba}

@@ -79,27 +79,32 @@ export function chime() {
 // ---- the reciter: Sheikh Mahmoud Khalil al-Husary, ayah by ayah
 const three = n => String(n).padStart(3, '0')
 const FROM = [(s, a) => `https://everyayah.com/data/Husary_128kbps/${three(s)}${three(a)}.mp3`, (s, a, n) => `https://cdn.islamic.network/quran/audio/128/ar.husary/${n}.mp3`]
-let voice = null
+// One player for the whole visit. An iPhone lets it start by itself only after it was first started by a tap.
+const player = new Audio(), HUSH = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA='
+let voice = null, awake = false
 export const reciter = {
   get playing() { return !!voice },
-  stop() { if (voice) { voice.pause(); voice = null } },
+  /** Call inside a tap, before the first time it has to play without one. */
+  wake() { if (awake || voice) return; awake = true; player.src = HUSH; player.play().catch(() => {}) },
+  stop() { if (voice) { voice = null; player.pause(); player.dispatchEvent(new Event('left')) } },
   /** Plays a list of [surah, ayah, number in the whole Quran]. Resolves true when it was heard to the end. */
   async play(list, at) {
-    this.stop()
-    const a = voice = new Audio(); a.preload = 'auto'
+    this.stop(); awake = true
+    const mine = voice = {}
     for (const x of list) {
       at?.(x[1]); let heard = false
       for (const f of FROM) {
-        if (voice !== a) return false
-        heard = await new Promise(done => { const t = setTimeout(() => done(false), 12000)
-          a.onplaying = () => clearTimeout(t); a.onended = () => { clearTimeout(t); done(true) }; a.onerror = () => { clearTimeout(t); done(false) }
-          a.onpause = () => { if (voice !== a) { clearTimeout(t); done(false) } }
-          a.src = f(...x); a.play().catch(() => { clearTimeout(t); done(false) }) })
+        if (voice !== mine) return false
+        heard = await new Promise(done => {
+          const end = ok => { clearTimeout(t); player.onplaying = player.onended = player.onerror = null; player.removeEventListener('left', left); done(ok) }, left = () => end(false), t = setTimeout(left, 12000)
+          player.onplaying = () => clearTimeout(t); player.onended = () => end(true); player.onerror = left; player.addEventListener('left', left)
+          player.src = f(...x); player.play().catch(e => { if (e.name !== 'AbortError') left() })
+        })
         if (heard) break
       }
-      if (!heard) { const mine = voice === a; if (mine) voice = null; if (mine) throw new Error('no sound'); return false }
+      if (!heard) { if (voice !== mine) return false; voice = null; throw new Error('no sound') }
     }
-    if (voice === a) voice = null
+    if (voice === mine) voice = null
     return true
   }
 }

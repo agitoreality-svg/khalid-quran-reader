@@ -14,11 +14,15 @@ export function apart(a, b) {
   if (va !== vb) return 1
   return NEAR.some(g => g.includes(a) && g.includes(b)) ? .5 : 1
 }
+// Many words share their vowels, so the consonants say which word it was.
+const weight = p => VOWEL.includes(p) ? .4 : 1
+const size = s => { let t = 0; for (const p of s) t += weight(p); return t || 1 }
 function distance(ref, said) {
-  let row = Array.from({length: said.length+1}, (_, j) => j)
+  const row0 = [0]; for (const p of said) row0.push(row0.at(-1) + weight(p))
+  let row = row0
   for (let i = 1; i <= ref.length; i++) {
-    const next = [i]
-    for (let j = 1; j <= said.length; j++) next[j] = Math.min(row[j-1]+apart(ref[i-1], said[j-1]), row[j]+1, next[j-1]+1)
+    const out = weight(ref[i-1]), next = [row[0] + out]
+    for (let j = 1; j <= said.length; j++) next[j] = Math.min(row[j-1]+apart(ref[i-1], said[j-1])*Math.max(out, weight(said[j-1])), row[j]+out, next[j-1]+weight(said[j-1]))
     row = next
   }
   return row[said.length]
@@ -55,9 +59,9 @@ export function compare(words, said) {
     const [a, b] = n0[k]
     if (a === b) return {off: 0, said: ''}
     let sum = 0, lo = Infinity, hi = -1
-    for (let t = a; t < b; t++) { sum += cost[t]; if (at[t] >= 0) { lo = Math.min(lo, at[t]); hi = Math.max(hi, at[t]) } }
-    let off = sum/(b-a); const heard = hi < 0 ? '' : said.slice(lo, hi+1)
-    for (const f of w.forms.slice(1)) if (f.length && heard) off = Math.min(off, distance(f, heard)/f.length)
+    for (let t = a; t < b; t++) { sum += cost[t] * weight(ref[t]); if (at[t] >= 0) { lo = Math.min(lo, at[t]); hi = Math.max(hi, at[t]) } }
+    let off = sum/size(ref.slice(a, b)); const heard = hi < 0 ? '' : said.slice(lo, hi+1)
+    for (const f of w.forms.slice(1)) if (f.length && heard) off = Math.min(off, distance(f, heard)/size(f))
     return {off: Math.min(1, off), said: heard}
   })
 }
@@ -75,11 +79,15 @@ export function verdict(words, said, events) {
     else if (e.state === 'resolved') rule[k] = null
   }
   const near = compare(words, said)
+  // Right words are close to the letter. When a whole ayah is only roughly alike, it was another one that sounds similar.
+  const sum = {}; words.forEach((w, k) => { const t = sum[w.ayah] ||= [0, 0]; t[0] += near[k].off; t[1]++ })
+  const loose = w => sum[w.ayah][0] / sum[w.ayah][1] > .2
   return words.map((w, k) => {
     const {off, said: heard} = near[k], r = rule[k], out = {off, said: heard}
     if (r?.sure) return {...out, state: r.kind === 'omitted_word' || r.kind === 'skipped_passage' ? 'missed' : 'wrong', added: r.kind === 'added_word'}
     if (off >= LIMIT.gone && !heard) return {...out, state: 'missed'}
     if (off > LIMIT.again || r && off >= LIMIT.doubt) return {...out, state: r && off > LIMIT.again ? 'wrong' : 'again'}
+    if (off > .2 && loose(w)) return {...out, state: 'again'}
     return {...out, state: 'ok'}
   })
 }

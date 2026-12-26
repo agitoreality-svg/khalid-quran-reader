@@ -33,7 +33,7 @@ export function seat(kid, joined = true) {
 }
 export const usable = l => good({v: 1, learners: [l]})
 export function add(id, name, plan) {
-  const l = {id, name, seated: true, plan: {s: 114, at: {ayah: 1, word: 1}, ayahs: 3, reads: 5, back: true, vowels: true, ...plan}, portions: [], lesson: null, days: []}
+  const l = {id, name, seated: true, plan: {s: 114, at: {ayah: 1, word: 1}, ayahs: 3, back: true, vowels: true, ...plan}, portions: [], lesson: null, days: []}
   data.learners.push(l); data.active = l.id; return l
 }
 export const backup = () => JSON.stringify({app: 'alif-hifz', saved: new Date().toISOString(), data})

@@ -1,7 +1,7 @@
 // Keeps the app current. It looks for a new version when it opens and when it comes back to the front, says so while it
 // downloads, and refreshes by itself as soon as no lesson is open.
 const Update=(()=>{
- const VERSION=16
+ const VERSION=17
  let ready=false,last=0,bar
  const idle=()=>{
   if(window.Memorize)return Memorize.screen!=='lesson'

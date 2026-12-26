@@ -319,7 +319,7 @@ async def part_b(p, D):
     ok('unseen bank: uses new book exercises and preserves Quran bands', r == [3, 3, 2, 0], r)
 
     # letter shapes chart
-    await pg.locator('button[aria-label="Letter shapes chart"]').first.tap(); await pg.wait_for_timeout(300)
+    await pg.evaluate("homeMore=true;render()"); await pg.locator('button[aria-label="Letter shapes chart"]').first.tap(); await pg.wait_for_timeout(300)
     sc = await pg.evaluate("""(()=>{ const rows=[...document.querySelectorAll('.shape-row')]; const txt=r=>[...r.children].map(c=>c.textContent.trim());
       const by=Object.fromEntries(rows.map(r=>[r.dataset.shapeId, txt(r)]));
       return {screen, n: rows.length, baa: by.c1_baa, daal: by.c1_daal, hamza: by.c1_hamza, gold: rows.filter(r=>r.classList.contains('is-nojoin')).length,

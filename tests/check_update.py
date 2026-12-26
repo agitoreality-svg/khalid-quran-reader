@@ -13,13 +13,13 @@ for f, h in re.findall(r"'\./([^']+)':'([0-9a-f]{64})'", sw): assert hashlib.sha
 assert re.search(r'VERSION=(\d+)', open(ROOT + '/update.js').read())[1] == now.split('-')[1], 'the version numbers in sw.js and update.js differ'; print('ok fingerprints and version numbers match')
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.getenv('CHROME'))
-    for rev in ('20b414a', '6d0e4f5', 'db0c8ce', 'd747de8'):
+    for rev in ('20b414a', '6d0e4f5', 'db0c8ce', 'd747de8', 'dfa6fd8'):
         old = tempfile.mkdtemp(); subprocess.run(f'git -C {ROOT} archive {rev} | tar -x -C {old}', shell=True, check=True)
         c = b.new_context(viewport={'width': 390, 'height': 844}); c.add_init_script("window.CLOUD_PROJECT=''"); p = c.new_page(); errs = []; p.on('pageerror', lambda e: errs.append(str(e))); at['d'] = old
         p.goto(U + 'index.html'); p.wait_for_function("navigator.serviceWorker.controller", timeout=60000)
         p.evaluate("()=>{const m=getMastery('c1_alif');m.score=1;m.cleanFinalHits=2;m.lastSeenAt=5;saveState()}")
         at['d'] = ROOT; sent.clear(); p.reload()                    # she opens the app once: the old copy shows first
-        p.wait_for_function("typeof Update==='object'&&typeof Reading==='object'", timeout=60000); p.wait_for_selector('#door [data-door=old]'); p.wait_for_timeout(500)
+        p.wait_for_function("v=>typeof Update==='object'&&Update.VERSION===v&&typeof Reading==='object'", arg=int(now.split('-')[1]), timeout=60000); p.wait_for_selector('#door [data-door=old]'); p.wait_for_timeout(500)
         mb = sum(n for _, n in sent) / 1e6; names = p.evaluate("caches.keys()"); kept = p.evaluate("getMastery('c1_alif').score===1")
         assert names == ['alif-to-ayah-' + now] and kept and not errs, (names, kept, errs[:2]); assert mb < 5, mb
         print(f'ok from {rev}: the new front page appears by itself, progress kept, {mb:.1f} MB downloaded'); c.close()

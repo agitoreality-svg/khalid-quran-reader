@@ -17,7 +17,8 @@ function paint(s){box.hidden=false;box.innerHTML='<main>'+Account.voice(s)+'</ma
 function leave(){opening++;locked=false;clearTimeout(timer);stopSpeech();release?.();release=null;role='';atHome=false;screenData=null;box.hidden=true;Handoff.apply();render();Sync.absorb()}
 function home(){
  leave()
- if(location.hash)history.replaceState(null,'',location.pathname+'?read')
+ if(Account.get()&&Account.unlocked())return Door.open('parent')
+ if(location.hash&&!/^#f=/.test(location.hash))history.replaceState(null,'',location.pathname+'?read')
  if(state.isTest)return
  if(screen==='verifier'){lockBabaMode();backToKhalid()}
  const r=state.reading

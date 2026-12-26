@@ -1,5 +1,5 @@
 // The method, with no screen and no microphone in it.
-//   look at the ayah and read it -> from memory -> join it to the ones before -> next ayah -> the whole lesson once more
+//   hear the ayah and read it -> from memory -> join it to the ones before -> next ayah. The last join is the whole lesson.
 // A "step" is one recitation she is asked for. `answer` takes what happened and moves the lesson on.
 const STOP = /[ۖۗۘۚ]/, LONG = 12, PART = 6, MOST = 8
 export const words = t => t.split(' ')
@@ -31,8 +31,8 @@ export function cut(surah, texts, at, ayahs) {
   }
   return {units, next: a <= texts.length ? {ayah: a, word: 1} : null}
 }
-export const CLEAN = 2, REREAD = 3
-export function start(portion, reads = 5, kind = 'new') {
+export const CLEAN = 1, REREAD = 2
+export function start(portion, reads = 3, kind = 'new') {
   return {portion, reads, kind, unit: 0, phase: kind === 'new' ? 'look' : 'whole', have: 0, bad: 0, fix: null, tries: 0, slips: {}, began: Date.now()}
 }
 /** What to do now: {mode: 'look'|'recall', from, to, need, have, why} with from..to unit numbers. */
@@ -52,7 +52,7 @@ function onward(L, n) {
   L.have = 0; L.bad = 0
   if (L.phase === 'look') L.phase = 'alone'
   else if (L.phase === 'alone') L.phase = L.unit ? 'join' : n > 1 ? next(L) : 'done'
-  else if (L.phase === 'join') L.phase = L.unit < n - 1 ? next(L) : 'whole'
+  else if (L.phase === 'join') L.phase = L.unit < n - 1 ? next(L) : 'done'
   else L.phase = 'done'
 }
 const next = L => { L.unit++; return 'look' }
@@ -92,19 +92,30 @@ export function answer(L, n, how, badUnits = []) {
   else L.fix = {units: badUnits.length ? [...new Set(badUnits)].sort((a, b) => a - b) : [s.to], look, bad: 0}
   return L
 }
-/** The path of a new lesson, for the line of numbers at the top: units and joins in order. */
-export function path(n) {
-  const p = []
-  for (let u = 0; u < n; u++) { p.push({unit: u}); if (u) p.push({unit: u, join: true}) }
-  if (n > 1) p.push({whole: true})
-  return p
-}
-export function where(L) {
-  if (L.phase === 'done') return Infinity
-  if (L.phase === 'whole') return 1e6
-  return L.unit === 0 ? 0 : L.unit * 2 - 1 + (L.phase === 'join' ? 1 : 0)
+/** How much of a new lesson is behind her, from 0 to 1. */
+export function far(L, n) {
+  if (L.phase === 'done' || L.phase === 'whole') return 1
+  const each = L.reads + 2, now = L.phase === 'look' ? L.have : L.phase === 'alone' ? L.reads : L.reads + 1
+  return Math.min(1, (L.unit * each + now) / (n * each - 1))
 }
 // ---- the calendar
 export const dayOf = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }
 /** Lessons made before today that she has not yet recited on a later day, oldest first. These come before a new lesson. */
 export const owed = (portions, today = dayOf()) => portions.filter(p => p.made < today && !p.checks.some(c => c.clean && c.day > p.made))
+/** The first word of a surah that no lesson has covered yet, or null when all of it is learned. */
+export function gap(portions, s, texts) {
+  for (let a = 1; a <= texts.length; a++) {
+    const n = words(texts[a-1]).length, has = new Set()
+    for (const p of portions) if (p.s === s) for (const [x, f, t] of p.units) if (x === a) for (let w = f; w <= t; w++) has.add(w)
+    for (let w = 1; w <= n; w++) if (!has.has(w)) return {ayah: a, word: w}
+  }
+  return null
+}
+/** Puts another surah in front. The one she leaves keeps its place and its open lesson. */
+export function front(l, s, texts) {
+  if (s === l.plan.s) return
+  l.places ||= {}
+  if (l.plan.s) l.places[l.plan.s] = {at: l.plan.at, lesson: l.lesson || null}
+  const p = l.places[s]
+  l.plan = {...l.plan, s, at: p ? p.at : gap(l.portions, s, texts)}; l.lesson = p?.lesson || null
+}

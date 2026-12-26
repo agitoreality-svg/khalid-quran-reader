@@ -4096,7 +4096,7 @@
     function startQuickProfilePlacement() { LevelCheck.open(); }
 
     function openProfileSwitcher(adultOk) {
-      if (Account.get()) { modal = null; Door.open(adultOk === true ? 'parent' : 'who'); return; }
+      if (Account.get()) { modal = null; Door.open(adultOk === true ? 'parent' : 'pad'); return; }
       playChime('tap');
       // adult === true only after the Grown-Up Check (or from the parent console, which is already behind it).
       modal = { type: 'profiles', adult: adultOk === true, newName: '', newAvatar: '🌿', newParent: state.parentLabel || 'Baba' };
@@ -4278,6 +4278,7 @@
     window.addEventListener('resize', () => { clearTimeout(fitResizeTimer); fitResizeTimer = setTimeout(fitLessonToScreen, 80); });
     if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { clearTimeout(fitResizeTimer); fitResizeTimer = setTimeout(fitLessonToScreen, 80); });
 
+    var homeMore = false;
     function render() {
       Practice.memory();
       const root = document.getElementById('root');
@@ -4310,25 +4311,17 @@
         <div class="app-shell child-zone ${wMeta.bg}">
           <button class="btn-sec" id="prior-recovery" ${ProgressSafe.hasCopy&&!state.isTest&&!Object.values(profileStore.profiles).some(ProgressSafe.meaningful)?'':'hidden'} onclick="openAdultGate('verifier')">Earlier progress found · Open Baba</button>
           <header class="top-bar is-rtl">
-            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
-              <button class="mode-pill-btn" onclick="openProfileSwitcher()" aria-label="Profile">
-                <span>${escHtml(state.avatar || '🏮')}</span><span>${childName}</span>
-              </button>
-              <button class="crescent-strip" onclick="openTreasury()" aria-label="Lantern Habit">
-                <span>🏮</span>
-                ${Array.from({ length: 5 }).map((_, i) => `<span class="crescent-pip ${i < litCrescents ? '' : 'is-ember'}">🌙</span>`).join('')}
-              </button>
-              <button class="mode-pill-btn is-gold" onclick="openTreasury()" aria-label="Treasury Badges">
-                <span>❖</span><span>${earnedBadgeCount}</span>
-              </button>
-            </div>
-            <button class="mode-pill-btn is-subtle" onclick="openAdultGate('verifier')" aria-label="Parent Console">🛡️ ${parentLabel}</button>
+            <button class="crescent-strip" onclick="openTreasury()" aria-label="Treasury: days practised and badges">
+              <span>🏮</span>
+              ${Array.from({ length: 5 }).map((_, i) => `<span class="crescent-pip ${i < litCrescents ? '' : 'is-ember'}">🌙</span>`).join('')}
+              <span class="treasury-count">❖ ${earnedBadgeCount}</span>
+            </button>
+            ${Account.get() ? Door.chip() : `<div style="display:flex;gap:7px"><button class="mode-pill-btn" onclick="openProfileSwitcher()" aria-label="Profile">${childName}</button><button class="mode-pill-btn is-subtle" onclick="openAdultGate('verifier')" aria-label="Parent Console">${parentLabel}</button></div>`}
           </header>
 
-          ${Sync.badge()}
           <main class="journey-container">
             <nav class="chapter-strip" aria-label="Chapters">
-              ${CHAPTERS.map(c => {
+              ${CHAPTERS.filter((c, i, all) => all.filter(x => state.unlocked[x.id]).length > 1 && state.unlocked[c.id]).map(c => {
                 const unl = Boolean(state.unlocked[c.id]), pas = Boolean(state.passed[c.id]), act = c.id === ch.id;
                 return `<button class="chapter-pill ${act ? 'active' : ''} ${pas && !act ? 'passed' : ''} ${!unl ? 'locked' : ''}" ${!unl ? 'disabled' : ''} onclick="selectChapter(${c.id})">${unl ? c.arNum + (pas ? ' ★' : '') : '🔒'}</button>`;
               }).join('')}
@@ -4352,21 +4345,19 @@
                 <span class="arabic-display" style="font-size:25px;line-height:1.2;padding-bottom:4px">${dailyLabel}</span>
               </button>
 
-              ${!state.isTest ? '<button class="baba-link" data-action="baba-home" onclick="Reading.home()"><span>✦</span> Read with Baba <span>›</span></button>' : ''}
-              <div style="display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              ${!state.isTest && !Account.get() ? '<button class="baba-link" data-action="baba-home" onclick="Reading.home()"><span>✦</span> Read with Baba <span>›</span></button>' : ''}
+              ${gateReady && !state.passed[ch.id] ? `<button class="btn-gold" style="min-height:38px" onclick="openAdultGate('checkpoint')">🔑 <span class="arabic-display" style="font-size:17px">اخْتِبَارُ ${ch.arNum}</span></button>` : ''}
+              <details class="lesson-more" ${homeMore ? 'open' : ''} ontoggle="homeMore=this.open"><summary>📖 <span class="arabic-display">${pageTag || 'الْكِتَابُ'}</span></summary>
                 <div style="display:flex;gap:8px;direction:rtl;flex-wrap:wrap">
-                  ${gateReady && !state.passed[ch.id] ? `<button class="btn-gold" style="min-height:38px" onclick="openAdultGate('checkpoint')">🔑 <span class="arabic-display" style="font-size:17px">اخْتِبَارُ ${ch.arNum}</span></button>` : ''}
                   <button class="btn-sec" onclick="openChapterBook(${ch.id})">📖 <span class="arabic-display" style="font-size:17px">الدَّرْسُ</span></button>
                   <button class="btn-sec" onclick="openLetterShapes()" aria-label="Letter shapes chart"><span class="arabic-display" style="font-size:17px">بـ ـبـ ـب</span></button>
                   ${(mc => mc ? `<button class="btn-sec" data-action="meet-mark" onclick="openMeetMark(${mc.id})" aria-label="Meet the mark: ${escHtml(MARKS[mc.meet.mark].en)}"><span style="font-size:17px;line-height:1.65">${ghostMark(mc.meet.g)}</span> <span class="arabic-display" style="font-size:17px">${MARKS[mc.meet.mark].ar}</span></button>` : '')(meetFor(ch))}
                   ${chartsForChapter(ch).map(c => `<button class="btn-sec" data-action="open-chart" onclick="openBookChart('${c.id}')" aria-label="${escHtml(c.en)}">📋 <span class="arabic-display" style="font-size:17px">ص ${arNum(c.pg)}</span></button>`).join('')}
-                  <button class="btn-sec" onclick="openTreasury()">❖ <span class="arabic-display" style="font-size:17px">الْأَوْسِمَةُ</span></button>
                   ${chFlag(ch, 'guide') ? `<button class="btn-sec" style="min-height:38px" onclick="openMushafFieldGuide('${chFlag(ch, 'guide')}')" aria-label="Mushaf Symbols Guide">🧭</button>` : ''}
                   ${chFlag(ch, 'mushaf') ? `<button class="btn-gold" style="min-height:38px" onclick="openGoldenMushaf(${ch.id}, 0)">📜 <span class="arabic-display" style="font-size:17px">الْمُصْحَفُ</span></button>` : ''}
                   ${chFlag(ch, 'grad') ? `<button class="btn-sec" style="min-height:38px;border-color:#d5ad43;background:#fffaf0" onclick="openAdultGate('graduation')">🎓</button>` : ''}
                 </div>
-                <span style="font-size:13.5px;font-weight:900;color:#115a38">${pageTag ? `<span class="book-page-tag" title="Pages of the book"><span>📗</span><span class="arabic-display">${pageTag}</span></span> ` : ''}${chPct}% ★</span>
-              </div>
+              </details>
             </section>
 
             ${boosterIds.length ? `
@@ -4407,6 +4398,7 @@
                   </div>`;
               }).join('')}
             </section>
+            ${Sync.badge()}
 
             ${!chapterComplete(ch) ? `
             <!-- MORE LESSONS OF THIS CHAPTER ARE WRITTEN AND WAITING FOR THEIR VOICE CLIPS -->
@@ -5015,18 +5007,10 @@
         html = `
         <div class="app-shell">
           <header class="top-bar verifier-top" style="flex-wrap:wrap">
-            <button class="mode-pill-btn active" onclick="backToKhalid()">← ${childName}’s screens</button>
-            <div style="display:flex;gap:6px;align-items:center">
-              <button class="mode-pill-btn is-gold" onclick="enterTestMode()">🧪 Test all chapters</button>
-              <button class="mode-pill-btn is-subtle" onclick="lockBabaMode()" aria-label="Lock and hand back">🔒 Lock</button>
-            </div>
+            ${Account.get() && !state.isTest ? `<button class="mode-pill-btn" onclick="Door.open('parent')">‹ ${parentLabel}</button><b>${childName}</b><button class="mode-pill-btn" onclick="backToKhalid()">Open app</button>` : `<button class="mode-pill-btn active" onclick="backToKhalid()">← ${childName}’s screens</button>`}
           </header>
 
           <main class="verifier-wrap">
-            <div class="whisper" style="font-size:12.5px">You are in ${parentLabel} mode for 15 minutes. Open any of ${childName}’s screens and use the <strong>${parentLabel} console</strong> button at the bottom to come back here. <strong>Test all chapters</strong> opens every lesson on a practice profile that never touches ${childName}’s progress. Tap <strong>Lock</strong> before handing the phone back.</div>
-            ${!state.isTest && Sync.ready() ? Sync.panel() : ''}
-            ${state.isTest ? '' : LevelCheck.panel()}
-            ${state.isTest ? '' : (Sync.ready() ? '' : Sync.panel()) + Handoff.panel() + ProgressSafe.panel()}
             <div class="verifier-card" id="parent-summary">
               <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">
                 <h2 style="margin:0;font-size:19px;font-weight:900">Where ${childName} stands</h2>
@@ -5045,6 +5029,8 @@
               </div>
             </div>
 
+            ${state.isTest ? '' : Handoff.panel()}
+            <details class="console-more" id="console-more" ${(babaFolds.more ?? !Account.get()) ? 'open' : ''} ontoggle="babaFolds.more=this.open"><summary>More</summary>
             <div class="verifier-card" id="parent-record">
               <details class="baba-fold" ${babaFolds.record ? 'open' : ''} ontoggle="babaFolds.record=this.open"><summary>Chapter check record</summary>
               ${gateRows.length ? `
@@ -5108,6 +5094,9 @@
               </div>
               </details>
             </div>
+            ${state.isTest ? '' : LevelCheck.panel() + Sync.panel() + ProgressSafe.panel()}
+            <button class="btn-sec" onclick="enterTestMode()">Try every chapter on a practice profile</button>
+            </details>
           </main>
         </div>`;
       }
@@ -5622,7 +5611,7 @@
     function renderBabaDock() {
       if (!babaActive()) return '';
       const inTest = Boolean(state.isTest);
-      if (screen === 'verifier' && !inTest) return '';
+      if ((screen === 'verifier' || Account.get()) && !inTest) return '';
       return `<div class="baba-dock" role="region" aria-label="Baba mode">
         ${inTest ? `<span class="baba-dock-tag">🧪 Test mode</span>` : ''}
         ${inTest && screen === 'session' ? `<button onclick="testSkipStep()">⏭ Skip</button>` : ''}

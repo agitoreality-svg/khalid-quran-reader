@@ -47,20 +47,24 @@ The app opens from the copy on the phone, then `sw.js` fetches a new version in 
 
 ## Families
 
-One family has one code of 8 letters and numbers. There is no email or password. A parent makes the account, or makes one for another family from **Parent's page → Other families** and sends them the code.
+One family has one link. It is opened once on each phone and tells the phone which family it belongs to. After that every person has a 4-digit code that opens their own page. There is no email or password.
 
-- The code opens the family on any phone, and opens the parent page. "This is my phone" stops it asking again there.
-- The front page shows the children. Each goes to Reading, Memorizing, or a choice of both.
-- The account holds each child's sync code, so progress follows the child with nothing to link by hand.
-- A phone with progress from before accounts can carry on without one. Signing in joins that progress to the child of the same name, after a safety copy.
+- **First open:** set up a family, or open a family link. Then a code pad, then the person's own page. The phone remembers who it belongs to and opens there next time.
+- **The parent's page** has one card per child: teach, progress, lessons, edit. Name, code and what they learn are changed under Edit. Everything rarely used is under More.
+- A child's phone stays the child's. The parent's code opens the parent's page there for 15 minutes, or until Done.
+- **Why a link:** 4 digits have only 10,000 combinations, so a code alone could be guessed. Codes only work on a phone that holds the family's key, and five wrong ones make it wait.
+- An iPhone keeps a Home Screen app apart from Safari. The address keeps the family link while in Safari, so an icon added from there carries it. The link can also be pasted into the app.
+- Progress from before families is joined to the child of the same name, after a safety copy.
 
-`account.js` is the account, `door.js` the front page and family page, `vault.js` the encryption and Firestore calls. The account page in the cloud is encrypted with a key made from the code, so names and codes cannot be read there. Anyone who has the code has the family, so treat it like a key. Check with `python3 tests/check_accounts.py`.
+`account.js` is the family, the link and the codes, `door.js` the pages in front, `vault.js` the encryption and Firestore calls. The family's page in the cloud is encrypted with a key made from the link. Anyone who has the link can reach the code pad, so treat it like a key. Check with `python3 tests/check_accounts.py`.
 
 ## Memorizing
 
 Memorizing is its own page (`memorize.html`) with its own record on the phone (`alif.hifz.v1`). It never touches the reading record. `memorize/share.js` keeps it the same on every phone of the family.
 
-A lesson: listen, read while looking (5 times or until ready), cover, recite twice from memory, next ayah the same way, join 1–2, join 1–3, then the whole lesson once more. A slip in a join repairs only the ayah that slipped. The next day starts with the last lesson from memory. The phone never passes a lesson: Baba marks it as heard on his page.
+One surah is in front. Any other can be put there at any time, and each keeps its own place and its half-done lesson.
+
+A lesson runs from one tap: hear the ayah, read it 3 times (or cover it sooner), recite it from memory, next ayah the same way, join 1–2, join 1–3. The last join ends the lesson. A slip in a join repairs only the ayah that slipped. The next day the same button starts with the last lesson from memory, then goes on. The phone never passes a lesson: the parent marks it as heard.
 
 | File | What it does |
 |---|---|
@@ -72,7 +76,7 @@ A lesson: listen, read while looking (5 times or until ready), cover, recite twi
 
 Rebuild after changing `judge.js`, `worker.js` or the model: `npm i --no-save @tilawa/core@3.0.0 onnxruntime-web@1.30.0 esbuild && node tools/memorize/build.mjs`.
 
-Measured on 98 ayahs by an adult reciter: 1 of 435 clean words questioned; caught 85 of 85 unfinished ayahs, 84 of 85 dropped words, 79 of 85 swapped words, 34 of 34 skipped ayahs, 17 of 22 wrong harakat. Tilawa has not been evaluated on children's voices. The reciter's audio streams from everyayah.com and needs the internet.
+Measured by an adult reciter: 219 of 228 ayahs accepted as they should be, half of them played 30% faster and higher; another ayah said in its place accepted 6 times in 336, mostly where the wording is nearly the same. Caught 85 of 85 unfinished ayahs, 84 of 85 dropped words, 79 of 85 swapped words, 34 of 34 skipped ayahs, 17 of 22 wrong harakat. Tilawa has not been evaluated on children's voices. The reciter's audio streams from everyayah.com and needs the internet.
 
 `RECITATIONS=/folder python3 tests/check_memorize.py` plays recordings into the microphone and takes a whole lesson by voice.
 
@@ -80,7 +84,7 @@ Measured on 98 ayahs by an adult reciter: 1 of 435 clean words questioned; caugh
 
 `memorize/review.js` holds the rules. Any surah, from the start or from an ayah the app picks. Missed words, lost ayahs and hints are kept per word and shown circled. A mark heals after three later days right. A clean recitation moves the surah to its next wait: 1, 3, 7, 14, 30, 60 days. A mistake brings it back the next day. Long surahs are heard in parts, and what is said between parts is carried over. `python3 tests/check_review.py` checks it.
 
-Memorizing can also be tried without a family code (`memorize.html?try`). That record joins the family by name when the code is entered.
+Memorizing can also be tried without a family code (`memorize.html?try`). That record joins the family by name when the family link is opened.
 
 ## Course map
 
