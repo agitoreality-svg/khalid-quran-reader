@@ -75,9 +75,9 @@ summary { min-height: 44px; line-height: 44px; font-weight: 700; color: var(--gr
 .row.due { background: var(--amberbg); border-color: #e7c874; } .row.pass { background: var(--mint); border-color: #bfe0cd; }
 .list { display: grid; gap: 8px; } .list h3 { margin-top: 10px; font-size: 18px; } .today h2[lang=ar] { font: 34px/1.8 var(--quran); }
 .ink.small { font-size: 27px; line-height: 2.3; } .given { color: var(--goldink); } .peek .page { margin-top: 10px; padding: 22px 12px; min-height: 0; }
-.w.mark { background: none; color: inherit; box-shadow: none; outline: 2.5px solid var(--red); outline-offset: -3px; border-radius: 50% / 46%; cursor: pointer; }
-.w.mark.again { outline: 2.5px dotted var(--gold); } .w.mark.healing { outline-color: var(--gold); } .w.mark.hint { outline-style: dashed; }
-.lost { background: var(--redbg); border-radius: 10px; } .end.mark { font: inherit; font-size: .78em; color: var(--red); cursor: pointer; }
+.w.circled { background: none; color: inherit; box-shadow: none; outline: 2.5px solid var(--red); outline-offset: -3px; border-radius: 50% / 46%; cursor: pointer; }
+.w.circled.again { outline: 2.5px dotted var(--gold); } .w.circled.healing { outline-color: var(--gold); } .w.circled.hint { outline-style: dashed; }
+.lost { background: var(--redbg); border-radius: 10px; } .end.circled { font: inherit; font-size: .78em; color: var(--red); cursor: pointer; }
 .score { text-align: center; border-radius: 26px; padding: 20px; background: var(--amberbg); display: grid; gap: 8px; } .score h1 { font-size: 34px; } .score.pass { background: var(--deep); color: #fdf8ea; } .score.pass h1 { color: #f6d57a; } .score.more { background: var(--leaf); border: 1.5px solid var(--line); }
 .beads { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; } .beads i { width: 13px; height: 13px; border-radius: 50%; background: #2b9a63; } .beads i.no { background: none; border: 2.5px solid var(--red); }
 .tell { display: flex; align-items: baseline; justify-content: center; gap: 12px; padding-bottom: 8px; font-weight: 700; } .tell b { font: 28px/1.7 var(--quran); }

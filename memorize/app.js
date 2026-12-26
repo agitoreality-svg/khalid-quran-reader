@@ -105,7 +105,7 @@ function rows() {
 /** The words of a surah as a page. Marked words are circled, as a teacher would in her mushaf. */
 function pageOf(s, units, marks, act = '') {
   return `<section class="page" dir="rtl" lang="ar"><p class="ink small">${units.map(([a, f, t]) => { const lost = marks[a + '.0']
-    return `<span class="${lost ? 'lost' : ''}">` + text(s, a).slice(f-1, t).map((w, i) => { const k = a + '.' + (f+i), m = marks[k]; return `<span class="w ${m ? 'mark ' + (m.ok ? 'healing' : m.kind || m) : ''}" ${m && act ? `data-do="${act}" data-k="${k}" role="button" tabindex="0"` : ''}><span>${html(w)}</span></span>` }).join(' ') + `</span> <span class="end ${lost ? 'mark' : ''}" ${lost && act ? `data-do="${act}" data-k="${a}.0" role="button" tabindex="0"` : ''}>\u06dd${ar(a)}</span>` }).join(' ')}</p></section>`
+    return `<span class="${lost ? 'lost' : ''}">` + text(s, a).slice(f-1, t).map((w, i) => { const k = a + '.' + (f+i), m = marks[k]; return `<span class="w ${m ? 'circled ' + (m.ok ? 'healing' : m.kind || m) : ''}" ${m && act ? `data-do="${act}" data-k="${k}" role="button" tabindex="0"` : ''}><span>${html(w)}</span></span>` }).join(' ') + `</span> <span class="end ${lost ? 'circled' : ''}" ${lost && act ? `data-do="${act}" data-k="${a}.0" role="button" tabindex="0"` : ''}>\u06dd${ar(a)}</span>` }).join(' ')}</p></section>`
 }
 const wholeOf = s => R.ayahs(Q[s-1].text, 1, Q[s-1].text.length)
 function surah() {
@@ -130,11 +130,11 @@ function heardPart(states) {
   const G = V.L.got, by = new Map(); V.words.forEach((w, i) => { if (!by.has(w.a)) by.set(w.a, []); by.get(w.a).push(i) })
   for (const [a, list] of by) {
     const firm = list.filter(i => ['wrong', 'missed'].includes(states[i]))
-    if (firm.length >= 3 && firm.length > list.length * .6 || firm.length === list.length) { G[a + '.0'] = 'missed'; continue }     // the whole ayah was lost, not single words
+    if (firm.length && (firm.length > list.length * .6 && firm.length > 2 || list.every(i => states[i] && states[i] !== 'ok'))) { G[a + '.0'] = 'missed'; continue }     // the whole ayah was lost, not single words
     for (const i of list) { const x = states[i], k = a + '.' + V.words[i].w; if (V.hinted.has(i)) G[k] = 'hint'; else if (x && x !== 'ok') G[k] = x === 'haraka' ? 'again' : x }
   }
   V.marks = states; V.state = 'good'; V.open = new Set(V.words.map((_, i) => i)); const more = V.L.queue.length > 1; V.msg = more ? 'Go on.' : 'Finished.'; paint()
-  later(more ? 700 : 900, () => { answer(V.L, V.n, 'done'); go(more) })
+  later(more ? (V.tap ? 700 : 150) : 900, () => { answer(V.L, V.n, 'done'); go(more) })
 }
 function finishTest() {
   const l = me(), {p, L} = V, whole = p.units[0][0] === 1
@@ -245,7 +245,7 @@ async function listen() {
   }
   if (V !== mine || screen !== 'lesson') return
   V.state = 'listening'; V.open = new Set(); V.hinted = new Set(); V.marks = []; V.hints = 0; V.msg = ''; V.nudge = false
-  ear.begin(V.words.map(w => [V.p.s, w.a, w.w]), me().plan.vowels, heard)
+  ear.begin(V.words.map(w => [V.p.s, w.a, w.w]), me().plan.vowels, heard, {more: V.step.why === 'test' && V.L.queue.length > 1, carry: V.step.why === 'test' && V.L.queue.length < V.parts})
   mic.level = x => document.getElementById('live')?.style.setProperty('--level', x.toFixed(2))
   paint()
 }

@@ -24,8 +24,9 @@ export const ear = {
     navigator.storage?.persist?.().catch(() => {})
     return wanted
   },
-  begin(words, vowels, f) { take++; watch = f; worker.postMessage({t: 'begin', id: take, words, vowels}); mic.on = true },
-  finish() { mic.on = false; worker.postMessage({t: 'finish', id: take}) },
+  /** `more`: another part follows, so keep hearing her. `carry`: begin with what she said since the last part. */
+  begin(words, vowels, f, {more = false, carry = false} = {}) { take++; watch = f; this.more = more; worker.postMessage({t: 'begin', id: take, words, vowels, more, carry}); mic.on = true },
+  finish() { if (!this.more) mic.on = false; worker.postMessage({t: 'finish', id: take}) },
   drop() { mic.on = false; if (worker && watch) worker.postMessage({t: 'drop', id: take}); watch = null; take++ }
 }
 function stop(e, done) { state = 'failed'; why = e; wanted = null; worker?.terminate(); worker = null; say(); done(false) }

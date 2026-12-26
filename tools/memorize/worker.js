@@ -40,12 +40,15 @@ async function reference() {
 }
 const forms = i => { const w = index.words[i]; return [...new Set([index.phonemes.slice(w.start, w.end), ...(index.wordForms[i] || []), ...(index.waqfForms[i] || [])])] }
 
-function begin({id, words, vowels}) {
+// Between two parts of a long surah nothing she says is lost: it is held here and given to the next part.
+let held = null
+async function begin({id, words, vowels, more, carry}) {
   take?.session.dispose()
+  const early = carry ? held : null; held = null
   const list = words.map(([surah, ayah, word]) => ({surah, ayah, word, forms: forms(at.get(surah + ':' + ayah + ':' + word))}))
   const session = tilawa.startMemorization({surah: list[0].surah, fromAyah: list[0].ayah, toAyah: list.at(-1).ayah},
     {confirm: {after: 'next-word'}, ...(vowels ? {pronunciation: {classes: ['short_vowel', 'long_vowel']}} : {})})
-  const t = take = {id, list, session, events: [], front: -1, count: 0, quiet: 0, spoke: false, open: [], full: false, ended: false}
+  const t = take = {id, list, session, events: [], front: -1, count: 0, quiet: 0, spoke: false, open: [], full: false, ended: false, more, kept: [], ms: 0, fullAt: 0}
   const slot = new Map(list.map((w, k) => [w.ayah + '.' + w.word, k]))
   session.subscribe(e => {
     t.events.push(e)
@@ -54,15 +57,19 @@ function begin({id, words, vowels}) {
       if (k !== undefined) t.front = Math.max(t.front, k)
     }
   })
+  for (const x of early || []) await hear({id, ...x})
 }
 const sounds = t => t.session.evidence().flatMap(e => e.phonemes.map(p => p.p)).join('')
 async function hear({id, pcm, rate}) {
   const t = take
+  if (!t && held) { held.push({pcm, rate}); return }
   if (!t || t.id !== id || t.ended) return
   let sum = 0; for (let i = 0; i < pcm.length; i++) sum += pcm[i] * pcm[i]
   const loud = Math.sqrt(sum / pcm.length), ms = pcm.length / rate * 1000
   t.floor = t.floor === undefined ? loud : loud < t.floor ? loud : t.floor + (loud - t.floor) * .004
   if (loud > Math.max(.0035, t.floor * 3)) { t.quiet = 0; t.spoke = true } else t.quiet += ms
+  t.ms += ms
+  if (t.more) t.kept.push({end: t.ms, pcm: pcm.slice(), rate})
   await t.session.pushAudio(pcm, rate)
   const said = sounds(t)
   if (said.length !== t.count) {
@@ -73,9 +80,10 @@ async function hear({id, pcm, rate}) {
     const last = near.at(-1), good = near.filter(n => n.off <= .5).length
     t.full = last.off <= .5 && !!last.said && good >= near.length * .6
     t.whole = t.full && good === near.length
+    if (t.full && !t.fullAt) t.fullAt = t.ms
     if (news) say({t: 'open', id, open: t.list.map((_, k) => !!open[k])})
   }
-  if (t.full && t.quiet > (t.whole ? 650 : 1500) && !t.told) { t.told = true; say({t: 'complete', id}) }
+  if (t.full && !t.told && (t.quiet > (t.whole ? 650 : 1500) || t.more && t.ms - t.fullAt > (t.whole ? 700 : 3000))) { t.told = true; say({t: 'complete', id}) }
   else if (t.quiet > 6000 && t.spoke && !t.told && t.quiet - (t.nudged || 0) > 6000) { t.nudged = t.quiet; say({t: 'stuck', id}) }
 }
 async function finish({id}) {
@@ -91,16 +99,17 @@ async function finish({id}) {
   }
   vowels.forEach(k => { if (out[k].state === 'ok') out[k].state = 'haraka' })
   t.session.dispose(); if (take === t) take = null
+  held = t.more ? t.kept.filter(x => t.fullAt && x.end > t.fullAt - 400).map(({pcm, rate}) => ({pcm, rate})) : null
   say({t: 'verdict', id, words: out.map(o => o.state), heard: said.length, spoke: t.spoke})
 }
 self.onmessage = ({data: m}) => {
   line = line.then(async () => {
     try {
       if (m.t === 'load') { await load(); say({t: 'ready'}) }
-      else if (m.t === 'begin') begin(m)
+      else if (m.t === 'begin') await begin(m)
       else if (m.t === 'audio') await hear(m)
       else if (m.t === 'finish') await finish(m)
-      else if (m.t === 'drop' && take?.id === m.id) { take.session.dispose(); take = null }
+      else if (m.t === 'drop') { held = null; if (take?.id === m.id) { take.session.dispose(); take = null } }
     } catch (e) { say({t: 'fail', at: m.t, id: m.id, why: String(e?.message || e)}) }
   })
 }

@@ -76,6 +76,12 @@ Measured on 98 ayahs by an adult reciter: 1 of 435 clean words questioned; caugh
 
 `RECITATIONS=/folder python3 tests/check_memorize.py` plays recordings into the microphone and takes a whole lesson by voice.
 
+### Review (murajaa)
+
+`memorize/review.js` holds the rules. Any surah, from the start or from an ayah the app picks. Missed words, lost ayahs and hints are kept per word and shown circled. A mark heals after three later days right. A clean recitation moves the surah to its next wait: 1, 3, 7, 14, 30, 60 days. A mistake brings it back the next day. Long surahs are heard in parts, and what is said between parts is carried over. `python3 tests/check_review.py` checks it.
+
+Memorizing can also be tried without a family code (`memorize.html?try`). That record joins the family by name when the code is entered.
+
 ## Course map
 
 | Chapters | Material | Printed pages |
