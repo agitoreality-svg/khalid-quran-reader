@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // The one person who approves families. The account is made by hand in the Firebase console, with a password.
+    // Admin, the one person who lets families in. The account is made by hand in the Firebase console, with a password.
     function signed() { return request.auth != null; }
     function owner() { return signed() && request.auth.token.get('email', '') == 'baba@alif.admin' && request.auth.token.firebase.sign_in_provider == 'password'; }
     function long(id) { return id.matches('^[0-9a-f]{64}$'); }
@@ -14,7 +14,7 @@ service cloud.firestore {
       allow write: if owner();
     }
 
-    // An approved family. Its address is a slow hash of the family's code and is never listed, so knowing it is knowing the code.
+    // An approved family. Its address is a slow hash of the family's code and is never listed, so only the family's own phones and admin know it.
     match /fam/{id} {
       allow get: if owner() || (signed() && long(id));
       allow list, write: if owner();
@@ -35,29 +35,19 @@ service cloud.firestore {
     match /ask/{uid} {
       function mine() { return signed() && request.auth.uid == uid; }
       function asking(d) {
-        return d.keys().hasOnly(['fam', 'code', 'parent', 'note', 'kids', 'at', 'status']) && d.status == 'wait'
+        return d.keys().hasOnly(['fam', 'code', 'name', 'at', 'status']) && d.status == 'wait'
           && d.fam is string && long(d.fam) && d.code is string && d.code.matches('^[0-9A-Z]{8}$')
-          && d.parent is string && d.parent.size() > 0 && d.parent.size() <= 24 && d.note is string && d.note.size() <= 80
-          && d.kids is int && d.kids >= 0 && d.kids <= 12 && d.at is int;
+          && d.name is string && d.name.size() > 0 && d.name.size() <= 60 && d.at is int;
       }
       allow get: if owner() || mine();
       allow list: if owner();
-      allow create: if mine() && asking(request.resource.data);
+      allow create: if owner() || (mine() && asking(request.resource.data));
       allow update: if owner() || (mine() && resource.data.status == 'wait' && asking(request.resource.data));
       allow delete: if owner() || (mine() && resource.data.status == 'wait');
     }
 
-    // A new phone shows six digits for ten minutes. A parent types them, and the family's code is left there for that phone alone.
-    match /join/{number} {
-      function late() { return resource.data.at < request.time - duration.value(10, 'm'); }
-      function showing(d) { return number.matches('^[0-9]{6}$') && signed() && d.keys().hasOnly(['uid', 'at']) && d.uid == request.auth.uid && d.at == request.time; }
-      allow get: if signed() && (resource == null || resource.data.uid == request.auth.uid || !('fam' in resource.data));
-      allow create: if showing(request.resource.data);
-      allow update: if (late() && showing(request.resource.data))
-        || (!late() && !('fam' in resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fam', 'code'])
-            && (owner() || member(request.resource.data.fam)));
-      allow delete: if signed() && (owner() || resource.data.uid == request.auth.uid);
-    }
+    // What admin needs to help a family: its key and what to call it. Nobody else reads these.
+    match /key/{id} { allow read, write: if owner(); }
 
     // The records, encrypted on the phone. A shelf belongs to one family once a phone of that family has said so.
     match /f/{shelf} {

@@ -925,6 +925,7 @@
   <script src="cloud.js"></script>
   <script src="vault.js"></script>
   <script src="account.js"></script>
+  <script src="admin.js"></script>
   <script src="door.js"></script>
   <script>Door.boot()</script>
   <section id="launch-cover" style="position:fixed;inset:0;z-index:1000000;background:#fff8e9;display:grid;place-items:center;text-align:center;color:#084c37;padding:28px" role="status">
@@ -4000,7 +4001,7 @@
     function startQuickProfilePlacement() { LevelCheck.open(); }
 
     function openProfileSwitcher(adultOk) {
-      if (Account.get()) { modal = null; Door.open(adultOk === true ? 'parent' : 'pad'); return; }
+      if (Account.get()) { modal = null; Door.open(Account.unlocked() ? 'parent' : undefined); return; }
       playChime('tap');
       // adult === true only after the Grown-Up Check (or from the parent console, which is already behind it).
       modal = { type: 'profiles', adult: adultOk === true, newName: '', newAvatar: '🌿', newParent: state.parentLabel || 'Baba' };
@@ -4925,7 +4926,7 @@
         html = `
         <div class="app-shell">
           <header class="top-bar verifier-top" style="flex-wrap:wrap">
-            ${Account.get() && !state.isTest ? `<button class="mode-pill-btn" onclick="Door.open('parent')">‹ ${parentLabel}</button><b>${childName}</b><button class="mode-pill-btn" onclick="backToKhalid()">Open app</button>` : `<button class="mode-pill-btn active" onclick="backToKhalid()">← ${childName}’s screens</button>`}
+            ${Account.get() && !state.isTest ? `<button class="mode-pill-btn" onclick="Door.open('parent')">‹ Back</button><b>${childName}</b><button class="mode-pill-btn" onclick="backToKhalid()">Open app</button>` : `<button class="mode-pill-btn active" onclick="backToKhalid()">← ${childName}’s screens</button>`}
           </header>
 
           <main class="verifier-wrap">

@@ -60,21 +60,17 @@ The app opens from the copy on the phone, then `sw.js` fetches a new version in 
 
 ## Families
 
-One family has one link. It is opened once on each phone and tells the phone which family it belongs to. After that every person has a 4-digit code that opens their own page. There is no email or password.
+**Getting in.** No codes. A new parent opens the app, types the child’s name and taps what the child will learn. The same tap opens a message to admin with a link in it. Admin taps that link and the family is in, with Undo beside it. The parent’s page opens by itself. **Send to …’s phone** sends the child’s own link, which opens only that child’s page. On a shared phone the parent taps **Start** and hands it over; holding the child’s name for two seconds brings the parent’s page back.
 
-- **First open:** set up a family, or open a family link. Then a code pad, then the person's own page. The phone remembers who it belongs to and opens there next time.
-- **The parent's page** has one card per child: teach, progress, lessons, edit. Name, code and what they learn are changed under Edit. Everything rarely used is under More.
-- **One phone for the family:** each child's card has **Solo** and **Read together**. Solo hands the phone to that child. The parent's page then needs the parent's code again, and a brother or sister can take over with their own code.
-- A child's phone stays the child's. The parent's code opens the parent's page there for 15 minutes, or until Done.
-- **Why a link:** 4 digits have only 10,000 combinations, so a code alone could be guessed. Codes only work on a phone that holds the family's key, and five wrong ones make it wait.
-- An iPhone keeps a Home Screen app apart from Safari. The address keeps the family link while in Safari, so an icon added from there carries it. The link can also be pasted into the app.
-- Progress from before families is joined to the child of the same name, after a safety copy.
+Links: `#p=` a parent, `#k=` one child (it holds the child’s own secret and the family’s address, never the family’s key), `?let=` admits one request on admin’s phone, `?admin` asks for admin’s password once on a phone. **Change the link** moves a child’s record to a new secret, and the old link stops working. Links from before (`#f=`, `#new=`) still work.
 
-**Letting families in.** Everyone gets the same link. A parent asks to join, the owner approves on `admin.html`, and the parent’s phone opens by itself. A new phone shows six digits for ten minutes and a parent types them. Each phone has an account of its own without a name. `firestore.rules` lets a phone reach only the shelves of an approved family that is not paused. The owner’s page also resets a parent’s code, moves a family to a new phone, saves and puts back a copy, pauses, removes, and shows versions and faults. The owner can open any family’s record: `privacy.html` says so.
+`firestore.rules` lets a phone reach only the shelves of a family that was let in and is not paused. Each phone has an account of its own without a name. On admin’s page a family opens to its phones and faults, its link again, a saved copy, pause and remove. Admin can open any family’s record: `privacy.html` says so.
 
-Until the new rules are published the app works the old way, and it switches by itself afterwards. A family from before approvals asks by itself and keeps working until 1 March 2027. Check with `python3 tests/check_join.py`: `tests/cloud.mjs` reads and runs the real rules file. It is not Google’s emulator.
+Until the new rules are published the app works the old way, and it switches by itself afterwards. A family from before asks by itself and keeps working until 1 March 2027. Check with `python3 tests/check_join.py`: `tests/cloud.mjs` reads and runs the real rules file. It is not Google’s emulator.
 
-`account.js` is the family, the link and the codes, `door.js` the pages in front, `vault.js` the encryption and Firestore calls. The family's page in the cloud is encrypted with a key made from the link. Anyone who has the link can reach the code pad, so treat it like a key. Check with `python3 tests/check_accounts.py`.
+An iPhone keeps a Home Screen app apart from Safari. The address keeps the person’s link while in Safari, so an icon added from there opens the same page. Progress from before families is joined to the child of the same name, after a safety copy.
+
+`account.js` is the family, the links and approval, `door.js` the pages in front, `admin.js` admin’s part of the parent’s page, `vault.js` the encryption and Firestore calls. Check with `python3 tests/check_join.py`, and `python3 tests/check_accounts.py` for how it opens before the new rules are in.
 
 ## Memorizing
 

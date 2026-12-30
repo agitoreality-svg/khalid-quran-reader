@@ -314,7 +314,7 @@ const Sync=(()=>{
   const head=(title,tag)=>'<section class="verifier-card safe-tools" id="sync-panel"><div class="safe-line"><h2>'+title+'</h2><span>'+tag+'</span></div>'
   const paste='<input id="sync-code" aria-label="Sync code" placeholder="Paste the link or code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">'+
    '<button class="btn-sec" id="sync-join" onclick="Sync.find(document.getElementById(\'sync-code\').value)">Find progress</button>'
-  if(Account.get())return head('Progress in the cloud',name)+'<p class="sync-status" data-sync-badge="'+standing()[0]+'">'+inside()+'</p><p>Every phone with your family code keeps '+name+'’s progress up to date.</p><div class="safe-line"><button class="btn-sec" onclick="Sync.now()">Check now</button></div></section>'
+  if(Account.get())return head('Progress in the cloud',name)+'<p class="sync-status" data-sync-badge="'+standing()[0]+'">'+inside()+'</p><p>'+name+'’s progress is kept the same on every phone of the family.</p><div class="safe-line"><button class="btn-sec" onclick="Sync.now()">Check now</button></div></section>'
   if(!load()){
    const has=ProgressSafe.meaningful(state)
    return head('Link your phones','Not linked')+said+

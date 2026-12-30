@@ -60,12 +60,12 @@ const Vault=(()=>{
    const x=await post(renewal(),'grant_type=refresh_token&refresh_token='+encodeURIComponent(k.renew),'application/x-www-form-urlencoded')
    return hold(slot,x.user_id,x.refresh_token,x.id_token,x.expires_in)
   }catch(e){if(e.status!==400&&e.status!==403)throw e}                // offline: say so. Refused: this account is gone
-  if(slot===OWNER){localStorage.removeItem(OWNER);const e=new Error('password');e.status=401;throw e}
+  if(slot===OWNER){localStorage.removeItem(OWNER);as=PHONE;return who(PHONE)}          // the password changed: this phone is an ordinary one until it is typed again
   const x=await post(accounts()+'signUp',JSON.stringify({returnSecureToken:true}))
   return hold(slot,x.localId,x.refreshToken,x.idToken,x.expiresIn)
  }
  function who(slot=as){return held[slot]?.until>Date.now()?Promise.resolve(held[slot]):busy[slot]||=renewed(slot).finally(()=>{busy[slot]=null})}
- let as=PHONE
+ let as=kept(OWNER)?OWNER:PHONE
  /** The owner's password, typed once on a phone. It is not kept. What is kept lets this phone in until the password changes. */
  async function own(email,password){
   const x=await post(accounts()+'signInWithPassword',JSON.stringify({email,password,returnSecureToken:true}))
@@ -81,7 +81,7 @@ const Vault=(()=>{
  }
  async function ask(url,options={},slot=as){
   if(await guarded())options={...options,headers:{...options.headers,Authorization:'Bearer '+(await who(slot)).token}}
-  return plain(url,options).catch(e=>{if(e.status===403&&url.includes('/f/')&&slot===PHONE)dispatchEvent(new Event('alif-refused'));throw e})
+  return plain(url,options).catch(e=>{if(e.status===403&&url.includes('/f/'))dispatchEvent(new Event('alif-refused'));throw e})
  }
  // ---- small open records: families, requests, numbers
  const put1=v=>typeof v==='number'?{integerValue:String(v)}:{stringValue:String(v)}
@@ -100,8 +100,8 @@ const Vault=(()=>{
  const nameOf=(family,phone)=>root()+'/f/'+family+'/p/'+phone
  /** Set by account.js: makes sure this phone belongs, and that a shelf is its family's, before the shelf is used. */
  let before=null
- async function pages(family){
-  if(before&&as===PHONE&&await guarded())await before(family)
+ async function pages(family,raw){
+  if(before&&!raw&&await guarded())await before(family)
   const got=await ask(base()+'/f/'+family+'/p?pageSize=20&mask.fieldPaths=n')
   return (got.documents||[]).map(d=>({phone:d.name.split('/').pop(),n:Number(d.fields?.n?.integerValue||0)}))
  }
@@ -117,6 +117,6 @@ const Vault=(()=>{
   await commit([{update:{name:nameOf(family,phone),fields:{v:{integerValue:'1'},n:{integerValue:String(n)},body:{stringValue:sealed}}}}])
  }
  return {LETTERS,OWNER,project,random,keys,slowKeys,pages,page,put,guarded,who,own,read,list,set,del,commit,
-  set before(f){before=f},asOwner(){as=OWNER},owns:()=>!!kept(OWNER),disown(){localStorage.removeItem(OWNER);delete held[OWNER]},
+  set before(f){before=f},owns:()=>as===OWNER,uid:()=>kept(as)?.uid||'',disown(){localStorage.removeItem(OWNER);delete held[OWNER];as=PHONE},
   remove:(family,phone)=>commit([{delete:nameOf(family,phone)}])}
 })()

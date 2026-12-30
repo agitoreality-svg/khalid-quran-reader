@@ -35,11 +35,10 @@ with sync_playwright() as pw:
     do = lambda a: p.click(f'[data-do={a}]')
     # one family with one child who memorizes
     FAM = {'v': 1, 'code': 'TESTFAM2', 'parent': 'Baba', 'pin': '1111', 't': 1, 'made': [], 'kids': [{'id': 'kq', 'name': 'Test <b>', 'does': 'quran', 'pin': '2222', 'sync': 'A'*26, 't': 1}]}
-    p.goto(U + 'read.html'); p.evaluate("a=>localStorage.setItem('alif.account.v1',JSON.stringify(a))", FAM); p.goto(U + 'index.html'); p.wait_for_selector('.d-keys'); shot('door')
+    p.goto(U + 'read.html'); p.evaluate("a=>localStorage.setItem('alif.account.v1',JSON.stringify(a))", FAM); p.goto(U + 'index.html'); p.wait_for_selector('[data-door=iam]'); shot('door')
     before = p.evaluate("JSON.stringify(Object.entries(localStorage).filter(([k])=>!k.startsWith('alif.hifz')&&k!=='alif.me').sort())")
-    def pin(x): p.wait_for_selector('.d-keys'); [p.click(f'[data-key="{k}"]') for k in x]
     def pick(x): do('pickup'); p.fill('#seek', str(x)); p.locator('.row').first.click()
-    pin('2222'); p.wait_for_selector('.today'); ok('her code opens her own page, with a surah ready', 'An-Nas' in p.inner_text('.today') and p.locator('.top b').count() == 0)
+    p.click('[data-door=iam]'); p.click('[data-door=solo]'); p.wait_for_selector('.today'); ok('Start opens her own page, with a surah ready', 'An-Nas' in p.inner_text('.today') and p.locator('.top b').count() == 0)
     ok('there are at most three things to press in front of her', p.locator('.today button').count() == 3 and p.locator('.today button').count() == 3 and p.locator('main button:visible').count() == 3, p.locator('main button').count()); pick(105); shot('home')
     ok('any surah can be put in front', 'Al-Fil' in p.inner_text('.today') and 'ayahs 1 to 3 of 5' in p.inner_text('.today'), p.inner_text('.today'))
     # by tapping
@@ -70,7 +69,7 @@ with sync_playwright() as pw:
     ok('and goes straight on to the new ayahs', p.evaluate("Memorize.V.p.units[0][0]") == 4); do('leave'); ok('leaving it does not lose the place', 'You are at ayahs 4 to 5' in p.inner_text('.today'))
     pick(112); ok('another surah can be opened with this one half done', 'Al-Ikhlas' in p.inner_text('.today') and 'Next: ayahs 1 to 3' in p.inner_text('.today') and '105. Al-Fil' in p.inner_text('main')); do('new'); do('leave'); p.locator('.row', has_text='Al-Fil').click(); ok('and the first is where she left it', 'You are at ayahs 4 to 5' in p.inner_text('.today')); do('resume'); ok('the lesson ends', tap_through()); ok('a finished surah says so and names the next', 'You finished Al-Fil' in p.inner_text('.done') and 'Next is Quraysh' not in p.inner_text('.done'), p.inner_text('.done')); do('home')
     # Baba
-    p.goto(U + 'memorize.html?kid=kq&parent'); p.wait_for_selector('.today'); ok('the parent page does not open without the code', p.locator('.card article').count() == 0); p.goto(U + 'index.html?who'); pin('1111'); p.click('[data-door=listen]'); p.wait_for_selector('.card article'); shot('baba')
+    p.goto(U + 'memorize.html?kid=kq&parent'); p.wait_for_selector('.today'); ok('the parent page does not open while the phone is hers', p.locator('.card article').count() == 0); q = p.locator('[data-hold]').bounding_box(); p.mouse.move(q['x'] + 15, q['y'] + 12); p.mouse.down(); p.wait_for_timeout(2300); p.mouse.up(); p.wait_for_selector('[data-door=listen]'); p.click('[data-door=listen]'); p.wait_for_selector('.card article'); shot('baba')
     ok('Baba sees the lesson and the word she slipped on', 'Al-Fil, ayahs 1 to 3' in p.inner_text('.card') and p.locator('.card .ws').last.inner_text() == p.evaluate("fetch('memorize/quran.json').then(r=>r.json()).then(q=>q.surahs[104].text[0].split(' ')[4])"))
     p.locator('article', has_text='ayahs 1 to 3').locator('[data-do=back]').click(); p.wait_for_timeout(100); do('home'); pick(105)
     ok('sent back: it comes first in that surah', 'asked to hear ayahs 1 to 3 again' in p.inner_text('.today'), p.inner_text('.today')); do('check'); tap_through(); do('home') if p.locator('[data-do=home]').count() else None

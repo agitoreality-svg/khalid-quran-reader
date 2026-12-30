@@ -9,7 +9,7 @@ const html = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': 
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])
 let Q, first, screen = 'home', V = null, kid = null, seek = '', noteTimer
 const save = () => { share.soon(); if (!keep()) toast('This phone could not save. Free some space, then try again.') }
-function toast(t) { note.textContent = t.replace(/\bBaba\b/g, () => Account.parent()); note.className = 'on'; clearTimeout(noteTimer); noteTimer = setTimeout(() => { note.className = '' }, 4200) }
+function toast(t) { note.textContent = Account.voice(t); note.className = 'on'; clearTimeout(noteTimer); noteTimer = setTimeout(() => { note.className = '' }, 4200) }
 const name = s => Q[s-1].en, text = (s, a) => words(Q[s-1].text[a-1])
 const span = units => { const a = units[0][0], b = units.at(-1)[0]; return a === b ? 'ayah ' + a : 'ayahs ' + a + ' to ' + b }
 const isPart = (s, u) => u[1] > 1 || u[2] < text(s, u[0]).length
@@ -59,8 +59,8 @@ function render() {
 function options(s) { return Q.map((x, i) => `<option value="${i+1}" ${i+1 === s ? 'selected' : ''}>${i+1}. ${html(x.en)}</option>`).join('') }
 const welcome = () => `<section class="welcome"><p class="mark" dir="rtl">ٱقْرَأْ</p><h1>Learn the Quran by heart</h1>
   <form id="hello"><label>Your name<input name="who" required maxlength="24" autocomplete="off"></label><button class="main">Start</button></form><a class="quiet" href="index.html">Back</a></section>`
-/** Who is here. A parent goes back to the parent’s page, a child to the codes. */
-const chip = () => Account.get() ? Account.unlocked() ? `<a class="chip" href="index.html?family">‹ Baba</a>` : `<a class="chip" href="index.html?${kid.does === 'both' ? 'both' : 'who'}">${html(kid.name)}</a>` : `<a class="chip" href="index.html">${html(me().name)}</a>`
+/** Who is here. A parent goes back to the parent’s page. On a phone the parent handed over, holding the name does. */
+const chip = () => Account.get() ? Account.unlocked() ? `<a class="chip" href="index.html?family">‹ Baba</a>` : `<a class="chip" href="index.html?both" ${Account.lent() ? 'data-hold' : kid.does === 'both' ? '' : 'onclick="return false"'}${Account.lent() && kid.does === 'both' ? ' onclick="location.href=this.href"' : ''}>${html(kid.name)}</a>` : `<a class="chip" href="index.html">${html(me().name)}</a>`
 
 function home() {
   const l = me(); settleIn(l)

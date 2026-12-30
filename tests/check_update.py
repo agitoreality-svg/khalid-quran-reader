@@ -13,7 +13,7 @@ for f, h in re.findall(r"'\./([^']+)':'([0-9a-f]{64})'", sw): assert hashlib.sha
 assert re.search(r'VERSION=(\d+)', open(ROOT + '/update.js').read())[1] == now.split('-')[1], 'the version numbers in sw.js and update.js differ'; print('ok fingerprints and version numbers match')
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.getenv('CHROME'))
-    for rev in ('20b414a', '6d0e4f5', 'db0c8ce', 'd747de8', 'dfa6fd8', '81f6580', '5d65708', '6daa34d'):
+    for rev in ('20b414a', '6d0e4f5', 'db0c8ce', 'd747de8', 'dfa6fd8', '81f6580', '5d65708', '6daa34d', '40983e4'):
         old = tempfile.mkdtemp(); subprocess.run(f'git -C {ROOT} archive {rev} | tar -x -C {old}', shell=True, check=True)
         c = b.new_context(viewport={'width': 390, 'height': 844}); c.add_init_script("window.CLOUD_PROJECT=''"); p = c.new_page(); errs = []; p.on('pageerror', lambda e: errs.append(str(e))); at['d'] = old
         p.goto(U + 'index.html'); p.wait_for_function("navigator.serviceWorker.controller", timeout=60000)
