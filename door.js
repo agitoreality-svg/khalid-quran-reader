@@ -1,7 +1,7 @@
 // The front page: set up a family, type a code, and the parent's page. Drawn over the app until somebody is known.
 const Door=(()=>{
  const WHAT={read:'Reading',quran:'Memorizing',both:'Reading and Memorizing'},{esc}=Account
- let box,view='',form=null,note='',working=false,then=null,typed='',tick,news={},far={}
+ let box,view='',form=null,note='',working=false,then=null,typed='',tick,news={},far={},gate_=false,number='',found=null,poll,waiting=0
  const b=(act,text,cls='',more='')=>'<button type="button" class="'+cls+'" data-door="'+act+'" '+more+'>'+text+'</button>'
  const says=()=>note?'<p class="d-note" role="alert">'+esc(note)+'</p>':''
  const back=(to,t='Back')=>b(to,t,'d-plain')
@@ -61,42 +61,76 @@ const Door=(()=>{
   }catch{}
  }
  const status=k=>(k.does!=='quran'?(k.does==='both'?'<b class="d-part">Reading</b>':'')+reading(k):'')+(k.does!=='read'&&news[k.id]?(k.does==='both'?'<b class="d-part">Memorizing</b>':'')+'<span>'+esc(news[k.id])+'</span>':'')
+ const privacy=()=>'<a class="d-foot" href="privacy.html">Privacy</a>'
+ const asks=()=>gate_&&!form.other&&!form.codes
  const views={
   start:()=>'<h1>Alif to Ayah</h1><p>Learn to read Arabic. Learn the Quran by heart.</p>'+here().map(k=>b('old','<b>'+esc(k.name)+'</b><span>Carry on</span>','d-big '+(k.does==='quran'?'gold':''),'data-id="'+esc(k.id)+'" data-does="'+k.does+'"')).join('')+
-   b('make','Set up my family','d-go')+b('paste','I have a family link','d-line')+(here().length?'':b('try','Try memorizing first','d-plain')),
+   b('make','I’m a parent. Start here','d-go')+b(gate_?'number':'paste','My family already uses it','d-line')+(here().length||gate_?'':b('try','Try memorizing first','d-plain'))+privacy(),
   paste:()=>'<h1>Open your family</h1><p>Paste the link the parent sent you.</p><form data-form="paste"><input name="link" aria-label="Family link" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>'+says()+'<button class="d-go"'+(working?' disabled':'')+'>'+(working?'Opening…':'Open')+'</button></form>'+back('home'),
   wait:()=>'<h1>Alif to Ayah</h1><p role="status">Opening your family…</p>',
+  number:()=>'<h1>Join your family</h1><p>On the parent’s phone, open the parent’s page and tap <b>Add a phone</b>. Type this number there.</p><output class="d-number" aria-label="Number">'+(number?number.slice(0,3)+' '+number.slice(3):'… …')+'</output>'+(note?says():'<p role="status">This page opens by itself. The number works for 10 minutes.</p>')+(note?b('renew','Show a new number','d-go'):'')+b('paste','I have a family link instead','d-plain')+back('home'),
+  found:()=>'<h1>Join '+esc(found.parent)+'’s family?</h1>'+says()+b('joinfound','Yes, join','d-go')+back('home','No'),
+  asked:()=>'<h1>Request sent</h1><p>Each family is let in by the person who runs the app. This page opens by itself when that’s done.</p><p>You can close the app and come back later on this phone.</p>'+says()+b('check',working?'Checking…':'Check now','d-line',working?'disabled':'')+b('cancel','Cancel my request','d-plain'),
+  refused:()=>'<h1>Not this time</h1><p>This request was not approved. If you think that’s a mistake, talk to the person who sent you the app.</p>'+b('restart','Start over','d-line'),
+  paused:()=>'<h1>'+(Account.stand()==='gone'?'This family was closed':'Paused for now')+'</h1><p>'+(Account.stand()==='gone'?'What was learned is still on this phone.':'Nothing is lost.')+' Talk to the person who runs the app.</p>'+b('recheck','Check again','d-line')+(Account.stand()==='gone'?b('restart','Start over','d-plain'):''),
+  phone:()=>'<h1>Add a phone</h1><section class="d-card d-steps"><p><b>1.</b> Open the app on the new phone.</p>'+b('sendapp','Send the app link','d-small')+'<p><b>2.</b> There, tap <b>My family already uses it</b>.</p><p><b>3.</b> Type the number it shows.</p><form data-form="phone"><input name="number" class="d-big-in" inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" autocomplete="off" aria-label="Number on the new phone" placeholder="000 000" required>'+says()+'<button class="d-go"'+(working?' disabled':'')+'>'+(working?'Adding…':'Add this phone')+'</button></form></section>'+back('parent'),
+  added:()=>'<h1>Phone added</h1><p>On that phone, tap <b>Yes, join</b> and type your own 4-digit code.</p>'+b('parent','Done','d-go')+b('phone','Add another phone','d-plain'),
   fail:()=>'<h1>Alif to Ayah</h1>'+says()+b('again','Try again','d-go')+back('home'),
   pad:()=>'<div class="d-lock"><h1>'+(then?esc(Account.parent())+'’s code':'Enter your code')+'</h1><div class="d-dots" role="img" aria-label="'+typed.length+' of 4 typed">'+[0,1,2,3].map(i=>'<i class="'+(i<typed.length?'on':'')+'"></i>').join('')+'</div><p class="d-note" role="alert">'+(Account.wait()?'Wait '+Account.wait()+' seconds, then try again.':esc(note))+'</p>'+
    '<div class="d-keys">'+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':b('key',k,'',(k==='⌫'?'aria-label="Delete" ':'')+'data-key="'+k+'"'+(Account.wait()?' disabled':''))).join('')+'</div>'+(then||Account.me()?back('close'):'')+'</div>',
   both:()=>'<h1>Salām, '+esc(Account.chosen()?.name)+'</h1>'+b('read','<b>Reading</b><span>Learn to read Arabic</span>','d-big')+b('quran','<b>Memorizing</b><span>Learn the Quran by heart</span>','d-big gold')+(Account.unlocked()?back('parent',esc(Account.parent())+'’s page'):back('pad','Someone else')),
   make:()=>'<h1>'+(form.other?'Set up another family':form.codes?'Choose the codes':'Set up your family')+'</h1><p>Everyone gets a 4-digit code. The code opens their own page.</p><form data-form="make"><fieldset class="d-two"><label>Parent’s name<input name="parent" maxlength="24" autocomplete="off" required placeholder="Baba, Mama…" value="'+esc(form.parent)+'"></label>'+pinField('mine','Parent’s code',form.pin)+'</fieldset>'+
-   form.kids.map(line).join('')+b('more','+ Another child','d-line')+says()+'<button class="d-go"'+(working?' disabled':'')+'>'+(working?'Saving…':'Save')+'</button></form>'+(form.codes?'':back(form.other?'parent':'home','Cancel')),
-  made:()=>'<h1>'+(form.other?esc(form.a.parent)+'’s family is ready':'Your family is ready')+'</h1><p>'+(form.other?'Send the link to '+esc(form.a.parent)+'. They open it and type their code.':'Send the family link to each child’s phone. They open it once and type their own code.')+'</p>'+(form.other?'':'<p>Sharing one phone? Tap <b>Solo</b> on your page and hand it over.</p>')+says()+b('share','Send the link','d-go')+back('parent',form.other?'Done':'Go to my page'),
-  parent:()=>{const a=Account.get();return '<h1>Salām, '+esc(a.parent)+'</h1>'+says()+
+   form.kids.map(line).join('')+b('more','+ Another child','d-line')+(asks()?'<label>Who are you? So we know it’s you<input name="who" maxlength="80" autocomplete="off" required placeholder="Amina, your cousin" value="'+esc(form.who||'')+'"></label>':'')+says()+'<button class="d-go"'+(working?' disabled':'')+'>'+(working?(asks()?'Sending…':'Saving…'):asks()?'Ask to join':'Save')+'</button></form>'+(form.codes?'':back(form.other?'parent':'home','Cancel')),
+  made:()=>'<h1>'+(form.other?esc(form.a.parent)+'’s family is ready':'Your family is ready')+'</h1><p>'+(form.other?'Send the link to '+esc(form.a.parent)+'. They open it and type their code.':gate_?'Your children can use this phone, or each their own.':'Send the family link to each child’s phone. They open it once and type their own code.')+'</p>'+(form.other?'':'<p>Sharing one phone? Tap <b>Solo</b> on your page and hand it over.</p>')+says()+(gate_&&!form.other?b('parent','Go to my page','d-go')+b('phone','Add a child’s phone','d-line'):b('share','Send the link','d-go')+back('parent',form.other?'Done':'Go to my page')),
+  parent:()=>{const a=Account.get();return '<h1>Salām, '+esc(a.parent)+'</h1>'+says()+(Vault.owns()&&gate_&&Account.me()==='parent'?b('owner',waiting?waiting+(waiting===1?' family is':' families are')+' waiting for you':'Families',waiting?'d-go':'d-line'):'')+
    Account.kids().map(k=>'<section class="d-card"><div class="d-head"><b>'+esc(k.name)+'</b>'+b('edit','Edit','d-small','data-id="'+esc(k.id)+'" aria-label="Edit '+esc(k.name)+'"')+'</div>'+status(k)+
     '<div class="d-row">'+b('solo','Solo','d-main','data-id="'+esc(k.id)+'" aria-label="Solo: '+esc(k.name)+' alone"')+(k.does!=='quran'?b('teach','Read together','d-main','data-id="'+esc(k.id)+'"')+'</div><div class="d-row">'+b('see',k.does==='both'?'Reading progress':'Progress','d-small','data-id="'+esc(k.id)+'"'):'</div><div class="d-row">')+(k.does!=='read'?b('listen',k.does==='both'?'Memorizing progress':'Progress','d-small','data-id="'+esc(k.id)+'"'):'')+'</div></section>').join('')+
-   '<div class="d-row">'+b('add','+ Add a child','d-line')+b('sharemine','Send family link','d-line')+'</div>'+(a.dirty?'<p class="d-note">Not saved to the cloud yet. It will try again when you’re online.</p>':'')+(Account.me()==='parent'?b('extra','More','d-plain'):b('lock','Done','d-plain'))},
+   '<div class="d-row">'+b('add','+ Add a child','d-line')+(gate_?b('phone','+ Add a phone','d-line'):b('sharemine','Send family link','d-line'))+'</div>'+(a.dirty?'<p class="d-note">Not saved to the cloud yet. It will try again when you’re online.</p>':'')+(Account.me()==='parent'?b('extra','More','d-plain'):b('lock','Done','d-plain'))},
   extra:()=>{const a=Account.get();return '<h1>More</h1>'+says()+'<form data-form="self" class="d-card"><div class="d-two"><label>Your name<input name="parent" maxlength="24" required autocomplete="off" value="'+esc(a.parent)+'"></label>'+pinField('mine','Your code',a.pin)+'</div><button class="d-small">Save</button></form>'+
-   '<section class="d-card"><b>Other families</b>'+(a.made||[]).map(m=>'<div class="d-head"><span>'+esc(m.parent)+'</span>'+b('sharemade','Send link','d-small','data-code="'+esc(m.code)+'"')+'</div>').join('')+b('other','Set up a family for someone else','d-small')+'</section>'+
-   '<section class="d-card"><b>This phone</b><span>App version '+Update.VERSION+'</span>'+b('update','Check for a new version','d-small')+b('leave','Take this family off this phone','d-small')+'</section>'+back('parent')},
+   (gate_?'':'<section class="d-card"><b>Other families</b>'+(a.made||[]).map(m=>'<div class="d-head"><span>'+esc(m.parent)+'</span>'+b('sharemade','Send link','d-small','data-code="'+esc(m.code)+'"')+'</div>').join('')+b('other','Set up a family for someone else','d-small')+'</section>')+
+   '<section class="d-card"><b>This phone</b><span>App version '+Update.VERSION+'</span>'+b('update','Check for a new version','d-small')+b('leave','Take this family off this phone','d-small')+(gate_&&Account.me()==='parent'?b('owner','For the person who runs the app','d-small'):'')+'</section>'+privacy()+back('parent')},
   edit:()=>'<h1>'+(form.id?esc(form.was):'Add a child')+'</h1><form data-form="edit">'+line(form)+says()+'<button class="d-go">Save</button></form>'+(form.id?b('gone','Remove from the family','d-plain'):'')+back('parent','Cancel')
  }
  function draw(v=view){
   if(v!==view){note='';typed=''}
-  if(['parent','extra','edit'].includes(v)&&!Account.unlocked())v='pad'
+  if(!['number','asked'].includes(v))clearInterval(poll)
+  if(['parent','extra','edit','phone','added'].includes(v)&&!Account.unlocked())v='pad'
   view=v
   if(!box){box=document.createElement('section');box.id='door';box.setAttribute('aria-label','Alif to Ayah');document.body.append(box);box.onclick=tap;box.onsubmit=submit}
   box.innerHTML='<main>'+views[v]()+'</main>'
   clearTimeout(tick);if(v==='pad'&&Account.wait())tick=setTimeout(()=>{note='';view==='pad'&&draw()},1000)
  }
- const home=()=>!Account.get()?'start':!Account.get().pin?'codes':Account.unlocked()?'parent':'pad'
+ const home=()=>!Account.get()?'start':Account.get().wait?'asked':['pause','gone'].includes(Account.stand())?'paused':!Account.get().pin?'codes':Account.unlocked()?'parent':'pad'
  function open(v=home()){
   window.Reading?.close?.();window.stopSpeech?.();then=null
   if(v==='codes')return codes()
   if(v==='parent'&&Account.unlocked())Account.choose('')
-  draw(v);box.scrollTop=0;fresh();if(view==='parent')look()
+  if(v==='asked')return hold_()
+  draw(v);box.scrollTop=0;fresh();if(view==='parent'){look();crowd()}
  }
+ // ---- waiting to be let in
+ function every(f,s){clearInterval(poll);poll=setInterval(()=>{if(!document.hidden)f()},s*1000)}
+ function hold_(){draw('asked');every(inquire,10);inquire()}
+ async function inquire(){
+  let r;try{r=await Account.asked()}catch{return view==='asked'&&note&&draw()}
+  if(view!=='asked')return
+  if(r==='ok'){clearInterval(poll);Account.say('');Account.enter('parent');Account.carry();form={a:Account.get()};draw('made')}
+  else if(r==='no'){clearInterval(poll);draw('refused')}
+ }
+ // ---- this phone shows a number
+ async function show(){
+  number='';found=null;draw('number');clearInterval(poll)
+  try{number=await Account.showNumber()}catch{note='Could not reach the cloud. Check your internet and try again.';return view==='number'&&draw()}
+  if(view!=='number')return Account.forget(number)
+  const mine=number,till=Date.now()+6e5;draw()
+  every(async()=>{
+   if(view!=='number'||number!==mine)return
+   if(Date.now()>till){clearInterval(poll);note='That number has run out.';number='';return draw()}
+   try{const x=await Account.answer(mine);if(x&&view==='number'){clearInterval(poll);found=x;Account.forget(mine);draw('found')}}catch{}
+  },3)
+ }
+ // How many families are asking, for the owner's own page.
+ async function crowd(){if(!Vault.owns()||!await Vault.guarded())return;try{const n=(await Vault.list('ask',Vault.OWNER)).filter(x=>x.status==='wait'&&x.parent).length;if(n!==waiting){waiting=n;view==='parent'&&draw()}}catch{}}
  // A family from before the codes: the parent chooses them once.
  function codes(){const a=Account.get();if(Account.me()!=='parent'){draw('fail');note='The parent chooses the codes first, on their own phone.';return draw()}
   form={codes:true,parent:a.parent,pin:'',kids:Account.kids().map(k=>({...k}))};draw('make')}
@@ -130,9 +164,10 @@ const Door=(()=>{
   switchChildProfile(id);Handoff.apply();render();Reading.refresh();Sync.wake()
   return true
  }
+ async function send(text){try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);note='Copied. Paste it in a message.';draw()}}catch{}}
  async function share(a,mine){
   const url=Account.link(a),text='Alif to Ayah\n\n1. Open this link: '+url+'\n2. Type your 4-digit code.\n3. Tap Share, then Add to Home Screen.'+(mine?'':'\n\n'+(a.pin?'Your code is '+a.pin+'. You can change it, and add or edit the children, on your page.':'You can add or edit the children on your page.')+' Read together is for you and your child. Solo is for your child alone, on this phone or on theirs.')
-  try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);note='Copied. Paste it in a message.';draw()}}catch{}
+  send(text)
  }
  let pending=''
  async function enter(text){
@@ -144,7 +179,7 @@ const Door=(()=>{
   if(x.make&&!Account.me()){Account.enter('parent');form={a:Account.get()};return draw('made')}
   arrive()
  }
- function arrive(){const m=Account.lent()&&Account.chosen()||Account.me();if(!Account.get()||!Account.get().pin)return open();m&&m!=='parent'?to(m):open()}
+ function arrive(){if(['asked','paused'].includes(home()))return open();const m=Account.lent()&&Account.chosen()||Account.me();if(!Account.get()||!Account.get().pin)return open();m&&m!=='parent'?to(m):open()}
  function press(k){
   if(Account.wait())return
   note='';typed=k==='⌫'?typed.slice(0,-1):(typed+k).slice(0,4)
@@ -162,7 +197,9 @@ const Door=(()=>{
   read(){read(Account.chosen().id)},quran(){quran(Account.chosen().id)},
   old(e){const id=e.dataset.id;if(e.dataset.does==='quran')return location.href='memorize.html?kid='+encodeURIComponent(id);try{sessionStorage.setItem('alif.door','reading')}catch{} switchChildProfile(id);shut()},
   try(){location.href='memorize.html?try'},paste(){draw('paste')},again(){enter(pending)},
-  make(){loaded(()=>{const k=here();form={parent:k.length?'Baba':'',pin:'',kids:k.length?k:[{}]};draw('make')})},
+  number(){show()},renew(){show()},async joinfound(){enter(found.code)},check(){inquire()},async cancel(){if(!confirm('Cancel your request?'))return;Account.withdraw().catch(()=>{});Account.leave();draw('start')},
+  restart(){Account.leave();history.replaceState(null,'',location.pathname);draw('start')},async recheck(){await Account.admit().catch(()=>{});arrive()},phone(){draw('phone')},sendapp(){send('Alif to Ayah\n\n1. Open this link: '+new URL('index.html',location.href).href.replace(/index\.html$/,'')+'\n2. Tap: My family already uses it.\n3. Tell me the number you see.')},owner(){location.href='admin.html'},
+  make(){Vault.guarded().then(g=>{gate_=g;loaded(()=>{const k=here();form={parent:k.length?'Baba':'',pin:'',kids:k.length?k:[{}]};draw('make')})})},
   other(){form={other:true,parent:'',pin:'',kids:[{}]};draw('make')},
   more(){hold();form.kids.push({});draw();box.querySelectorAll('[name=kid]')[form.kids.length-1].focus()},
   share(){share(form.a,!form.other)},sharemine(){share(Account.get(),true)},sharemade(e){share({code:e.dataset.code})},
@@ -176,13 +213,20 @@ const Door=(()=>{
  }
  const tap=e=>{const t=e.target.closest('[data-door]');if(t){if(t.dataset.door!=='key')note='';taps[t.dataset.door](t)}}
  // Keeps what was typed when the form is drawn again.
- function hold(){const q=n=>box.querySelector('[name='+n+']')?.value;form.parent=q('parent')??form.parent;form.pin=q('mine')??form.pin;form.kids=[...box.querySelectorAll('.d-kid')].map((d,i)=>({...form.kids[i],name:d.querySelector('[name=kid]').value,pin:d.querySelector('[name=pin]').value,does:d.querySelector('select').value}))}
+ function hold(){const q=n=>box.querySelector('[name='+n+']')?.value;form.parent=q('parent')??form.parent;form.pin=q('mine')??form.pin;form.who=q('who')??form.who;form.kids=[...box.querySelectorAll('.d-kid')].map((d,i)=>({...form.kids[i],name:d.querySelector('[name=kid]').value,pin:d.querySelector('[name=pin]').value,does:d.querySelector('select').value}))}
  /** What is wrong with these codes, if anything. */
  const clash=pins=>pins.some(p=>!Account.pinOk(p))?'Each code is 4 digits.':new Set(pins).size<pins.length?'Two people have the same code. Give each person their own.':''
  async function submit(e){
   e.preventDefault();if(working)return
   const d=new FormData(e.target),kind=e.target.dataset.form,a=Account.get();note=''
   if(kind==='paste')return enter(d.get('link'))
+  if(kind==='phone'){
+   const n=String(d.get('number')).replace(/\D/g,'');if(n.length!==6){note='The number has 6 digits.';return draw()}
+   working=true;draw();const why=await Account.addPhone(n);working=false
+   if(view!=='phone')return
+   if(!why)return draw('added')
+   note=why;return draw()
+  }
   if(kind==='self'){
    const parent=Account.tidy(d.get('parent')),pin=d.get('mine');note=clash([pin,...Account.kids().map(k=>k.pin)])
    if(!note){Account.change(a=>{Object.assign(a,{parent,pin,t:Date.now()})}).then(()=>view==='extra'&&draw());note='Saved.'}
@@ -203,6 +247,13 @@ const Door=(()=>{
    Account.enter('parent');form={a:Account.get()};return draw('made')
   }
   const x=Account.fresh(parent,list.map(k=>Account.child(k.name,k.does,k)),form.pin)
+  if(asks()){
+   working=true;draw();let sent=true
+   try{await Account.request(x,form.who)}catch{sent=false}
+   working=false
+   if(!sent){note='Could not reach the cloud. Check your internet and try again.';return draw()}
+   Account.keep({...x,wait:form.who||' ',dirty:true});return hold_()
+  }
   working=true;draw();let sent=true
   try{await Account.send(x)}catch{sent=false}
   working=false
@@ -224,6 +275,10 @@ const Door=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){fresh();if(view==='parent')look()}})
   document.addEventListener('keydown',e=>{if(view!=='pad')return;if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫')})
   loaded(()=>{if(view==='start')draw();else if(view==='parent'){const k=Account.kids().find(k=>k.does!=='quran');if(k)seat(k.id);draw();setTimeout(()=>view==='parent'&&draw(),5000)}})
+  Vault.guarded().then(g=>{if(g!==gate_){gate_=g;if(['start','parent'].includes(view)&&!working)draw();if(view==='parent')crowd()}})
+  addEventListener('alif-stand',()=>{const s=Account.stand();if(['pause','gone'].includes(s))open('paused');else if(view==='paused')arrive()})
+  if(a?.wait)return hold_()
+  if(['pause','gone'].includes(Account.stand())){draw('paused');Account.admit().catch(()=>{});return}
   if(/^#(f|new)=/.test(location.hash)&&!(a?.pin&&Account.parse(location.hash)?.code===a.code))return enter(location.hash)
   if(/^#new=/.test(location.hash))history.replaceState(null,'',location.pathname)
   if(!a){if(!free&&!/^#sync=/i.test(location.hash))draw('start');return}
@@ -235,5 +290,5 @@ const Door=(()=>{
   else m&&m!=='parent'?to(m):open()
   fresh()
  }
- return {boot,open,gate,shut,chip,get shown(){return view},get typing(){return working||typed.length>0||['make','edit','made','paste','wait','extra'].includes(view)}}
+ return {boot,open,gate,shut,chip,get shown(){return view},get typing(){return working||typed.length>0||['make','edit','made','paste','wait','extra','number','found','phone','added'].includes(view)}}
 })()

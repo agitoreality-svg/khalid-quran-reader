@@ -48,11 +48,11 @@ In simulation, 30 days with the same children, the engine before this one agains
 
 Optional, off until `cloud.js` names a Firebase project. Each phone saves on itself first, then puts an encrypted copy of its record on its own page in the family's Firestore. Phones read each other's pages and combine them card by card, newest mark first. Lessons work offline and catch up later. News from another phone waits until no lesson is open.
 
-Setup: create a Firebase project, create a Firestore database (production mode), publish `firestore.rules`, put the project ID in `cloud.js`, and raise the cache number in `sw.js`. No sign-in or billing is used.
+Setup: create a Firebase project, create a Firestore database (production mode), publish `firestore.rules`, put the project ID in `cloud.js`, and raise the cache number in `sw.js`. Turn on Anonymous and Email/Password sign-in, add the owner’s account by hand, and put the web key in `cloud.js` too. No billing is used.
 
 A line at the top of the home screen always says where things stand; tap it to set up. On the first phone tap **Start with this phone**, then **Copy link**. On the other open the link, or tap **Set up** and paste it. Both phones say when they are linked. An iPhone home-screen app keeps its data apart from Safari, so use the code there.
 
-The 26-character code (130 random bits) gives both the address of the pages and the key, and never leaves the phones. Whoever has the code can read and change the record. The rules allow no listing of families. Google sees encrypted data, its size, times and network addresses. No voice is stored. The code is not in backup files: with every phone lost, restore a backup file.
+The 26-character code (130 random bits) gives both the address of the pages and the key, and is kept on the family’s phones and in the family’s own encrypted page. The owner of the app can open that page to help a family. The rules allow nobody else to list families, or to read a family they are not in. Google sees encrypted data, its size, times and network addresses. No voice is stored. The code is not in backup files: with every phone lost, restore a backup file.
 
 ## Updates
 
@@ -69,6 +69,10 @@ One family has one link. It is opened once on each phone and tells the phone whi
 - **Why a link:** 4 digits have only 10,000 combinations, so a code alone could be guessed. Codes only work on a phone that holds the family's key, and five wrong ones make it wait.
 - An iPhone keeps a Home Screen app apart from Safari. The address keeps the family link while in Safari, so an icon added from there carries it. The link can also be pasted into the app.
 - Progress from before families is joined to the child of the same name, after a safety copy.
+
+**Letting families in.** Everyone gets the same link. A parent asks to join, the owner approves on `admin.html`, and the parent’s phone opens by itself. A new phone shows six digits for ten minutes and a parent types them. Each phone has an account of its own without a name. `firestore.rules` lets a phone reach only the shelves of an approved family that is not paused. The owner’s page also resets a parent’s code, moves a family to a new phone, saves and puts back a copy, pauses, removes, and shows versions and faults. The owner can open any family’s record: `privacy.html` says so.
+
+Until the new rules are published the app works the old way, and it switches by itself afterwards. A family from before approvals asks by itself and keeps working until 1 March 2027. Check with `python3 tests/check_join.py`: `tests/cloud.mjs` reads and runs the real rules file. It is not Google’s emulator.
 
 `account.js` is the family, the link and the codes, `door.js` the pages in front, `vault.js` the encryption and Firestore calls. The family's page in the cloud is encrypted with a key made from the link. Anyone who has the link can reach the code pad, so treat it like a key. Check with `python3 tests/check_accounts.py`.
 
@@ -146,6 +150,7 @@ playwright install chromium
 python3 tests/check_app.py
 python3 tests/check_solo.py
 python3 tests/check_sync.py     # the handoff and two phones in sync; Firestore is played by the test
+python3 tests/check_join.py     # asking to join, approval, new phones, the owner’s page; runs the real firestore.rules
 python3 tests/check_family.py
 python3 tests/playthrough.py
 ```

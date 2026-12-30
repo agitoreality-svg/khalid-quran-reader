@@ -474,6 +474,9 @@ window.Memorize = {get V() { return V }, get screen() { return screen }, ear, mi
     if (Q.length !== 114 || n !== 6236) throw 0
   } catch { app.innerHTML = '<p class="wait">The Quran text didn’t load. Check your connection.</p><button class="main" onclick="location.reload()">Try again</button>'; return }
   open()
+  const shutOut = () => ['pause', 'gone'].includes(Account.stand()) || Account.get()?.wait
+  if (shutOut()) return location.replace('index.html')
+  addEventListener('alif-stand', () => shutOut() && location.replace('index.html')); Account.admit().catch(() => {})
   const q = new URLSearchParams(location.search), want = q.get('kid') || Account.chosen()?.id, member = Account.kids().find(k => k.id === want && k.does !== 'read')
   const old = !Account.get() && db().learners.find(l => l.id === want)
   const guest = !Account.get() && q.has('try') && {id: Math.random().toString(36).slice(2, 10), name: '', guest: true}      // trying it without a family code

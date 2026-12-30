@@ -141,7 +141,7 @@ const Sync=(()=>{
  // ---- the round trip
  const idle=()=>!session&&!modal&&!Reading.busy&&screen==='map'
  function explain(e){
-  return e?.newer?'Update the app on this phone to keep syncing':e?.status===403?'The database refused. Check its rules':e?.status===404?'The database was not found':
+  return e?.newer?'Update the app on this phone to keep syncing':e?.status===403?'Not saving to the cloud right now':e?.status===404?'The database was not found':
    e?.status===429?'Daily limit reached. It will catch up tomorrow':'Offline. It will catch up by itself'
  }
  function say(text){

@@ -1,16 +1,82 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /f/{family}/p/{phone} {
-      // A list request has no single phone to check, so it is judged by the family address alone.
-      allow list: if family.matches('^[0-9a-f]{64}$');
-      allow get, delete: if family.matches('^[0-9a-f]{64}$');
-      allow create, update: if family.matches('^[0-9a-f]{64}$')
-        && phone.matches('^[0-9A-Z]{12}$')
-        && request.resource.data.keys().hasOnly(['v', 'n', 'body'])
-        && request.resource.data.n is int
-        && request.resource.data.body is string
-        && request.resource.data.body.size() < 950000;
+    // The one person who approves families. The account is made by hand in the Firebase console, with a password.
+    function signed() { return request.auth != null; }
+    function owner() { return signed() && request.auth.token.get('email', '') == 'baba@alif.admin' && request.auth.token.firebase.sign_in_provider == 'password'; }
+    function long(id) { return id.matches('^[0-9a-f]{64}$'); }
+    function family(id) { return get(/databases/$(database)/documents/fam/$(id)).data; }
+    // A phone of an approved family that is not paused.
+    function member(id) { return signed() && exists(/databases/$(database)/documents/fam/$(id)/m/$(request.auth.uid)) && family(id).status == 'ok'; }
+
+    match /app/{name} {
+      allow get: if true;
+      allow write: if owner();
+    }
+
+    // An approved family. Its address is a slow hash of the family's code and is never listed, so knowing it is knowing the code.
+    match /fam/{id} {
+      allow get: if owner() || (signed() && long(id));
+      allow list, write: if owner();
+      // Its phones: when each was last here, its version and its last fault. No names.
+      match /m/{uid} {
+        function tidy(d) {
+          return d.keys().hasOnly(['at', 'v', 'who', 'kind', 'err']) && d.at is int && d.v is int
+            && d.who in ['parent', 'child', ''] && d.kind is string && d.kind.size() <= 20 && d.err is string && d.err.size() <= 300;
+        }
+        allow get: if owner() || (signed() && request.auth.uid == uid) || member(id);
+        allow list, delete: if owner() || member(id);
+        allow create, update: if tidy(request.resource.data) && (owner() || member(id)
+          || (signed() && request.auth.uid == uid && family(id).status == 'ok'));
+      }
+    }
+
+    // Asking to join. One request for each phone. Only the owner sees the others.
+    match /ask/{uid} {
+      function mine() { return signed() && request.auth.uid == uid; }
+      function asking(d) {
+        return d.keys().hasOnly(['fam', 'code', 'parent', 'note', 'kids', 'at', 'status']) && d.status == 'wait'
+          && d.fam is string && long(d.fam) && d.code is string && d.code.matches('^[0-9A-Z]{8}$')
+          && d.parent is string && d.parent.size() > 0 && d.parent.size() <= 24 && d.note is string && d.note.size() <= 80
+          && d.kids is int && d.kids >= 0 && d.kids <= 12 && d.at is int;
+      }
+      allow get: if owner() || mine();
+      allow list: if owner();
+      allow create: if mine() && asking(request.resource.data);
+      allow update: if owner() || (mine() && resource.data.status == 'wait' && asking(request.resource.data));
+      allow delete: if owner() || (mine() && resource.data.status == 'wait');
+    }
+
+    // A new phone shows six digits for ten minutes. A parent types them, and the family's code is left there for that phone alone.
+    match /join/{number} {
+      function late() { return resource.data.at < request.time - duration.value(10, 'm'); }
+      function showing(d) { return number.matches('^[0-9]{6}$') && signed() && d.keys().hasOnly(['uid', 'at']) && d.uid == request.auth.uid && d.at == request.time; }
+      allow get: if signed() && (resource == null || resource.data.uid == request.auth.uid || !('fam' in resource.data));
+      allow create: if showing(request.resource.data);
+      allow update: if (late() && showing(request.resource.data))
+        || (!late() && !('fam' in resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fam', 'code'])
+            && (owner() || member(request.resource.data.fam)));
+      allow delete: if signed() && (owner() || resource.data.uid == request.auth.uid);
+    }
+
+    // The records, encrypted on the phone. A shelf belongs to one family once a phone of that family has said so.
+    match /f/{shelf} {
+      function linked() { return exists(/databases/$(database)/documents/f/$(shelf)); }
+      // Families from before approvals keep working until this day, or until they are approved.
+      function before() { return request.time < timestamp.date(2027, 3, 1); }
+      function reach() { return long(shelf) && (owner() || (linked() ? member(get(/databases/$(database)/documents/f/$(shelf)).data.fam) : before())); }
+      allow get: if signed() && long(shelf);
+      allow create: if signed() && long(shelf) && request.resource.data.keys().hasOnly(['fam']) && (owner() || member(request.resource.data.fam));
+      allow list, delete: if owner();
+      match /p/{phone} {
+        allow get, list, delete: if reach();
+        allow create, update: if reach()
+          && phone.matches('^[0-9A-Z]{12}$')
+          && request.resource.data.keys().hasOnly(['v', 'n', 'body'])
+          && request.resource.data.n is int
+          && request.resource.data.body is string
+          && request.resource.data.body.size() < 950000;
+      }
     }
   }
 }

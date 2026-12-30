@@ -140,7 +140,7 @@ def run(pw, url, cloud):
     baba = phone(); kid = phone()
     together(baba); baba.evaluate(READ, {'n': 40, 'miss': ['c1_thaa']})
     baba.evaluate("document.querySelector('#reading [data-do=home]').click()"); baba.evaluate("document.querySelector('#reading [data-do=solo]').click()")
-    ok('before linking nothing has left either phone', not DOCS and not LOG)
+    ok('before linking nothing has left either phone', not DOCS and all(x[1].endswith('/app/status') for x in LOG), LOG)
     kid.evaluate("()=>{for(const k of ['c1_haa','c1_jeem'].filter(k=>TILES_BY_ID[k]).concat(getChapter(1).islands[1].tiles.map(t=>t.id)).slice(0,3)){const m=getMastery(k);m.score=.66;m.lastSeenAt=Date.now();Practice.match(TILES_BY_ID[k],true)};saveState()}")
     kid_cards = kid.evaluate("Object.keys(state.practice.cards)")
     console(baba); baba.locator('#sync-start').click(); settle(baba, "Sync.label().startsWith('In sync')")
@@ -215,7 +215,7 @@ def run(pw, url, cloud):
     # wrong code, refused rules, broken page
     other = phone(); console(other); other.evaluate("Sync.find('SHORT')"); ok('a mistyped code is caught', 'Check the code' in other.locator('#sync-panel').inner_text())
     other.evaluate("Sync.find('2'.repeat(26))"); other.wait_for_selector('.sheet [role=alert]'); ok('an unknown code finds nothing and changes nothing', 'No progress' in other.locator('.sheet').inner_text() and not other.evaluate("localStorage.getItem('alif.sync.khalid')")); other.evaluate("closeModal()")
-    PLAN['status'] = 403; other.evaluate("()=>{state.reading={v:1,ch:1,cards:{},gates:[],passed:{},round:3,days:0};saveState();render()}"); other.locator('#sync-start').click(); other.wait_for_timeout(500); ok('a database that refuses is explained', 'rules' in other.evaluate("Sync.label()")); PLAN['status'] = 0
+    PLAN['status'] = 403; other.evaluate("()=>{state.reading={v:1,ch:1,cards:{},gates:[],passed:{},round:3,days:0};saveState();render()}"); other.locator('#sync-start').click(); other.wait_for_timeout(500); ok('a database that refuses is explained', 'Not saving' in other.evaluate("Sync.label()")); PLAN['status'] = 0
     bad = baba.evaluate("""()=>{const was=JSON.stringify(state);state.__proto__;return was.length>0}"""); ok('records stay readable to the app', bad and all(x.evaluate("ProgressSafe.usable(profileStore)&&!ProgressSafe.problem") for x in (baba, kid, new)))
     ok('the sync code is never in a backup file', code not in baba.evaluate("buildBackupText()"))
     n = len(DOCS); console(new); new.evaluate("Sync.stop()"); new.wait_for_timeout(500)
