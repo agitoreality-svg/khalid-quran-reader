@@ -1,7 +1,7 @@
 // One family, one link. The link carries the family's key and is opened once on each phone.
 // After that every person has a four-digit code. Four digits are easy to guess, so they only work on a phone that holds the link's key.
 const Account=(()=>{
- const KEY='alif.account.v1',PAGE='FAMZACCN2222',OPEN='alif.open',KID='alif.kid',ME='alif.me',TRIES='alif.tries',MINUTES=15
+ const KEY='alif.account.v1',PAGE='FAMZACCN2222',OPEN='alif.open',KID='alif.kid',ME='alif.me',LENT='alif.lent',TRIES='alif.tries',MINUTES=15
  const rec=x=>x&&typeof x==='object'&&!Array.isArray(x)
  const good=a=>rec(a)&&a.v===1&&/^[0-9A-Z]{8}$/.test(a.code)&&typeof a.parent==='string'&&Array.isArray(a.kids)&&a.kids.every(k=>rec(k)&&typeof k.id==='string'&&typeof k.name==='string'&&['read','quran','both'].includes(k.does))
  let mine
@@ -101,13 +101,17 @@ const Account=(()=>{
   try{if(hit)localStorage.removeItem(TRIES);else{const n=JSON.parse(localStorage.getItem(TRIES)||'null')?.n||0;localStorage.setItem(TRIES,JSON.stringify({n:n>=5?1:n+1,at:Date.now()}))}}catch{}
   return hit
  }
- /** A child's phone stays the child's: the parent's code opens the parent's page there for a while only. */
+ // One phone for the whole family: the parent hands it over, and it is the child's until the parent's code is typed.
+ const lent=()=>{try{return sessionStorage.getItem(LENT)==='1'}catch{return false}}
+ const lend=()=>{try{sessionStorage.setItem(LENT,'1');sessionStorage.removeItem(OPEN)}catch{}}
+ /** A child's phone stays the child's: the parent's code opens the parent's page there for a while only. A parent's phone stays the parent's too. */
  function enter(x){
+  if(x!=='parent'&&me()==='parent')return lend()
   if(x!=='parent')say(x.id)
-  else if(!me())say('parent')
+  else{if(!me())say('parent');try{sessionStorage.removeItem(LENT)}catch{}}
   try{x==='parent'?sessionStorage.setItem(OPEN,Date.now()+MINUTES*6e4):sessionStorage.removeItem(OPEN)}catch{}
  }
- const unlocked=()=>{if(!get())return false;try{return me()==='parent'||+sessionStorage.getItem(OPEN)>Date.now()}catch{return me()==='parent'}}
+ const unlocked=()=>{if(!get()||lent())return false;try{return me()==='parent'||+sessionStorage.getItem(OPEN)>Date.now()}catch{return me()==='parent'}}
  const shutPages=()=>{try{sessionStorage.removeItem(OPEN)}catch{}}
  const parent=()=>get()?.parent||'Baba'
  // The app is written for Baba. In another family it says that parent's name.
@@ -115,6 +119,6 @@ const Account=(()=>{
  const voice=s=>parent()==='Baba'?s:s.replace(/\bBaba\b/g,()=>esc(parent()))
  const chosen=()=>{try{return kids().find(k=>k.id===sessionStorage.getItem(KID))||null}catch{return null}}
  const choose=id=>{try{id?sessionStorage.setItem(KID,id):sessionStorage.removeItem(KID)}catch{}}
- return {get,kids,show,tidy,child,fresh,keep,send,refresh,change,link,parse,join,carry,pinOk,me,say,wait,whose,enter,unlocked,shutPages,parent,voice,esc,chosen,choose,
-  leave(){localStorage.removeItem(KEY);localStorage.removeItem(ME);mine=null;try{sessionStorage.removeItem(OPEN);sessionStorage.removeItem(KID)}catch{}}}
+ return {get,kids,show,tidy,child,fresh,keep,send,refresh,change,link,parse,join,carry,pinOk,me,say,wait,whose,enter,lend,lent,unlocked,shutPages,parent,voice,esc,chosen,choose,
+  leave(){localStorage.removeItem(KEY);localStorage.removeItem(ME);mine=null;try{sessionStorage.removeItem(OPEN);sessionStorage.removeItem(LENT);sessionStorage.removeItem(KID)}catch{}}}
 })()

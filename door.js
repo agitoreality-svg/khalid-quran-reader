@@ -1,7 +1,7 @@
 // The front page: set up a family, type a code, and the parent's page. Drawn over the app until somebody is known.
 const Door=(()=>{
  const WHAT={read:'Reading',quran:'Memorizing',both:'Reading and Memorizing'},{esc}=Account
- let box,view='',form=null,note='',working=false,then=null,typed='',tick,news={}
+ let box,view='',form=null,note='',working=false,then=null,typed='',tick,news={},far={}
  const b=(act,text,cls='',more='')=>'<button type="button" class="'+cls+'" data-door="'+act+'" '+more+'>'+text+'</button>'
  const says=()=>note?'<p class="d-note" role="alert">'+esc(note)+'</p>':''
  const back=(to,t='Back')=>b(to,t,'d-plain')
@@ -17,12 +17,25 @@ const Door=(()=>{
   return out
  }
  const ago=d=>{const n=Math.round((new Date(new Date().toDateString())-new Date(d+'T00:00'))/864e5);return n<=0?'today':n===1?'yesterday':n+' days ago'}
- // What the parent wants to know first about each child.
+ // What the parent wants to know first about each child: the newest of this phone's record and what the child's own phones sent.
+ const days=l=>l.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).sort().pop()||''
  function reading(k){
   const p=typeof profileStore==='object'&&profileStore.profiles[k.id]
-  if(!p||!ProgressSafe.meaningful(p))return 'Not started yet'
-  const last=[...(p.habitDays||[]),...Object.values(p.reading?.cards||{}).map(c=>c.day).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d))].sort().pop()
-  return 'Chapter '+(p.reading?.ch||p.activeChapterId||1)+(last?' · last read '+ago(last):'')
+  const here=p&&ProgressSafe.meaningful(p)?{ch:p.reading?.ch||p.activeChapterId||1,last:days([...(p.habitDays||[]),...Object.values(p.reading?.cards||{}).map(c=>c.day)])}:null,there=far[k.id]
+  const x=here&&(!there||here.last>=there.last)?here:there
+  return x?'Chapter '+x.ch+(x.last?' · last practised '+ago(x.last):''):'Not started yet'
+ }
+ async function readFar(k){
+  if(!Vault.project())return
+  try{
+   const {family,key}=await Vault.keys(k.sync);let best=null
+   for(const s of await Vault.pages(family)){
+    const p=await Vault.page(family,key,s.phone),last=days([...(p.days||[]),...Object.values(p.e?.read||{}).map(c=>c?.[1]?.day)])
+    if(!p.solo&&!p.using)continue
+    if(!best||last>best.last)best={ch:p.using?p.ch:p.active||1,last}
+   }
+   if(best){far[k.id]=best;if(view==='parent')draw()}
+  }catch{}
  }
  async function hear(k){
   if(!Vault.project())return
@@ -34,7 +47,7 @@ const Door=(()=>{
    if(view==='parent')draw()
   }catch{}
  }
- const status=k=>[k.does!=='quran'?reading(k):'',k.does!=='read'?news[k.id]||'':''].filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join('')
+ const status=k=>[k.does!=='quran'?(k.does==='both'?'Reading: ':'')+reading(k):'',k.does!=='read'&&news[k.id]?(k.does==='both'?'Memorizing: ':'')+news[k.id]:''].filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join('')
  const views={
   start:()=>'<h1>Alif to Ayah</h1><p>Learn to read Arabic. Learn the Quran by heart.</p>'+here().map(k=>b('old','<b>'+esc(k.name)+'</b><span>Carry on</span>','d-big '+(k.does==='quran'?'gold':''),'data-id="'+esc(k.id)+'" data-does="'+k.does+'"')).join('')+
    b('make','Set up my family','d-go')+b('paste','I have a family link','d-line')+(here().length?'':b('try','Try memorizing first','d-plain')),
@@ -46,10 +59,10 @@ const Door=(()=>{
   both:()=>'<h1>Salām, '+esc(Account.chosen()?.name)+'</h1>'+b('read','<b>Reading</b><span>Learn to read Arabic</span>','d-big')+b('quran','<b>Memorizing</b><span>Learn the Quran by heart</span>','d-big gold')+(Account.unlocked()?back('parent',esc(Account.parent())+'’s page'):back('pad','Someone else')),
   make:()=>'<h1>'+(form.other?'Set up another family':form.codes?'Choose the codes':'Set up your family')+'</h1><p>Everyone gets a 4-digit code. The code opens their own page.</p><form data-form="make"><fieldset class="d-two"><label>Parent’s name<input name="parent" maxlength="24" autocomplete="off" required placeholder="Baba, Mama…" value="'+esc(form.parent)+'"></label>'+pinField('mine','Parent’s code',form.pin)+'</fieldset>'+
    form.kids.map(line).join('')+b('more','+ Another child','d-line')+says()+'<button class="d-go"'+(working?' disabled':'')+'>'+(working?'Saving…':'Save')+'</button></form>'+(form.codes?'':back(form.other?'parent':'home','Cancel')),
-  made:()=>'<h1>'+(form.other?esc(form.a.parent)+'’s family is ready':'Your family is ready')+'</h1><p>'+(form.other?'Send the link to '+esc(form.a.parent)+'. They open it and type their code.':'Send the family link to each child’s phone. They open it once and type their own code.')+'</p>'+says()+b('share','Send the link','d-go')+back('parent',form.other?'Done':'Go to my page'),
+  made:()=>'<h1>'+(form.other?esc(form.a.parent)+'’s family is ready':'Your family is ready')+'</h1><p>'+(form.other?'Send the link to '+esc(form.a.parent)+'. They open it and type their code.':'Send the family link to each child’s phone. They open it once and type their own code.')+'</p>'+(form.other?'':'<p>Sharing one phone? Tap <b>Solo</b> on your page and hand it over.</p>')+says()+b('share','Send the link','d-go')+back('parent',form.other?'Done':'Go to my page'),
   parent:()=>{const a=Account.get();return '<h1>Salām, '+esc(a.parent)+'</h1>'+says()+
    Account.kids().map(k=>'<section class="d-card"><div class="d-head"><b>'+esc(k.name)+'</b>'+b('edit','Edit','d-small','data-id="'+esc(k.id)+'" aria-label="Edit '+esc(k.name)+'"')+'</div>'+status(k)+
-    '<div class="d-row">'+(k.does!=='quran'?b('teach','Teach','d-main','data-id="'+esc(k.id)+'"')+b('see','Progress','d-small','data-id="'+esc(k.id)+'"'):'')+(k.does!=='read'?b('listen',k.does==='both'?'Memorizing':'Lessons and progress','d-main','data-id="'+esc(k.id)+'"'):'')+'</div></section>').join('')+
+    '<div class="d-row">'+b('solo','Solo','d-main','data-id="'+esc(k.id)+'" aria-label="Solo: '+esc(k.name)+' alone"')+(k.does!=='quran'?b('teach','Read together','d-main','data-id="'+esc(k.id)+'"')+'</div><div class="d-row">'+b('see',k.does==='both'?'Reading progress':'Progress','d-small','data-id="'+esc(k.id)+'"'):'</div><div class="d-row">')+(k.does!=='read'?b('listen',k.does==='both'?'Memorizing progress':'Progress','d-small','data-id="'+esc(k.id)+'"'):'')+'</div></section>').join('')+
    '<div class="d-row">'+b('add','+ Add a child','d-line')+b('sharemine','Send family link','d-line')+'</div>'+(a.dirty?'<p class="d-note">Not saved to the cloud yet. It will try again when you’re online.</p>':'')+(Account.me()==='parent'?b('extra','More','d-plain'):b('lock','Done','d-plain'))},
   extra:()=>{const a=Account.get();return '<h1>More</h1>'+says()+'<form data-form="self" class="d-card"><div class="d-two"><label>Your name<input name="parent" maxlength="24" required autocomplete="off" value="'+esc(a.parent)+'"></label>'+pinField('mine','Your code',a.pin)+'</div><button class="d-small">Save</button></form>'+
    '<section class="d-card"><b>Other families</b>'+(a.made||[]).map(m=>'<div class="d-head"><span>'+esc(m.parent)+'</span>'+b('sharemade','Send link','d-small','data-code="'+esc(m.code)+'"')+'</div>').join('')+b('other','Set up a family for someone else','d-small')+'</section>'+
@@ -68,13 +81,13 @@ const Door=(()=>{
  function open(v=home()){
   window.Reading?.close?.();window.stopSpeech?.();then=null
   if(v==='codes')return codes()
-  if(v==='parent')Account.choose('')
+  if(v==='parent'&&Account.unlocked())Account.choose('')
   draw(v);box.scrollTop=0;fresh();if(view==='parent')look()
  }
  // A family from before the codes: the parent chooses them once.
  function codes(){const a=Account.get();if(Account.me()!=='parent'){draw('fail');note='The parent chooses the codes first, on their own phone.';return draw()}
   form={codes:true,parent:a.parent,pin:'',kids:Account.kids().map(k=>({...k}))};draw('make')}
- const look=()=>Account.kids().filter(k=>k.does!=='read').forEach(hear)
+ const look=()=>{for(const k of Account.kids()){if(k.does!=='read')hear(k);if(k.does!=='quran')readFar(k)}}
  const fresh=()=>Account.refresh().then(x=>{if(x&&box&&view==='parent'&&!note)draw()})
  function shut(){box?.remove();box=null;view='';typed=''}
  const quran=(id,parent)=>{Account.choose(id);location.href='memorize.html?kid='+encodeURIComponent(id)+(parent?'&parent':'')}
@@ -105,7 +118,7 @@ const Door=(()=>{
   return true
  }
  async function share(a,mine){
-  const url=Account.link(a),text='Alif to Ayah\n\n1. Open this link: '+url+'\n2. Type your 4-digit code.\n3. Tap Share, then Add to Home Screen.'+(mine?'':'\n\n'+(a.pin?'Your code is '+a.pin+'. You can change it, and add or edit the children, on your page.':'You can add or edit the children on your page.'))
+  const url=Account.link(a),text='Alif to Ayah\n\n1. Open this link: '+url+'\n2. Type your 4-digit code.\n3. Tap Share, then Add to Home Screen.'+(mine?'':'\n\n'+(a.pin?'Your code is '+a.pin+'. You can change it, and add or edit the children, on your page.':'You can add or edit the children on your page.')+' Read together is for you and your child. Solo is for your child alone, on this phone or on theirs.')
   try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);note='Copied. Paste it in a message.';draw()}}catch{}
  }
  let pending=''
@@ -118,13 +131,15 @@ const Door=(()=>{
   if(x.make&&!Account.me()){Account.enter('parent');form={a:Account.get()};return draw('made')}
   arrive()
  }
- function arrive(){const m=Account.me();if(!Account.get()||!Account.get().pin)return open();m&&m!=='parent'?to(m):open()}
+ function arrive(){const m=Account.lent()&&Account.chosen()||Account.me();if(!Account.get()||!Account.get().pin)return open();m&&m!=='parent'?to(m):open()}
  function press(k){
   if(Account.wait())return
   note='';typed=k==='⌫'?typed.slice(0,-1):(typed+k).slice(0,4)
   if(typed.length<4)return draw()
   const x=Account.whose(typed);typed=''
   if(!x||then&&x!=='parent'){note=then?'That isn’t the parent’s code.':'Nobody here has that code. Try again.';draw();box.querySelector('.d-dots').classList.add('no');return}
+  // A step that needs the parent in the middle of a child's Solo: the phone stays the child's afterwards.
+  if(then&&Account.lent()){const go=then;then=null;shut();return go()}
   Account.enter(x)
   if(then){const go=then;then=null;shut();return go()}
   to(x)
@@ -140,6 +155,8 @@ const Door=(()=>{
   share(){share(form.a,!form.other)},sharemine(){share(Account.get(),true)},sharemade(e){share({code:e.dataset.code})},
   parent(){open('parent')},lock(){Account.shutPages();arrive()},extra(){draw('extra')},add(){form={does:'read'};draw('edit')},edit(e){const k=Account.kids().find(k=>k.id===e.dataset.id);form={...k,was:k.name};draw('edit')},
   gone(){if(!confirm('Remove '+form.was+' from the family? Progress already on a phone is not erased.'))return;const id=form.id;Account.change(a=>{const k=a.kids.find(x=>x.id===id);k.gone=true;k.t=Date.now()});draw('parent')},
+  /** Hands this phone to the child. The parent's page needs the parent's code again. */
+  solo(e){const k=Account.kids().find(k=>k.id===e.dataset.id);window.lockBabaMode?.();Account.lend();to(k)},
   teach(e){read(e.dataset.id,()=>openAdultGate('readTogether'))},see(e){read(e.dataset.id,()=>openAdultGate('verifier'))},listen(e){quran(e.dataset.id,true)},
   async update(){const found=await Update.check();if(!found){note='You have the latest version.';draw()}},
   leave(){if(!confirm('Take this family off this phone? Progress stays in the cloud. The family link brings it back.'))return;Account.leave();history.replaceState(null,'',location.pathname);draw('start')}
@@ -197,7 +214,7 @@ const Door=(()=>{
   if(/^#(f|new)=/.test(location.hash)&&!(a?.pin&&Account.parse(location.hash)?.code===a.code))return enter(location.hash)
   if(/^#new=/.test(location.hash))history.replaceState(null,'',location.pathname)
   if(!a){if(!free&&!/^#sync=/i.test(location.hash))draw('start');return}
-  Account.carry();const k=Account.chosen(),m=Account.me()
+  Account.carry();const k=Account.chosen(),m=Account.lent()&&k||Account.me()
   if(!a.pin||q.has('family'))open(q.has('family')?'parent':undefined)
   else if(q.has('who'))draw('pad')
   else if(q.has('both')&&k)draw('both')

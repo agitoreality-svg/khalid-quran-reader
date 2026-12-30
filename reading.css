@@ -138,7 +138,7 @@
 #door .d-two{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}#door .d-pin{letter-spacing:.12em;font-variant-numeric:tabular-nums}#door .d-pin::placeholder{letter-spacing:0;color:#75827a}
 #door .d-kid{border-top:1.5px solid #e2d8c3;padding-top:16px}
 #door .d-card{display:grid;gap:10px;background:#fffdf6;border:1.5px solid #e2d8c3;border-radius:22px;padding:16px;margin:0}#door .d-card span{color:#53645b;font-size:16px}
-#door .d-head{display:flex;align-items:center;justify-content:space-between;gap:10px}#door .d-head b{font-size:22px;color:#0b3b24;overflow-wrap:anywhere}#door .d-row{display:flex;flex-wrap:wrap;gap:10px}#door .d-row .d-main,#door .d-row .d-small{flex:1;min-height:50px;font-size:17px}
+#door .d-head{display:flex;align-items:center;justify-content:space-between;gap:10px}#door .d-head b{font-size:22px;color:#0b3b24;overflow-wrap:anywhere}#door .d-row{display:flex;flex-wrap:wrap;gap:10px}#door .d-row .d-main{padding:10px 8px}#door .d-row .d-main,#door .d-row .d-small{flex:1;min-height:50px;font-size:17px}
 #door .d-note{color:#8a3d00;font-weight:700;min-height:1.4em}
 #door .d-lock{display:grid;justify-items:center;gap:16px}#door .d-dots{display:flex;gap:18px;padding-top:6px}#door .d-dots i{width:16px;height:16px;border-radius:50%;border:2px solid #115a38;box-sizing:border-box}#door .d-dots i.on{background:#115a38}
 #door .d-keys{display:grid;grid-template-columns:repeat(3,76px);gap:14px 20px}#door .d-keys button{width:76px;height:76px;padding:0;border-radius:50%;background:#e8f1ea;color:#0b3b24;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}#door .d-keys button:active{background:#bfe0cd}#door .d-keys [data-key="⌫"]{background:none;font-size:25px}

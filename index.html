@@ -4279,6 +4279,8 @@
     if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { clearTimeout(fitResizeTimer); fitResizeTimer = setTimeout(fitLessonToScreen, 80); });
 
     var homeMore = false;
+    /** “With Baba”, or with whoever the parent is in this family. */
+    const withParent = () => '🔑 مَعَ ' + (Account.parent() === 'Baba' ? 'بَابَا' : '<bdi>' + Account.esc(Account.parent()) + '</bdi>');
     function render() {
       Practice.memory();
       const root = document.getElementById('root');
@@ -4299,7 +4301,7 @@
         const nextCh = nextChapterId(ch.id) ? getChapter(nextChapterId(ch.id)) : null;
         const nothingNew = (allShownDone && !chapterComplete(ch)) || (gateReady && nextCh && !nextCh.islands.length) || (!ch.islands.length);
         const earlierRecheck=Object.keys(Practice.memory().recheck).some(n=>Number(n)<ch.id);
-        const dailyLabel = earlierRecheck ? 'مُرَاجَعَة' : gateReady && Practice.memory().recheck[ch.id] ? '🔑 مَعَ بَابَا' : nothingNew || (gateReady && nextCh && nextCh.id > Handoff.limit()) ? 'مُرَاجَعَةُ الْيَوْمِ'
+        const dailyLabel = earlierRecheck ? 'مُرَاجَعَة' : gateReady && Practice.memory().recheck[ch.id] ? withParent() : nothingNew || (gateReady && nextCh && nextCh.id > Handoff.limit()) ? 'مُرَاجَعَةُ الْيَوْمِ'
           : gateReady ? (nextCh ? ('الدَّرْسُ ' + nextCh.arNum + ' · ' + nextCh.arTitle) : 'الْمُصْحَفُ الذَّهَبِيُّ') : 'ابْدَأْ رِحْلَةَ الْيَوْمِ';
         const pageTag = ch.pg ? ('ص ' + arNum(ch.pg[0]) + (ch.pg[1] !== ch.pg[0] ? '–' + arNum(ch.pg[1]) : '')) : '';
         const nextIdx = LevelCheck.nextIndex(ch);
@@ -4961,7 +4963,7 @@
         // --- ISLAND MASTERY CELEBRATION (WITH DIRECT 1-TAP ADVANCE TO NEXT ISLAND / NEXT CHAPTER!) ---
         else if (session.stepType === 'mastered') {
           const nextRec = getNextRecommendedTarget(session.chId);
-          const nextLabel = nextRec.kind === 'recheck' || nextRec.kind === 'baba' ? '🔑 مَعَ بَابَا' : nextRec.kind === 'booster' ? 'مُرَاجَعَة' : nextRec.kind === 'island' ? (nextRec.island.badge || 'التَّالِي')
+          const nextLabel = nextRec.kind === 'recheck' || nextRec.kind === 'baba' ? withParent() : nextRec.kind === 'booster' ? 'مُرَاجَعَة' : nextRec.kind === 'island' ? (nextRec.island.badge || 'التَّالِي')
             : nextRec.kind === 'next_chapter' ? ('الدَّرْسُ ' + getChapter(nextRec.chId).arNum)
             : 'الْمُصْحَفُ';
           const chNowDone = nextRec.kind === 'next_chapter' || nextRec.kind === 'mushaf_done';

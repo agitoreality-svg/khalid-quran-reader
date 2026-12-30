@@ -51,6 +51,7 @@ One family has one link. It is opened once on each phone and tells the phone whi
 
 - **First open:** set up a family, or open a family link. Then a code pad, then the person's own page. The phone remembers who it belongs to and opens there next time.
 - **The parent's page** has one card per child: teach, progress, lessons, edit. Name, code and what they learn are changed under Edit. Everything rarely used is under More.
+- **One phone for the family:** each child's card has **Solo** and **Read together**. Solo hands the phone to that child. The parent's page then needs the parent's code again, and a brother or sister can take over with their own code.
 - A child's phone stays the child's. The parent's code opens the parent's page there for 15 minutes, or until Done.
 - **Why a link:** 4 digits have only 10,000 combinations, so a code alone could be guessed. Codes only work on a phone that holds the family's key, and five wrong ones make it wait.
 - An iPhone keeps a Home Screen app apart from Safari. The address keeps the family link while in Safari, so an icon added from there carries it. The link can also be pasted into the app.
