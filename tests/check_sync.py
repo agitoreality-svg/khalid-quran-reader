@@ -168,7 +168,7 @@ def run(pw, url, cloud):
     kid.evaluate("lockBabaMode();backToKhalid()"); baba.evaluate("lockBabaMode();backToKhalid()")
     kid.screenshot(path='/tmp/sync/home.png'); ok('the home screen always shows that the phones are in sync', 'Phones in sync' in kid.locator('.sync-badge').inner_text() and '2 phones' in kid.locator('.sync-badge').inner_text())
     # the day after: another lesson on Baba's phone reaches a kid's phone that is just opened
-    together(baba); baba.evaluate(READ, {'n': 12, 'miss': ['c1_taa']}); turns = baba.evaluate("state.reading.round")
+    baba.evaluate("Reading.home();Reading.hear(['c1_taa','c1_baa'])"); baba.evaluate(GATE); baba.wait_for_function("document.querySelector('#reading')?.innerText.includes('2 left')"); baba.evaluate(READ, {'n': 12, 'miss': ['c1_taa']}); turns = baba.evaluate("state.reading.round")
     baba.evaluate("Reading.home();document.querySelector('#reading [data-do=solo]').click()"); baba.evaluate("Sync.now()"); settle(baba, "Sync.label().startsWith('In sync')"); baba.wait_for_timeout(300)
     PLAN['slow'] = .25
     kid.reload(); kid.evaluate(QUIET); kid.evaluate("startDailyQuest()"); settle(kid, "!!session"); PLAN['slow'] = 0
