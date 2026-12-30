@@ -22,14 +22,27 @@ The alphabet card لا models the two names, Lām and Alif. The later long-vowel
 
 See the [release review prompt](TEACHING-REVIEW.md).
 
-### FaceTime and Solo on one path
+### Solo and Read together: two places, one memory
 
-Reading to Baba is the stronger evidence, so it moves Solo. `handoff.js` does this whenever a reading ends.
+Solo follows the child. Read together follows the parent. Neither moves or limits the other.
 
-- A card read well to Baba (the same standard Read with Baba uses to move on) is done in Solo. A later Solo miss stands.
-- Solo opens in the lesson Baba stopped in, with a short **From Baba** set first: cards missed with him, then that day's cards.
-- Solo does not open a new chapter before Baba does. It reviews. **Baba → FaceTime and Solo → Let Solo go ahead of me** changes that.
-- Nothing in Solo changes the reading record. Before a lesson Baba sees what was practiced in Solo and what was hard.
+- A card read well to a parent gets one quick check in Solo instead of a full lesson.
+- Solo opens with up to four cards that were missed with the parent in the last week.
+- The parent’s page shows where the child is in plain words and offers **Tonight, hear these**: up to six cards worth hearing. A paused lesson waits behind them.
+- **Baba → Together and Solo** shows both chapters, and says so when Solo is more than two chapters ahead of what the parent has heard.
+
+### How a Solo lesson is chosen
+
+`coach.js` picks each step.
+
+- **Sounds, not cards.** A word made of sounds the child knows is read first and heard afterwards. It is only taught when that fails, or when two or more of its joined shapes are new.
+- **Memory.** Each card has its own forgetting curve, adjusted to the child. What has faded most comes back first, inside words that carry several faded sounds where possible. New cards wait while there is much to bring back.
+- **Difficulty.** Four choices normally, three or two while a lesson goes badly. A card that was hard has to be right two or three times without cues.
+- **Hard cards.** After three misses it is taught another way. After five it rests until the next day. After two such days the parent is asked to hear it and the path goes on.
+- **Length.** A lesson is eight and a half minutes of work with a resting place halfway. The lantern fills with time, not with right answers.
+- **End of a chapter.** Eight quick words, mostly ones the child has never been shown (chapters 2 to 4). It opens the next chapter at six of eight, or gives a day of practice first. The third try always opens it, and the missed cards go on the parent’s list.
+
+In simulation, 30 days with the same children, the engine before this one against this one (cards known, minutes a day): quick 255 in 9.4 against 316 in 7.9; typical 181 in 9.7 against 232 in 8.2; struggling 124 in 11.5 against 148 in 9.0. A typical simulated child needs about 5 lessons for chapter 1 and 10 for chapter 2. These are models of children, not children.
 
 ### Phones in sync
 
@@ -120,7 +133,7 @@ Progress lives in the browser. Use the parent backup before clearing storage or 
 
 - Edit `content/baghdadi_book.txt` and `content/quran_stage.json` at the source. Preserve card IDs. Use `python3 tools/build_book.py --check` for validation and `python3 tools/build_book.py` to regenerate the lesson data, index and audio job.
 - Use `python3 tools/voice_job.py --status` for availability. See [recording instructions](audio-job/README.md) before changing audio. Regenerate the review registers with `python3 tools/review_register.py` and review the changed entries.
-- `practice.js` schedules practice, tracks exposure and adult evidence, and handles paper checks. `reading.js` manages parent-led reading. `index.html` contains the Solo UI, lessons and font. The three `lesson-audio-*.js` files contain the recordings. `read.html` opens the same app in reading mode.
+- `coach.js` chooses each step of a Solo lesson. `practice.js` keeps the practice record, tracks exposure and adult evidence, and handles paper checks. `reading.js` manages parent-led reading. `index.html` contains the Solo UI, lessons and font. The three `lesson-audio-*.js` files contain the recordings. `read.html` opens the same app in reading mode.
 - Bump the cache version in `sw.js` when updating the app shell or lesson bundle. Publish the whole repository through GitHub Pages from the root of main.
 
 Removed on 24 December 2026, all recoverable from commit `20b414a`: listening by speech recognition, live pairing of two phones, the QR code, and the voice studio in Baba's page.

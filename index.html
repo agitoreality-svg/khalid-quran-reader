@@ -961,6 +961,7 @@
   <script src="lesson-audio-2.js"></script>
   <script src="lesson-audio-3.js"></script>
   <script src="practice.js"></script>
+  <script src="coach.js"></script>
 
   <script>
     const ART = { lantern: "data:image/jpeg;base64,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", gate: "data:image/jpeg;base64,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", key: "data:image/jpeg;base64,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" };
@@ -1763,7 +1764,7 @@
     function isTileMastered(tileId) { const m = getMastery(tileId); return m.score >= 0.95 && m.cleanFinalHits >= 2; }
     function getMasteryPct(tileId) { const m = getMastery(tileId); return isTileMastered(tileId) ? 100 : Math.min(88, Math.round((m.score || 0) * 100)); }
     function getIslandMasteryPct(island) { return island?.tiles?.length ? Math.round(island.tiles.reduce((acc, t) => acc + getMasteryPct(t.id), 0) / island.tiles.length) : 0; }
-    function isIslandMastered(island) { return Boolean(island?.tiles?.length && island.tiles.every(t => isTileMastered(t.id))); }
+    function isIslandMastered(island) { return Boolean(island?.tiles?.length && island.tiles.every(t => isTileMastered(t.id) || Coach.needsHelp(t.id))); }
     function getChapterMasteryPct(ch) { const ts = ch.islands.flatMap(i => i.tiles); return ts.length ? Math.round(ts.reduce((acc, t) => acc + getMasteryPct(t.id), 0) / ts.length) : 0; }
 
     function getUnlockedCount(islId, tiles) {
@@ -2038,6 +2039,8 @@
     }
 
     function getClipMeta(key) { // (key, depth)
+      const built = Coach.spoken(key); // a word the recorded sounds build one after another
+      if (built) return { durMs: built.reduce((n, k) => n + (getClipMeta(quizAudioKey(k))?.durMs || 700) + 120, 0) };
       // A saved short-sound retake from an earlier version must not override letter names.
       if (key === 'c1_laa__darj') return null;
       if (customAudioCache.has(key) && (key !== 'c1_laa' || customAudioCache.get(key).ttsUsed === TILES_BY_ID[key].tts)) return customAudioCache.get(key);
@@ -2120,6 +2123,12 @@
     }
 
     function playClip(key, onEnded, playbackRate, reviewOriginal=false) {
+      const built = Coach.spoken(key);
+      if (built) {
+        const step = i => playClip(quizAudioKey(built[i]), () => { if (i + 1 < built.length) { const seq = speechSeqId; activeSpeechTimer = setTimeout(() => { if (seq === speechSeqId) step(i + 1); }, 120); } else if (onEnded) onEnded(); });
+        step(0);
+        return getClipMeta(key).durMs;
+      }
       if(!reviewOriginal)key=Practice.sound(key);
       stopSpeech();
       const mySeq = speechSeqId;
@@ -2229,6 +2238,7 @@
         resume();return;
       }
       if (session.sightThen) { session.sightThen = null; pickNextAdaptiveStep(); return; }
+      if (/_review$/.test(session.islId)) Coach.me().done = true;
       recordHabitDay();
       state.dailyQuestsDone++;
       saveState();
@@ -2298,9 +2308,9 @@
       let changed = false;
       CHAPTERS.forEach(c => {
         const nextId = nextChapterId(c.id);
-        if (!nextId || !chapterComplete(c) || Object.keys(Practice.memory().recheck).some(n=>Number(n)<=c.id)) return;   // a chapter still waiting for voice clips does not open the next one
+        if (!nextId || !chapterComplete(c)) return;   // a chapter still waiting for voice clips does not open the next one
         const doneAll = c.islands.every(i => isIslandMastered(i)) && !(state.boosters?.[c.id]?.length);
-        if ((doneAll || state.passed?.[c.id]) && !state.unlocked[nextId] && nextId <= Handoff.limit()) {
+        if ((doneAll || state.passed?.[c.id]) && !state.unlocked[nextId] && Coach.cleared(c.id)) {
           state.unlocked[nextId] = true;
           changed = true;
         }
@@ -2312,15 +2322,13 @@
     function getNextRecommendedTarget(fromChId) {
       syncChapterProgression();
       const requested=fromChId || state.activeChapterId;
-      const pending=Object.keys(Practice.memory().recheck).map(Number).find(n=>n<requested);
-      const ch = getChapter(!state.isTest && pending || requested);
+      const ch = getChapter(requested);
       const boosterIds = state.boosters[ch.id] || [];
       if (boosterIds.length) {
         return { kind: 'booster', chId: ch.id, tiles: boosterIds.map(id => TILES_BY_ID[id]).filter(Boolean) };
       }
       const nextIsl = ch.islands[LevelCheck.nextIndex(ch)];
       if (nextIsl) return { kind: 'island', chId: ch.id, island: nextIsl };
-      if (Practice.memory().recheck[ch.id]) return {kind:'recheck', chId:ch.id};
       // Everything shown is mastered. If more lessons of this chapter (or the whole next chapter) are still waiting
       // for their voice clips, there is nothing new to open yet.
       if (!chapterComplete(ch)) return { kind: 'waiting', chId: ch.id };
@@ -2328,7 +2336,7 @@
       if (nextId) {
         const nextCh = getChapter(nextId);
         if (!nextCh.islands.length) return { kind: 'waiting', chId: ch.id };
-        if (nextId > Handoff.limit()) return { kind: 'baba', chId: ch.id };      // Baba opens the next chapter
+        if (!Coach.cleared(ch.id)) return { kind: Coach.checkReady(ch.id) ? 'check' : 'review', chId: ch.id };
         state.unlocked[nextCh.id] = true;
         const firstNextIsl = nextCh.islands[LevelCheck.nextIndex(nextCh)] || nextCh.islands[0];
         return { kind: 'next_chapter', chId: nextCh.id, island: firstNextIsl };
@@ -2456,6 +2464,11 @@
       startAdaptiveSession(upTo, 'ch' + upTo + '_review', recent, false, 'sight');
     }
 
+    // Everything of this chapter is learned and its check is for tomorrow: bring back what has faded.
+    function startReview(chId) {
+      const all = getChapter(chId).islands.flatMap(i => i.tiles), due = Coach.dueNow(chId, 8).map(k => TILES_BY_ID[k]);
+      startAdaptiveSession(chId, 'ch' + chId + '_review', [...new Map([...due, ...Practice.mix(all)].map(t => [t.id, t])).values()].slice(0, 8), false, 'sight');
+    }
     function startDailyQuest() {
       playChime('star');
       if (Sync.fresh(startDailyQuest)) return;
@@ -2470,10 +2483,10 @@
         state.unlocked[rec.chId] = true;
         saveState();
         startAdaptiveSession(rec.chId, rec.island.id, rec.island.tiles, false, 'daily');
-      } else if (rec.kind === 'recheck') {
-        Practice.checkAgain(rec.chId);
-      } else if (rec.kind === 'baba') {
-        Handoff.review(rec.chId);
+      } else if (rec.kind === 'check') {
+        Coach.startCheck(rec.chId);
+      } else if (rec.kind === 'review') {
+        startReview(rec.chId);
       } else if (rec.kind === 'waiting') {
         openWaitingRoom(rec.chId);
       } else {
@@ -2486,7 +2499,6 @@
       playChime('star');
       const curChId = session ? session.chId : state.activeChapterId;
       const rec = getNextRecommendedTarget(curChId);
-      if (rec.kind === 'baba') { exitSession(); return; }
       if (rec.kind === 'booster' && rec.tiles.length) {
         startAdaptiveSession(rec.chId, rec.chId + '_booster', rec.tiles, true, 'daily');
       } else if (rec.kind === 'island') {
@@ -2496,8 +2508,10 @@
         state.unlocked[rec.chId] = true;
         saveState();
         startAdaptiveSession(rec.chId, rec.island.id, rec.island.tiles, false, 'daily');
-      } else if (rec.kind === 'recheck') {
-        Practice.checkAgain(rec.chId);
+      } else if (rec.kind === 'check') {
+        Coach.startCheck(rec.chId);
+      } else if (rec.kind === 'review') {
+        startReview(rec.chId);
       } else if (rec.kind === 'waiting') {
         openWaitingRoom(rec.chId);
       } else {
@@ -2524,9 +2538,9 @@
 
       const lessonAlreadyDone = Boolean(state.islandLessonDone[islId]);
       const alreadyMastered = tiles.every(t => isTileMastered(t.id));
-      let unlockedCount = (forceMode === 'placement' || forceMode === 'sorter' || forceMode === 'sight' || isBooster || alreadyMastered)
+      let unlockedCount = (forceMode === 'placement' || forceMode === 'sorter' || forceMode === 'sight' || forceMode === 'check' || isBooster || alreadyMastered)
         ? tiles.length : getUnlockedCount(islId, tiles);
-      if (!isBooster && forceMode !== 'sorter' && forceMode !== 'sight') {
+      if (!isBooster && forceMode !== 'sorter' && forceMode !== 'sight' && forceMode !== 'check') {
         state.islandUnlock[islId] = unlockedCount; saveState();
       }
 
@@ -2568,6 +2582,7 @@
       };
 
       screen = 'session';
+      if (forceMode === 'check') return;
 
       const warm = Practice.warmup();
       if (warm.length) {
@@ -2581,22 +2596,12 @@
       if (forceMode === 'sorter') launchDotHomeSorter(tiles.slice(0, 3));
       else if (forceMode === 'sight') launchSightDeck(tiles);
       else if (forceMode === 'placement') { state.islandLessonDone[islId] = true; saveState(); pickNextAdaptiveStep(); }
-      else if (forceMode === 'lesson' || !lessonAlreadyDone || alreadyMastered) launchLessonStep(0, { afterAction: 'next_teach' });
-      else {
-        // Daily Quest starts with 1 warm-up spiral review if available, then continues active island!
-        if (forceMode === 'daily' && spiralPool.length > 0 && !session.didWarm) {
-          const oldest = [...spiralPool].sort((a, b) => (getMastery(a.id).lastSeenAt || 0) - (getMastery(b.id).lastSeenAt || 0))[0];
-          launchQuizRound(oldest, 'quiz', true, null);
-        } else {
-          const unseenIdx = getActiveUnlockedTiles().findIndex(t => getMastery(t.id).score <= 0);
-          if (unseenIdx >= 0) launchLessonStep(unseenIdx, { afterAction: 'readrow' });
-          else pickNextAdaptiveStep();
-        }
-      }
+      else if (alreadyMastered) launchLessonStep(0, { afterAction: 'next_teach' });   // a finished lesson opened again plays from its start
+      else pickNextAdaptiveStep();
     }
 
     function bumpSessionBead(n) {
-      if (!session) return;
+      if (!session || session.isDailyQuest) return;   // the day's lantern fills with time at work, see coach.js
       session.dailyBeads = Math.min(session.dailyBeadGoal, session.dailyBeads + (n || 1));
     }
 
@@ -3452,7 +3457,9 @@
 
     function advanceAfterTeachCard() {
       if (!session) return;
-      session.justUnlockedId = null;
+      session.justUnlockedId = null; session.taught = (session.taught || 0) + 1;
+      const met = session.activeTile && getMastery(session.activeTile.id);
+      if (met && met.score < 0.25) { met.score = 0.25; met.lastSeenAt = Date.now(); syncMasteryHits(met); }
       if (session.teachAfterAction === 'readrow') { launchReadRow(); return; }
       if (session.teachAfterAction === 'adaptive') { pickNextAdaptiveStep(); return; }
       if (session.teachIdx + 1 < session.unlockedCount) launchLessonStep(session.teachIdx + 1, { afterAction: 'next_teach' });
@@ -3487,6 +3494,7 @@
       if (!session || session.stepType !== 'sight' || !session.sightRevealed || session.sightBusy) return;
       const t = session.activeTile;
       session.sightRevealed=false;
+      if (session.sightThen === 'coach') { session.sightThen = null; Practice.tried(t, gotIt); playChime(gotIt ? 'star' : 'hint'); saveState(); Coach.afterRead(t, gotIt); return; }
       state.telemetry.sightChecksDone = (state.telemetry.sightChecksDone || 0) + 1;
       (t.parts||[t.id]).forEach(k=>{
         Practice.tried(TILES_BY_ID[k],gotIt);
@@ -3643,8 +3651,8 @@
 
     function makeShuffledChoices(target, forceIncludeId) {
       const ch = getChapter(target.chapterId), allCh = ch.islands.flatMap(i => i.tiles);
-      const unlocked = getActiveUnlockedTiles(), lockedIds = new Set(session.tiles.slice(session.unlockedCount).map(t => t.id));
-      const map = new Map([[target.id, target]]);
+      const unlocked = getActiveUnlockedTiles(), lockedIds = new Set(session.tiles.slice(session.unlockedCount).map(t => t.id)); lockedIds.delete(target.id);
+      const map = new Map([[target.id, target]]), most = Coach.choices(target);
       // A wrong answer must be a real card, not locked, not a sound-alike of the target or of a card already on the board,
       // and (first pass) the same kind of card as the target.
       let strict = true;
@@ -3656,6 +3664,9 @@
         return true;
       };
       const allowedUnique = [...new Map([...unlocked, ...session.spiralPool].filter(t => !lockedIds.has(t.id) && !cardsClash(target, t) && sameCardKind(target, t)).map(t => [t.id, t])).values()];
+      if (session.check) {   // the chapter's check: the closest cards of the whole chapter, new words among them
+        session.check.pool.filter(t => canAdd(t.id)).map(t => ({ t, sim: scoreMinimalPairSimilarity(target, t) + (t.fresh ? 15 : 0) + 20 * Math.random() })).sort((a, b) => b.sim - a.sim).forEach(x => { if (map.size < most && canAdd(x.t.id)) map.set(x.t.id, x.t); });
+      }
       if (canAdd(forceIncludeId)) map.set(forceIncludeId, TILES_BY_ID[forceIncludeId]);
       if (chFlag(target.chapterId, 'pairs') && (getMastery(target.id).score || 0) >= 0.45) {
         const pairPool = [...new Map([...allCh, ...allowedUnique].map(t => [t.id, t])).values()]
@@ -3663,17 +3674,17 @@
           .map(t => ({ t, sim: scoreMinimalPairSimilarity(target, t) }))
           .filter(x => x.sim >= 40)
           .sort((a, b) => b.sim - a.sim);
-        pairPool.slice(0, 2).forEach(x => { if (map.size < 4) map.set(x.t.id, x.t); });
+        pairPool.slice(0, 2).forEach(x => { if (map.size < most) map.set(x.t.id, x.t); });
       }
-      getTopConfusedRivals(target, allowedUnique, 2).forEach(r => { if (map.size < 4 && canAdd(r.id)) map.set(r.id, r); });
-      unlocked.forEach(t => { if (map.size < 4 && canAdd(t.id)) map.set(t.id, t); });
-      Practice.mix([...session.spiralPool]).forEach(t => { if (map.size < 4 && canAdd(t.id)) map.set(t.id, t); });
-      (target.d || []).forEach(did => { if (map.size < 4 && canAdd(did)) map.set(did, TILES_BY_ID[did]); });
-      allCh.forEach(t => { if (map.size < 4 && canAdd(t.id)) map.set(t.id, t); });
-      if (map.size < 3) { // too few cards of the same kind: let any card of the chapter fill the board
+      getTopConfusedRivals(target, allowedUnique, 2).forEach(r => { if (map.size < most && canAdd(r.id)) map.set(r.id, r); });
+      unlocked.forEach(t => { if (map.size < most && canAdd(t.id)) map.set(t.id, t); });
+      Practice.mix([...session.spiralPool]).forEach(t => { if (map.size < most && canAdd(t.id)) map.set(t.id, t); });
+      (target.d || []).forEach(did => { if (map.size < most && canAdd(did)) map.set(did, TILES_BY_ID[did]); });
+      allCh.forEach(t => { if (map.size < most && canAdd(t.id)) map.set(t.id, t); });
+      if (map.size < Math.min(3, most)) { // too few cards of the same kind: let any card of the chapter fill the board
         strict = false;
-        (target.d || []).forEach(did => { if (map.size < 4 && canAdd(did)) map.set(did, TILES_BY_ID[did]); });
-        allCh.forEach(t => { if (map.size < 4 && canAdd(t.id)) map.set(t.id, t); });
+        (target.d || []).forEach(did => { if (map.size < most && canAdd(did)) map.set(did, TILES_BY_ID[did]); });
+        allCh.forEach(t => { if (map.size < most && canAdd(t.id)) map.set(t.id, t); });
       }
       return Practice.mix([...map.values()]);
     }
@@ -3682,118 +3693,13 @@
       if (!session) return;
       session.roundSeq++; clearSessionTimers();
 
-      // 1. 100% Pure-Ink Island Mastery Gate!
-      const allUnlocked = session.unlockedCount >= session.tiles.length;
-      const allMastered = session.tiles.every(t => isTileMastered(t.id));
-      if (allUnlocked && allMastered) {
-        const finalDeck=Practice.finalDeck(session);
-        if(finalDeck.length) {launchReadToMe(finalDeck,'lesson');return;}
-        if (session.isBooster) delete state.boosters[session.chId];
-        state.islandLessonDone[session.islId] = true;
-        syncChapterProgression();
-        recordHabitDay();
-        if (session.isDailyQuest) state.dailyQuestsDone++;
-        saveState();
-        checkAndAwardBadges(true);
-        session.stepType = 'mastered';
-        playChime('win'); render();
-        return;
-      }
-
-      // 1B. Daily Quest 10-Bead Lantern Celebration!
-      if (session.isDailyQuest && session.dailyBeads >= session.dailyBeadGoal && session.lastPauseAt !== session.dailyBeads) {
-        // before the day's celebration he reads aloud what he has learned so far today
-        const learned = session.readAtPause || state.isTest ? [] : Practice.mix(getActiveUnlockedTiles().filter(t=>getMastery(t.id).score>=0.25)).slice(0,2);
-        if (learned.length) { session.readAtPause = true; launchReadToMe(learned, 'pause'); return; }
-        session.lastPauseAt = session.dailyBeads;
-        recordHabitDay();
-        state.dailyQuestsDone++;
-        saveState();
-        checkAndAwardBadges(false);
-        session.stepType = 'pause';
-        playChime('win'); render();
-        return;
-      }
-
-      // 2. Working-Memory Micro-Unlock Gate
-      if (!allUnlocked && !session.quickPlacementActive) {
-        const currentU = getActiveUnlockedTiles();
-        if (currentU.every(t => getMastery(t.id).score >= 0.50)) {
-          const nextIdx = session.unlockedCount++;
-          state.islandUnlock[session.islId] = session.unlockedCount; saveState();
-          session.justUnlockedId = session.tiles[nextIdx].id;
-          launchLessonStep(nextIdx, { spotlightUnlock: true, afterAction: 'readrow' });
-          return;
-        }
-      }
-
-      // 3. Calm 18-round anti-fatigue break (non-daily)
-      if (!session.isDailyQuest && session.interactions > 0 && session.interactions % 18 === 0 && session.lastPauseAt !== session.interactions) {
-        session.lastPauseAt = session.interactions;
-        session.stepType = 'pause'; playChime('star'); render(); return;
-      }
-
-      // 4. Optional Parent Fast-Check Placement
+      // An optional quick placement by a parent looks at each card once, then the lesson goes on as usual.
       if (session.quickPlacementActive) {
         const unplaced = session.tiles.find(t => { const m = getMastery(t.id); return !m.placedDone && m.score === 0 && m.mistakes === 0; });
         if (unplaced) { launchQuizRound(unplaced, 'placement', false, null); return; }
         session.quickPlacementActive = false;
       }
-
-      const activeU = getActiveUnlockedTiles(), unmastered = activeU.filter(t => !isTileMastered(t.id));
-
-      // 5. Fixed Forgetting-Curve Spiral Review
-      const hasImmediateStruggle = unmastered.some(t => getMastery(t.id).score < 0.35);
-      if (session.spiralPool.length > 0 && session.interactions > 0 && session.interactions % 4 === 0 && !hasImmediateStruggle) {
-        const now = Date.now();
-        const sortedSpiral = [...session.spiralPool].sort((a, b) => {
-          const ma = getMastery(a.id), mb = getMastery(b.id);
-          const rank = (t,m) => {
-            const item = Practice.memory().cards[t.id];
-            const age = ((now - (m.lastSeenAt || now)) / 86400000);
-            return (item?.repair ? 5000 : 0) + (item?.due <= Practice.day() ? 1000 : 0)
-              + Math.min(90,age) * 2 + Math.min(12,m.mistakes)*3 + getMaxPairEmaForTile(t.id) * 6;
-          };
-          const sa=rank(a,ma), sb=rank(b,mb);
-          return sb - sa;
-        });
-        launchQuizRound(sortedSpiral.find(t => t.id !== session.lastTestedId) || sortedSpiral[0], 'quiz', true, null);
-        return;
-      }
-
-      // 6. R->L Syllable Builder & Ayah Word-Chain Builder
-      const readyUnmastered = unmastered.filter(t => getMastery(t.id).cooldown <= 0 && t.id !== session.lastTestedId);
-      const needsBuild = readyUnmastered.find(t => {
-        const m = getMastery(t.id);
-        if (m.builtDone || m.score < 0.25 || m.score >= 0.65) return false;
-        return (t.segs && t.segs.length >= 2 && t.segs.length <= 4 && !isVerseTile(t)) || (isVerseTile(t) && t.words && t.words.length >= 2);
-      });
-      if (needsBuild) { launchBuilderRound(needsBuild); return; }
-
-      // 6B. V8 Mandatory Silent R->L Finger-Slider Decoding (Ch 6–18 multi-syllable words before 100% mastery!)
-      const needsDecode = readyUnmastered.find(t => {
-        const m = getMastery(t.id);
-        return chFlag(t.chapterId, 'decode') && !isVerseTile(t) && t.segs && t.segs.length >= 2
-          && !m.decodedDone && m.score >= 0.45 && m.score < 0.90;
-      });
-      if (needsDecode) { launchSilentDecoder(needsDecode); return; }
-
-      // 7. Lowest-mastery ready tile
-      if (readyUnmastered.length > 0) {
-        readyUnmastered.sort((a, b) => {
-          const ma = getMastery(a.id), mb = getMastery(b.id);
-          return Math.abs(ma.score - mb.score) > 0.05 ? ma.score - mb.score : ((ma.lastSeenAt || 0) - (mb.lastSeenAt || 0));
-        });
-        launchQuizRound(readyUnmastered[0], 'quiz', false, session.lastConfusedWith[readyUnmastered[0].id] || null);
-        return;
-      }
-
-      // 8. Spaced Interleaving Filler
-      const fillerPool = [...activeU, ...session.spiralPool].filter(t => t.id !== session.lastTestedId && (isTileMastered(t.id) || getMastery(t.id).cooldown <= 0));
-      const altPool = fillerPool.length ? fillerPool : [...activeU, ...session.spiralPool].filter(t => t.id !== session.lastTestedId);
-      const usePool = altPool.length ? altPool : activeU;
-      const filler = usePool[Math.floor(Math.random() * Math.max(1, usePool.length))];
-      launchQuizRound(filler, 'quiz', !session.tiles.some(t => t.id === filler.id), session.lastConfusedWith[filler.id] || null);
+      Coach.next();
     }
 
     // ==================== STAGE 3A: CURTAIN-FLIP 4-CARD BOARD & IN-PLACE REPAIR ====================
@@ -3872,25 +3778,21 @@
         return;
       }
 
+      if (session.check) { state.telemetry.totalTaps++; session.impulsiveStreak = 0; Coach.checkTap(target, choiceId); return; }
       Practice.match(target,choiceId===target.id);
       state.telemetry.totalTaps++; session.impulsiveStreak = 0; session.interactions++; session.lastTestedId = target.id;
       const m = getMastery(target.id); m.lastSeenAt = Date.now(); m.placedDone = true;
 
       if (choiceId === target.id) {
         session.quizPhase = 'correct'; session.feedbackId = choiceId; bumpSessionBead(1); playChime('star');
-        if (session.stepType === 'placement') { m.score = 0.50; m.cleanFinalHits = 0; }
-        else if (session.roundCueLevel !== 'none') m.score = Math.min(0.74, Number((m.score + 0.25).toFixed(3)));
-        else { m.score = Math.min(1.0, Number((m.score + 0.25).toFixed(3))); m.cleanFinalHits = Math.min(2, m.cleanFinalHits + 1); }
+        Coach.right(target, rtSinceOpen);
         const rem = getActiveUnlockedTiles().filter(t => !isTileMastered(t.id)).length;
         const nextCd = [1, 2, 3][Math.min(2, m.stage)];
         m.cooldown = rem <= 1 ? Math.min(2, nextCd) : nextCd; m.stage = Math.min(3, m.stage + 1);
         syncMasteryHits(m); decrementCooldowns(target.id); saveState(); render();
         scheduleSessionTimer(() => pickNextAdaptiveStep(), 720, mySeq);
       } else {
-        m.mistakes++; m.confusedWith[choiceId] = (m.confusedWith[choiceId] || 0) + 1;
-        bumpPairEma(target.id, choiceId); session.sessionMistakes[target.id] = (session.sessionMistakes[target.id] || 0) + 1; session.lastConfusedWith[target.id] = choiceId;
-        if (session.isSpiralRound) { m.score = Math.max(0.55, Number((m.score - 0.18).toFixed(3))); m.cleanFinalHits = 0; }
-        else { m.score = Math.max(0.20, Number((m.score - 0.22).toFixed(3))); m.cleanFinalHits = 0; m.stage = Math.max(0, m.stage - 1); }
+        Coach.wrong(target, choiceId);
         m.cooldown = 1; syncMasteryHits(m); decrementCooldowns(target.id); saveState();
         runInPlaceRepair(target.id, choiceId);
       }
@@ -3922,9 +3824,11 @@
 
     function finishAfterInPlaceRepair(targetTile, wrongId) {
       if (!session) return;
+      if (Coach.another(targetTile)) return;
       const wrongTile = TILES_BY_ID[wrongId] || null;
       const symEma = wrongId ? (getPairEma(targetTile.id, wrongId) + getPairEma(wrongId, targetTile.id)) : 0;
-      if (!isVerseTile(targetTile) && (!wrongTile || !isVerseTile(wrongTile)) && (session.interactions - session.lastSortAt >= 4) && (symEma >= 1.75 || (session.sessionMistakes[targetTile.id] || 0) >= 2)) {
+      if (!isVerseTile(targetTile) && (!wrongTile || !isVerseTile(wrongTile)) && (session.interactions - session.lastSortAt >= 4) && !session.sorted?.[targetTile.id] && (symEma >= 1.75 || (session.sessionMistakes[targetTile.id] || 0) >= 2)) {
+        (session.sorted ||= {})[targetTile.id] = true;
         const buckets = buildSorterBuckets(targetTile, wrongTile);
         if (buckets.length >= 2) { session.lastSortAt = session.interactions; launchDotHomeSorter(buckets); return; }
       }
@@ -4280,7 +4184,6 @@
 
     var homeMore = false;
     /** “With Baba”, or with whoever the parent is in this family. */
-    const withParent = () => '🔑 مَعَ ' + (Account.parent() === 'Baba' ? 'بَابَا' : '<bdi>' + Account.esc(Account.parent()) + '</bdi>');
     function render() {
       Practice.memory();
       const root = document.getElementById('root');
@@ -4300,8 +4203,8 @@
         const gateReady = allShownDone && chapterComplete(ch);   // the gate opens only when the whole chapter is voiced and mastered
         const nextCh = nextChapterId(ch.id) ? getChapter(nextChapterId(ch.id)) : null;
         const nothingNew = (allShownDone && !chapterComplete(ch)) || (gateReady && nextCh && !nextCh.islands.length) || (!ch.islands.length);
-        const earlierRecheck=Object.keys(Practice.memory().recheck).some(n=>Number(n)<ch.id);
-        const dailyLabel = earlierRecheck ? 'مُرَاجَعَة' : gateReady && Practice.memory().recheck[ch.id] ? withParent() : nothingNew || (gateReady && nextCh && nextCh.id > Handoff.limit()) ? 'مُرَاجَعَةُ الْيَوْمِ'
+        const chapterCheck = gateReady && nextCh && !Coach.cleared(ch.id);
+        const dailyLabel = nothingNew || (chapterCheck && !Coach.checkReady(ch.id)) ? 'مُرَاجَعَةُ الْيَوْمِ' : chapterCheck ? 'أَقْرَأُ كَلِمَاتٍ جَدِيدَةً'
           : gateReady ? (nextCh ? ('الدَّرْسُ ' + nextCh.arNum + ' · ' + nextCh.arTitle) : 'الْمُصْحَفُ الذَّهَبِيُّ') : 'ابْدَأْ رِحْلَةَ الْيَوْمِ';
         const pageTag = ch.pg ? ('ص ' + arNum(ch.pg[0]) + (ch.pg[1] !== ch.pg[0] ? '–' + arNum(ch.pg[1]) : '')) : '';
         const nextIdx = LevelCheck.nextIndex(ch);
@@ -4313,7 +4216,7 @@
         <div class="app-shell child-zone ${wMeta.bg}">
           <button class="btn-sec" id="prior-recovery" ${ProgressSafe.hasCopy&&!state.isTest&&!Object.values(profileStore.profiles).some(ProgressSafe.meaningful)?'':'hidden'} onclick="openAdultGate('verifier')">Earlier progress found · Open Baba</button>
           <header class="top-bar is-rtl">
-            <button class="crescent-strip" onclick="openTreasury()" aria-label="Treasury: days practised and badges">
+            <button class="crescent-strip" onclick="openTreasury()" aria-label="Treasury: days practiced and badges">
               <span>🏮</span>
               ${Array.from({ length: 5 }).map((_, i) => `<span class="crescent-pip ${i < litCrescents ? '' : 'is-ember'}">🌙</span>`).join('')}
               <span class="treasury-count">❖ ${earnedBadgeCount}</span>
@@ -4348,7 +4251,7 @@
               </button>
 
               ${!state.isTest && !Account.get() ? '<button class="baba-link" data-action="baba-home" onclick="Reading.home()"><span>✦</span> Read with Baba <span>›</span></button>' : ''}
-              ${gateReady && !state.passed[ch.id] ? `<button class="btn-gold" style="min-height:38px" onclick="openAdultGate('checkpoint')">🔑 <span class="arabic-display" style="font-size:17px">اخْتِبَارُ ${ch.arNum}</span></button>` : ''}
+              ${gateReady && !state.passed[ch.id] && (!Account.get() || Account.unlocked()) ? `<button class="btn-gold" style="min-height:38px" onclick="openAdultGate('checkpoint')">🔑 <span class="arabic-display" style="font-size:17px">اخْتِبَارُ ${ch.arNum}</span></button>` : ''}
               <details class="lesson-more" ${homeMore ? 'open' : ''} ontoggle="homeMore=this.open"><summary>📖 <span class="arabic-display">${pageTag || 'الْكِتَابُ'}</span></summary>
                 <div style="display:flex;gap:8px;direction:rtl;flex-wrap:wrap">
                   <button class="btn-sec" onclick="openChapterBook(${ch.id})">📖 <span class="arabic-display" style="font-size:17px">الدَّرْسُ</span></button>
@@ -4370,6 +4273,11 @@
                 </div>
                 <div style="width:46px;height:46px;border-radius:50%;background:#146c43;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px">▶</div>
               </button>` : ''}
+
+            ${(words => words.length ? `
+            <section class="word-shelf" aria-label="Words I can read"><h2><span class="arabic-display">كَلِمَاتٌ أَقْرَؤُهَا</span><b>${arNum(words.length)}</b></h2>
+              <div class="arabic-display" dir="rtl">${words.slice(0, 12).map(t => `<button onclick="playClip(quizAudioKey('${t.id}'))">${t.ar}</button>`).join('')}</div>
+            </section>` : '')(Coach.shelf())}
 
             <!-- WINDING STEPPING-STONE GARDEN TRAIL -->
             <section class="winding-path-wrap" aria-label="Journey Path">
@@ -4603,7 +4511,7 @@
                     <div class="book-grid ${isVerse ? 'is-verse' : isWords ? 'is-words' : ''}">
                       ${isl.tiles.map((t, ti) => {
                         const spk = bookSpeakingId === t.id, pct = getMasteryPct(t.id);
-                        return `<button class="book-cell ${spk ? 'is-speaking' : ''}" onclick="tapBookTile('${t.id}')">
+                        return `<button class="book-cell ${spk ? 'is-speaking' : ''} ${isTileMastered(t.id) ? 'is-lit' : ''}" onclick="tapBookTile('${t.id}')">
                           <div class="arabic-display" style="font-size:${isVerse ? '25px' : t.ar.length > 5 ? '30px' : '42px'};text-align:center;line-height:1.45;padding-bottom:6px">${renderArabic(t, false, false)}</div>
                           <div style="font-size:11px;font-weight:800;color:${pct >= 100 ? '#c48f0c' : '#7c8c83'}">${pct >= 100 ? '★' : arNum(ti + 1)}</div>
                         </button>`;
@@ -4951,7 +4859,15 @@
 
         // --- DAILY QUEST LANTERN LIT / CALM BREAK ---
         else if (session.stepType === 'pause') {
-          html += `
+          const half = session.pauseKind === 'half', learnedToday = half ? [] : Coach.today().map(k => TILES_BY_ID[k]).slice(-12);
+          html += session.isDailyQuest ? `
+            <img src="${ART.lantern}" alt="Lantern" class="art-blend" style="width:150px;height:150px;${half ? 'opacity:.72' : ''}" />
+            <strong class="practice-win">${half ? 'Halfway there, ' + childName + '!' : 'Today’s lesson is done, ' + childName + '!'}</strong>
+            ${learnedToday.length ? `<div class="today-learned arabic-display" dir="rtl" aria-label="Learned today">${learnedToday.map(t => `<button onclick="playClip(quizAudioKey('${t.id}'))">${t.ar}</button>`).join('')}</div>` : ''}
+            <div class="dock">
+              ${half ? `<button class="dock-btn dock-listen pulse-cta" onclick="resumeAfterPause()" aria-label="Keep Going">${SVG_NEXT_RTL}</button><button class="icon-circle-btn" style="width:74px;height:74px" onclick="exitSession()" aria-label="Home">${SVG_HOME}</button>`
+              : `<button class="dock-btn dock-listen pulse-cta" onclick="exitSession()" aria-label="Home">${SVG_HOME}</button>${session.pauseKind === 'rest' ? '' : `<button class="icon-circle-btn" style="width:74px;height:74px" onclick="resumeAfterPause()" aria-label="Keep Going">${SVG_NEXT_RTL}</button>`}`}
+            </div>` : `
             <img src="${ART.lantern}" alt="Lantern" class="art-blend" style="width:162px;height:162px" />
             <div style="font-size:34px;color:#dfa81b;letter-spacing:6px">🌙 ★★</div>
             <div class="dock">
@@ -4963,21 +4879,21 @@
         // --- ISLAND MASTERY CELEBRATION (WITH DIRECT 1-TAP ADVANCE TO NEXT ISLAND / NEXT CHAPTER!) ---
         else if (session.stepType === 'mastered') {
           const nextRec = getNextRecommendedTarget(session.chId);
-          const nextLabel = nextRec.kind === 'recheck' || nextRec.kind === 'baba' ? withParent() : nextRec.kind === 'booster' ? 'مُرَاجَعَة' : nextRec.kind === 'island' ? (nextRec.island.badge || 'التَّالِي')
+          const nextLabel = nextRec.kind === 'check' ? 'أَقْرَأُ كَلِمَاتٍ جَدِيدَةً' : nextRec.kind === 'booster' || nextRec.kind === 'review' ? 'مُرَاجَعَة' : nextRec.kind === 'island' ? (nextRec.island.badge || 'التَّالِي')
             : nextRec.kind === 'next_chapter' ? ('الدَّرْسُ ' + getChapter(nextRec.chId).arNum)
             : 'الْمُصْحَفُ';
+          const again = session.checkDone && !session.checkDone.pass;   // honest and kind: the new words come back tomorrow
           const chNowDone = nextRec.kind === 'next_chapter' || nextRec.kind === 'mushaf_done';
           html += `
             <img src="${ART.lantern}" alt="Lantern" class="art-blend" style="width:175px;height:175px" />
-            <div style="font-size:42px;color:#dfa81b;letter-spacing:8px">★★★</div>
-            <strong class="practice-win">Great practice, ${childName}!</strong>
-            <button class="daily-play-btn" style="max-width:340px" data-action="advance-next-lesson" onclick="advanceAfterMastery()">
+            <div style="font-size:42px;color:#dfa81b;letter-spacing:8px">${again ? '★' : '★★★'}</div>
+            <strong class="practice-win">${again ? 'Good try, ' + childName + '! More new words tomorrow.' : session.checkDone ? 'You read new words by yourself, ' + childName + '!' : 'Great practice, ' + childName + '!'}</strong>
+            ${again ? '' : `<button class="daily-play-btn" style="max-width:340px" data-action="advance-next-lesson" onclick="advanceAfterMastery()">
               <span class="daily-play-icon">▶</span>
               <span class="arabic-display" style="font-size:24px;line-height:1.25;padding-bottom:4px">${nextLabel}</span>
-            </button>
+            </button>`}
             <div class="dock">
-              ${chNowDone && !state.passed[session.chId] ? `<button class="dock-btn dock-next" style="width:74px;height:74px;font-size:30px" onclick="exitSession();openAdultGate('checkpoint')" aria-label="Parent Gate">🔑</button>` : ''}
-              <button class="icon-circle-btn" style="width:68px;height:68px" onclick="exitSession()" aria-label="Home">${SVG_HOME}</button>
+                            <button class="icon-circle-btn" style="width:68px;height:68px" onclick="exitSession()" aria-label="Home">${SVG_HOME}</button>
               <button class="dock-btn dock-next" style="width:68px;height:68px;font-size:26px" onclick="${chFlag(session.chId, 'mushaf') ? ('openGoldenMushaf(' + session.chId + ', 0)') : 'openTreasury()'}" aria-label="Treasury">${chFlag(session.chId, 'mushaf') ? '📜' : '❖'}</button>
             </div>`;
         }
@@ -5391,7 +5307,9 @@
     window.launchDirectSorter = (chId, tileIds) => { playChime('star'); const tiles = (tileIds || []).map(id => TILES_BY_ID[id]).filter(Boolean); if (tiles.length >= 2) startAdaptiveSession(chId, chId + '_direct_sort', tiles, false, 'sorter'); };
     window.launchBooster = chId => { playChime('star'); const tiles = (state.boosters[chId] || []).map(id => TILES_BY_ID[id]).filter(Boolean); if (tiles.length) startAdaptiveSession(chId, chId + '_booster', tiles, true, 'lesson'); };
     window.exitSession = () => { if (modal?.type === 'badge_unlock') modal = null; clearSessionTimers(); bookRowSeq++; mushafPlaySeq++; playChime('tap'); session = null; screen = 'map'; render(); };
-    window.resumeAfterPause = () => { playChime('tap'); if (session) { session.dailyBeads = 0; } pickNextAdaptiveStep(); };
+    window.resumeAfterPause = () => { playChime('tap'); if (!session) return; if (session.isDailyQuest) Coach.goOn(); else session.dailyBeads = 0;
+      if (session.pauseKind === 'rest') { session.pauseKind = null; exitSession(); return; }
+      pickNextAdaptiveStep(); };
     window.setTeachMode = m => { playChime('tap'); if (!session) return; session.mode = m; render(); playTeachCard(false); };
     window.setReadRowMode = m => { playChime('tap'); if (!session) return; session.readMode = m; render(); };
     window.setBookMode = m => { playChime('tap'); bookMode = m; render(); if (bookSelectedTileId) tapBookTile(bookSelectedTileId); };

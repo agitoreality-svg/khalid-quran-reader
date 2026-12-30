@@ -31,6 +31,7 @@ function home(){
  Sync.badge())
  atHome=true
 }
+let short=false
 function child(){
  modeled=''
  if(state.isTest){alert('Leave the test profile before reading.');return home()}
@@ -43,6 +44,7 @@ function child(){
   role='child';rec=state.reading||={v:1,ch:1,cards:{},gates:[],passed:{},round:0,days:0,unseenShown:{}}
   quiet=false
   show('ready')
+  if(short){const cards=short;short=false;shortCheck(cards)}
  }
  if(navigator.locks)navigator.locks.request('alif-child',{ifAvailable:true},lock=>{
   if(mine!==opening)return
@@ -60,7 +62,14 @@ const done=m=>m.score>=.95&&m.cleanFinalHits>=2
 function card(k){return rec.cards[k]||={score:0,cleanFinalHits:0,mistakes:0,last:-10}}
 const all=ch=>ch.islands.flatMap(i=>i.tiles)
 // A check is learner-owned and resumable like a lesson. Do not overwrite a paused lesson.
-function shortCheck(){
+function shortCheck(cards){
+ cards=cards?.filter(k=>TILES_BY_ID[k])
+ if(cards?.length){                                  // the parent tapped these cards: exactly these, and a paused lesson waits behind them
+  if(!rec.run?.quick&&(rec.gate||rec.current||rec.run))rec.aside={run:rec.run,gate:rec.gate,current:rec.current,ch:rec.ch}
+  rec.gate=rec.current=null
+  rec.run={day:todayIso(),warm:[],miss:{},good:[],beads:0,quick:cards,n:cards.length}
+  return next()
+ }
  if(rec.gate||rec.current||rec.run)return
  const keys=Practice.readingList(getChapter(rec.ch))
  if(!keys.length)return
@@ -72,6 +81,7 @@ function shortCheck(){
  next()
 }
 function begin(){
+ if(rec.aside){if(!rec.run&&!rec.gate&&!rec.current&&rec.aside.ch===rec.ch)Object.assign(rec,rec.aside);if(!rec.run?.quick)delete rec.aside}
  // A completed check starts the new material immediately. Keep scheduled warmups for the next session.
  const advance=!rec.run&&rec.summary?.gate?.pass&&rec.summary.gate.ch+1===rec.ch&&rec.summary.gate.at===rec.round
  if(rec.gate){
@@ -314,5 +324,5 @@ if(new URLSearchParams(location.search).has('read')){
  document.querySelector('[rel="manifest"]').href='reading.webmanifest'
  home()
 }else box.hidden=true
-return {home,close:leave,together:child,refresh:()=>{if(atHome)home()},get busy(){return role!==''}}
+return {home,close:leave,together:child,/** Straight to these cards. */ hear(cards){short=cards;openAdultGate('readTogether')},refresh:()=>{if(atHome)home()},get busy(){return role!==''}}
 })()

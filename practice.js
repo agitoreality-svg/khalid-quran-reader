@@ -36,8 +36,6 @@ const Practice = (() => {
   function allowed(ch,isl) {
     if(state.isTest) return true
     if(!state.unlocked[ch.id]) return false
-    if(ch.id>Handoff.limit()) return isIslandMastered(isl)
-    if(Object.keys(memory().recheck).some(n=>Number(n)<ch.id)&&!isIslandMastered(isl))return false
     const first=LevelCheck.nextIndex(ch)
     return isIslandMastered(isl)||first<0||ch.islands.indexOf(isl)<=Math.max(first,LevelCheck.floor(ch))
   }
@@ -66,7 +64,7 @@ const Practice = (() => {
     expose(t)
     const m=card(t.id)
     m.solo=Date.now()
-    if(!ok){schedule(m,false);m.repair=true}
+    if(!ok)m.repair=true
     else {m.recognized=day();m.repair=false}
   }
   function tried(t,ok) {
@@ -75,8 +73,8 @@ const Practice = (() => {
     const m=card(t.id)
     m.attempts++; m.ask=true; m.solo=Date.now()
     Handoff.shown(t.id)
-    schedule(m,ok)
     if(!ok)m.repair=true
+    Coach.answered(t,ok,true)
   }
   function reviews(chId) {
     const items=memory().cards
@@ -86,10 +84,9 @@ const Practice = (() => {
   }
   function warmup() {
     if(!session.isDailyQuest||session.isBooster||state.isTest)return []
-    const heard=Handoff.deck()
-    if(heard.length){session.fromBaba=true;return heard}
-    const due=reviews(session.chId).slice(0,3)
-    return due.length ? due : mix(session.tiles.filter(t=>getMastery(t.id).score>=.5&&memory().cards[t.id]?.last!==day())).slice(0,2)
+    const missed=Handoff.deck()                       // up to four cards missed with the parent, then the child's own lesson
+    if(missed.length)session.fromBaba=true
+    return missed
   }
   function readingList(ch) {
     const rec=state.reading, items=memory().cards
@@ -97,21 +94,21 @@ const Practice = (() => {
     const visible=new Set(first?.tiles.map(t=>t.id))
     const candidates=Object.keys(items).filter(k=>{
       const t=TILES_BY_ID[k]
-      if(!t||t.chapterId>ch.id)return false
+      if(!t||t.fresh||t.chapterId>Math.max(ch.id,state.activeChapterId))return false
       const r=rec?.cards?.[k],p=items[k]
-      return (r?.introduced||visible.has(k)||t.chapterId<ch.id) &&
+      return (p.help||getMastery(k).score>=.95||r?.introduced||visible.has(k)||t.chapterId<ch.id) &&
         (p.ask||p.repair||p.hard||p.recognized||getMastery(k).score>=.5) &&
         (!r?.day||r.day!==todayIso()||p.ask)
     })
     const weight=k=>{
       const p=items[k], oral=memory().oral[k]
-      return (p.ask?20:0)+(p.hard||p.repair?40:0)+(oral?.due<=day()?80:0)+
+      return (p.help?200:0)+(p.ask?20:0)+(p.hard||p.repair?40:0)+(oral?.due<=day()?80:0)+
         Math.min(8,getMastery(k).mistakes||0)-(oral?.last===day()?100:0)
     }
     const sorted=mix(candidates).sort((a,b)=>weight(b)-weight(a))
-    const keys=sorted.slice(0,4)
+    const keys=sorted.slice(0,6)
     const steady=sorted.find(k=>!items[k].hard&&!items[k].repair)
-    if(steady&&keys.length===4&&!keys.includes(steady))keys[3]=steady
+    if(steady&&keys.length===6&&!keys.includes(steady))keys[5]=steady
     return keys
   }
   // Coverage is intentionally conservative. Tapping never counts. A lesson is retained
@@ -134,7 +131,7 @@ const Practice = (() => {
       const a=card(k)
       a.ask=false
       if(!ok){a.hard=true;a.repair=true;a.due=now}
-      else if(!help){a.hard=false;a.repair=false}
+      else if(!help){a.hard=false;a.repair=false;delete a.help;if(isTileMastered(k))Coach.review(k,true)}
     }
     const independent=ok&&!help
     if(fresh&&chId){
@@ -272,6 +269,7 @@ const Practice = (() => {
   }
   function finalDeck(s) {
     if(s.readFinish||state.isTest||s.quickPlacementActive)return []
+    if(s.tiles.every(t=>Coach.isWord(t)&&getMastery(t.id).readFirst))return []      // each word was already read before it was heard
     s.readFinish=true
     const groups={i29b_1:[[1,2],[3]],i29b_2:[[4,5]],i29b_3:[[6,7,8]]}
     if(groups[s.islId])return groups[s.islId].map(row=>{
@@ -358,5 +356,5 @@ const Practice = (() => {
   function sound(k){
     return wholeOnly.has(k)&&EMBEDDED_CLIPS[k]?.verdict==='REVIEW'&&getClipMeta(k+'__darj')?k+'__darj':k
   }
-  return {mix,day,coverage,sound,allowed,memory,match,tried,expose,warmup,readingList,reviews,fresh,extra,adult,repairFor,fail,checkAgain,finalDeck,beforeReveal,speak,tip,report,paper,paperCount,paperAction}
+  return {mix,day,card,coverage,sound,allowed,memory,match,tried,expose,warmup,readingList,reviews,fresh,extra,adult,repairFor,fail,checkAgain,finalDeck,beforeReveal,speak,tip,report,paper,paperCount,paperAction}
 })()

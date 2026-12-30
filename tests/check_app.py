@@ -466,7 +466,7 @@ async def part_b(p, D):
       launchTraceCanvas(t,'stay_teach'); const b0=session.dailyBeads; skipTraceStroke(); const a=[m.tracedDone,(state.telemetry.tracesCompleted||0)-t0,session.dailyBeads-b0];
       launchTraceCanvas(t,'stay_teach'); const b1=session.dailyBeads; completeTraceStroke(); return [a,[m.tracedDone,(state.telemetry.tracesCompleted||0)-t0,session.dailyBeads-b1]]})()""")
     ok('tracing: a skipped trace earns nothing', r[0] == [False, 0, 0], r[0])
-    ok('tracing: a completed trace earns its credit', r[1] == [True, 1, 1], r[1])
+    ok('tracing: a completed trace earns its credit', r[1] == [True, 1, 0], r[1])
     await pg.evaluate("exitSession()")
 
     async def run_gate(ch, unseen_js, flag_main=0):
@@ -642,8 +642,8 @@ async def part_c(p, D):
        and mk['names'] == ['nm_fatha', 'nm_kasra', 'nm_damma', 'nm_madd', 'nm_tanween', 'nm_sukoon', 'nm_shaddah'], mk)
     # the path opens chapter by chapter
     r = await pg.evaluate("""(()=>{ const out = []; state.passed = {}; state.unlocked = {1:true}; state.tileMastery = {};
-      for (const c of CHAPTERS) { c.islands.flatMap(i=>i.tiles).forEach(t=>{ const m=getMastery(t.id); m.score=1; m.cleanFinalHits=2; syncMasteryHits(m); }); syncChapterProgression(); out.push(!!state.unlocked[Math.min(LAST_CH_ID, c.id+1)]); }
-      const rec = getNextRecommendedTarget(LAST_CH_ID).kind; state.passed = {}; state.unlocked = {1:true}; state.tileMastery = {}; saveState(); return [out.every(Boolean), rec]; })()""")
+      for (const c of CHAPTERS) { c.islands.flatMap(i=>i.tiles).forEach(t=>{ const m=getMastery(t.id); m.score=1; m.cleanFinalHits=2; syncMasteryHits(m); }); (Practice.memory().check||={})[c.id]={pass:true,tries:1}; syncChapterProgression(); out.push(!!state.unlocked[Math.min(LAST_CH_ID, c.id+1)]); }
+      const rec = getNextRecommendedTarget(LAST_CH_ID).kind; state.passed = {}; state.unlocked = {1:true}; state.tileMastery = {}; delete Practice.memory().check; saveState(); return [out.every(Boolean), rec]; })()""")
     ok('all voiced: mastering each chapter opens the next, to the end of the Quran stage', r == [True, 'mushaf_done'], r)
 
     # audio of each kind of card

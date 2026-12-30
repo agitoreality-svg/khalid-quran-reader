@@ -19,22 +19,35 @@ const Door=(()=>{
  const ago=d=>{const n=Math.round((new Date(new Date().toDateString())-new Date(d+'T00:00'))/864e5);return n<=0?'today':n===1?'yesterday':n+' days ago'}
  // What the parent wants to know first about each child: the newest of this phone's record and what the child's own phones sent.
  const days=l=>l.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).sort().pop()||''
+ const near=k=>{const p=typeof profileStore==='object'&&profileStore.profiles[k.id];return p&&ProgressSafe.meaningful(p)?p:null}
+ const lastDay=p=>days([...(p.habitDays||[]),...Object.values(p.reading?.cards||{}).map(c=>c.day)])
+ function record(k){const here=near(k),there=far[k.id];return here&&(!there||lastDay(here)>=lastDay(there))?here:there||null}
+ const ar=k=>'<bdi class="d-ar" lang="ar">'+esc(TILES_BY_ID[k].ar)+'</bdi>'
+ /** One child's reading in plain words, and the cards worth hearing tonight. */
  function reading(k){
-  const p=typeof profileStore==='object'&&profileStore.profiles[k.id]
-  const here=p&&ProgressSafe.meaningful(p)?{ch:p.reading?.ch||p.activeChapterId||1,last:days([...(p.habitDays||[]),...Object.values(p.reading?.cards||{}).map(c=>c.day)])}:null,there=far[k.id]
-  const x=here&&(!there||here.last>=there.last)?here:there
-  return x?'Chapter '+x.ch+(x.last?' · last practised '+ago(x.last):''):'Not started yet'
+  const p=record(k);if(!p||typeof Coach!=='object')return '<span>Not started yet</span>'
+  const x=Coach.story(p),last=lastDay(p),letters=x.ch.id===1
+  return '<span>'+(x.days?'Practiced '+x.days+(x.days===1?' day':' days')+' this week':last?'Last practiced '+ago(last):'Started')+'</span>'+
+   '<span>'+(x.sounds[1]?'Knows '+x.sounds[0]+' of '+x.sounds[1]+(letters?' letters':' sounds'):'')+(x.words[1]?(x.sounds[1]?', reads ':'Reads ')+x.words[0]+' of '+x.words[1]+' words':'')+(letters?'':' in '+esc(x.ch.enTitle))+'</span>'+
+   (x.mix?'<span>Mixes up '+ar(x.mix[0])+' and '+ar(x.mix[1])+'</span>':'')+
+   (x.hear.length?'<button type="button" class="d-hear" data-door="tonight" data-id="'+esc(k.id)+'" data-cards="'+x.hear.join(' ')+'"><span>Tonight, hear '+(x.hear.length===1?'this card':'these '+x.hear.length)+'</span><span class="d-cards" dir="rtl">'+x.hear.map(ar).join('')+'</span></button>':'')
  }
+ // The same record, gathered from what the child's own phones sent. Only for showing.
  async function readFar(k){
   if(!Vault.project())return
   try{
-   const {family,key}=await Vault.keys(k.sync);let best=null
+   const {family,key}=await Vault.keys(k.sync),got={},at={};let habit=[],best=null
    for(const s of await Vault.pages(family)){
-    const p=await Vault.page(family,key,s.phone),last=days([...(p.days||[]),...Object.values(p.e?.read||{}).map(c=>c?.[1]?.day)])
-    if(!p.solo&&!p.using)continue
-    if(!best||last>best.last)best={ch:p.using?p.ch:p.active||1,last}
+    const p=await Vault.page(family,key,s.phone);if(!p.solo&&!p.using)continue
+    habit.push(...(p.days||[]))
+    for(const m of ['solo','practice','oral','read','pairs'])for(const [id,[t,v]] of Object.entries(p.e?.[m]||{})){const n=m+'.'+id;if(at[n]>=t)continue;at[n]=t;(got[m]||={})[id]=v}
+    const last=days(p.days||[]);if(!best||last>=best.last)best={last,active:p.active}
    }
-   if(best){far[k.id]=best;if(view==='parent')draw()}
+   if(best){
+    const keep=o=>Object.fromEntries(Object.entries(o||{}).filter(([id,v])=>v&&TILES_BY_ID[id]))
+    far[k.id]={tileMastery:keep(got.solo),practice:{cards:keep(got.practice),oral:keep(got.oral)},reading:{cards:keep(got.read)},pairEma:keep(got.pairs),habitDays:[...new Set(habit)],activeChapterId:best.active||1}
+    if(view==='parent')draw()
+   }
   }catch{}
  }
  async function hear(k){
@@ -43,11 +56,11 @@ const Door=(()=>{
    const {family,key}=await Vault.keys(k.sync,'hifz'),items={};let days=[]
    for(const x of await Vault.pages(family)){const p=await Vault.page(family,key,x.phone);days.push(...(p.days||[]));for(const [i,v] of Object.entries(p.items||{}))if(!items[i]||v[0]>items[i][0])items[i]=v}
    const own=Object.keys(items).filter(i=>i.startsWith('p.')),wait=own.filter(i=>!items['b.'+i.slice(2)]?.[1]).length,last=days.sort().pop()
-   news[k.id]=(own.length||last)?[wait?wait+(wait===1?' lesson':' lessons')+' to hear':own.length?'All lessons heard':'',last?'last practised '+ago(last):''].filter(Boolean).join(' · '):'Not started yet'
+   news[k.id]=(own.length||last)?[wait?wait+(wait===1?' lesson':' lessons')+' to hear':own.length?'All lessons heard':'',last?'last practiced '+ago(last):''].filter(Boolean).join(' · '):'Not started yet'
    if(view==='parent')draw()
   }catch{}
  }
- const status=k=>[k.does!=='quran'?(k.does==='both'?'Reading: ':'')+reading(k):'',k.does!=='read'&&news[k.id]?(k.does==='both'?'Memorizing: ':'')+news[k.id]:''].filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join('')
+ const status=k=>(k.does!=='quran'?(k.does==='both'?'<b class="d-part">Reading</b>':'')+reading(k):'')+(k.does!=='read'&&news[k.id]?(k.does==='both'?'<b class="d-part">Memorizing</b>':'')+'<span>'+esc(news[k.id])+'</span>':'')
  const views={
   start:()=>'<h1>Alif to Ayah</h1><p>Learn to read Arabic. Learn the Quran by heart.</p>'+here().map(k=>b('old','<b>'+esc(k.name)+'</b><span>Carry on</span>','d-big '+(k.does==='quran'?'gold':''),'data-id="'+esc(k.id)+'" data-does="'+k.does+'"')).join('')+
    b('make','Set up my family','d-go')+b('paste','I have a family link','d-line')+(here().length?'':b('try','Try memorizing first','d-plain')),
@@ -157,7 +170,7 @@ const Door=(()=>{
   gone(){if(!confirm('Remove '+form.was+' from the family? Progress already on a phone is not erased.'))return;const id=form.id;Account.change(a=>{const k=a.kids.find(x=>x.id===id);k.gone=true;k.t=Date.now()});draw('parent')},
   /** Hands this phone to the child. The parent's page needs the parent's code again. */
   solo(e){const k=Account.kids().find(k=>k.id===e.dataset.id);window.lockBabaMode?.();Account.lend();to(k)},
-  teach(e){read(e.dataset.id,()=>openAdultGate('readTogether'))},see(e){read(e.dataset.id,()=>openAdultGate('verifier'))},listen(e){quran(e.dataset.id,true)},
+  teach(e){read(e.dataset.id,()=>openAdultGate('readTogether'))},tonight(e){read(e.dataset.id,()=>Reading.hear(e.dataset.cards.split(' ')))},see(e){read(e.dataset.id,()=>openAdultGate('verifier'))},listen(e){quran(e.dataset.id,true)},
   async update(){const found=await Update.check();if(!found){note='You have the latest version.';draw()}},
   leave(){if(!confirm('Take this family off this phone? Progress stays in the cloud. The family link brings it back.'))return;Account.leave();history.replaceState(null,'',location.pathname);draw('start')}
  }

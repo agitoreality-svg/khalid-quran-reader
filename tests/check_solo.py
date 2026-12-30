@@ -82,17 +82,17 @@ def run(pw, url):
     ev("exitSession()")
     print("PASS no oral evidence for taps and no duplicate self-credit")
     ev("""()=>{
-      const k='c1_baa',t=TILES_BY_ID[k]
+      const k='c1_baa',t=TILES_BY_ID[k],m=getMastery(k)
+      m.score=1;m.cleanFinalHits=2
       Practice.match(t,false); Practice.memory().cards[k].due=Practice.day()-1
       saveState()
     }""")
     p.reload()
     p.locator('[data-action=daily-quest]').click()
-    p.wait_for_selector('[data-action=sight-reveal]')
-    assert ev("session.activeTile.id==='c1_baa'&&!document.querySelector('.mastery-ring-item')&&!session.sightRevealed")
-    p.locator('[data-action=sight-reveal]').click()
-    p.locator('[data-action=sight-pass]').click()
-    assert ev("Practice.memory().cards.c1_baa.due===Practice.day()+1&&!state.reading")
+    p.wait_for_function("session?.stepType==='quiz'&&session.quizPhase==='open'")
+    assert ev("session.activeTile.id==='c1_baa'&&session.isSpiralRound")
+    p.wait_for_timeout(500);p.locator('[data-tile-id=c1_baa]').click()
+    assert ev("Practice.memory().cards.c1_baa.due>Practice.day()&&!state.reading")
     ev("exitSession()")
     assert ev("""()=>{
       const t=TILES_BY_ID.c1_baa, orig=todayIso
@@ -124,9 +124,9 @@ def run(pw, url):
       delete state.boosters[19]
       const rec=getNextRecommendedTarget(19)
       const missed=Practice.memory().recheck[19].misses
-      return rec.kind==='recheck'&&missed.length===1&&Practice.fresh(19,10).every(t=>!missed.includes(t.id))
+      return rec.kind==='check'&&missed.length===1&&Practice.fresh(19,10).every(t=>!missed.includes(t.id))
     }""")
-    print("PASS failed fresh check still requires adult recheck after repairs and reload")
+    print("PASS cards missed in a parent's check come back first, then Solo offers its own check")
     result=ev("""()=>{
       state=makeEmptyChildState('Trial','✦','Baba');screen='map';render()
       for(const c of CHAPTERS){
@@ -137,6 +137,8 @@ def run(pw, url):
           if(next.island?.id!==i.id)return ['incorrect recommendation',next.island?.id,i.id]
           for(const t of i.tiles)Object.assign(getMastery(t.id),{score:1,cleanFinalHits:2})
         }
+        if(c.id!==34&&getNextRecommendedTarget(c.id).kind!=='check')return ['no chapter check',c.id]
+        ;(Practice.memory().check||={})[c.id]={pass:true,tries:1};syncChapterProgression()
         const rec=getNextRecommendedTarget(c.id)
         if(c.id===34?rec.kind!=='mushaf_done':rec.chId!==c.id+1)return ['wrong transition',c.id]
       }
